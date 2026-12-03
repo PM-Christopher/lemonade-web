@@ -31,6 +31,8 @@ import { routes } from "@/lib/routes";
 import { errorMessage } from "@/lib/api-error";
 import BusinessBankModal from "@/components/business/Modals/BusinessBankModal";
 import { useBankAccountQuery } from "@/features/settings/queries";
+import { CategoryField } from "@/components/global/CategoryField";
+import { useEventCategoriesQuery } from "@/features/shared";
 
 interface SocialMediaHandles {
   instagram: string;
@@ -69,6 +71,9 @@ const CreateEventClient = () => {
     setSocials((prev) => ({ ...prev, [name]: value }));
   };
 
+  const eventCategories = (useEventCategoriesQuery().data?.categories ?? []).flatMap(
+    (category) => category.name ?? [],
+  );
   const {
     handleSubmit,
     setValue,
@@ -255,23 +260,17 @@ const CreateEventClient = () => {
                 </div>
                 <div className="mt-6 grid gap-2">
                   <Label
-                    htmlFor="fullname"
+                    htmlFor="event-category"
                     className="text-text-grey text-label font-sans font-normal"
                   >
                     Event category
                   </Label>
-                  <select
-                    id="fullname"
-                    className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
-                    value={values.category}
-                    onChange={(e) => {
-                      setValue("category", e.target.value, { shouldValidate: true });
-                    }}
-                  >
-                    <option value="">Select category</option>
-                    <option value="spirituality">Spirituality</option>
-                    <option value="summer">Summer</option>
-                  </select>
+                  <CategoryField
+                    id="event-category"
+                    options={eventCategories}
+                    value={values.category ?? ""}
+                    onChange={(value) => setValue("category", value, { shouldValidate: true })}
+                  />
                   {errors.category?.message ? (
                     <p className="text-meta text-left leading-normal text-[#FF8D8D]">
                       {errors.category?.message}

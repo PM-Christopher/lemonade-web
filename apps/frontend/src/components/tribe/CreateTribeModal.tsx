@@ -8,11 +8,6 @@ import Image from "next/image";
 import {
   Label,
   Input,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
   Textarea,
   Dialog,
   DialogContentBare,
@@ -38,6 +33,7 @@ import { useCreateTribeMutation } from "@/features/tribes/mutations";
 import Switch from "react-switch";
 import { useMediaQuery } from "react-responsive";
 import { errorMessage } from "@/lib/api-error";
+import { CategoryField } from "@/components/global/CategoryField";
 
 interface CreateTribeModalProps {
   modalFlag: boolean;
@@ -243,21 +239,12 @@ const CreateTribeModal = ({ modalFlag, activateModal }: CreateTribeModalProps) =
                   name="category"
                   control={control}
                   render={({ field }) => (
-                    <Select value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger
-                        aria-label="Category"
-                        className="bg-light_grey h-12 rounded-xl border-0"
-                      >
-                        <SelectValue placeholder="Select category" />
-                      </SelectTrigger>
-                      <SelectContent className="form-font">
-                        {tribe_cat?.categories?.map((category, index: number) => (
-                          <SelectItem value={category?.name} key={index}>
-                            {category?.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <CategoryField
+                      id="category"
+                      options={(tribe_cat?.categories ?? []).map((category) => category.name)}
+                      value={field.value}
+                      onChange={field.onChange}
+                    />
                   )}
                 />
                 <FieldError message={errors.category?.message} />

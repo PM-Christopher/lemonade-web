@@ -38,6 +38,8 @@ import { getTimeZones } from "@/lib/helper";
 import { EventFormSkeleton } from "@/components/Skeletons";
 import type { EventInterface } from "@/interfaces/EventInterface";
 import { errorMessage } from "@/lib/api-error";
+import { CategoryField } from "@/components/global/CategoryField";
+import { useEventCategoriesQuery } from "@/features/shared";
 
 type SocialMediaHandles = {
   instagram: string;
@@ -174,6 +176,9 @@ const EditEventClient = ({ id }: { id: string }) => {
     return d;
   }, []);
 
+  const eventCategories = (useEventCategoriesQuery().data?.categories ?? []).flatMap(
+    (category) => category.name ?? [],
+  );
   const {
     control,
     handleSubmit,
@@ -365,17 +370,12 @@ const EditEventClient = ({ id }: { id: string }) => {
                   >
                     Event category
                   </Label>
-                  <select
+                  <CategoryField
                     id="event-category"
-                    name="category"
-                    className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
-                    value={values.category}
-                    onChange={(e) => setValue("category", e.target.value, { shouldValidate: true })}
-                  >
-                    <option value="">Select category</option>
-                    <option value="spirituality">Spirituality</option>
-                    <option value="summer">Summer</option>
-                  </select>
+                    options={eventCategories}
+                    value={values.category ?? ""}
+                    onChange={(value) => setValue("category", value, { shouldValidate: true })}
+                  />
                 </div>
 
                 {/* Event type */}
