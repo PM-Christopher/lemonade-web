@@ -1,9 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { authApi } from "./api";
 
-// Hierarchical key factory — see docs/ARCHITECTURE.md §11. Only one key
-// exists today (currentUser); this is still a factory, not an inline
-// array, so invalidation stays precise as the auth domain grows.
+// Cache keys for the auth domain.
 export const authKeys = {
   all: () => ["auth"] as const,
   currentUser: () => [...authKeys.all(), "currentUser"] as const,
@@ -11,16 +9,10 @@ export const authKeys = {
   notificationSettings: () => [...authKeys.all(), "notificationSettings"] as const,
   subscription: () => [...authKeys.all(), "subscription"] as const,
   billingHistory: () => [...authKeys.all(), "billingHistory"] as const,
+  suggestedInterests: () => [...authKeys.all(), "suggestedInterests"] as const,
 };
 
-/**
- * The single source of truth for "who is logged in, if anyone." Replaces
- * the dead `verifyUserToken` function that used to sit unused in
- * MainLayout.tsx — this one actually runs. A 401 here means there's no
- * valid session (the httpOnly cookie is absent, or refresh already failed
- * server-side inside the BFF proxy) — that's an expected, not-logged-in
- * state, not a transient failure worth retrying.
- */
+// Who is signed in. A 401 just means nobody is, so it is not retried.
 export function useCurrentUserQuery(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: authKeys.currentUser(),
@@ -31,8 +23,7 @@ export function useCurrentUserQuery(options?: { enabled?: boolean }) {
   });
 }
 
-// The public plan catalog (settings/plan/page.tsx) — CLAUDE.md's "reference
-// data" staleness bucket (1h), same as features/shared's useBanksQuery.
+// The public plan list.
 export function useSubscriptionPlansQuery(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: authKeys.subscriptionPlans(),
@@ -42,9 +33,7 @@ export function useSubscriptionPlansQuery(options?: { enabled?: boolean }) {
   });
 }
 
-// User-owned content — CLAUDE.md's 60s bucket. Lives here (not
-// features/settings) so useUpdateNotificationSettingsMutation, already in
-// this domain, can invalidate it without a cross-feature import.
+// The user's notification settings.
 export function useNotificationSettingsQuery(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: authKeys.notificationSettings(),
@@ -54,9 +43,7 @@ export function useNotificationSettingsQuery(options?: { enabled?: boolean }) {
   });
 }
 
-// The current user's own subscription + benefits — user-owned content.
-// Lives here (not features/settings) so useChangePlanMutation can
-// invalidate it without a cross-feature import.
+// The user's subscription and benefits.
 export function useSubscriptionQuery(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: authKeys.subscription(),
@@ -66,12 +53,21 @@ export function useSubscriptionQuery(options?: { enabled?: boolean }) {
   });
 }
 
-// Past subscription payments — user-owned content.
+// Past subscription payments.
 export function useBillingHistoryQuery(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: authKeys.billingHistory(),
     queryFn: authApi.getBillingHistory,
     staleTime: 60_000,
     enabled: options?.enabled,
+  });
+}
+
+// Interests that fit the user's industry; the industry can change between signup steps.
+export function useSuggestedInterestsQuery() {
+  return useQuery({
+    queryKey: authKeys.suggestedInterests(),
+    queryFn: authApi.getSuggestedInterests,
+    staleTime: 0,
   });
 }

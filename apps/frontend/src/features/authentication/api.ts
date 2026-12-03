@@ -254,6 +254,9 @@ export const authApi = {
   skillsSetUp: (data: SkillsAndInterestsRequest) =>
     browserApi.post<unknown>(userProfileRoutes.SKILLS_SET_UP, data),
 
+  getSuggestedInterests: () =>
+    browserApi.get<{ interests: string[] }>(userProfileRoutes.SUGGESTED_INTERESTS),
+
   // Last onboarding step; the BFF turns it into a full session.
   completeOnboarding: (data: SocialsRequest) =>
     authBff.post<{ user: CurrentUser }>("/complete-onboarding", data),

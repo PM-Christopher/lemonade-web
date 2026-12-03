@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, FieldError } from "@lemonade/ui";
 import { SubmitButton } from "@/components/global/SubmitButton";
 
 import { authApi } from "@/features/authentication/api";
+import { useSuggestedInterestsQuery } from "@/features/authentication/queries";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { useForm, useWatch } from "react-hook-form";
@@ -22,7 +23,8 @@ const SkillStep: React.FC<SkillsInterface> = ({ next_step }) => {
   const dispatch = useAppDispatch();
 
   const skills = ["Creativity", "Leadership", "Problem-solving", "Critical thinking", "Work ethic"];
-  const interests = [
+  const suggested = useSuggestedInterestsQuery().data?.interests ?? [];
+  const allInterests = [
     "Arts",
     "Entertainment",
     "Science",
@@ -38,6 +40,8 @@ const SkillStep: React.FC<SkillsInterface> = ({ next_step }) => {
     "Health care",
     "Marketing",
   ];
+  // Suggestions for the user's industry come first.
+  const interests = [...suggested, ...allInterests.filter((item) => !suggested.includes(item))];
 
   const {
     handleSubmit,
@@ -124,6 +128,11 @@ const SkillStep: React.FC<SkillsInterface> = ({ next_step }) => {
           <div className="mt-2">
             <p className="text-body-xl font-sans font-semibold">Interests</p>
           </div>
+          {suggested.length > 0 && (
+            <p className="text-text-grey text-meta -mt-2 font-sans">
+              Suggested for your industry: {suggested.join(", ")}
+            </p>
+          )}
           <div className="grid grid-cols-[repeat(4,auto)] gap-3">
             {interests.map((item, idx) => (
               <div
