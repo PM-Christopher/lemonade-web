@@ -16,6 +16,8 @@ export interface BusinessInterface {
   city: string;
   country: string;
   hasBoost: boolean;
+  // Largest live discount across the business's offers, as a percentage.
+  best_discount?: number | null;
   owner: boolean;
   hasActiveServiceRequest: boolean;
   // PENDING, REJECTED, SUSPENDED, INACTIVE or ACTIVE.
@@ -30,4 +32,17 @@ export interface BusinessInterface {
     start_time: string;
     duration: number | null;
   } | null;
+}
+
+/** A priced service a business lists. Prices are in kobo. */
+export interface BusinessOffer {
+  id: string;
+  title: string;
+  description: string | null;
+  price: number;
+  discount_price: number | null;
+  discount_ends_at: string | null;
+  current_price: number;
+  discount_percent: number | null;
+  media: string[];
 }

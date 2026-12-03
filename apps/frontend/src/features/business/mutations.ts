@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   businessApi,
   type BoostBusinessPayload,
+  type BusinessOfferPayload,
   type CreateOrUpdateBusinessPayload,
   type ReviewPayload,
 } from "./api";
@@ -43,6 +44,36 @@ export function useRequestServiceMutation(id: number | string) {
     // The form keeps the amount as text; the API takes a number.
     mutationFn: (data: RequestServiceInput) =>
       businessApi.requestService(id, { ...data, amount: Number(data.amount.replace(/,/g, "")) }),
+  });
+}
+
+// Books a listed offer; the server sets the price and name.
+export function useRequestOfferMutation(id: number | string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: { offer_id: string; additional_information: string }) =>
+      businessApi.requestService(id, data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: businessKeys.detail(id) }),
+  });
+}
+
+export function useSaveOfferMutation(id: number | string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ data, offerId }: { data: BusinessOfferPayload; offerId?: string }) =>
+      businessApi.saveOffer(id, data, offerId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: businessKeys.detail(id) }),
+  });
+}
+
+export function useDeleteOfferMutation(id: number | string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (offerId: string) => businessApi.deleteOffer(id, offerId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: businessKeys.detail(id) }),
   });
 }
 

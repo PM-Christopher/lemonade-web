@@ -20,6 +20,8 @@ import Reviews, { type Review } from "@/components/global/Reviews";
 import ReviewModal from "@/components/business/Modals/ReviewModal";
 import HowItWorksModal from "@/components/business/Modals/HowItWorksModal";
 import DeleteBusinessModal from "@/components/business/Modals/DeleteBusinessModal";
+import OfferList from "@/components/business/OfferList";
+import { MediaTile, isVideo } from "@/components/business/MediaTile";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import dynamic from "next/dynamic";
 import { formatMinorNaira } from "@/lib/formatNumber";
@@ -88,6 +90,8 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
 
   const { data: businessData, isLoading: loading } = useBusinessQuery(id);
   const business = businessData?.business;
+  const offers = businessData?.offers ?? [];
+  const [chosenOffer, setChosenOffer] = useState<string | null>(null);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -105,7 +109,8 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
     setBoostDetails(!boostDetails);
   };
 
-  const startRequest = () => {
+  const startRequest = (offerId: string | null = null) => {
+    setChosenOffer(offerId);
     let seen = false;
     try {
       seen = localStorage.getItem(HOW_IT_WORKS_KEY) === "1";
@@ -272,7 +277,10 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
 
                   {!business?.owner && !business?.hasActiveServiceRequest && (
                     <div className="mt-4 flex justify-center">
-                      <Button className="bg-gradient-green w-fit p-3.5 px-6" onClick={startRequest}>
+                      <Button
+                        className="bg-gradient-green w-fit p-3.5 px-6"
+                        onClick={() => startRequest()}
+                      >
                         <p className="font-normal text-white">Request service</p>
                       </Button>
                     </div>
@@ -490,28 +498,45 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
                         </span>
                       ))}
                     </p>
+                    {(business?.owner || offers.length > 0) && (
+                      <>
+                        <div className="border-t-mid-grey my-6 border-t"></div>
+                        <OfferList
+                          businessId={id}
+                          offers={offers}
+                          isOwner={Boolean(business?.owner)}
+                          onBook={business?.hasActiveServiceRequest ? undefined : startRequest}
+                        />
+                      </>
+                    )}
                     <div className="border-t-mid-grey my-6 border-t"></div>
                     <p className="text-body-l font-semibold">Portfolio Gallery</p>
                     <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                      {business?.gallery?.map((item: string, index: number) => (
-                        <button
-                          type="button"
-                          key={index}
-                          aria-label={`View gallery image ${index + 1} larger`}
-                          onClick={() => setPreviewImage(item)}
-                          className="group relative cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 shadow-sm transition-all duration-300 hover:shadow-md"
-                        >
-                          <Image
-                            src={item}
-                            alt={`gallery_image_${index}`}
-                            width={170}
-                            height={170}
-                            className="h-42.5 w-full transform rounded-xl object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                          {/* Optional hover overlay */}
-                          <div className="absolute inset-0 rounded-xl bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                        </button>
-                      ))}
+                      {business?.gallery?.map((item: string, index: number) =>
+                        isVideo(item) ? (
+                          <div key={index} className="relative h-42.5 overflow-hidden rounded-xl">
+                            <MediaTile url={item} alt={`gallery_video_${index}`} />
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            key={index}
+                            aria-label={`View gallery image ${index + 1} larger`}
+                            onClick={() => setPreviewImage(item)}
+                            className="group relative cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 shadow-sm transition-all duration-300 hover:shadow-md"
+                          >
+                            <Image
+                              src={item}
+                              alt={`gallery_image_${index}`}
+                              width={170}
+                              height={170}
+                              className="h-42.5 w-full transform rounded-xl object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                            {/* Optional hover overlay */}
+                            <div className="absolute inset-0 rounded-xl bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+                          </button>
+                        ),
+                      )}
                     </div>
 
                     <div className="border-t-mid-grey my-6 border-t"></div>
@@ -598,6 +623,9 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
           isOpen={isRequestOpen}
           toggleMenu={toggleRequestModal}
           services={business?.services}
+          offers={offers}
+          initialOfferId={chosenOffer}
+          key={chosenOffer ?? "any"}
         />
         <BoostDetailsModal
           boost={business?.boost}

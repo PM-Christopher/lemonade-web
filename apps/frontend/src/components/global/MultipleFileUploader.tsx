@@ -6,6 +6,7 @@ import { sharedApi } from "@/features/shared/api";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import Dropzone from "react-dropzone";
 import Image from "next/image";
+import { MediaTile } from "@/components/business/MediaTile";
 import { ImagesLoadingSkeleton } from "@/components/Skeletons";
 import { errorMessage } from "@/lib/api-error";
 
@@ -34,8 +35,16 @@ const MultipleFileUploader = ({
     setPortfolioImages(images);
   }
 
+  const field = type === "business" ? "gallery" : "attachments";
+
+  // The form field always matches what is shown.
+  const update = async (next: string[]) => {
+    setPortfolioImages(next);
+    await setField.setFieldValue(field, next);
+  };
+
   const removeImage = (imageToRemove: string) => {
-    setPortfolioImages((prevImages) => prevImages.filter((image) => image !== imageToRemove));
+    void update(portfolioImages.filter((image) => image !== imageToRemove));
   };
 
   const handleFileChange = async (files: File[]) => {
@@ -48,18 +57,11 @@ const MultipleFileUploader = ({
       try {
         const result = await sharedApi.uploadMultipleFiles(formData);
         setLoading(false);
-        if (type === "business") {
-          await setField.setFieldValue("gallery", [...result.images]);
-          setPortfolioImages((prevImages) => [...prevImages, ...result.images]);
-        }
-        if (type === "dispute") {
-          await setField.setFieldValue("attachments", [...result.images]);
-          setPortfolioImages((prevImages) => [...prevImages, ...result.images]);
-        }
+        await update([...portfolioImages, ...result.images]);
         dispatch(
           updateToastifyReducer({
             show: true,
-            message: "Image uploaded",
+            message: "Upload complete",
             type: "success",
           }),
         );
@@ -100,7 +102,7 @@ const MultipleFileUploader = ({
               {title}
             </p>
             <p className="text-meta mt-1 text-center leading-normal font-normal text-gray-400">
-              PNG, JPG, JPEG, less than 2MB
+              {type === "business" ? "Photos or videos" : "PNG, JPG, JPEG, less than 2MB"}
             </p>
           </section>
         )}
@@ -116,13 +118,7 @@ const MultipleFileUploader = ({
             key={image}
             className="relative h-42.5 w-42.5 transform overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:scale-105 hover:shadow-md"
           >
-            <Image
-              src={image}
-              alt="uploaded_image"
-              width={170}
-              height={170}
-              className="h-full w-full object-cover"
-            />
+            <MediaTile url={image} alt="uploaded_image" />
             <button
               type="button"
               onClick={() => removeImage(image)}

@@ -1,7 +1,7 @@
 // Endpoints for the business domain over the BFF transport (browserApi).
 import { browserApi } from "@/lib/browser-api";
 import { userBusinessRoutes, userListingRoutes, buildPath } from "@lemonade/api-types/generated";
-import type { BusinessInterface } from "@/interfaces/BusinessInterface";
+import type { BusinessInterface, BusinessOffer } from "@/interfaces/BusinessInterface";
 
 export interface BusinessListResponse {
   businesses: BusinessInterface[];
@@ -10,6 +10,7 @@ export interface BusinessListResponse {
 
 export interface BusinessDetailResponse {
   business: BusinessInterface;
+  offers?: BusinessOffer[];
 }
 
 export interface ListingsResponse {
@@ -29,6 +30,16 @@ export interface CreateOrUpdateBusinessPayload {
   email: string;
   phone_number: string;
   website_url: string;
+}
+
+/** Prices are in naira. */
+export interface BusinessOfferPayload {
+  title: string;
+  description: string | null;
+  price: number;
+  discount_price: number | null;
+  discount_ends_at: string | null;
+  media: string[];
 }
 
 export interface BoostBusinessPayload {
@@ -230,6 +241,23 @@ export const businessApi = {
 
   getBusiness: (id: number | string) =>
     browserApi.get<BusinessDetailResponse>(buildPath(userBusinessRoutes.SHOW, { id })),
+
+  // Creates the offer, or updates it when an offer id is given.
+  saveOffer: (id: number | string, data: BusinessOfferPayload, offerId?: string) =>
+    offerId
+      ? browserApi.put<{ offer: BusinessOffer }>(
+          buildPath(userBusinessRoutes.OFFERS_UPDATE, { id, offerId }),
+          data,
+        )
+      : browserApi.post<{ offer: BusinessOffer }>(
+          buildPath(userBusinessRoutes.OFFERS_CREATE, { id }),
+          data,
+        ),
+
+  deleteOffer: (id: number | string, offerId: string) =>
+    browserApi.delete<{ deleted: boolean }>(
+      buildPath(userBusinessRoutes.OFFERS_DELETE, { id, offerId }),
+    ),
 
   requestService: (id: number | string, data: unknown) =>
     browserApi.post<RequestServiceResponse>(

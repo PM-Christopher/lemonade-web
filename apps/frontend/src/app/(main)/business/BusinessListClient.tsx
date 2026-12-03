@@ -8,6 +8,8 @@ import SideMenu from "@/components/business/SideMenu";
 import { useSelector } from "react-redux";
 import MainLayout from "@/components/layouts/MainLayout";
 import BusinessFilter from "@/components/business/Modals/BusinessFilter";
+import CategoryNav from "@/components/business/CategoryNav";
+import { useBusinessCategoriesQuery } from "@/features/shared/queries";
 import { RootState } from "@/redux/store";
 import {
   useBusinessesQuery,
@@ -61,6 +63,8 @@ const BusinessListClient = () => {
     enabled: menuOption === "listings",
   });
   const { canList } = useCanListBusiness();
+  const { data: categoryData } = useBusinessCategoriesQuery();
+  const categoryNames = (categoryData?.categories ?? []).map((item: { name: string }) => item.name);
   const filterActive = Object.values(filters).some(Boolean);
   const searchParams = {
     search: debouncedSearch,
@@ -102,6 +106,14 @@ const BusinessListClient = () => {
   // A notification link such as /business?job=... opens that job.
   useOpenJobFromLink("business", () => setItServiceOpen(true));
 
+  const categoryNav = (
+    <CategoryNav
+      categories={categoryNames}
+      active={filters.category ?? ""}
+      onSelect={(category) => setFilters((current) => ({ ...current, category }))}
+    />
+  );
+
   const renderView = () => {
     switch (menuOption) {
       case "business":
@@ -113,6 +125,7 @@ const BusinessListClient = () => {
             searching={searching}
             searchTerm={debouncedSearch}
             onClear={clearSearch}
+            categoryNav={categoryNav}
           />
         );
       case "listings":
@@ -126,6 +139,7 @@ const BusinessListClient = () => {
             searching={searching}
             searchTerm={debouncedSearch}
             onClear={clearSearch}
+            categoryNav={categoryNav}
           />
         );
     }
