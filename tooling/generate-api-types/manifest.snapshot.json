@@ -5136,6 +5136,14 @@
         "fields": null
     },
     {
+        "method": "GET",
+        "uri": "/v1/user/profile/suggested-interests",
+        "name": "v1.user.profile.suggested-interests",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
         "method": "POST",
         "uri": "/v1/user/profile/wallet/request-payout",
         "name": "v1.user.profile.wallet.request-payout",
