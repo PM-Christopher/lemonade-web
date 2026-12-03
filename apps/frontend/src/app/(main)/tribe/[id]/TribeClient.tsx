@@ -46,7 +46,7 @@ import useNxtSearchParams from "@/hooks/useSearchParams";
 import PadlockIcon from "@/images/icons/padlockIconFilled.svg";
 import JoinedTribeModal from "@/components/tribe/JoinedTribeModal";
 import { ThreadsSkeleton } from "@/components/Skeletons";
-import { Clock, Flame, History } from "lucide-react";
+import { Clock, Flame, History, Share2 } from "lucide-react";
 
 const SORT_OPTIONS = [
   { value: "popular", label: "Popular", Icon: Flame },
@@ -254,6 +254,14 @@ const TribeClient = ({ id }: { id: string }) => {
           </div>
           {isMobile && (
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Share tribe"
+                className="text-text-grey cursor-pointer"
+                onClick={activateShareTribeModal}
+              >
+                <Share2 className="h-5 w-5" />
+              </button>
               <button
                 type="button"
                 aria-label="Tribe details"
