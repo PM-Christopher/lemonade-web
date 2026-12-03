@@ -306,6 +306,10 @@ export interface DecideTribeDeletionRequest {
   reason?: string;
 }
 
+export interface DecideTribeJoinRequestRequest {
+  decision: "approved" | "declined";
+}
+
 export interface DeductUserWalletBalanceRequest {
   amount: number;
 }

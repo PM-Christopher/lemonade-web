@@ -514,6 +514,8 @@ export const userTribesRoutes = Object.freeze({
   EXIT: "/user/tribes/exit-tribe/{id}", // DELETE
   FEED: "/user/tribes/feed", // GET
   JOIN: "/user/tribes/join-tribe/{id}", // POST
+  JOIN_REQUESTS_DECIDE: "/user/tribes/join-requests/{request_id}", // PATCH
+  JOIN_REQUESTS_LIST: "/user/tribes/{id}/join-requests", // GET
   LIST: "/user/tribes", // GET
   MEMBERS: "/user/tribes/{id}/members", // GET
   PUBLIC: "/user/tribes/public/{slug}", // GET

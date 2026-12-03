@@ -5531,6 +5531,28 @@
         "fields": null
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/user/tribes/join-requests/{request_id}",
+        "name": "v1.user.tribes.join-requests.decide",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Tribe\\DecideTribeJoinRequestRequest",
+        "fields": {
+            "decision": [
+                "required",
+                "string",
+                "in:approved,declined"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/tribes/{id}/join-requests",
+        "name": "v1.user.tribes.join-requests.list",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
         "method": "GET",
         "uri": "/v1/user/tribes",
         "name": "v1.user.tribes.list",
