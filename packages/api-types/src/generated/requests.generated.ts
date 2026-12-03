@@ -336,6 +336,12 @@ export interface DeleteTribeRequest {
   reason?: string;
 }
 
+export interface DiscoveryFeedRequest {
+  seed?: number;
+  page?: number;
+  per_page?: number;
+}
+
 export interface DisputeJobRequest {
   dispute: string;
   attachments: unknown[];
@@ -376,6 +382,10 @@ export interface FaqRequest {
   question: string;
   answer: string;
   is_published?: boolean;
+}
+
+export interface FeatureTribeRequest {
+  days: number;
 }
 
 export interface FindConnectUserRequest {

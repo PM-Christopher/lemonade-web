@@ -2357,6 +2357,21 @@
         }
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/admin/tribes/{id}/feature",
+        "name": "v1.admin.tribes.feature",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Tribe\\FeatureTribeRequest",
+        "fields": {
+            "days": [
+                "required",
+                "integer",
+                "min:0",
+                "max:365"
+            ]
+        }
+    },
+    {
         "method": "GET",
         "uri": "/v1/admin/tribes",
         "name": "v1.admin.tribes.list",
@@ -3482,6 +3497,40 @@
         "guard": "user",
         "formRequest": null,
         "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/dashboard/featured-tribes",
+        "name": "v1.user.dashboard.featured-tribes",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/dashboard/feed",
+        "name": "v1.user.dashboard.feed",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Tribe\\DiscoveryFeedRequest",
+        "fields": {
+            "seed": [
+                "nullable",
+                "integer",
+                "min:0",
+                "max:1000000"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "min:1",
+                "max:30"
+            ]
+        }
     },
     {
         "method": "GET",

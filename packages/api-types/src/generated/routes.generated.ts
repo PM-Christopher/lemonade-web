@@ -212,6 +212,7 @@ export const adminTribesRoutes = Object.freeze({
   DELETION_REQUESTS: "/admin/tribes/deletion-requests", // GET
   DELETION_REQUESTS_APPROVE: "/admin/tribes/deletion-requests/{id}/approve", // PATCH
   DELETION_REQUESTS_REJECT: "/admin/tribes/deletion-requests/{id}/reject", // PATCH
+  FEATURE: "/admin/tribes/{id}/feature", // PATCH
   LIST: "/admin/tribes", // GET
   PIN_THREAD: "/admin/tribes/{id}/pin-thread", // PATCH
   REACTIVATE: "/admin/tribes/{id}/reactivate-tribe", // PATCH
@@ -345,6 +346,8 @@ export const userConnectRoutes = Object.freeze({
 export const userDashboardRoutes = Object.freeze({
   BUSINESSES: "/user/dashboard/businesses", // GET
   EVENTS: "/user/dashboard/events", // GET
+  FEATURED_TRIBES: "/user/dashboard/featured-tribes", // GET
+  FEED: "/user/dashboard/feed", // GET
   TRIBES: "/user/dashboard/tribes", // GET
 });
 
