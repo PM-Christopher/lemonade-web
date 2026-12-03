@@ -4574,6 +4574,21 @@
         "fields": null
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/user/otp/change-email",
+        "name": "v1.user.otp.change-email",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Identity\\ChangeSignupEmailRequest",
+        "fields": {
+            "email": [
+                "required",
+                "string",
+                "email",
+                "max:255"
+            ]
+        }
+    },
+    {
         "method": "POST",
         "uri": "/v1/user/otp/resend",
         "name": "v1.user.otp.resend",
@@ -5426,7 +5441,7 @@
                 "string"
             ],
             "image": [
-                "required",
+                "nullable",
                 "string"
             ],
             "private": [

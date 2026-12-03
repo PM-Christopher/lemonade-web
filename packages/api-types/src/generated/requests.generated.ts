@@ -160,6 +160,10 @@ export interface ChangePasswordRequest {
   new_password_confirmation: string;
 }
 
+export interface ChangeSignupEmailRequest {
+  email: string;
+}
+
 export interface ChangeSubscriptionPlanRequest {
   subscription_id: string;
   reason?: string;
@@ -267,7 +271,7 @@ export interface CreateTribeRequest {
   tribe_name: string;
   category: string;
   description: string;
-  image: string;
+  image?: string;
   private: boolean;
   monetized: boolean;
   membership_fee?: number;

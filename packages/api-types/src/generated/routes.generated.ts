@@ -428,6 +428,7 @@ export const userNotificationRoutes = Object.freeze({
 });
 
 export const userOtpRoutes = Object.freeze({
+  CHANGE_EMAIL: "/user/otp/change-email", // PATCH
   RESEND: "/user/otp/resend", // POST
   VERIFY: "/user/otp/verify", // POST
 });
