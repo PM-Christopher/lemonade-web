@@ -22,7 +22,7 @@ export default function ImageCarousel({ images }: { images: string[] }) {
       {/* ======= CAROUSEL ======= */}
       <div className="group relative mx-auto mt-4 w-full max-w-184 overflow-hidden rounded-xl">
         <div
-          className="relative h-75 cursor-pointer sm:h-100 md:h-112.5 lg:h-125"
+          className="relative h-75 cursor-pointer bg-gray-100 sm:h-100 md:h-112.5 lg:h-125"
           onClick={() => setLightboxOpen(true)}
         >
           <Image
@@ -30,7 +30,7 @@ export default function ImageCarousel({ images }: { images: string[] }) {
             alt={`slide-${current}`}
             fill
             priority
-            className="rounded-xl object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            className="rounded-xl object-contain"
             sizes="(max-width: 768px) 100vw, 600px"
           />
         </div>

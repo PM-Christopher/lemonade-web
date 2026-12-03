@@ -12,6 +12,7 @@ import { useLikeThreadMutation, usePostCommentMutation } from "@/features/tribes
 import type { FeedThread } from "@/features/tribes/api";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
+import { PostVideos } from "@/components/tribe/PostVideos";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
@@ -60,7 +61,7 @@ export function FeedCard({ thread }: { thread: FeedThread }) {
 
   // The whole card opens the tribe, except where the reader tapped a control inside it.
   const openTribe = (event: React.MouseEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest("a, button, form")) return;
+    if ((event.target as HTMLElement).closest("a, button, form, video")) return;
     push(tribeHref);
   };
 
@@ -160,15 +161,16 @@ export function FeedCard({ thread }: { thread: FeedThread }) {
       {thread.media?.length > 0 && (
         <Link
           href={tribeHref}
-          className="relative mt-3 block h-44 w-full shrink-0 overflow-hidden rounded-xl bg-gray-100"
+          className="relative mt-3 block w-full shrink-0 overflow-hidden rounded-xl bg-gray-100"
         >
           <FallbackImage
             src={thread.media[0]}
             fallbackSrc={images.PLACEHOLDER}
             alt=""
-            fill
-            sizes="(min-width: 640px) 422px, 80vw"
-            className="object-cover"
+            width={800}
+            height={800}
+            sizes="(min-width: 640px) 640px, 100vw"
+            className="h-auto max-h-125 w-full object-contain"
           />
           {thread.media.length > 1 && (
             <span className="text-meta absolute right-2 bottom-2 rounded-full bg-black/60 px-2 py-0.5 font-semibold text-white">
@@ -177,6 +179,8 @@ export function FeedCard({ thread }: { thread: FeedThread }) {
           )}
         </Link>
       )}
+
+      {thread.videos?.length > 0 && <PostVideos videos={thread.videos} />}
 
       {thread.polls && (
         <Link

@@ -16,6 +16,7 @@ import {
 import ImageCarousel from "@/components/global/ImageCarousel";
 import CommentsSection from "./CommentSection";
 import { ThreadAttachments } from "./ThreadAttachments";
+import { PostVideos } from "./PostVideos";
 import EditThreadModal from "./EditThreadModal";
 import { useAppDispatch } from "@/redux/hook";
 import {
@@ -247,6 +248,8 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
       </div>
 
       {thread?.media?.length > 0 && <ImageCarousel images={thread.media} />}
+
+      {thread?.videos?.length > 0 && <PostVideos videos={thread.videos} />}
 
       {Boolean(thread?.attachments?.length) && (
         <ThreadAttachments attachments={thread.attachments ?? []} />

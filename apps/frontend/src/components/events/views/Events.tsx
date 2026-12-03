@@ -21,7 +21,7 @@ type EventsInterface = {
 // One scrolling row on small screens, three columns on large ones.
 function EventList({ events }: { events: EventInterface[] }) {
   return (
-    <div className="scrollbar-hide laptop:grid laptop:grid-cols-3 laptop:gap-2 laptop:overflow-visible flex gap-2 overflow-x-auto py-2">
+    <div className="scrollbar-hide laptop:grid laptop:grid-cols-3 laptop:gap-2 laptop:overflow-visible flex gap-2 overflow-x-auto py-2 xl:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
       {events.map((event) => (
         <Link href={routes.EVENT_DETAIL(event.id)} key={event.id} className="shrink-0">
           <EventCard event={event} />
@@ -74,74 +74,90 @@ const EventsSectionView: React.FC<EventsInterface> = ({
   const isBrowsing = !searchTerm && !filtered;
 
   return (
-    <section className="mt-2 flex flex-col items-center">
-      {isBrowsing &&
-        (eventsLoading ? (
-          <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">
-            <TrendingEventsSkeleton />
-          </div>
-        ) : (
-          events.trending.length > 0 && (
+    <div className="flex items-start justify-center gap-4">
+      <section className="mt-2 flex min-w-0 flex-col items-center">
+        {isBrowsing &&
+          (eventsLoading ? (
             <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">
-              <Carousel events={events.trending} showDots={true} showArrows={false} />
+              <TrendingEventsSkeleton />
             </div>
-          )
-        ))}
+          ) : (
+            events.trending.length > 0 && (
+              <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4 xl:hidden">
+                <Carousel events={events.trending} showDots={true} showArrows={false} />
+              </div>
+            )
+          ))}
 
-      <div className="laptop:w-252 mt-6 w-full rounded-xl p-4">
-        {searchTerm ? (
-          <Section title="Search results">
-            {searchLoading ? (
-              <EventsSkeleton count={3} />
-            ) : results.length > 0 ? (
-              <EventList events={results} />
-            ) : (
-              <EmptyState title="No results found" hint="Search for another event." />
-            )}
-          </Section>
-        ) : filtered ? (
-          <Section
-            title="Filtered events"
-            action={
-              onClearFilter && (
-                <button
-                  type="button"
-                  onClick={onClearFilter}
-                  className="text-body-s text-light-green cursor-pointer font-semibold"
-                >
-                  Clear filter
-                </button>
-              )
-            }
-          >
-            {filteredLoading ? (
-              <EventsSkeleton count={3} />
-            ) : filteredEvents.length > 0 ? (
-              <EventList events={filteredEvents} />
-            ) : (
-              <EmptyState title="No events match your filter" hint="Try different options." />
-            )}
-          </Section>
-        ) : eventsLoading ? (
-          <EventsSkeleton count={6} />
-        ) : (
-          <>
-            {events.this_week.length > 0 && (
-              <Section title="This week">
-                <EventList events={events.this_week} />
-              </Section>
-            )}
-            <Section title="All events">
-              {events.upcoming.length > 0 ? (
-                <EventList events={events.upcoming} />
+        <div className="laptop:w-252 mt-6 w-full rounded-xl p-4">
+          {searchTerm ? (
+            <Section title="Search results">
+              {searchLoading ? (
+                <EventsSkeleton count={3} />
+              ) : results.length > 0 ? (
+                <EventList events={results} />
               ) : (
-                <EmptyState title="No upcoming events" hint="Check back later for new events." />
+                <EmptyState title="No results found" hint="Search for another event." />
               )}
             </Section>
-          </>
-        )}
-      </div>
-    </section>
+          ) : filtered ? (
+            <Section
+              title="Filtered events"
+              action={
+                onClearFilter && (
+                  <button
+                    type="button"
+                    onClick={onClearFilter}
+                    className="text-body-s text-light-green cursor-pointer font-semibold"
+                  >
+                    Clear filter
+                  </button>
+                )
+              }
+            >
+              {filteredLoading ? (
+                <EventsSkeleton count={3} />
+              ) : filteredEvents.length > 0 ? (
+                <EventList events={filteredEvents} />
+              ) : (
+                <EmptyState title="No events match your filter" hint="Try different options." />
+              )}
+            </Section>
+          ) : eventsLoading ? (
+            <EventsSkeleton count={6} />
+          ) : (
+            <>
+              {events.this_week.length > 0 && (
+                <Section title="This week">
+                  <EventList events={events.this_week} />
+                </Section>
+              )}
+              <Section title="All events">
+                {events.upcoming.length > 0 ? (
+                  <EventList events={events.upcoming} />
+                ) : (
+                  <EmptyState title="No upcoming events" hint="Check back later for new events." />
+                )}
+              </Section>
+            </>
+          )}
+        </div>
+      </section>
+
+      {events.trending.length > 0 && (
+        <aside
+          aria-label="Featured events"
+          className="sticky top-24 mt-4 hidden w-64 shrink-0 flex-col gap-3 xl:flex"
+        >
+          <p className="text-title-r font-sans font-semibold">Featured events</p>
+          {events.trending.map((event) => (
+            <Link href={routes.EVENT_DETAIL(event.id)} key={event.id}>
+              <EventCard event={event} />
+            </Link>
+          ))}
+        </aside>
+      )}
+    </div>
   );
 };
 
