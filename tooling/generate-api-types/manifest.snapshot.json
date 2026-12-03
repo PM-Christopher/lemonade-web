@@ -3331,18 +3331,124 @@
     },
     {
         "method": "POST",
+        "uri": "/v1/user/business/{id}/offers",
+        "name": "v1.user.business.offers.create",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Business\\BusinessOfferRequest",
+        "fields": {
+            "title": [
+                "required",
+                "string",
+                "max:80"
+            ],
+            "description": [
+                "nullable",
+                "string",
+                "max:500"
+            ],
+            "price": [
+                "required",
+                "numeric",
+                "decimal:0,2",
+                "min:100"
+            ],
+            "discount_price": [
+                "nullable",
+                "numeric",
+                "decimal:0,2",
+                "min:100",
+                "lt:price"
+            ],
+            "discount_ends_at": [
+                "nullable",
+                "date",
+                "after:now"
+            ],
+            "media": [
+                "nullable",
+                "array",
+                "max:6"
+            ],
+            "media.*": [
+                "string",
+                "url:http,https",
+                "max:2048"
+            ]
+        }
+    },
+    {
+        "method": "DELETE",
+        "uri": "/v1/user/business/{id}/offers/{offerId}",
+        "name": "v1.user.business.offers.delete",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "PUT",
+        "uri": "/v1/user/business/{id}/offers/{offerId}",
+        "name": "v1.user.business.offers.update",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Business\\BusinessOfferRequest",
+        "fields": {
+            "title": [
+                "required",
+                "string",
+                "max:80"
+            ],
+            "description": [
+                "nullable",
+                "string",
+                "max:500"
+            ],
+            "price": [
+                "required",
+                "numeric",
+                "decimal:0,2",
+                "min:100"
+            ],
+            "discount_price": [
+                "nullable",
+                "numeric",
+                "decimal:0,2",
+                "min:100",
+                "lt:price"
+            ],
+            "discount_ends_at": [
+                "nullable",
+                "date",
+                "after:now"
+            ],
+            "media": [
+                "nullable",
+                "array",
+                "max:6"
+            ],
+            "media.*": [
+                "string",
+                "url:http,https",
+                "max:2048"
+            ]
+        }
+    },
+    {
+        "method": "POST",
         "uri": "/v1/user/business/{id}/request-service",
         "name": "v1.user.business.request-service",
         "guard": "user",
         "formRequest": "App\\Http\\Requests\\Business\\RequestBusinessServiceRequest",
         "fields": {
+            "offer_id": [
+                "nullable",
+                "uuid"
+            ],
             "amount": [
+                "required_without:offer_id",
                 "numeric",
-                "required",
                 "decimal:0,2"
             ],
             "services": [
-                "required",
+                "required_without:offer_id",
                 "array"
             ],
             "additional_information": [

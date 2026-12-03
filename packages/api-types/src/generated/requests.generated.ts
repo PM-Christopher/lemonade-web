@@ -139,6 +139,15 @@ export interface BusinessFilterRequest {
   search?: string;
 }
 
+export interface BusinessOfferRequest {
+  title: string;
+  description?: string;
+  price: number;
+  discount_price?: number;
+  discount_ends_at?: string;
+  media?: {}[];
+}
+
 export interface CategoryRequest {
   type: string;
   name: string;
@@ -566,8 +575,9 @@ export interface RequestAdminPasswordResetRequest {
 }
 
 export interface RequestBusinessServiceRequest {
-  amount: number;
-  services: unknown[];
+  offer_id?: string;
+  amount?: number;
+  services?: unknown[];
   additional_information?: string;
 }
 
