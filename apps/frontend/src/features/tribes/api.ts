@@ -11,7 +11,12 @@ import type {
   SearchTribesRequest,
 } from "@lemonade/api-types/generated";
 import { sharedApi } from "@/features/shared";
-import type { TribeInterface, Thread, ThreadComment } from "@/interfaces/TribeInterface";
+import type {
+  TribeInterface,
+  Thread,
+  ThreadComment,
+  FeedThread,
+} from "@/interfaces/TribeInterface";
 
 export interface TribesListResponse {
   tribes: TribeInterface[];
@@ -84,11 +89,7 @@ export interface SubmitVoteResponse {
   thread: Thread;
 }
 
-/** A thread in the feed, with the tribe it came from. */
-export interface FeedThread extends Thread {
-  from_joined_tribe: boolean;
-  tribe: { id: string; slug: string; name: string; image: string | null };
-}
+export type { FeedThread };
 
 export interface FeedTribe {
   id: string;

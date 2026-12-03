@@ -3,6 +3,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { Button } from "@lemonade/ui";
 import TribeCardList from "@/components/tribe/TribeCardList";
+import { FeaturedTribes } from "@/components/home/FeaturedTribes";
 import { FeedSection } from "@/components/feed/FeedSection";
 import { TribeSearch } from "@/components/tribe/TribeSearch";
 import { TribeInterface } from "@/interfaces/TribeInterface";
@@ -134,8 +135,9 @@ export default function TribeListClient() {
           )}
         </section>
 
-        <section className="tablet:block hidden h-fit w-105 rounded-xl bg-white p-6">
+        <section className="tablet:flex hidden h-fit w-105 flex-col gap-6 rounded-xl bg-white p-6">
           <TribeSearch />
+          <FeaturedTribes />
         </section>
       </div>
 

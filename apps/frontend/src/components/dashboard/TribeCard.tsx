@@ -14,7 +14,7 @@ const TribeCard: React.FC<TribeIF> = ({ tribe }) => {
   const { push } = useNavigation();
   return (
     <div className="bg-light-yellow flex w-full flex-col rounded-2xl p-4 shadow-none">
-      <div className="flex-shrink-0">
+      <div className="flex flex-shrink-0 items-start justify-between">
         <FallbackImage
           src={tribe?.image}
           fallbackSrc={images.DEFAULT_TRIBE}
@@ -23,6 +23,13 @@ const TribeCard: React.FC<TribeIF> = ({ tribe }) => {
           height={48}
           className="h-12 w-12 rounded-lg object-cover"
         />
+        <span
+          className={`text-meta rounded-full px-2 py-0.5 font-semibold ${
+            tribe?.monetized ? "bg-amber-200 text-amber-900" : "text-light-green bg-white"
+          }`}
+        >
+          {tribe?.monetized ? "Paid" : "Free"}
+        </span>
       </div>
 
       <div className="mt-2 flex justify-between">

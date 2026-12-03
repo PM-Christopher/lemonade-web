@@ -123,3 +123,9 @@ export interface Thread {
   created_by: CreatedBy;
   thread_polls: ThreadPolls;
 }
+
+/** A thread in the feed, with the tribe it came from. */
+export interface FeedThread extends Thread {
+  from_joined_tribe: boolean;
+  tribe: { id: string; slug: string; name: string; image: string | null };
+}
