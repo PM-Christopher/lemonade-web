@@ -6,6 +6,7 @@ import {
   sharedUtilitiesRoutes,
   buildPath,
 } from "@lemonade/api-types/generated";
+import type { SearchTribesRequest } from "@lemonade/api-types/generated";
 import { sharedApi } from "@/features/shared";
 import type { TribeInterface, Thread, ThreadComment } from "@/interfaces/TribeInterface";
 
@@ -280,7 +281,7 @@ export const tribesApi = {
       data: reason ? { reason } : undefined,
     }),
 
-  searchTribe: (data: { search: string }) =>
+  searchTribe: (data: SearchTribesRequest) =>
     browserApi.post<SearchTribeResponse>(userTribesRoutes.SEARCH, data),
 
   addTribeMember: (id: string, data: AddTribeMemberPayload) =>

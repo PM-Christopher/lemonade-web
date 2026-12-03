@@ -288,7 +288,8 @@ export function useDeleteTribeMutation(slug: string) {
 // separate searchResults cache entry, same reasoning as viewProfile above.
 export function useSearchTribeMutation() {
   return useMutation({
-    mutationFn: (search: string) => tribesApi.searchTribe({ search }),
+    mutationFn: (filters: Parameters<typeof tribesApi.searchTribe>[0]) =>
+      tribesApi.searchTribe(filters),
   });
 }
 
