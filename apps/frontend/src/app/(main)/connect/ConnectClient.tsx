@@ -16,6 +16,7 @@ import {
   useInvitesQuery,
 } from "@/features/connect/queries";
 import UserSearch from "@/components/connect/UserSearch";
+import StoriesBar from "@/components/connect/StoriesBar";
 import type { FoundUser } from "@/features/connect/api";
 import OpenedChat from "@/components/connect/OpenedChat";
 import EmptyChat from "@/components/connect/EmptyChat";
@@ -117,6 +118,20 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
             <p className="text-body-s font-semibold">Connect</p>
           </div>
           <div className="flex items-center gap-2">
+            <Link
+              href={routes.CONNECT_MAP}
+              className="border-light-grey-50 text-black-light text-body-s font-semi-normal rounded-xl border p-2 px-3.5"
+            >
+              Map
+            </Link>
+            {user?.id && (
+              <Link
+                href={routes.CONNECT_PROFILE(String(user.id))}
+                className="border-light-grey-50 text-black-light text-body-s font-semi-normal rounded-xl border p-2 px-3.5"
+              >
+                Profile
+              </Link>
+            )}
             <Link href={routes.CONNECT_REQUESTS}>
               <div className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border p-2 px-3.5">
                 <RequestIcon />
@@ -144,6 +159,7 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
             </div>
           </div>
         </div>
+        {user?.id && <StoriesBar />}
         <section className="laptop:mt-4 mt-0 flex flex-col items-center">
           {isMobile && (
             <div className="flex flex-col">

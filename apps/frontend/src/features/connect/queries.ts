@@ -16,6 +16,9 @@ export const connectKeys = {
   invites: () => [...connectKeys.all(), "invites"] as const,
   connection: () => [...connectKeys.all(), "connection"] as const,
   userSearch: (term: string) => [...connectKeys.all(), "user-search", term] as const,
+  profile: (userId: string) => [...connectKeys.all(), "profile", userId] as const,
+  stories: () => [...connectKeys.all(), "stories"] as const,
+  map: () => [...connectKeys.all(), "map"] as const,
 };
 
 // Message history (sidebar) and an open chat — not money, but live/social
@@ -66,6 +69,27 @@ export function useFindUsersQuery(term: string) {
     retry: false,
     enabled: term.length >= 2,
   });
+}
+
+export function useProfileQuery(userId: string) {
+  return useQuery({
+    queryKey: connectKeys.profile(userId),
+    queryFn: () => connectApi.getProfile(userId),
+    staleTime: 60_000,
+    retry: false,
+  });
+}
+
+export function useStoriesQuery() {
+  return useQuery({
+    queryKey: connectKeys.stories(),
+    queryFn: connectApi.getStories,
+    staleTime: 60_000,
+  });
+}
+
+export function useMapQuery() {
+  return useQuery({ queryKey: connectKeys.map(), queryFn: connectApi.getMap, staleTime: 60_000 });
 }
 
 export function useConnectionQuery(options?: { enabled?: boolean }) {

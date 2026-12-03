@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Button, Dialog, DialogContentBare, DialogTitle, Label, MoneyInput } from "@lemonade/ui";
-import { MediaTile } from "@/components/business/MediaTile";
+import { MediaTile } from "@/components/global/MediaTile";
 import { useSaveOfferMutation } from "@/features/business/mutations";
 import { sharedApi } from "@/features/shared";
 import { useAppDispatch } from "@/redux/hook";

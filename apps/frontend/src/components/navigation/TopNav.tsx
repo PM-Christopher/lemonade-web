@@ -325,6 +325,22 @@ const TopNav = () => {
                 </div>
               )}
 
+              {(selectedNotification?.type === "follow" ||
+                selectedNotification?.type === "broadcast") &&
+                selectedNotification.meta?.from_user_id && (
+                  <Button asChild className="bg-gradient-green mt-2 w-full">
+                    <Link
+                      href={routes.CONNECT_PROFILE(String(selectedNotification.meta.from_user_id))}
+                      onClick={() => {
+                        setOpenDetailModal(false);
+                        setOpenNotifications(false);
+                      }}
+                    >
+                      View profile
+                    </Link>
+                  </Button>
+                )}
+
               {selectedNotification?.type === "connect_response" && (
                 <div className="space-y-2 rounded-md border p-3">
                   <p className="font-semibold">Connect Request Details</p>

@@ -21,7 +21,7 @@ import ReviewModal from "@/components/business/Modals/ReviewModal";
 import HowItWorksModal from "@/components/business/Modals/HowItWorksModal";
 import DeleteBusinessModal from "@/components/business/Modals/DeleteBusinessModal";
 import OfferList from "@/components/business/OfferList";
-import { MediaTile, isVideo } from "@/components/business/MediaTile";
+import { MediaTile, isVideo } from "@/components/global/MediaTile";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import dynamic from "next/dynamic";
 import { formatMinorNaira } from "@/lib/formatNumber";

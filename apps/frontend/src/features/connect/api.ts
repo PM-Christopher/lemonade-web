@@ -109,7 +109,107 @@ export interface UpdateVisibilityResponse {
   user_connect_info: unknown;
 }
 
+export interface ProfileLink {
+  id: string;
+  name: string;
+  image: string | null;
+}
+
+export interface GalleryItem {
+  id: string;
+  url: string;
+  caption: string | null;
+}
+
+export interface ConnectProfile {
+  id: string;
+  username: string;
+  fullname: string;
+  avatar: string | null;
+  bio: string | null;
+  industry: string | null;
+  lemon_id: string;
+  is_me: boolean;
+  connection: "connected" | "pending" | "none";
+  is_following: boolean;
+  followers_count: number;
+  following_count: number;
+  gallery: GalleryItem[];
+  tribes: ProfileLink[];
+  businesses: ProfileLink[];
+  events: Array<ProfileLink & { start_date: string }>;
+}
+
+export interface Story {
+  id: string;
+  media_url: string;
+  caption: string | null;
+  created_at: string;
+}
+
+export interface StoryPerson {
+  user_id: string;
+  username: string;
+  avatar: string | null;
+  is_me: boolean;
+  stories: Story[];
+}
+
+export interface MapPerson {
+  id: string;
+  username: string;
+  avatar: string | null;
+  industry: string | null;
+  lemon_id: string;
+  latitude: number;
+  longitude: number;
+  connection: "connected" | "pending" | "none";
+}
+
+export interface ConnectMap {
+  on_map: boolean;
+  center: { latitude: number; longitude: number } | null;
+  users: MapPerson[];
+}
+
+export interface MediaPostPayload {
+  url: string;
+  caption: string | null;
+}
+
 export const connectApi = {
+  getProfile: (userId: string) =>
+    browserApi.get<{ profile: ConnectProfile }>(buildPath(userConnectRoutes.PROFILE, { userId })),
+
+  setFollow: (userId: string, follow: boolean) =>
+    follow
+      ? browserApi.post<{ is_following: boolean }>(buildPath(userConnectRoutes.FOLLOW, { userId }))
+      : browserApi.delete<{ is_following: boolean }>(
+          buildPath(userConnectRoutes.UNFOLLOW, { userId }),
+        ),
+
+  addGalleryItem: (data: MediaPostPayload) =>
+    browserApi.post<{ item: GalleryItem }>(userConnectRoutes.GALLERY_ADD, data),
+
+  deleteGalleryItem: (id: string) =>
+    browserApi.delete<{ deleted: boolean }>(buildPath(userConnectRoutes.GALLERY_DELETE, { id })),
+
+  getStories: () => browserApi.get<{ people: StoryPerson[] }>(userConnectRoutes.STORIES_LIST),
+
+  addStory: (data: MediaPostPayload) =>
+    browserApi.post<{ story: Story }>(userConnectRoutes.STORIES_CREATE, data),
+
+  deleteStory: (id: string) =>
+    browserApi.delete<{ deleted: boolean }>(buildPath(userConnectRoutes.STORIES_DELETE, { id })),
+
+  sendBroadcast: (message: string) =>
+    browserApi.post<{ recipients: number }>(userConnectRoutes.BROADCAST, { message }),
+
+  getMap: () => browserApi.get<ConnectMap>(userConnectRoutes.MAP_SHOW),
+
+  updateMap: (data: { on_map: boolean; latitude?: number; longitude?: number }) =>
+    browserApi.patch<{ on_map: boolean }>(userConnectRoutes.MAP_UPDATE, data),
+
   getChat: (receiverId: string) =>
     browserApi.get<ChatDetailResponse>(userMessagesRoutes.CHAT, {
       params: { receiver_id: receiverId },

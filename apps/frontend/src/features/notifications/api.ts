@@ -3,6 +3,8 @@ import { browserApi } from "@/lib/browser-api";
 import { userNotificationRoutes, buildPath } from "@lemonade/api-types/generated";
 
 export interface NotificationMeta {
+  // Who a follow or broadcast notification came from.
+  from_user_id?: string;
   image?: string;
   tribe_name?: string;
   category?: string;

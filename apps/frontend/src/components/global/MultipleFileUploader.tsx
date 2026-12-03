@@ -6,7 +6,7 @@ import { sharedApi } from "@/features/shared/api";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import Dropzone from "react-dropzone";
 import Image from "next/image";
-import { MediaTile } from "@/components/business/MediaTile";
+import { MediaTile } from "@/components/global/MediaTile";
 import { ImagesLoadingSkeleton } from "@/components/Skeletons";
 import { errorMessage } from "@/lib/api-error";
 

@@ -80,7 +80,7 @@ const SettingsModal: React.FC<SettingsInterface> = ({ toggle, isOpen, user_conne
                 <div className="flex flex-col">
                   <p className="text-body-l font-semibold">Turn on visibility</p>
                   <p className="font-semi-normal text-text-grey text-meta leading-normal">
-                    Your live location will be visible to everybody
+                    People can find you, open your profile and see you on the map if you joined it
                   </p>
                 </div>
                 <div>

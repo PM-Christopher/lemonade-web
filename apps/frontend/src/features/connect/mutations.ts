@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { connectApi, type SendInvitePayload } from "./api";
+import { connectApi, type MediaPostPayload, type SendInvitePayload } from "./api";
 import { connectKeys, patchChatMessage } from "./queries";
 
 export function useSendChatMutation() {
@@ -92,5 +92,63 @@ export function useEditChatMessageMutation() {
       // The sidebar preview may show this message.
       queryClient.invalidateQueries({ queryKey: connectKeys.chats() });
     },
+  });
+}
+
+export function useFollowMutation(userId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (follow: boolean) => connectApi.setFollow(userId, follow),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: connectKeys.profile(userId) });
+      queryClient.invalidateQueries({ queryKey: connectKeys.stories() });
+    },
+  });
+}
+
+export function useGalleryMutations(userId: string) {
+  const queryClient = useQueryClient();
+  const refresh = () => queryClient.invalidateQueries({ queryKey: connectKeys.profile(userId) });
+
+  return {
+    add: useMutation({
+      mutationFn: (data: MediaPostPayload) => connectApi.addGalleryItem(data),
+      onSuccess: refresh,
+    }),
+    remove: useMutation({
+      mutationFn: (id: string) => connectApi.deleteGalleryItem(id),
+      onSuccess: refresh,
+    }),
+  };
+}
+
+export function useStoryMutations() {
+  const queryClient = useQueryClient();
+  const refresh = () => queryClient.invalidateQueries({ queryKey: connectKeys.stories() });
+
+  return {
+    add: useMutation({
+      mutationFn: (data: MediaPostPayload) => connectApi.addStory(data),
+      onSuccess: refresh,
+    }),
+    remove: useMutation({
+      mutationFn: (id: string) => connectApi.deleteStory(id),
+      onSuccess: refresh,
+    }),
+  };
+}
+
+export function useBroadcastMutation() {
+  return useMutation({ mutationFn: (message: string) => connectApi.sendBroadcast(message) });
+}
+
+export function useUpdateMapMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: { on_map: boolean; latitude?: number; longitude?: number }) =>
+      connectApi.updateMap(data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: connectKeys.map() }),
   });
 }

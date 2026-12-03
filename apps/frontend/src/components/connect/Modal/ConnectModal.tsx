@@ -2,6 +2,9 @@ import { images } from "@/lib/images";
 import React, { useState } from "react";
 import CloseIcon from "@/images/icons/close.svg";
 import Image from "next/image";
+import Link from "next/link";
+import SafetyNotice from "@/components/connect/SafetyNotice";
+import { routes } from "@/lib/routes";
 import LocationIcon from "@/images/icons/locationPinGreenIcon.svg";
 import { Button, Label, Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
 import { useForm } from "react-hook-form";
@@ -127,6 +130,14 @@ const ConnectModal: React.FC<ConnectInterface> = ({ toggle, isOpen, users }) => 
             <p className="text-body-s text-gray-700">{user?.username}</p>
             <p className="text-meta leading-normal text-gray-500">{user?.industry}</p>
 
+            <Link
+              href={routes.CONNECT_PROFILE(user.id)}
+              onClick={toggle}
+              className="text-light-green text-body-s font-semibold"
+            >
+              View profile
+            </Link>
+
             {/* Distance */}
             {distance && (
               <div className="text-mid-green text-meta mt-3 flex items-center gap-2 leading-normal">
@@ -155,6 +166,10 @@ const ConnectModal: React.FC<ConnectInterface> = ({ toggle, isOpen, users }) => 
                     {...register("message")}
                   />
                   <FieldError message={errors.message?.message} />
+                </div>
+
+                <div className="mt-4 w-full text-left">
+                  <SafetyNotice />
                 </div>
 
                 {/* Send Button */}

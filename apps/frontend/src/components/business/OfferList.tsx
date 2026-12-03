@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Button } from "@lemonade/ui";
-import { MediaTile } from "@/components/business/MediaTile";
+import { MediaTile } from "@/components/global/MediaTile";
 import { OfferPrice } from "@/components/business/OfferPrice";
 import OfferFormModal from "@/components/business/Modals/OfferFormModal";
 import { useDeleteOfferMutation } from "@/features/business/mutations";

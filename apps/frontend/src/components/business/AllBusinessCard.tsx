@@ -8,7 +8,7 @@ import { BusinessInterface } from "@/interfaces/BusinessInterface";
 import { formatCountry } from "@lemonade/domain";
 import { formatMinorNaira } from "@/lib/formatNumber";
 import { formatDecimal, formatStringUCFirst } from "@/lib/helper";
-import { isVideo } from "@/components/business/MediaTile";
+import { isVideo } from "@/components/global/MediaTile";
 
 type BusinessCardIF = {
   business: BusinessInterface;
