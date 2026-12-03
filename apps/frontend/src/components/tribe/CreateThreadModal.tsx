@@ -26,10 +26,7 @@ type CreateThreadInterface = {
   toggle: () => void;
   isOpen: boolean;
   tribe_id: number | undefined;
-  // CreateTribeThread (backend) looks the tribe up by its raw id, not its
-  // slug — unlike the threads/pinnedThreads queries, which are slug-keyed.
-  // Both identifiers are needed here for that reason (see
-  // features/tribes/mutations.ts's useCreateThreadMutation comment).
+  // Creating a thread needs the tribe id; the thread lists are keyed by slug.
   tribe_slug: string;
 };
 
@@ -51,6 +48,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
   const [pollStart, setPollStart] = useState("");
   const [pollEnd, setPollEnd] = useState("");
   const [poll, setPoll] = useState(false);
+  const [pollDone, setPollDone] = useState(false);
 
   const {
     register,
@@ -233,7 +231,16 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
     setPollOptions(pollOptions.filter((_, i) => i !== index));
   };
 
+  const filledOptions = pollOptions.filter((option) => option.trim()).length;
+  // Mirrors the poll rules in CreateTribeThreadRequest.
+  const isPollReady =
+    Boolean(pollTitle.trim() && pollStart && pollEnd) &&
+    filledOptions === pollOptions.length &&
+    filledOptions >= 2 &&
+    new Date(pollEnd) > new Date(pollStart);
+
   const handlePolls = () => {
+    setPollDone(false);
     setPoll(!poll);
     setValue("polls", !poll);
   };
@@ -325,7 +332,21 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                         </div>
                       </div>
                     ))}
-                  {poll && (
+                  {poll && pollDone && (
+                    <div className="bg-light_grey flex items-center justify-between gap-3 rounded-xl p-4">
+                      <p className="text-body-s min-w-0 truncate font-sans font-semibold">
+                        Poll: {pollTitle} ({pollOptions.length} options)
+                      </p>
+                      <button
+                        type="button"
+                        className="text-light-green text-body-s font-sans font-semibold"
+                        onClick={() => setPollDone(false)}
+                      >
+                        Edit poll
+                      </button>
+                    </div>
+                  )}
+                  {poll && !pollDone && (
                     <div className="grid gap-3">
                       <input
                         id="tribe-name"
@@ -403,6 +424,20 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                           placeholderText="Poll end date and time"
                         />
                       </div>
+
+                      {!isPollReady && (
+                        <p className="text-text-grey text-meta font-sans">
+                          Add a title, two or more options, and an end time after the start.
+                        </p>
+                      )}
+                      <button
+                        type="button"
+                        className="bg-gradient-green w-25 rounded-md py-2 font-sans font-semibold text-white disabled:opacity-50"
+                        disabled={!isPollReady}
+                        onClick={() => setPollDone(true)}
+                      >
+                        Done
+                      </button>
                     </div>
                   )}
                 </div>
