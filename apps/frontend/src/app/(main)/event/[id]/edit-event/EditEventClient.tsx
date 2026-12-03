@@ -644,7 +644,7 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {/* Affiliate */}
                 <p className="text-light-black text-meta mt-12 font-sans font-bold">
-                  AFFILIATE PROGRAM
+                  PROMOTION AGENTS
                 </p>
 
                 <div className="mt-7 flex justify-between">
@@ -654,7 +654,7 @@ const EditEventClient = ({ id }: { id: string }) => {
                     </div>
                     <div className="flex flex-col">
                       <p className="tracking-custom text-body-l font-sans font-normal">
-                        Enable Affiliate program
+                        Use Promotion Agents
                       </p>
                       <p className="text-text-grey text-meta font-sans font-normal">
                         Affiliates will earn {values.commission || 0}% per ticket sale

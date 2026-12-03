@@ -25,7 +25,7 @@ const BankAccountModal = dynamic(() => import("@/components/events/Modals/BankAc
   ssr: false,
 });
 
-const PURCHASE_LIMITS = [1, 2, 3, 4, 5];
+const PURCHASE_LIMITS = Array.from({ length: 10 }, (_, index) => index + 1);
 
 const emptyTicket = {
   ticket_id: "",
@@ -252,7 +252,7 @@ const AddTicketClient = ({ id }: { id: number }) => {
                           {...register(`tickets.${index}.transfer_commission`)}
                         />
                         <p className="tracking-custom text-text-grey text-body-s font-sans font-normal">
-                          Transfer commission to guest
+                          Transfer charges to guest
                         </p>
                       </div>
                       {ticketFieldError(index, "transfer_commission")}
