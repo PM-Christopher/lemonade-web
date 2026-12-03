@@ -284,6 +284,11 @@ export interface CreateTribeThreadRequest {
   polls: boolean;
   media?: {}[];
   videos?: {}[];
+  attachments?: {
+    url: string;
+    name: string;
+    type: "audio" | "document";
+  }[];
   tags?: {}[];
   thread_polls?: {
     title?: string;
@@ -767,6 +772,10 @@ export interface UpdateTribeThreadRequest {
 
 export interface UpdateWithdrawalThresholdRequest {
   threshold: number;
+}
+
+export interface UploadAttachmentRequest {
+  file: unknown;
 }
 
 export interface UploadFileRequest {

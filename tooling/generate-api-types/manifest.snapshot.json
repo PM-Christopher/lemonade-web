@@ -2990,6 +2990,21 @@
     },
     {
         "method": "POST",
+        "uri": "/v1/shared/utilities/upload-attachment",
+        "name": "v1.shared.utilities.upload-attachment",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Shared\\UploadAttachmentRequest",
+        "fields": {
+            "file": [
+                "required",
+                "file",
+                "mimes:pdf,doc,docx,mp3,wav,m4a,mp4a,aac,ogg",
+                "max:20480"
+            ]
+        }
+    },
+    {
+        "method": "POST",
         "uri": "/v1/shared/utilities/upload-multiple",
         "name": "v1.shared.utilities.upload-multiple",
         "guard": "user",
@@ -5647,6 +5662,27 @@
             ],
             "videos.*": [
                 "string"
+            ],
+            "attachments": [
+                "sometimes",
+                "array",
+                "max:5"
+            ],
+            "attachments.*.url": [
+                "required",
+                "string",
+                "url:http,https",
+                "max:2048"
+            ],
+            "attachments.*.name": [
+                "required",
+                "string",
+                "max:150"
+            ],
+            "attachments.*.type": [
+                "required",
+                "string",
+                "in:audio,document"
             ],
             "tags": [
                 "array",

@@ -294,6 +294,7 @@ export const sharedUtilitiesRoutes = Object.freeze({
   TEST_PUSH_NOTIFICATION: "/shared/utilities/test-push-notification", // POST
   TRIBES_CATEGORIES: "/shared/utilities/tribes-categories", // GET
   UPLOAD: "/shared/utilities/upload", // POST
+  UPLOAD_ATTACHMENT: "/shared/utilities/upload-attachment", // POST
   UPLOAD_MULTIPLE: "/shared/utilities/upload-multiple", // POST
   VERIFY_ACCOUNT: "/shared/utilities/verify-account", // POST
 });
