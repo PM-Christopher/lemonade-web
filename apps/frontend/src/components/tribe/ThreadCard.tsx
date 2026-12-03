@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import ImageCarousel from "@/components/global/ImageCarousel";
 import CommentsSection from "./CommentSection";
+import { ThreadAttachments } from "./ThreadAttachments";
 import EditThreadModal from "./EditThreadModal";
 import { useAppDispatch } from "@/redux/hook";
 import {
@@ -246,6 +247,10 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
       </div>
 
       {thread?.media?.length > 0 && <ImageCarousel images={thread.media} />}
+
+      {Boolean(thread?.attachments?.length) && (
+        <ThreadAttachments attachments={thread.attachments ?? []} />
+      )}
 
       {/* Polls */}
       {thread?.polls && thread?.thread_polls?.options?.length > 0 && (

@@ -21,6 +21,9 @@ import Image from "next/image";
 import DatePicker from "react-datepicker";
 import { Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
 import { errorMessage } from "@/lib/api-error";
+import { Paperclip } from "lucide-react";
+import { sharedApi } from "@/features/shared";
+import type { ThreadAttachment } from "./ThreadAttachments";
 
 type CreateThreadInterface = {
   toggle: () => void;
@@ -43,6 +46,8 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
   const [videoFiles, setVideoFiles] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const videoFileInputRef = useRef<HTMLInputElement | null>(null);
+  const attachmentInputRef = useRef<HTMLInputElement | null>(null);
+  const [attachments, setAttachments] = useState<ThreadAttachment[]>([]);
   const [pollTitle, setPollTitle] = useState("");
   const [pollOptions, setPollOptions] = useState<string[]>([""]);
   const [pollStart, setPollStart] = useState("");
@@ -171,6 +176,31 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
     }
   };
 
+  const updateAttachments = (next: ThreadAttachment[]) => {
+    setAttachments(next);
+    setValue("attachments", next);
+  };
+
+  const handleAttachment = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const uploaded = await sharedApi.uploadAttachment(formData);
+      updateAttachments([...attachments, uploaded]);
+    } catch (err) {
+      dispatch(
+        updateToastifyReducer({
+          show: true,
+          message: errorMessage(err, "Could not upload the file"),
+          type: "error",
+        }),
+      );
+    }
+  };
+
   const removeVideo = (videoToRemove: string) => {
     setVideoFiles((prevVideos) => prevVideos.filter((video) => video !== videoToRemove));
   };
@@ -201,6 +231,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
             }),
           );
           reset();
+          setAttachments([]);
         },
         onError: (error: Error) => {
           toggle();
@@ -332,6 +363,28 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                         </div>
                       </div>
                     ))}
+                  {attachments.length > 0 && (
+                    <ul className="flex flex-col gap-1">
+                      {attachments.map((file) => (
+                        <li
+                          key={file.url}
+                          className="bg-light_grey flex items-center justify-between gap-3 rounded-lg px-3 py-2"
+                        >
+                          <span className="text-body-s truncate">{file.name}</span>
+                          <button
+                            type="button"
+                            aria-label={`Remove ${file.name}`}
+                            className="font-semibold"
+                            onClick={() =>
+                              updateAttachments(attachments.filter((item) => item.url !== file.url))
+                            }
+                          >
+                            X
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {poll && pollDone && (
                     <div className="bg-light_grey flex items-center justify-between gap-3 rounded-xl p-4">
                       <p className="text-body-s min-w-0 truncate font-sans font-semibold">
@@ -448,6 +501,14 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                 <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
                 <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
                 <PollIcon className="cursor-pointer" onClick={handlePolls} />
+                <button
+                  type="button"
+                  aria-label="Attach a file"
+                  disabled={attachments.length >= 5}
+                  onClick={() => attachmentInputRef.current?.click()}
+                >
+                  <Paperclip className="h-5 w-5" />
+                </button>
                 <div className="ml-4 flex cursor-pointer">
                   <p>+ Add tags</p>
                 </div>
@@ -457,6 +518,14 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                 <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
                 <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
                 <PollIcon className="cursor-pointer" onClick={handlePolls} />
+                <button
+                  type="button"
+                  aria-label="Attach a file"
+                  disabled={attachments.length >= 5}
+                  onClick={() => attachmentInputRef.current?.click()}
+                >
+                  <Paperclip className="h-5 w-5" />
+                </button>
                 <div className="ml-4 flex cursor-pointer">
                   <p>+ Add tags</p>
                 </div>
@@ -477,6 +546,13 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
             ref={videoFileInputRef}
             style={{ display: "none" }}
             onChange={handleVideoChange}
+          />
+          <input
+            type="file"
+            accept=".pdf,.doc,.docx,.mp3,.wav,.m4a,.aac,.ogg"
+            ref={attachmentInputRef}
+            style={{ display: "none" }}
+            onChange={handleAttachment}
           />
         </form>
       </DialogContentBare>

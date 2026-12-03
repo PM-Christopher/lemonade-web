@@ -110,6 +110,7 @@ export interface Thread {
   thoughts: string;
   media: string[];
   videos: string[];
+  attachments?: { url: string; name: string; type: "audio" | "document" }[];
   tags: string[];
   polls: boolean;
   pinned: boolean;

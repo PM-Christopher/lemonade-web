@@ -50,6 +50,7 @@ function buildCsp(nonce: string) {
     `script-src ${scriptSrc.join(" ")}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     `img-src 'self' blob: data: https://dev-lemonade-bucket.lon1.digitaloceanspaces.com https://res.cloudinary.com https://lh3.googleusercontent.com${localImageOrigin}`,
+    `media-src 'self' blob: https://res.cloudinary.com${localImageOrigin}`,
     "font-src 'self' data: https://fonts.gstatic.com",
     `connect-src 'self' https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com ${reverbWsScheme}://${reverbHost}:${reverbPort}`,
     "frame-src https://accounts.google.com",

@@ -33,6 +33,10 @@ export const createThreadSchema = z.object({
   thoughts: z.string().trim().min(1, { error: "Thoughts is required" }),
   media: z.array(z.string()).optional(),
   videos: z.array(z.string()).optional(),
+  attachments: z
+    .array(z.object({ url: z.string(), name: z.string(), type: z.enum(["audio", "document"]) }))
+    .max(5, { error: "Attach up to 5 files" })
+    .optional(),
   tags: z.array(z.string()).optional(),
   polls: z.boolean(),
 });

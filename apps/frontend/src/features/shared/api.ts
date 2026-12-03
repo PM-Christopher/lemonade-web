@@ -80,6 +80,14 @@ export const sharedApi = {
   uploadFile: (formData: FormData) =>
     browserApi.post<UploadFileResponse>(sharedUtilitiesRoutes.UPLOAD, formData, UPLOAD_CONFIG),
 
+  // Audio, PDF and Word files for posts.
+  uploadAttachment: (formData: FormData) =>
+    browserApi.post<{ url: string; name: string; type: "audio" | "document" }>(
+      sharedUtilitiesRoutes.UPLOAD_ATTACHMENT,
+      formData,
+      UPLOAD_CONFIG,
+    ),
+
   uploadMultipleFiles: (formData: FormData) =>
     browserApi.post<UploadMultipleFilesResponse>(
       sharedUtilitiesRoutes.UPLOAD_MULTIPLE,

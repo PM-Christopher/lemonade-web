@@ -56,6 +56,7 @@ export interface CreateThreadPayload {
   thoughts: string;
   media?: string[];
   videos?: string[];
+  attachments?: { url: string; name: string; type: "audio" | "document" }[];
   tags?: string[];
   polls?: boolean;
   thread_polls?: {
