@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { amountField } from "@lemonade/validation";
 
-// Mirrors CreateTribe action inputs (user create-tribe has no FormRequest yet).
+// Mirrors App\Http\Requests\Tribe\CreateTribeRequest.
 export const createTribeSchema = z
   .object({
     tribe_name: z.string().trim().min(1, { error: "Tribe name is required" }),
     category: z.string().trim().min(1, { error: "Category is required" }),
     description: z.string().trim().min(1, { error: "Description is required" }),
-    image: z.string().min(1, { error: "Image is required" }),
+    image: z.string(),
     private: z.boolean(),
     monetized: z.boolean(),
     membership_fee: z.string().trim(),
