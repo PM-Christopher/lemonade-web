@@ -5567,8 +5567,23 @@
         "uri": "/v1/user/tribes/search-tribe",
         "name": "v1.user.tribes.search",
         "guard": null,
-        "formRequest": null,
-        "fields": null
+        "formRequest": "App\\Http\\Requests\\Tribe\\SearchTribesRequest",
+        "fields": {
+            "search": [
+                "nullable",
+                "string",
+                "max:100"
+            ],
+            "category": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "pricing": [
+                "nullable",
+                "in:free,paid"
+            ]
+        }
     },
     {
         "method": "GET",

@@ -590,6 +590,12 @@ export interface ScheduleEventPromotionRequest {
   promotion_date: string;
 }
 
+export interface SearchTribesRequest {
+  search?: string;
+  category?: string;
+  pricing?: "free" | "paid";
+}
+
 export interface SendChatMessageRequest {
   receiver_id: string;
   message?: string;
