@@ -53,10 +53,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
   toggleDeleteThread,
 }) => {
   const dispatch = useAppDispatch();
-  // tribe_id (the tribe's raw id) is what LikeTribeThread/VoteOnTribePoll/
-  // CommentOnTribeThread actually require in the URL; tribe?.slug is what
-  // useThreadsQuery/usePinnedThreadsQuery are keyed by — the two are
-  // different identifiers on the backend (see mutations.ts's comment).
+  // Actions use the tribe id; the thread lists are keyed by slug.
   // Only members (and the owner) can comment.
   const canComment = Boolean(tribe?.has_joined || tribe?.owner);
   const postCommentMutation = usePostCommentMutation(tribe?.slug ?? "");
@@ -66,7 +63,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [showCommentForm, setShowCommentForm] = useState(false);
+  const [showComments, setShowComments] = useState(false);
   const [hasLiked, setHasLiked] = useState(thread?.hasLiked || false);
   const [likeCount, setLikeCount] = useState(thread?.likes || 0);
 
@@ -113,7 +110,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
         data: { body: comment },
       });
       setComment("");
-      setShowCommentForm(false);
+      setShowComments(false);
       dispatch(
         updateToastifyReducer({
           show: true,
@@ -291,20 +288,22 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
           <span className="text-sm">{likeCount}</span>
         </button>
 
-        {canComment && (
-          <button
-            onClick={() => setShowCommentForm(!showCommentForm)}
-            className="flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1.5"
-          >
-            <ChatIcon className="h-5 w-5" />
-          </button>
-        )}
+        <button
+          type="button"
+          aria-label="Comments"
+          aria-expanded={showComments}
+          onClick={() => setShowComments(!showComments)}
+          className="flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1.5"
+        >
+          <ChatIcon className="h-5 w-5" />
+          <span className="text-sm">{thread?.comments}</span>
+        </button>
       </div>
 
       {/* Comments */}
       <CommentsSection
         comments={thread?.all_comments}
-        isVisible={true}
+        isVisible={showComments}
         onToggleVisibility={() => null}
         onLikeComment={() => null}
         onReplyToComment={() => null}
@@ -313,7 +312,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
       />
 
       {/* Comment Form */}
-      {canComment && showCommentForm && (
+      {canComment && showComments && (
         <form onSubmit={handleSubmitComment} className="flex flex-col gap-2">
           <textarea
             value={comment}
@@ -324,7 +323,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
           <div className="flex justify-end gap-2">
             <button
               type="button"
-              onClick={() => setShowCommentForm(false)}
+              onClick={() => setShowComments(false)}
               className="rounded-md border border-gray-300 px-3 py-1 text-sm"
             >
               Cancel
