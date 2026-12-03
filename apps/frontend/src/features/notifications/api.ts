@@ -20,6 +20,7 @@ export interface NotificationMeta {
   business_id?: string;
   service_request_id?: string;
   job_id?: string;
+  event_id?: string;
   role?: "owner" | "client";
   from_username?: string;
   created_at?: string;

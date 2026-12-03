@@ -413,7 +413,21 @@ const TopNav = () => {
                   </Button>
                 )}
 
-              {selectedNotification?.type === "event" && (
+              {selectedNotification?.type === "event" && selectedNotification.meta?.event_id && (
+                <Button asChild className="bg-gradient-green w-full">
+                  <Link
+                    href={routes.EVENT_DETAIL(selectedNotification.meta.event_id)}
+                    onClick={() => {
+                      setOpenDetailModal(false);
+                      setOpenNotifications(false);
+                    }}
+                  >
+                    View event
+                  </Link>
+                </Button>
+              )}
+
+              {selectedNotification?.type === "event" && selectedNotification.meta?.event_name && (
                 <div className="space-y-2 rounded-md border p-3">
                   <p className="font-semibold">Event Details</p>
                   <FallbackImage
