@@ -22,6 +22,7 @@ export interface UserAddress {
   address?: string | null;
   city?: string | null;
   state?: string | null;
+  lga?: string | null;
   country?: string | null;
 }
 

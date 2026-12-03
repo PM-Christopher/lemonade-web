@@ -6,6 +6,7 @@ import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
 import useDebounce from "@/hooks/useDebounce";
+import { PlaceFilter, type Place } from "@/components/global/PlaceFilter";
 import { useTribeCategoriesQuery } from "@/features/tribes/queries";
 import { useSearchTribeMutation } from "@/features/tribes/mutations";
 
@@ -16,10 +17,11 @@ export function TribeSearch() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [pricing, setPricing] = useState<"" | "free" | "paid">("");
+  const [place, setPlace] = useState<Place>({});
   const { debouncedValue: term } = useDebounce(search.trim(), 300);
   const categories = useTribeCategoriesQuery().data?.categories ?? [];
   const { mutate, data, isPending } = useSearchTribeMutation();
-  const isActive = Boolean(term || category || pricing);
+  const isActive = Boolean(term || category || pricing || place.state || place.area);
   const results = isActive ? (data?.tribes ?? []) : [];
 
   useEffect(() => {
@@ -28,8 +30,9 @@ export function TribeSearch() {
       search: term,
       ...(category && { category }),
       ...(pricing && { pricing }),
+      ...place,
     });
-  }, [isActive, term, category, pricing, mutate]);
+  }, [isActive, term, category, pricing, place, mutate]);
 
   return (
     <div className="flex flex-col gap-3">
@@ -69,6 +72,7 @@ export function TribeSearch() {
           <option value="paid">Paid</option>
         </select>
       </div>
+      <PlaceFilter value={place} onChange={setPlace} className={SELECT_CLASS} />
 
       {isActive && (
         <ul className="max-h-80 divide-y divide-gray-100 overflow-y-auto">

@@ -1,4 +1,5 @@
 "use client";
+import { LocationFields } from "@/components/global/LocationFields";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
@@ -88,6 +89,8 @@ const CreateEventClient = () => {
       category: "",
       event_type: "physical",
       location: "",
+      state: "",
+      lga: "",
       hosting_platform: "",
       meeting_link: "",
       meeting_passcode: "",
@@ -138,6 +141,8 @@ const CreateEventClient = () => {
         category: formValues.category,
         event_type: formValues.event_type,
         location: formValues.location,
+        state: formValues.state,
+        lga: formValues.lga,
         hosting_platform: formValues.hosting_platform,
         meeting_link: formValues.meeting_link,
         meeting_passcode: formValues.meeting_passcode,
@@ -338,6 +343,15 @@ const CreateEventClient = () => {
                         {errors.location?.message}
                       </p>
                     ) : null}
+                    <LocationFields
+                      idPrefix="event"
+                      state={values.state ?? ""}
+                      lga={values.lga ?? ""}
+                      onChange={(next) => {
+                        setValue("state", next.state);
+                        setValue("lga", next.lga);
+                      }}
+                    />
                   </div>
                 )}
                 {eventType === "online" && (

@@ -1,4 +1,5 @@
 "use client";
+import { LocationFields } from "@/components/global/LocationFields";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 
@@ -56,6 +57,8 @@ type EventFormValues = {
   category: string;
   event_type: "" | "physical" | "online";
   location: string;
+  state?: string;
+  lga?: string;
   hosting_platform: string;
   meeting_link: string;
   meeting_passcode: string;
@@ -122,6 +125,8 @@ const buildInitialValues = (event?: EventInterface): EventFormValues => {
     category: event?.category ?? "",
     event_type: (event?.event_type as "" | "physical" | "online" | undefined) ?? "",
     location: event?.location ?? "",
+    state: event?.state ?? "",
+    lga: event?.lga ?? "",
     hosting_platform: event?.hosting_platform ?? "",
     meeting_link: event?.meeting_link ?? "",
     meeting_passcode: event?.meeting_passcode ?? "",
@@ -218,6 +223,8 @@ const EditEventClient = ({ id }: { id: string }) => {
           category: formValues.category,
           event_type: formValues.event_type,
           location: formValues.location,
+          state: formValues.state,
+          lga: formValues.lga,
           hosting_platform: formValues.hosting_platform,
           meeting_link: formValues.meeting_link,
           meeting_passcode: formValues.meeting_passcode,
@@ -431,6 +438,15 @@ const EditEventClient = ({ id }: { id: string }) => {
                         }
                       />
                     </div>
+                    <LocationFields
+                      idPrefix="event"
+                      state={values.state ?? ""}
+                      lga={values.lga ?? ""}
+                      onChange={(next) => {
+                        setValue("state", next.state);
+                        setValue("lga", next.lga);
+                      }}
+                    />
                   </div>
                 )}
 

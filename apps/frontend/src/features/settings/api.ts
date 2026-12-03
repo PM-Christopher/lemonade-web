@@ -25,6 +25,7 @@ export interface UserProfile {
     address: string;
     city: string;
     state: string;
+    lga?: string | null;
     country: string;
   } | null;
   interests: string[] | null;

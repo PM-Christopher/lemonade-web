@@ -53,6 +53,7 @@ export const contactAddressSchema = z.object({
   city: requiredTextField("city"),
   country: requiredTextField("country"),
   state: requiredTextField("state"),
+  lga: z.string().optional(),
 });
 export type ContactAddressInput = z.infer<typeof contactAddressSchema>;
 

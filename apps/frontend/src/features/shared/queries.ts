@@ -42,6 +42,15 @@ export function useEventCategoriesQuery() {
   });
 }
 
+// States and local governments, reference data.
+export function useLocationsQuery() {
+  return useQuery({
+    queryKey: [...sharedKeys.all(), "locations"],
+    queryFn: sharedApi.getLocations,
+    staleTime: 24 * 60 * 60_000,
+  });
+}
+
 // Industry catalog used by onboarding and profile settings — reference data, 1h bucket.
 export function useIndustriesQuery() {
   return useQuery({

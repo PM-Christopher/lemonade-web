@@ -1,4 +1,5 @@
 "use client";
+import { LocationFields } from "@/components/global/LocationFields";
 import { images } from "@/lib/images";
 import React, { useEffect } from "react";
 import CloseIcon from "@/images/icons/close.svg";
@@ -16,6 +17,7 @@ import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import {
   changeAddressSchema,
+  type ChangeAddressInput,
   changeBioSchema,
   changeProfessionSchema,
   changeSkillsSchema,
@@ -34,6 +36,7 @@ interface UpdateModalUser {
     city?: string | null;
     country?: string | null;
     state?: string | null;
+    lga?: string | null;
   } | null;
   socials?: Array<{ name: string; value: string }>;
 }
@@ -53,6 +56,7 @@ type FormValues = {
   city?: string;
   country?: string;
   state?: string;
+  lga?: string;
   skills?: string[];
   interests?: string[];
   facebook?: string;
@@ -134,8 +138,9 @@ const profileTypeConfig = (type: string, user: UpdateModalUser | null) => {
           city: user?.address?.city ?? "",
           country: user?.address?.country ?? "",
           state: user?.address?.state ?? "",
+          lga: user?.address?.lga ?? "",
         } satisfies FormValues,
-        fields: ["address", "city", "country", "state"] as const,
+        fields: ["address", "city", "country", "state", "lga"] as const,
       };
     case "skills-interest":
       return {
@@ -372,18 +377,37 @@ const UpdateForm: React.FC<UpdateFormProps> = ({ toggle, type, user }) => {
                     </select>
                     <FieldError message={errors.country?.message} />
                   </div>
-                  <div className="my-2 grid gap-2">
-                    <Label htmlFor="state" className="font-label">
-                      State/Region
-                    </Label>
-                    <Input
-                      id="state"
-                      type="text"
-                      className="form-font bg-light_grey h-12 rounded-xl border-0"
-                      {...register("state")}
-                    />
-                    <FieldError message={errors.state?.message} />
-                  </div>
+                  {(watched as Partial<ChangeAddressInput>).country === "Nigeria" ? (
+                    <div className="my-2">
+                      <LocationFields
+                        idPrefix="settings"
+                        state={(watched as Partial<ChangeAddressInput>).state ?? ""}
+                        lga={(watched as Partial<ChangeAddressInput>).lga ?? ""}
+                        onChange={(next) => {
+                          setValue("state" as keyof FormValues, next.state as never, {
+                            shouldValidate: true,
+                          });
+                          setValue("lga" as keyof FormValues, next.lga as never);
+                        }}
+                      />
+                      <FieldError
+                        message={(errors as { state?: { message?: string } }).state?.message}
+                      />
+                    </div>
+                  ) : (
+                    <div className="my-2 grid gap-2">
+                      <Label htmlFor="state" className="font-label">
+                        State/Region
+                      </Label>
+                      <Input
+                        id="state"
+                        type="text"
+                        className="form-font bg-light_grey h-12 rounded-xl border-0"
+                        {...register("state")}
+                      />
+                      <FieldError message={errors.state?.message} />
+                    </div>
+                  )}
                 </>
               )}
 

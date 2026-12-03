@@ -21,6 +21,8 @@ export interface EventInterface {
   category: string;
   event_type: string;
   location: string;
+  state?: string | null;
+  lga?: string | null;
   time_zone: string;
   start_date: string | Date;
   end_date: string | Date;

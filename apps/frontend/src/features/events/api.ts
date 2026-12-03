@@ -200,6 +200,9 @@ export interface FilterEventsPayload {
   start_date: string;
   end_date: string;
   location: string;
+  state?: string;
+  lga?: string;
+  area?: string;
 }
 
 export interface FilterEventsResponse {

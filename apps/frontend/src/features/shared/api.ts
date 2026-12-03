@@ -60,7 +60,14 @@ export interface BusinessCategoriesResponse {
   categories: BusinessCategory[];
 }
 
+export interface LocationsResponse {
+  states: { name: string; lgas: string[] }[];
+  areas: string[];
+}
+
 export const sharedApi = {
+  getLocations: () => browserApi.get<LocationsResponse>(sharedUtilitiesRoutes.LOCATIONS),
+
   getBanks: () => browserApi.get<GetAllBanksResponse>(sharedUtilitiesRoutes.ALL_BANKS),
 
   getEventCategories: () =>

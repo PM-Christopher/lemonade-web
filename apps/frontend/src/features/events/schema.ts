@@ -23,6 +23,8 @@ export const createEventDetailsSchema = z
     category: z.string().trim().min(1, { error: "Category is required" }),
     event_type: z.string().min(1, { error: "Event type is required" }),
     location: z.string(),
+    state: z.string().optional(),
+    lga: z.string().optional(),
     hosting_platform: z.string(),
     meeting_link: z.string(),
     meeting_passcode: z.string(),

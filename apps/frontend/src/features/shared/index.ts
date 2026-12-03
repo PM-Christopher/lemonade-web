@@ -14,5 +14,11 @@ export type {
   EventCategory,
   Industry,
 } from "./api";
-export { sharedKeys, useBanksQuery, useEventCategoriesQuery, useIndustriesQuery } from "./queries";
+export {
+  sharedKeys,
+  useBanksQuery,
+  useEventCategoriesQuery,
+  useLocationsQuery,
+  useIndustriesQuery,
+} from "./queries";
 export { useVerifyAccountMutation } from "./mutations";

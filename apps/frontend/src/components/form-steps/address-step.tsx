@@ -5,7 +5,8 @@ import { Card, CardContent, CardHeader, Label, Input, FieldError } from "@lemona
 import { authApi } from "@/features/authentication/api";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
+import { LocationFields } from "@/components/global/LocationFields";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactAddressSchema, type ContactAddressInput } from "@lemonade/validation";
 import { applyServerErrors } from "@/lib/form-errors";
@@ -28,12 +29,16 @@ const AddressStep: React.FC<AddressInterface> = ({ next_step, skip_step }) => {
     register,
     handleSubmit,
     setError,
+    setValue,
+    control,
     formState: { errors, isValid, isSubmitting },
   } = useForm<ContactAddressInput>({
     resolver: zodResolver(contactAddressSchema),
-    defaultValues: { address: "", city: "", country: "", state: "" },
+    defaultValues: { address: "", city: "", country: "", state: "", lga: "" },
     mode: "onTouched",
   });
+
+  const [country, state, lga] = useWatch({ control, name: ["country", "state", "lga"] });
 
   const onSubmit = async (values: ContactAddressInput) => {
     dispatch(authStart());
@@ -43,7 +48,7 @@ const AddressStep: React.FC<AddressInterface> = ({ next_step, skip_step }) => {
       next_step();
     } catch (err) {
       dispatch(authFailure());
-      if (applyServerErrors(err, setError, ["address", "city", "country", "state"])) return;
+      if (applyServerErrors(err, setError, ["address", "city", "country", "state", "lga"])) return;
       dispatch(
         updateToastifyReducer({
           show: true,
@@ -117,18 +122,33 @@ const AddressStep: React.FC<AddressInterface> = ({ next_step, skip_step }) => {
             </select>
             <FieldError message={errors.country?.message} />
           </div>
-          <div className="my-2 grid gap-2">
-            <Label htmlFor="state" className="font-label">
-              State/Region
-            </Label>
-            <Input
-              id="state"
-              type="text"
-              className="form-font bg-light_grey h-12 rounded-xl border-0"
-              {...register("state")}
-            />
-            <FieldError message={errors.state?.message} />
-          </div>
+          {country === "Nigeria" ? (
+            <div className="my-2">
+              <LocationFields
+                idPrefix="address"
+                state={state ?? ""}
+                lga={lga ?? ""}
+                onChange={(next) => {
+                  setValue("state", next.state, { shouldValidate: true });
+                  setValue("lga", next.lga);
+                }}
+              />
+              <FieldError message={errors.state?.message} />
+            </div>
+          ) : (
+            <div className="my-2 grid gap-2">
+              <Label htmlFor="state" className="font-label">
+                State/Region
+              </Label>
+              <Input
+                id="state"
+                type="text"
+                className="form-font bg-light_grey h-12 rounded-xl border-0"
+                {...register("state")}
+              />
+              <FieldError message={errors.state?.message} />
+            </div>
+          )}
         </CardContent>
         <CardContent className="mt-4 flex flex-col space-y-2 p-0">
           <SubmitButton

@@ -11,6 +11,8 @@ vi.mock("@/features/tribes/mutations", () => ({
   useSearchTribeMutation: () => ({ mutate, data: undefined, isPending: false }),
 }));
 
+vi.mock("@/components/global/PlaceFilter", () => ({ PlaceFilter: () => null }));
+
 describe("TribeSearch", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());

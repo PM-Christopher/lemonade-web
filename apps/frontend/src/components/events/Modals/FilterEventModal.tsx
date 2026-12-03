@@ -18,6 +18,7 @@ import {
 import { formatStringUCFirst } from "@/lib/helper";
 import { useEventCategoriesQuery } from "@/features/shared";
 import { useFilterEventsMutation } from "@/features/events/mutations";
+import { PlaceFilter, type Place } from "@/components/global/PlaceFilter";
 
 type FilterEventInterface = {
   toggle: () => void;
@@ -87,6 +88,7 @@ const FilterEventModal = ({ toggle, isOpen, filterEventsMutation }: FilterEventI
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [location, setLocation] = useState("all");
+  const [place, setPlace] = useState<Place>({});
 
   const { data, isPending: loading } = useEventCategoriesQuery();
 
@@ -105,7 +107,7 @@ const FilterEventModal = ({ toggle, isOpen, filterEventsMutation }: FilterEventI
 
   const apply = () => {
     filterEventsMutation.mutate(
-      { category, period, start_date: from, end_date: to, location },
+      { category, period, start_date: from, end_date: to, location, ...place },
       { onSuccess: () => toggle() },
     );
   };
@@ -117,6 +119,7 @@ const FilterEventModal = ({ toggle, isOpen, filterEventsMutation }: FilterEventI
     setFrom("");
     setTo("");
     setLocation("all");
+    setPlace({});
     toggle();
   };
 
@@ -198,6 +201,11 @@ const FilterEventModal = ({ toggle, isOpen, filterEventsMutation }: FilterEventI
                   ))}
                 </SelectContent>
               </Select>
+              <PlaceFilter
+                value={place}
+                onChange={setPlace}
+                className="bg-light_grey text-body-s h-10 min-w-0 flex-1 rounded-xl border-0 px-2"
+              />
             </div>
           </div>
 
