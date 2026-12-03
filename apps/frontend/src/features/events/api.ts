@@ -5,6 +5,7 @@ import {
   buildPath,
   type QuoteEventTicketsRequest,
 } from "@lemonade/api-types/generated";
+import type { SetAffiliateCodeRequest } from "@lemonade/api-types/generated";
 import type {
   EventInterface,
   TicketInterface,
@@ -170,6 +171,8 @@ export interface AffiliateEventDetailResponse {
   events: EventInterface & {
     isAffiliate: boolean;
     affiliate_link?: string;
+    // The code the agent chose, if any.
+    referral_code?: string | null;
     breakdown?: { total_commissions: number; ticket_sold: number };
     commissions?: unknown[];
     ticket_sold?: unknown[];
@@ -317,6 +320,12 @@ export const eventsApi = {
 
   getAffiliateData: () =>
     browserApi.get<AffiliateDashboardResponse>(userEventsRoutes.AFFILIATE_DATA),
+
+  setAffiliateCode: (id: number | string, data: SetAffiliateCodeRequest) =>
+    browserApi.patch<{ referral_code: string; affiliate_link: string }>(
+      buildPath(userEventsRoutes.AFFILIATE_CODE, { id }),
+      data,
+    ),
 
   generateAffiliateLink: (id: number | string) =>
     browserApi.post<GenerateAffiliateLinkResponse>(

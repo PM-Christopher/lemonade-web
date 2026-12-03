@@ -101,6 +101,17 @@ export function useGenerateAffiliateLinkMutation() {
   });
 }
 
+export function useSetAffiliateCodeMutation(id: number | string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (code: string) => eventsApi.setAffiliateCode(id, { code }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: eventKeys.affiliateEventDetail(id) });
+    },
+  });
+}
+
 export function useSearchAffiliateEventsMutation() {
   return useMutation({
     mutationFn: (search: string) => eventsApi.searchAffiliateEvents({ search }),

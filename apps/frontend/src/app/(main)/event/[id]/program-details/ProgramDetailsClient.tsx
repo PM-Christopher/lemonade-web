@@ -12,6 +12,7 @@ import LocationIcon from "@/images/icons/location-large.svg";
 import StrikeLine from "@/images/icons/strikeLine.svg";
 import CopyIcon from "@/images/icons/copyIcon.svg";
 import MainLayout from "@/components/layouts/MainLayout";
+import { AffiliateCodeForm } from "@/components/events/AffiliateCodeForm";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 
@@ -126,6 +127,10 @@ const ProgramDetailsClient = ({ id }: { id: number }) => {
                           onClick={() => handleCopy(affiliateLink)}
                         />
                       </div>
+                      <AffiliateCodeForm
+                        eventId={id}
+                        current={programDetails.events.referral_code}
+                      />
                     </>
                   ) : (
                     <div
