@@ -28,10 +28,15 @@ export default function ProfileStepsPage() {
     }
   }, [isError, error, push]);
 
+  const [addressSkipped, setAddressSkipped] = useState(false);
+
+  // The address is optional, so a skipped or later step never sends the user back to it.
+  const needsAddress = data?.address === null && data?.skills === null && !addressSkipped;
+
   const suggestedStep =
     data?.bio === null
       ? 1
-      : data?.address === null
+      : needsAddress
         ? 2
         : data?.skills === null
           ? 3
@@ -45,6 +50,10 @@ export default function ProfileStepsPage() {
   }
 
   const nextStep = () => setStep(step + 1);
+  const skipAddress = () => {
+    setAddressSkipped(true);
+    nextStep();
+  };
   const prevStep = () => setStep(step - 1);
 
   const onComplete: () => Promise<void> = async () => {
@@ -73,7 +82,14 @@ export default function ProfileStepsPage() {
       case 1:
         return <ProfileStep next_step={nextStep} loading={loading} />;
       case 2:
-        return <AddressStep loading={loading} next_step={nextStep} prev_step={prevStep} />;
+        return (
+          <AddressStep
+            loading={loading}
+            next_step={nextStep}
+            prev_step={prevStep}
+            skip_step={skipAddress}
+          />
+        );
       case 3:
         return <SkillStep loading={loading} next_step={nextStep} prev_step={prevStep} />;
       case 4:

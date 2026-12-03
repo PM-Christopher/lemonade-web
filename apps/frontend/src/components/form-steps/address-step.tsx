@@ -18,9 +18,10 @@ interface AddressInterface {
   loading: boolean;
   next_step: () => void;
   prev_step: () => void;
+  skip_step: () => void;
 }
 
-const AddressStep: React.FC<AddressInterface> = ({ next_step }) => {
+const AddressStep: React.FC<AddressInterface> = ({ next_step, skip_step }) => {
   const dispatch = useAppDispatch();
 
   const {
@@ -136,6 +137,13 @@ const AddressStep: React.FC<AddressInterface> = ({ next_step }) => {
             isValid={isValid}
             classes="w-full h-12 rounded-xl"
           />
+          <button
+            type="button"
+            onClick={skip_step}
+            className="text-text-grey text-body-s h-10 w-full font-sans font-semibold"
+          >
+            Skip for now
+          </button>
         </CardContent>
       </Card>
     </form>
