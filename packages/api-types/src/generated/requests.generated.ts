@@ -31,6 +31,7 @@ export interface AddressRequest {
   country: string;
   state: string;
   city: string;
+  lga?: string;
 }
 
 export interface AddTribeMemberRequest {
@@ -220,6 +221,8 @@ export interface CreateEventRequest {
     category: string;
     event_type: string;
     location?: string;
+    state?: string;
+    lga?: string;
     hosting_platform?: string;
     meeting_link?: string;
     meeting_passcode?: string;
@@ -613,6 +616,9 @@ export interface SearchTribesRequest {
   search?: string;
   category?: string;
   pricing?: "free" | "paid";
+  state?: string;
+  lga?: string;
+  area?: string;
 }
 
 export interface SendChatMessageRequest {
@@ -738,6 +744,8 @@ export interface UpdateEventRequest {
     category: string;
     event_type: string;
     location?: string;
+    state?: string;
+    lga?: string;
     hosting_platform?: string;
     meeting_link?: string;
     meeting_passcode?: string;

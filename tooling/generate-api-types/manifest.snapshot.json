@@ -2950,6 +2950,14 @@
     },
     {
         "method": "GET",
+        "uri": "/v1/shared/utilities/locations",
+        "name": "v1.shared.utilities.locations",
+        "guard": null,
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
         "uri": "/v1/shared/utilities/report-categories",
         "name": "v1.shared.utilities.report-categories",
         "guard": null,
@@ -3744,6 +3752,16 @@
                 "nullable",
                 "required_if:event.event_type,physical"
             ],
+            "event.state": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "event.lga": [
+                "nullable",
+                "string",
+                "lgaInState"
+            ],
             "event.hosting_platform": [
                 "string",
                 "nullable",
@@ -4071,6 +4089,16 @@
                 "string",
                 "nullable",
                 "required_if:event.event_type,physical"
+            ],
+            "event.state": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "event.lga": [
+                "nullable",
+                "string",
+                "lgaInState"
             ],
             "event.hosting_platform": [
                 "string",
@@ -4712,6 +4740,11 @@
             "city": [
                 "string",
                 "required"
+            ],
+            "lga": [
+                "nullable",
+                "string",
+                "lgaInState"
             ]
         }
     },
@@ -4918,6 +4951,11 @@
             "city": [
                 "string",
                 "required"
+            ],
+            "lga": [
+                "nullable",
+                "string",
+                "lgaInState"
             ]
         }
     },
@@ -5688,6 +5726,21 @@
             "pricing": [
                 "nullable",
                 "in:free,paid"
+            ],
+            "state": [
+                "nullable",
+                "string",
+                "max:60"
+            ],
+            "lga": [
+                "nullable",
+                "string",
+                "max:60"
+            ],
+            "area": [
+                "nullable",
+                "string",
+                "max:60"
             ]
         }
     },

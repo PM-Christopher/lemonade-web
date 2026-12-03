@@ -289,6 +289,7 @@ export const sharedUtilitiesRoutes = Object.freeze({
   FIND_USER: "/shared/utilities/get-user", // GET
   GENERATE_QR_CODE: "/shared/utilities/generate-qr-code", // POST
   INDUSTRIES: "/shared/utilities/get-industries", // GET
+  LOCATIONS: "/shared/utilities/locations", // GET
   REPORT_CATEGORIES: "/shared/utilities/report-categories", // GET
   SEND_PUSH_NOTIFICATION: "/shared/utilities/send-push-notification", // POST
   TAGS: "/shared/utilities/get-tags", // GET
