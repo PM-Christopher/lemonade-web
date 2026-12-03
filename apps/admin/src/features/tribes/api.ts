@@ -87,6 +87,8 @@ export interface TribeDetail {
   description: string;
   created_at: string;
   status: TribeStatus;
+  // Set while the tribe has a featured placement.
+  featured_until?: string | null;
   monetized: boolean;
   access_fee: string;
   creator: { id: string; name: string; image: string | null; is_admin: boolean } | null;
@@ -163,6 +165,13 @@ export const tribesApi = {
 
   createTribe: (data: CreateTribeInput) =>
     browserApi.post<{ tribe: { id: string } }>(adminTribesRoutes.CREATE, data),
+
+  // Zero days removes the placement.
+  featureTribe: (id: string, days: number) =>
+    browserApi.patch<{ featured_until: string | null }>(
+      buildPath(adminTribesRoutes.FEATURE, { id }),
+      { days },
+    ),
 
   restrictTribe: (id: string) =>
     browserApi.patch<{ restricted: boolean }>(buildPath(adminTribesRoutes.RESTRICT, { id }), {}),

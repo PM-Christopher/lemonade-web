@@ -63,6 +63,17 @@ export function useRemoveTribeMemberMutation(tribeId: string | undefined) {
   });
 }
 
+export function useFeatureTribeMutation(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (days: number) => tribesApi.featureTribe(id, days),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: tribeKeys.detail(id) });
+    },
+  });
+}
+
 export function useRestrictTribeMutation(id: string | undefined) {
   const queryClient = useQueryClient();
 

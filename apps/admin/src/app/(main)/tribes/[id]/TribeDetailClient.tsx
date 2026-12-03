@@ -1,6 +1,7 @@
 "use client";
 import MainTribeCard from "@/components/tribes/MainTribeCard";
 import TribeDetails from "@/components/tribes/TribeDetails";
+import FeatureTribeControl from "@/components/tribes/FeatureTribeControl";
 import { useTribeDetailQuery } from "@/features/tribes/queries";
 import { usePinTribeThreadMutation } from "@/features/tribes/mutations";
 import type { TribeThread, TribeThreadAuthor } from "@/features/tribes/api";
@@ -221,6 +222,7 @@ const TribeDetailClient = ({ id }: { id: string }) => {
               </div>
             )}
           </div>
+          {tribe && <FeatureTribeControl id={tribe.id} featuredUntil={tribe.featured_until} />}
           {tribe ? (
             <TribeDetails
               tribe={tribe}
