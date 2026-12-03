@@ -337,12 +337,23 @@ export const userBusinessRoutes = Object.freeze({
 });
 
 export const userConnectRoutes = Object.freeze({
+  BROADCAST: "/user/connect/broadcast", // POST
   FIND_USER: "/user/connect/find-user", // GET
+  FOLLOW: "/user/connect/follow/{userId}", // POST
+  GALLERY_ADD: "/user/connect/gallery", // POST
+  GALLERY_DELETE: "/user/connect/gallery/{id}", // DELETE
   INDEX: "/user/connect", // GET
   INVITES_LIST: "/user/connect/get-invites", // GET
   INVITES_RESPOND: "/user/connect/invite-response/{id}", // POST
   INVITES_SEND: "/user/connect/send-invite", // POST
   INVITES_SHOW: "/user/connect/get-invite/{id}", // GET
+  MAP_SHOW: "/user/connect/map", // GET
+  MAP_UPDATE: "/user/connect/map", // PATCH
+  PROFILE: "/user/connect/profile/{userId}", // GET
+  STORIES_CREATE: "/user/connect/stories", // POST
+  STORIES_DELETE: "/user/connect/stories/{id}", // DELETE
+  STORIES_LIST: "/user/connect/stories", // GET
+  UNFOLLOW: "/user/connect/follow/{userId}", // DELETE
   UPDATE_LOCATION: "/user/connect/update-location", // PATCH
   UPDATE_VISIBILITY: "/user/connect/update-visibility", // PATCH
 });

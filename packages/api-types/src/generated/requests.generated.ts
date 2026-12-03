@@ -441,9 +441,20 @@ export interface ListTransactionsRequest {
   per_page?: number;
 }
 
+export interface MapPresenceRequest {
+  on_map: boolean;
+  latitude?: number;
+  longitude?: number;
+}
+
 export interface MarkJobStatusRequest {
   status: string;
   remark?: string;
+}
+
+export interface MediaPostRequest {
+  url: string;
+  caption?: string;
 }
 
 export interface MenuPreferencesRequest {
@@ -629,6 +640,10 @@ export interface SearchTribesRequest {
   state?: string;
   lga?: string;
   area?: string;
+}
+
+export interface SendBroadcastRequest {
+  message: string;
 }
 
 export interface SendChatMessageRequest {
