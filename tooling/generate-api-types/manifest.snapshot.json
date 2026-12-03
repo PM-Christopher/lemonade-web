@@ -3492,6 +3492,22 @@
         "fields": null
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/user/events/affiliate/{id}/code",
+        "name": "v1.user.events.affiliate.code",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Affiliate\\SetAffiliateCodeRequest",
+        "fields": {
+            "code": [
+                "required",
+                "string",
+                "min:4",
+                "max:20",
+                "regex:/^[a-z0-9]+(-[a-z0-9]+)*$/"
+            ]
+        }
+    },
+    {
         "method": "GET",
         "uri": "/v1/user/events/affiliate/data",
         "name": "v1.user.events.affiliate.data",

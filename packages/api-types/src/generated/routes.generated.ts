@@ -349,6 +349,7 @@ export const userDashboardRoutes = Object.freeze({
 });
 
 export const userEventsRoutes = Object.freeze({
+  AFFILIATE_CODE: "/user/events/affiliate/{id}/code", // PATCH
   AFFILIATE_DATA: "/user/events/affiliate/data", // GET
   AFFILIATE_GENERATE_LINK: "/user/events/affiliate/{id}/generate-link", // POST
   AFFILIATE_LIST: "/user/events/affiliate", // GET

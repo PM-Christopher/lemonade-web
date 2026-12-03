@@ -628,6 +628,10 @@ export interface SendTypingIndicatorRequest {
   receiver_id: string;
 }
 
+export interface SetAffiliateCodeRequest {
+  code: string;
+}
+
 export interface SignInAdminRequest {
   email: string;
   password: string;
