@@ -18,6 +18,7 @@ import MainLayout from "@/components/layouts/MainLayout";
 import EditIcon from "@/images/icons/edit.svg";
 import { useMediaQuery } from "react-responsive";
 import ShareTribeModal from "@/components/tribe/ShareTribeModal";
+import { JoinRequests } from "@/components/tribe/JoinRequests";
 import UserInfoModal, { type TribeUserInfo } from "@/components/tribe/UserInfoModal";
 import { useIsMutating, useQueryClient } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
@@ -83,8 +84,9 @@ const TribeClient = ({ id }: { id: string }) => {
 
   const { data: tribeData, isLoading: tribeLoading } = useTribeQuery(id);
   const tribe = tribeData?.tribe ?? null;
-  // A paid tribe's threads are for members, so a non-member only gets the summary.
-  const canViewContent = tribe !== null && (!tribe.monetized || tribe.has_joined);
+  // Paid and approval-only tribes show a non-member the summary, not the threads.
+  const canViewContent =
+    tribe !== null && ((!tribe.monetized && !tribe.requires_approval) || tribe.has_joined);
   const { data: threadsData, isLoading: dataLoading } = useThreadsQuery(id, {
     enabled: canViewContent,
   });
@@ -275,8 +277,9 @@ const TribeClient = ({ id }: { id: string }) => {
                   type="button"
                   className="bg-gradient-green h-9 rounded-xl px-5 text-sm font-semibold text-white"
                   onClick={activateJoinTribeModal}
+                  disabled={tribe.join_requested}
                 >
-                  Join
+                  {tribe.join_requested ? "Requested" : "Join"}
                 </button>
               )}
             </div>
@@ -329,6 +332,8 @@ const TribeClient = ({ id }: { id: string }) => {
         <div className="mt-4 flex justify-around">
           {/* Left Content Section */}
           <div className="laptop:px-10 flex w-full max-w-250 flex-col px-4">
+            {tribe?.owner && tribe.private && <JoinRequests slug={id} />}
+
             {/* Pinned Threads */}
             {pinnedThreads?.length > 0 && (
               <div className="bg-grey-20 flex flex-wrap items-center justify-start gap-3 rounded-lg p-3">
@@ -353,7 +358,11 @@ const TribeClient = ({ id }: { id: string }) => {
                 canViewContent ? "overflow-y-auto" : "overflow-hidden"
               } hide-scrollbar max-h-[100vh] p-4`}
             >
-              {dataLoading || data === undefined ? (
+              {tribe && !canViewContent && tribe.requires_approval ? (
+                <div className="p-6 text-center text-gray-500">
+                  This tribe is private. The owner has to approve you before you see its posts.
+                </div>
+              ) : dataLoading || data === undefined ? (
                 <ThreadsSkeleton count={4} />
               ) : data.length === 0 ? (
                 <div className="p-6 text-center text-gray-500">No threads found...</div>

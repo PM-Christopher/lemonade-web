@@ -9,13 +9,12 @@ export const tribeKeys = {
   feed: (tribe?: string) => [...tribeKeys.all(), "feed", tribe ?? "all"] as const,
   threads: (id: string) => [...tribeKeys.all(), "threads", id] as const,
   pinnedThreads: (id: string) => [...tribeKeys.all(), "pinnedThreads", id] as const,
+  joinRequests: (id: string) => [...tribeKeys.all(), "joinRequests", id] as const,
   categories: () => [...tribeKeys.all(), "categories"] as const,
   reportCategories: () => [...tribeKeys.all(), "report-categories"] as const,
 };
 
-// "mine" is the user's own tribes (user-owned content, 60s); "discover"/"tln"
-// are public browse lists (discovery content, 5m) — CLAUDE.md's staleness
-// table.
+// Your own tribes go stale sooner than the public lists.
 export function useTribesQuery(tribeType: string, options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: tribeKeys.list(tribeType),
@@ -80,5 +79,14 @@ export function useReportCategoriesQuery(options?: { enabled?: boolean }) {
     queryFn: tribesApi.getReportCategories,
     staleTime: 60 * 60_000,
     enabled: options?.enabled,
+  });
+}
+
+// People waiting for the owner of a private tribe.
+export function useJoinRequestsQuery(slug: string) {
+  return useQuery({
+    queryKey: tribeKeys.joinRequests(slug),
+    queryFn: () => tribesApi.getJoinRequests(slug),
+    staleTime: 30_000,
   });
 }

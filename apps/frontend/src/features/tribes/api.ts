@@ -6,7 +6,10 @@ import {
   sharedUtilitiesRoutes,
   buildPath,
 } from "@lemonade/api-types/generated";
-import type { SearchTribesRequest } from "@lemonade/api-types/generated";
+import type {
+  DecideTribeJoinRequestRequest,
+  SearchTribesRequest,
+} from "@lemonade/api-types/generated";
 import { sharedApi } from "@/features/shared";
 import type { TribeInterface, Thread, ThreadComment } from "@/interfaces/TribeInterface";
 
@@ -41,6 +44,8 @@ export interface TribeDetailResponse {
 // shapes, mirroring ProcessTribeJoin's actual branch.
 export interface JoinTribeResponse {
   message?: string;
+  // Set when the owner has to approve first.
+  requested?: boolean;
   tribe?: TribeInterface;
   authorization_url?: string;
   reference?: string;
@@ -156,6 +161,14 @@ export interface DeleteTribeResponse {
 
 export interface SearchTribeResponse {
   tribes: TribeInterface[];
+}
+
+export interface JoinRequestsResponse {
+  requests: {
+    id: string;
+    user: { id: string; fullname: string; username: string | null; avatar: string | null };
+    created_at: string;
+  }[];
 }
 
 export interface AddTribeMemberPayload {
@@ -283,6 +296,17 @@ export const tribesApi = {
 
   searchTribe: (data: SearchTribesRequest) =>
     browserApi.post<SearchTribeResponse>(userTribesRoutes.SEARCH, data),
+
+  getJoinRequests: (slug: string) =>
+    browserApi.get<JoinRequestsResponse>(
+      buildPath(userTribesRoutes.JOIN_REQUESTS_LIST, { id: slug }),
+    ),
+
+  decideJoinRequest: (id: string, data: DecideTribeJoinRequestRequest) =>
+    browserApi.patch<{ status: string }>(
+      buildPath(userTribesRoutes.JOIN_REQUESTS_DECIDE, { request_id: id }),
+      data,
+    ),
 
   addTribeMember: (id: string, data: AddTribeMemberPayload) =>
     browserApi.post<AddTribeMemberResponse>(buildPath(userTribesRoutes.ADD_MEMBER, { id }), data),

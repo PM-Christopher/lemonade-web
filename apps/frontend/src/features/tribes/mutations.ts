@@ -286,6 +286,19 @@ export function useDeleteTribeMutation(slug: string) {
 
 // Search-as-you-type — the caller reads `.data` directly rather than a
 // separate searchResults cache entry, same reasoning as viewProfile above.
+export function useDecideJoinRequestMutation(slug: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, decision }: { id: string; decision: "approved" | "declined" }) =>
+      tribesApi.decideJoinRequest(id, { decision }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: tribeKeys.joinRequests(slug) });
+      queryClient.invalidateQueries({ queryKey: tribeKeys.detail(slug) });
+    },
+  });
+}
+
 export function useSearchTribeMutation() {
   return useMutation({
     mutationFn: (filters: Parameters<typeof tribesApi.searchTribe>[0]) =>

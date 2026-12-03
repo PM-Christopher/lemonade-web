@@ -41,7 +41,9 @@ const JoinTribeModal: React.FC<JoinTribeInterface> = ({ toggle, isOpen, tribe })
           dispatch(
             updateToastifyReducer({
               show: true,
-              message: apiMessage("Joined tribe successfully"),
+              message: apiMessage(
+                result.requested ? "Your request was sent" : "Joined tribe successfully",
+              ),
               type: "success",
             }),
           );
@@ -79,7 +81,9 @@ const JoinTribeModal: React.FC<JoinTribeInterface> = ({ toggle, isOpen, tribe })
           />
         </Suspense>
       ) : (
-        <p className="font-semi-normal text-field font-sans">Join Tribe now</p>
+        <p className="font-semi-normal text-field font-sans">
+          {tribe?.requires_approval ? "Send join request" : "Join Tribe now"}
+        </p>
       )}
     </Button>
   );

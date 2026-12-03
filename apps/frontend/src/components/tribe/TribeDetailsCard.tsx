@@ -174,9 +174,16 @@ const TribeDetailsCard: React.FC<TribeDetailsInterface> = ({
               <Button
                 className="border-step-color bg-gradient-green h-15 rounded-full border p-3.5 px-6"
                 onClick={toggleJoin}
+                disabled={tribe?.join_requested}
               >
                 <div className="flex justify-center gap-1">
-                  <p className="font-semi-normal text-field font-sans">Join tribe</p>
+                  <p className="font-semi-normal text-field font-sans">
+                    {tribe?.join_requested
+                      ? "Request sent"
+                      : tribe?.requires_approval
+                        ? "Request to join"
+                        : "Join tribe"}
+                  </p>
                 </div>
               </Button>
             )}

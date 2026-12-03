@@ -23,6 +23,9 @@ export interface TribeInterface {
   comments: number;
   hasLiked: boolean;
   has_joined: boolean;
+  // A private tribe where the owner lets people in.
+  requires_approval?: boolean;
+  join_requested?: boolean;
   created_by: string;
   created_at: Date;
   member_list: TribeMemberInterface[];
