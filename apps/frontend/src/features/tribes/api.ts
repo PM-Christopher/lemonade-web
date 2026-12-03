@@ -255,7 +255,7 @@ export const tribesApi = {
       data,
     ),
 
-  getFeed: (params: { tribe?: string; page: number }) =>
+  getFeed: (params: { tribe?: string; page: number; suggested?: 1 }) =>
     browserApi.get<FeedResponse>(userTribesRoutes.FEED, { params }),
 
   getThreads: (id: string) =>

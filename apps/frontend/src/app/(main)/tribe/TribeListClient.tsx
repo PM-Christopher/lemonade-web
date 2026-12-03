@@ -3,6 +3,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { Button } from "@lemonade/ui";
 import TribeCardList from "@/components/tribe/TribeCardList";
+import { FeedSection } from "@/components/feed/FeedSection";
 import { TribeSearch } from "@/components/tribe/TribeSearch";
 import { TribeInterface } from "@/interfaces/TribeInterface";
 import MainLayout from "@/components/layouts/MainLayout";
@@ -33,7 +34,10 @@ export default function TribeListClient() {
 
   const isMobile = useMediaQuery({ query: "(max-width: 640px)" });
 
-  const { data: tribesData, isLoading: loading } = useTribesQuery(tribeType);
+  const showFeed = tribeType === "feed";
+  const { data: tribesData, isLoading: loading } = useTribesQuery(tribeType, {
+    enabled: !showFeed,
+  });
   const tribes = tribesData?.tribes ?? [];
 
   const [modalFlag, setModalFlag] = useState(false);
@@ -51,6 +55,7 @@ export default function TribeListClient() {
       <div className="tablet:flex-row flex flex-col items-center justify-between gap-4 border-y border-gray-200 bg-white px-6 py-3">
         <div className="flex gap-4 sm:gap-6">
           {[
+            { key: "feed", label: "Feed" },
             { key: "discover", label: "Discover" },
             { key: "tln", label: "TLN Tribes" },
             { key: "mine", label: "My Tribes" },
@@ -110,7 +115,9 @@ export default function TribeListClient() {
       <div className="tablet:flex-row tablet:px-10 mt-4 flex flex-col justify-center gap-6 px-4">
         {/* Tribe List Section */}
         <section className="shadow-div-shadow-2 tablet:w-175 min-h-50 w-full rounded-xl bg-white p-6">
-          {loading ? (
+          {showFeed ? (
+            <FeedSection layout="list" showHeading={false} suggested />
+          ) : loading ? (
             <TribeListSkeleton count={4} />
           ) : tribes?.length > 0 ? (
             <div className="hide-scrollbar max-h-[80vh] space-y-4 overflow-y-auto">

@@ -33,11 +33,16 @@ export function useTribeQuery(id: string | undefined, options?: { enabled?: bool
   });
 }
 
-// The feed is user-owned content (60s). Pages load as the reader scrolls.
-export function useFeedQuery(tribe: string | undefined, options?: { enabled?: boolean }) {
+// Pages load as the reader scrolls. "suggested" mixes in posts from tribes not joined yet.
+export function useFeedQuery(
+  tribe: string | undefined,
+  options?: { enabled?: boolean; suggested?: boolean },
+) {
+  const suggested = options?.suggested ? (1 as const) : undefined;
+
   return useInfiniteQuery({
-    queryKey: tribeKeys.feed(tribe),
-    queryFn: ({ pageParam }) => tribesApi.getFeed({ tribe, page: pageParam }),
+    queryKey: [...tribeKeys.feed(tribe), Boolean(suggested)],
+    queryFn: ({ pageParam }) => tribesApi.getFeed({ tribe, page: pageParam, suggested }),
     initialPageParam: 1,
     getNextPageParam: (last) => (last.has_more ? last.page + 1 : undefined),
     staleTime: 60_000,

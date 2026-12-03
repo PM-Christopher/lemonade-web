@@ -13,12 +13,17 @@ interface FeedSectionProps {
   /** "row" scrolls sideways and loads more at the end, "list" stacks posts and waits for a tap. */
   layout?: "row" | "list";
   showHeading?: boolean;
+  suggested?: boolean;
 }
 
-export function FeedSection({ layout = "row", showHeading = true }: FeedSectionProps) {
+export function FeedSection({
+  layout = "row",
+  showHeading = true,
+  suggested = false,
+}: FeedSectionProps) {
   const { isLoggedIn } = useSelector((state: RootState) => state.auth);
   const { data, isLoading, isError, hasNextPage, fetchNextPage, isFetchingNextPage, refetch } =
-    useFeedQuery(undefined, { enabled: isLoggedIn });
+    useFeedQuery(undefined, { enabled: isLoggedIn, suggested });
 
   const threads = data?.pages.flatMap((page) => page.threads) ?? [];
   const joinedTribes = data?.pages[0]?.joined_tribes ?? [];
