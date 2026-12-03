@@ -5524,6 +5524,10 @@
                 "string",
                 "max:255"
             ],
+            "suggested": [
+                "nullable",
+                "boolean"
+            ],
             "page": [
                 "nullable",
                 "integer",

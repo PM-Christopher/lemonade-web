@@ -688,6 +688,7 @@ export interface SubscriptionPlanRequest {
 
 export interface TribeFeedRequest {
   tribe?: string;
+  suggested?: boolean;
   page?: number;
   per_page?: number;
 }
