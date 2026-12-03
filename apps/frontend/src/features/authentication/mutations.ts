@@ -105,6 +105,12 @@ export function useResendOtpMutation() {
   });
 }
 
+export function useChangeSignupEmailMutation() {
+  return useMutation({
+    mutationFn: (email: string) => authApi.changeSignupEmail({ email }),
+  });
+}
+
 export function useForgotPasswordMutation() {
   return useMutation({
     mutationFn: (data: ForgotPasswordPayload) => authApi.forgotPassword(data),

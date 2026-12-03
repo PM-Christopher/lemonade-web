@@ -11,6 +11,7 @@ import {
 } from "@lemonade/api-types/generated";
 import type {
   AddressRequest,
+  ChangeSignupEmailRequest,
   ProfileSetupRequest,
   SignUpRequest,
   SkillsAndInterestsRequest,
@@ -267,6 +268,10 @@ export const authApi = {
   // Password-reset OTP; save `result.token` before going to reset-password.
   verifyPasswordResetOtp: (data: VerifyOtpPayload) =>
     browserApi.post<VerifyPasswordResetOtpResult>(userAuthRoutes.CHECK_OTP, data),
+
+  // Corrects a mistyped signup email; the new address gets a fresh code.
+  changeSignupEmail: (data: ChangeSignupEmailRequest) =>
+    browserApi.patch<{ email: string }>(userOtpRoutes.CHANGE_EMAIL, data),
 
   // Resend account OTP (also used by the password-reset verify screen today).
   resendOtp: () => browserApi.post<void>(userOtpRoutes.RESEND),

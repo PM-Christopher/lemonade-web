@@ -13,7 +13,8 @@ import {
   useResendOtpMutation,
   useVerifyAccountOtpMutation,
 } from "@/features/authentication/mutations";
-import { resetAuth } from "@/features/authentication/authSlice";
+import { resetAuth, updateUser } from "@/features/authentication/authSlice";
+import { ChangeEmailForm } from "@/components/auth/ChangeEmailForm";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
@@ -184,6 +185,16 @@ export default function VerifyPage() {
 
   const invalidCode = Boolean(errors.code);
 
+  // A new address gets a new code, so the countdown starts over.
+  const onEmailChanged = (email: string) => {
+    dispatch(updateUser({ email }));
+    setValue("code", "");
+    clearErrors("code");
+    localStorage.setItem(STORAGE_KEY, Date.now().toString());
+    setSeconds(COUNTDOWN_DURATION);
+    setCanResend(false);
+  };
+
   return (
     <AuthLayout>
       <div className="mx-auto flex w-full items-start justify-center gap-10">
@@ -281,6 +292,7 @@ export default function VerifyPage() {
               </CardContent>
             </Card>
           </form>
+          <ChangeEmailForm onChanged={onEmailChanged} />
         </div>
       </div>
     </AuthLayout>
