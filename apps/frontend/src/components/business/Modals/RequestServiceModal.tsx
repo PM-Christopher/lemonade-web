@@ -23,9 +23,6 @@ import { apiMessage } from "@/lib/api-message";
 type RequestServiceInterface = {
   isOpen: boolean;
   toggleMenu: () => void;
-  // Was typed `[]` (the empty-tuple type) — a pre-existing typo only
-  // surfaced now that `business?.services` is properly typed instead of
-  // `any`.
   services: string[] | undefined;
   id: number | string;
 };
@@ -119,11 +116,31 @@ const RequestServiceModal: React.FC<RequestServiceInterface> = ({
               <div className="flex flex-col gap-y-62.5">
                 <div className="mt-10">
                   <div className="mt-6 grid gap-2">
+                    <div className="flex justify-between">
+                      <Label
+                        htmlFor="additional-information"
+                        className="text-text-grey text-label font-sans font-normal"
+                      >
+                        I want to book you for
+                      </Label>
+                      <p className="text-text-grey text-meta leading-normal font-normal">
+                        200 characters
+                      </p>
+                    </div>
+                    <textarea
+                      id="additional-information"
+                      placeholder="Describe what you need"
+                      className="bg-light_grey text-body-s h-32 resize-none rounded-xl border-0 p-4 font-normal"
+                      {...register("additional_information")}
+                    />
+                    <FieldError message={errors.additional_information?.message} />
+                  </div>
+                  <div className="mt-6 grid gap-2">
                     <Label
                       htmlFor="amount"
                       className="text-text-grey text-label font-sans font-normal"
                     >
-                      I want to book you for
+                      Budget
                     </Label>
                     <div className="bg-light_grey flex h-12 w-full items-center gap-3 rounded-xl p-2 px-3">
                       <div>
@@ -176,27 +193,6 @@ const RequestServiceModal: React.FC<RequestServiceInterface> = ({
                       </div>
                     </div>
                     <FieldError message={errors.services?.message} />
-                  </div>
-                  <div className="mt-6 grid gap-2">
-                    <div className="flex justify-between">
-                      <Label
-                        htmlFor="additional-information"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
-                        Additional information
-                      </Label>
-                      <p className="text-text-grey text-meta leading-normal font-normal">
-                        200 characters
-                      </p>
-                    </div>
-                    <textarea
-                      id="additional-information"
-                      placeholder=""
-                      className="bg-light_grey text-body-s h-32 resize-none rounded-xl border-0 p-4 font-normal"
-                      readOnly={false}
-                      {...register("additional_information")}
-                    />
-                    <FieldError message={errors.additional_information?.message} />
                   </div>
                 </div>
                 <div className="laptop:hidden">
