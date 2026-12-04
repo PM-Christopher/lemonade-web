@@ -115,9 +115,8 @@ export interface AuditLogRequest {
 
 export interface BankAccountRequest {
   bank_name: string;
-  account_name: string;
   account_number: string;
-  bank_code?: string;
+  bank_code: string;
 }
 
 export interface BioRequest {
