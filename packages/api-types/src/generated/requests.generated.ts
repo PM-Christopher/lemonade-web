@@ -221,6 +221,14 @@ export interface CreateBusinessRequest {
   bank_name?: string;
 }
 
+export interface CreateCampaignRequest {
+  target_type: unknown;
+  target_id: string;
+  daily_budget: number;
+  days: number;
+  redirect_url?: string;
+}
+
 export interface CreateEventRequest {
   event: {
     event_image: string;
@@ -411,6 +419,12 @@ export interface GetSingleChatRequest {
   receiver_id: string;
 }
 
+export interface ListIdentityRequest {
+  status?: unknown;
+  page?: number;
+  per_page?: number;
+}
+
 export interface ListLedgerEntriesRequest {
   account_type?: string;
   account_id?: string;
@@ -546,6 +560,10 @@ export interface RegisterDeviceTokenRequest {
   device_token: string;
   device_type?: string;
   platform?: string;
+}
+
+export interface RejectIdentityRequest {
+  reason: string;
 }
 
 export interface RejectSubmissionRequest {
@@ -717,6 +735,15 @@ export interface SocialsRequest {
 
 export interface SortTribeThreadsRequest {
   filter: "popular" | "newest" | "oldest";
+}
+
+export interface SubmitIdentityRequest {
+  type: unknown;
+  bvn: string;
+  nin: string;
+  business_name?: string;
+  registration_number?: string;
+  contact_name?: string;
 }
 
 export interface SubscriptionPlanRequest {

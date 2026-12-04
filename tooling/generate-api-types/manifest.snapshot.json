@@ -843,6 +843,60 @@
         }
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/admin/identity/{id}/approve",
+        "name": "v1.admin.identity.approve",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/identity",
+        "name": "v1.admin.identity.list",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Identity\\ListIdentityRequest",
+        "fields": {
+            "status": [
+                "nullable",
+                "enum"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "min:1",
+                "max:50"
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "uri": "/v1/admin/identity/{id}/reject",
+        "name": "v1.admin.identity.reject",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Identity\\RejectIdentityRequest",
+        "fields": {
+            "reason": [
+                "required",
+                "string",
+                "max:500"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/identity/{id}",
+        "name": "v1.admin.identity.show",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
         "method": "DELETE",
         "uri": "/v1/admin/moderation/content/{type}/{id}",
         "name": "v1.admin.moderation.content.delete",
@@ -3532,6 +3586,66 @@
     },
     {
         "method": "POST",
+        "uri": "/v1/user/campaigns",
+        "name": "v1.user.campaigns.create",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Campaign\\CreateCampaignRequest",
+        "fields": {
+            "target_type": [
+                "required",
+                "in"
+            ],
+            "target_id": [
+                "required",
+                "uuid"
+            ],
+            "daily_budget": [
+                "required",
+                "numeric",
+                "decimal:0,2",
+                "min:2000",
+                "max:1000000"
+            ],
+            "days": [
+                "required",
+                "integer",
+                "min:1",
+                "max:30"
+            ],
+            "redirect_url": [
+                "sometimes",
+                "string",
+                "url",
+                "max:2048"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/campaigns",
+        "name": "v1.user.campaigns.list",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/campaigns/promoted",
+        "name": "v1.user.campaigns.promoted",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "PATCH",
+        "uri": "/v1/user/campaigns/{id}/stop",
+        "name": "v1.user.campaigns.stop",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "POST",
         "uri": "/v1/user/connect/broadcast",
         "name": "v1.user.connect.broadcast",
         "guard": "user",
@@ -4557,6 +4671,55 @@
         "guard": "user",
         "formRequest": null,
         "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/identity",
+        "name": "v1.user.identity.show",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/identity",
+        "name": "v1.user.identity.submit",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Identity\\SubmitIdentityRequest",
+        "fields": {
+            "type": [
+                "required",
+                "enum"
+            ],
+            "bvn": [
+                "required",
+                "string",
+                "digits:11"
+            ],
+            "nin": [
+                "required",
+                "string",
+                "digits:11"
+            ],
+            "business_name": [
+                "required_if:type,business",
+                "nullable",
+                "string",
+                "max:150"
+            ],
+            "registration_number": [
+                "required_if:type,business",
+                "nullable",
+                "string",
+                "max:30"
+            ],
+            "contact_name": [
+                "required_if:type,business",
+                "nullable",
+                "string",
+                "max:150"
+            ]
+        }
     },
     {
         "method": "POST",

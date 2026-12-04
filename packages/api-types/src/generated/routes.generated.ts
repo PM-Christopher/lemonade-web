@@ -96,6 +96,13 @@ export const adminFaqsRoutes = Object.freeze({
   UPDATE: "/admin/faqs/{id}", // PATCH
 });
 
+export const adminIdentityRoutes = Object.freeze({
+  APPROVE: "/admin/identity/{id}/approve", // PATCH
+  LIST: "/admin/identity", // GET
+  REJECT: "/admin/identity/{id}/reject", // PATCH
+  SHOW: "/admin/identity/{id}", // GET
+});
+
 export const adminModerationRoutes = Object.freeze({
   CONTENT_DELETE: "/admin/moderation/content/{type}/{id}", // DELETE
   CONTENT_LIST: "/admin/moderation/content/{type}", // GET
@@ -338,6 +345,13 @@ export const userBusinessRoutes = Object.freeze({
   WRITE_REVIEW: "/user/business/{id}/write-review", // POST
 });
 
+export const userCampaignsRoutes = Object.freeze({
+  CREATE: "/user/campaigns", // POST
+  LIST: "/user/campaigns", // GET
+  PROMOTED: "/user/campaigns/promoted", // GET
+  STOP: "/user/campaigns/{id}/stop", // PATCH
+});
+
 export const userConnectRoutes = Object.freeze({
   BROADCAST: "/user/connect/broadcast", // POST
   FIND_USER: "/user/connect/find-user", // GET
@@ -414,6 +428,11 @@ export const userForumRoutes = Object.freeze({
   THREADS_CREATE: "/user/forum/{forum}/threads/create-thread", // POST
   THREADS_LIST: "/user/forum/{forum}/threads/all", // GET
   THREADS_SHOW: "/user/forum/{forum}/threads/{thread}", // GET
+});
+
+export const userIdentityRoutes = Object.freeze({
+  SHOW: "/user/identity", // GET
+  SUBMIT: "/user/identity", // POST
 });
 
 export const userListingRoutes = Object.freeze({
