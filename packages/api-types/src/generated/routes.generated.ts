@@ -352,6 +352,7 @@ export const userConnectRoutes = Object.freeze({
   MAP_SHOW: "/user/connect/map", // GET
   MAP_UPDATE: "/user/connect/map", // PATCH
   PROFILE: "/user/connect/profile/{userId}", // GET
+  REPORT: "/user/connect/report", // POST
   STORIES_CREATE: "/user/connect/stories", // POST
   STORIES_DELETE: "/user/connect/stories/{id}", // DELETE
   STORIES_LIST: "/user/connect/stories", // GET

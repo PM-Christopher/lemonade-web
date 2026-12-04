@@ -576,6 +576,12 @@ export interface ReportClientErrorRequest {
   context?: unknown[];
 }
 
+export interface ReportContentRequest {
+  type: unknown;
+  content_id: string;
+  reason: string;
+}
+
 export interface ReportTribeThreadRequest {
   report: string;
 }
