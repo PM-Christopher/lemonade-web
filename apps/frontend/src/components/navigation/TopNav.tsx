@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/global/BrandLogo";
+import ReportButton from "@/components/global/ReportButton";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import React, { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -339,6 +340,15 @@ const TopNav = () => {
                       View profile
                     </Link>
                   </Button>
+                )}
+
+              {selectedNotification?.type === "broadcast" &&
+                selectedNotification.meta?.broadcast_id && (
+                  <ReportButton
+                    type="broadcasts"
+                    contentId={String(selectedNotification.meta.broadcast_id)}
+                    noun="message"
+                  />
                 )}
 
               {selectedNotification?.type === "connect_response" && (

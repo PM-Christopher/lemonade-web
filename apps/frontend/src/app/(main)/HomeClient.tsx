@@ -21,7 +21,7 @@ import {
   useDashboardEventsQuery,
   useDashboardTribesQuery,
 } from "@/features/dashboard/queries";
-import { useConnectionQuery } from "@/features/connect/queries";
+import { ConnectCard } from "@/components/home/ConnectCard";
 import { formatName } from "@/lib/helper";
 import { routes } from "@/lib/routes";
 import type { RootState } from "@/redux/store";
@@ -65,29 +65,9 @@ const HomeClient = () => {
   const events: EventInterface[] = useDashboardEventsQuery(enabled).data?.events ?? [];
   const businesses: BusinessInterface[] =
     useDashboardBusinessesQuery(enabled).data?.businesses ?? [];
-  const nearby = useConnectionQuery(enabled).data?.visible_users?.length ?? 0;
   const firstName = user?.fullname ? formatName(user.fullname)?.[0] : "";
 
-  const connectCard = (
-    <section
-      key="connect"
-      aria-label="Connect"
-      className="bg-gradient-light-green rounded-3xl p-4 shadow-sm ring-1 ring-black/5"
-    >
-      <h2 className="text-title-r font-sans font-semibold">Connect</h2>
-      <p className="text-body-s text-light-black mt-1">
-        {nearby > 0
-          ? `${nearby} ${nearby === 1 ? "person is" : "people are"} open to connecting.`
-          : "Meet creators and businesses on Lemonade."}
-      </p>
-      <Link
-        href={routes.CONNECT}
-        className="text-light-green text-body-s mt-3 inline-block rounded-full bg-white px-4 py-2 font-semibold"
-      >
-        Open Connect
-      </Link>
-    </section>
-  );
+  const connectCard = <ConnectCard key="connect" enabled={isLoggedIn} />;
 
   const rails = [
     tribes.length > 0 && (

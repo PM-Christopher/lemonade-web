@@ -1,5 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { connectApi, type MediaPostPayload, type SendInvitePayload } from "./api";
+import {
+  connectApi,
+  type MediaPostPayload,
+  type SendInvitePayload,
+  type ReportContentPayload,
+} from "./api";
 import { connectKeys, patchChatMessage } from "./queries";
 
 export function useSendChatMutation() {
@@ -137,6 +142,12 @@ export function useStoryMutations() {
       onSuccess: refresh,
     }),
   };
+}
+
+export function useReportContentMutation() {
+  return useMutation({
+    mutationFn: (data: ReportContentPayload) => connectApi.reportContent(data),
+  });
 }
 
 export function useBroadcastMutation() {

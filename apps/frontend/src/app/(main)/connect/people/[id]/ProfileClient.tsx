@@ -5,6 +5,7 @@ import { Button } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { MediaTile } from "@/components/global/MediaTile";
+import ReportButton from "@/components/global/ReportButton";
 import ConnectModal from "@/components/connect/Modal/ConnectModal";
 import BroadcastModal from "@/components/connect/Modal/BroadcastModal";
 import SafetyNotice from "@/components/connect/SafetyNotice";
@@ -80,6 +81,14 @@ function Gallery({ profile }: { profile: ConnectProfile }) {
           {profile.gallery.map((item, index) => (
             <li key={item.id} className="relative aspect-square overflow-hidden bg-gray-100">
               <MediaTile url={item.url} alt={item.caption ?? `Gallery item ${index + 1}`} />
+              {!profile.is_me && (
+                <ReportButton
+                  type="gallery-items"
+                  contentId={item.id}
+                  noun="photo or video"
+                  className="text-meta absolute right-1 bottom-1 cursor-pointer rounded bg-white/90 px-2 text-gray-700"
+                />
+              )}
               {profile.is_me && (
                 <button
                   type="button"

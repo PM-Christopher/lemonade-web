@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import TopNav from "./TopNav";
 import type { AppNotification } from "@/features/notifications";
 
+vi.mock("@/components/global/ReportButton", () => ({ default: () => null }));
 vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element
   default: ({ alt }: { alt: string }) => <img alt={alt} />,

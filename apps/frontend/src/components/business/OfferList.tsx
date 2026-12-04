@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Button } from "@lemonade/ui";
 import { MediaTile } from "@/components/global/MediaTile";
+import ReportButton from "@/components/global/ReportButton";
 import { OfferPrice } from "@/components/business/OfferPrice";
 import OfferFormModal from "@/components/business/Modals/OfferFormModal";
 import { useDeleteOfferMutation } from "@/features/business/mutations";
@@ -105,14 +106,21 @@ export default function OfferList({ businessId, offers, isOwner, onBook }: Offer
                       </button>
                     </>
                   ) : (
-                    onBook && (
-                      <Button
-                        className="bg-gradient-green h-auto px-5 py-2"
-                        onClick={() => onBook(offer.id)}
-                      >
-                        <span className="text-body-s text-white">Book</span>
-                      </Button>
-                    )
+                    <>
+                      <ReportButton
+                        type="business-offers"
+                        contentId={String(offer.id)}
+                        noun="offer"
+                      />
+                      {onBook && (
+                        <Button
+                          className="bg-gradient-green h-auto px-5 py-2"
+                          onClick={() => onBook(offer.id)}
+                        >
+                          <span className="text-body-s text-white">Book</span>
+                        </Button>
+                      )}
+                    </>
                   )}
                 </div>
               </div>

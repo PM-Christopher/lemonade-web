@@ -177,7 +177,16 @@ export interface MediaPostPayload {
   caption: string | null;
 }
 
+export interface ReportContentPayload {
+  type: "stories" | "gallery-items" | "business-offers" | "broadcasts";
+  content_id: string;
+  reason: string;
+}
+
 export const connectApi = {
+  reportContent: (data: ReportContentPayload) =>
+    browserApi.post<{ reported: boolean }>(userConnectRoutes.REPORT, data),
+
   getProfile: (userId: string) =>
     browserApi.get<{ profile: ConnectProfile }>(buildPath(userConnectRoutes.PROFILE, { userId })),
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { MediaTile } from "@/components/global/MediaTile";
+import ReportButton from "@/components/global/ReportButton";
 import { MEDIA_ACCEPT, useUploadOne } from "@/components/connect/useUploadOne";
 import { useStoriesQuery } from "@/features/connect/queries";
 import { useStoryMutations } from "@/features/connect/mutations";
@@ -48,7 +49,13 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
               Delete
             </button>
           ) : (
-            <span />
+            <ReportButton
+              key={story.id}
+              type="stories"
+              contentId={story.id}
+              noun="story"
+              className="text-body-s cursor-pointer text-gray-300 underline"
+            />
           )}
           <button type="button" onClick={next} className="text-body-s cursor-pointer font-semibold">
             {index + 1 < person.stories.length ? "Next" : "Done"}

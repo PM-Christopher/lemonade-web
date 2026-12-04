@@ -88,8 +88,13 @@ export function useStoriesQuery() {
   });
 }
 
-export function useMapQuery() {
-  return useQuery({ queryKey: connectKeys.map(), queryFn: connectApi.getMap, staleTime: 60_000 });
+export function useMapQuery(options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: connectKeys.map(),
+    queryFn: connectApi.getMap,
+    staleTime: 60_000,
+    enabled: options?.enabled,
+  });
 }
 
 export function useConnectionQuery(options?: { enabled?: boolean }) {
