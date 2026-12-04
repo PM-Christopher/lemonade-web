@@ -26,7 +26,7 @@ import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import MainLayout from "@/components/layouts/MainLayout";
 import { errorMessage } from "@/lib/api-error";
-import BusinessBankModal from "@/components/business/Modals/BusinessBankModal";
+import BankAccountModal from "@/components/global/BankAccountModal";
 import UpgradePlanCard from "@/components/business/UpgradePlanCard";
 import { useCanListBusiness } from "@/hooks/useCanListBusiness";
 import { useBankAccountQuery } from "@/features/settings/queries";
@@ -158,7 +158,7 @@ const AddBusinessClient = () => {
 
   // Payouts need a bank account, so ask for one before the first listing.
   const onSubmit = async (values: CreateBusinessInput) => {
-    if (bankData && bankData.bank_account === null) {
+    if (bankData && (!bankData.bank_account || bankData.bank_account.is_payable === false)) {
       setPendingValues(values);
       return;
     }
@@ -187,7 +187,7 @@ const AddBusinessClient = () => {
 
   return (
     <MainLayout>
-      <BusinessBankModal
+      <BankAccountModal
         isOpen={pendingValues !== null}
         toggle={() => setPendingValues(null)}
         onSaved={onBankSaved}

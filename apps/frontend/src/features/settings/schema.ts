@@ -25,7 +25,10 @@ export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 // Mirrors App\Http\Requests\Billing\BankAccountRequest.
 export const bankAccountSchema = z.object({
   bank_name: z.string().trim().min(1, { error: "Bank name is required" }),
-  account_number: z.string().trim().min(1, { error: "Account number is required" }),
+  account_number: z
+    .string()
+    .trim()
+    .regex(/^\d{10}$/, { error: "Enter the 10-digit account number" }),
   account_name: z.string().trim().min(1, { error: "Account name is required" }),
 });
 export type BankAccountInput = z.infer<typeof bankAccountSchema>;

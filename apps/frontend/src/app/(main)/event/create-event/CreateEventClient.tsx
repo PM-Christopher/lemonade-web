@@ -30,7 +30,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { getTimeZones } from "@/lib/helper";
 import { routes } from "@/lib/routes";
 import { errorMessage } from "@/lib/api-error";
-import BusinessBankModal from "@/components/business/Modals/BusinessBankModal";
+import BankAccountModal from "@/components/global/BankAccountModal";
 import { useBankAccountQuery } from "@/features/settings/queries";
 import { CategoryField } from "@/components/global/CategoryField";
 import { useEventCategoriesQuery } from "@/features/shared";
@@ -113,7 +113,7 @@ const CreateEventClient = () => {
 
   // Ticket money is paid out to a bank account, so ask for one before the first event.
   const onSubmit = (formValues: CreateEventDetailsInput) => {
-    if (bankData && bankData.bank_account === null) {
+    if (bankData && (!bankData.bank_account || bankData.bank_account.is_payable === false)) {
       setPendingValues(formValues);
       return;
     }
@@ -188,7 +188,7 @@ const CreateEventClient = () => {
 
   return (
     <MainLayout>
-      <BusinessBankModal
+      <BankAccountModal
         isOpen={pendingValues !== null}
         toggle={() => setPendingValues(null)}
         onSaved={onBankSaved}

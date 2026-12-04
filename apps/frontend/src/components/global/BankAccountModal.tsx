@@ -8,28 +8,34 @@ import { SearchableSelect } from "@/components/global/SearchableSelect";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useBanksQuery } from "@/features/shared/queries";
 import { useVerifyAccountMutation } from "@/features/shared/mutations";
-import { useCreateBankAccountMutation } from "@/features/settings/mutations";
+import {
+  useCreateBankAccountMutation,
+  useUpdateBankAccountMutation,
+} from "@/features/settings/mutations";
+import { useBankAccountQuery } from "@/features/settings/queries";
 import { bankAccountSchema, type BankAccountInput } from "@/features/settings/schema";
 import { applyServerErrors } from "@/lib/form-errors";
 import { errorMessage } from "@/lib/api-error";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 
-type BusinessBankModalProps = {
+type BankAccountModalProps = {
   isOpen: boolean;
   toggle: () => void;
-  // Called once the account is saved, so the caller can carry on listing.
+  // Called once the account is saved, so the caller can carry on.
   onSaved: () => void;
 };
 
-const FORM_ID = "business-bank-form";
+const FORM_ID = "bank-account-form";
 
-// Collects the payout account a business owner is paid into.
-const BusinessBankModal = ({ isOpen, toggle, onSaved }: BusinessBankModalProps) => {
+// The one bank account all of a user's payouts go to. Adds it, or changes it.
+const BankAccountModal = ({ isOpen, toggle, onSaved }: BankAccountModalProps) => {
   const dispatch = useAppDispatch();
   const { data: banksData, isLoading: banksLoading } = useBanksQuery({ enabled: isOpen });
   const verifyAccount = useVerifyAccountMutation();
   const createBankAccount = useCreateBankAccountMutation();
+  const updateBankAccount = useUpdateBankAccountMutation();
+  const { data: saved } = useBankAccountQuery({ enabled: isOpen });
   const banks = banksData?.banks ?? [];
 
   const {
@@ -77,7 +83,7 @@ const BusinessBankModal = ({ isOpen, toggle, onSaved }: BusinessBankModalProps) 
       return;
     }
     try {
-      await createBankAccount.mutateAsync({
+      await (saved?.bank_account ? updateBankAccount : createBankAccount).mutateAsync({
         bank_name: bank.name,
         bank_code: bank.code,
         account_name: values.account_name,
@@ -209,4 +215,4 @@ const BusinessBankModal = ({ isOpen, toggle, onSaved }: BusinessBankModalProps) 
   );
 };
 
-export default BusinessBankModal;
+export default BankAccountModal;

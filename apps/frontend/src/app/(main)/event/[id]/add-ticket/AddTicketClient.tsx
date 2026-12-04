@@ -1,11 +1,10 @@
 "use client";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
 import { Label, Input, Button, FieldError, MoneyInput } from "@lemonade/ui";
 import { PlusIcon } from "lucide-react";
-import dynamic from "next/dynamic";
 import CloseIcon from "@/images/icons/close.svg";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,10 +19,6 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { errorMessage } from "@/lib/api-error";
-
-const BankAccountModal = dynamic(() => import("@/components/events/Modals/BankAccountModal"), {
-  ssr: false,
-});
 
 const PURCHASE_LIMITS = Array.from({ length: 10 }, (_, index) => index + 1);
 
@@ -54,10 +49,6 @@ interface RawTicket {
 const AddTicketClient = ({ id }: { id: number }) => {
   const dispatch = useAppDispatch();
   const { push, back } = useNavigation();
-  const [toggleModal, setToggleModal] = useState(false);
-  const activateModal = () => {
-    setToggleModal(!toggleModal);
-  };
   const { data: eventTicketsData } = useEventTicketsQuery(id);
   const editEventTicketsMutation = useEditEventTicketsMutation(id);
 
@@ -350,7 +341,6 @@ const AddTicketClient = ({ id }: { id: number }) => {
               </div>
             </div>
           </form>
-          <BankAccountModal toggle={activateModal} option={toggleModal} />
         </section>
       </section>
     </MainLayout>

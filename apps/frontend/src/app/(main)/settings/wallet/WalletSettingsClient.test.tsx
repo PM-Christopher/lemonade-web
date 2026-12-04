@@ -47,8 +47,8 @@ vi.mock("@/components/settings/TribeHistorySideMenu", () => ({
   default: ({ isOpen }: { isOpen: boolean }) => (isOpen ? <p>Tribe history panel</p> : null),
 }));
 
-vi.mock("@/components/settings/Modal/RequestPayoutModal", () => ({
-  default: () => null,
+vi.mock("@/components/global/BankAccountModal", () => ({
+  default: () => <p>Bank account form</p>,
 }));
 
 const walletQueryMock = vi.fn();
@@ -276,5 +276,18 @@ describe("WalletSettingsClient — payout eligibility", () => {
 
     expect(payoutMutateMock).not.toHaveBeenCalled();
     bankQueryResult = savedBank;
+  });
+});
+
+describe("WalletSettingsClient — bank account", () => {
+  beforeEach(() => {
+    walletQueryMock.mockReturnValue({ data: walletData, isLoading: false });
+  });
+
+  it("shows the saved account with a way to change it", () => {
+    render(<WalletSettingsClient />);
+
+    expect(screen.getByText("Demo · Zenith Bank · 0")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change" })).toBeInTheDocument();
   });
 });

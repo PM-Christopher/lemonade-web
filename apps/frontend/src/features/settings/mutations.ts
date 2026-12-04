@@ -33,6 +33,18 @@ export function useCreateBankAccountMutation() {
   });
 }
 
+export function useUpdateBankAccountMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: CreateBankAccountPayload) => settingsApi.updateBankAccount(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: settingsKeys.wallet() });
+      queryClient.invalidateQueries({ queryKey: settingsKeys.bankAccount() });
+    },
+  });
+}
+
 export function useRedeemPointsMutation() {
   const queryClient = useQueryClient();
 

@@ -70,7 +70,6 @@ export interface EventDetailResponse {
 export interface CreateEventPayload {
   event: Record<string, unknown> | unknown;
   tickets?: unknown[];
-  bank?: { bank_name: string; account_name: string; account_number: string };
 }
 
 export interface UpdateEventPayload {

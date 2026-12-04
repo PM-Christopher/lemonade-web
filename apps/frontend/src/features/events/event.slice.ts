@@ -3,7 +3,7 @@ import { EventInterface, TicketDetails } from "@/interfaces/EventInterface";
 
 // Client-only wizard/cart state, kept in Redux (persisted — see store.ts's
 // whitelist) because it's genuinely carried across route navigations, not
-// server data: the multi-page create-event → add-ticket → BankAccountModal
+// server data: the multi-page create-event → add-ticket
 // draft, and the buy-ticket → assign-ticket ticket cart. Everything that
 // used to live here as server data (events, tickets, affiliate data, guest
 // lists, ...) now lives in features/events/queries.ts and mutations.ts.

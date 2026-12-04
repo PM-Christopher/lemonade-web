@@ -126,9 +126,10 @@ export interface RequestPayoutResponse {
 
 export interface CreateBankAccountPayload {
   bank_name: string;
-  account_name: string;
   account_number: string;
-  bank_code?: string;
+  bank_code: string;
+  // Shown while typing; the server saves the name the bank returns.
+  account_name: string;
 }
 
 export interface BankAccount {
@@ -145,7 +146,13 @@ export interface CreateBankAccountResponse {
 }
 
 export interface BankAccountSummary {
-  bank_account: Pick<BankAccount, "bank_name" | "account_name" | "account_number"> | null;
+  bank_account:
+    | (Pick<BankAccount, "bank_name" | "account_name" | "account_number"> & {
+        bank_code?: string | null;
+        // False for an older account that payouts cannot reach.
+        is_payable?: boolean;
+      })
+    | null;
 }
 
 export interface ReferralSummary {
@@ -223,6 +230,9 @@ export const settingsApi = {
 
   createBankAccount: (data: CreateBankAccountPayload) =>
     browserApi.post<CreateBankAccountResponse>(userProfileRoutes.BANK_ACCOUNT_CREATE, data),
+
+  updateBankAccount: (data: CreateBankAccountPayload) =>
+    browserApi.patch<CreateBankAccountResponse>(userProfileRoutes.BANK_ACCOUNT_UPDATE, data),
 
   getReferralSummary: () => browserApi.get<ReferralSummary>(userProfileRoutes.REFERRAL_SHOW),
 

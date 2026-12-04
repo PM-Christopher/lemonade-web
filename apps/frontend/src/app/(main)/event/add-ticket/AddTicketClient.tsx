@@ -1,16 +1,15 @@
 "use client";
 import { useNavigation } from "@/hooks/useNavigation";
-import React, { useState } from "react";
+import React from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
 import { Label, Input, Button, FieldError, MoneyInput } from "@lemonade/ui";
 import { PlusIcon } from "lucide-react";
-import dynamic from "next/dynamic";
 import CloseIcon from "@/images/icons/close.svg";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { eventTicketsFormSchema, type EventTicketsFormInput } from "@/features/events/schema";
 import { applyServerErrors } from "@/lib/form-errors";
-import { createTickets, resetEventState } from "@/features/events/event.slice";
+import { resetEventState } from "@/features/events/event.slice";
 import { useCreateEventMutation } from "@/features/events/mutations";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useAppDispatch } from "@/redux/hook";
@@ -22,11 +21,6 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { routes } from "@/lib/routes";
 import { errorMessage } from "@/lib/api-error";
-
-// Lazy-loaded; only needed once the bank-account section opens.
-const BankAccountModal = dynamic(() => import("@/components/events/Modals/BankAccountModal"), {
-  ssr: false,
-});
 
 const PURCHASE_LIMITS = Array.from({ length: 10 }, (_, index) => index + 1);
 
@@ -46,10 +40,6 @@ const emptyTicket = {
 const AddTicketClient = () => {
   const dispatch = useAppDispatch();
   const { push, back } = useNavigation();
-  const [toggleModal, setToggleModal] = useState(false);
-  const activateModal = () => {
-    setToggleModal(!toggleModal);
-  };
   const { event } = useSelector((state: RootState) => state.event);
   const createEventMutation = useCreateEventMutation();
 
@@ -89,36 +79,29 @@ const AddTicketClient = () => {
       purchase_limit: Number(String(ticket.purchase_limit).replace(/,/g, "") || 0),
     }));
 
-    const ticketTypes = hasPaidTicket(normalizedTickets);
-
-    if (ticketTypes) {
-      try {
-        await createEventMutation.mutateAsync({
-          event,
-          tickets: normalizedTickets,
-        });
-        dispatch(
-          updateToastifyReducer({
-            show: true,
-            message: apiMessage("Event created successfully"),
-            type: "success",
-          }),
-        );
-        dispatch(resetEventState());
-        push(routes.EVENT);
-      } catch (err) {
-        if (applyServerErrors(err, setError, ["tickets"])) return;
-        dispatch(
-          updateToastifyReducer({
-            show: true,
-            message: errorMessage(err, "Error creating event"),
-            type: "error",
-          }),
-        );
-      }
-    } else {
-      dispatch(createTickets({ tickets: normalizedTickets }));
-      setToggleModal(!toggleModal);
+    try {
+      await createEventMutation.mutateAsync({
+        event,
+        tickets: normalizedTickets,
+      });
+      dispatch(
+        updateToastifyReducer({
+          show: true,
+          message: apiMessage("Event created successfully"),
+          type: "success",
+        }),
+      );
+      dispatch(resetEventState());
+      push(routes.EVENT);
+    } catch (err) {
+      if (applyServerErrors(err, setError, ["tickets"])) return;
+      dispatch(
+        updateToastifyReducer({
+          show: true,
+          message: errorMessage(err, "Error creating event"),
+          type: "error",
+        }),
+      );
     }
   };
 
@@ -158,10 +141,6 @@ const AddTicketClient = () => {
       },
     });
   };
-
-  function hasPaidTicket(list: Array<{ ticket_type: string }>): boolean {
-    return list.some((ticket) => ticket.ticket_type === "paid");
-  }
 
   return (
     <MainLayout>
@@ -380,7 +359,6 @@ const AddTicketClient = () => {
               </div>
             </div>
           </form>
-          <BankAccountModal toggle={activateModal} option={toggleModal} />
         </section>
       </section>
     </MainLayout>

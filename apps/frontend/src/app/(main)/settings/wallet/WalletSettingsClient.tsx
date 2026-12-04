@@ -19,9 +19,8 @@ import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { routes } from "@/lib/routes";
 
-// Off the initial bundle — only needed once "Request payout" is clicked
-// (docs/ARCHITECTURE.md Phase 6, "lazy-load heavy leaf UI").
-const RequestPayoutModal = dynamic(() => import("@/components/settings/Modal/RequestPayoutModal"), {
+// Loaded only when the bank account form is opened.
+const BankAccountModal = dynamic(() => import("@/components/global/BankAccountModal"), {
   ssr: false,
 });
 
@@ -33,7 +32,8 @@ function WalletSettingsClient() {
     enabled: isLoggedIn,
   });
   const bankAccountQuery = useBankAccountQuery({ enabled: isLoggedIn });
-  const hasBankAccount = Boolean(bankAccountQuery.data?.bank_account);
+  const bankAccount = bankAccountQuery.data?.bank_account;
+  const hasBankAccount = Boolean(bankAccount) && bankAccount?.is_payable !== false;
   const requestPayoutMutation = useRequestPayoutMutation();
   const redeemPointsMutation = useRedeemPointsMutation();
   const profileLoading = requestPayoutMutation.isPending;
@@ -224,6 +224,26 @@ function WalletSettingsClient() {
               )}
             </div>
           )}
+          {bankAccountQuery.isSuccess && (
+            <div className="laptop:w-171 flex w-full items-center justify-between gap-4 rounded-xl bg-white p-4">
+              <div className="min-w-0">
+                <p className="text-body-l font-semibold">Bank account</p>
+                <p className="text-text-grey text-body-s">
+                  {bankAccount
+                    ? `${bankAccount.account_name} · ${bankAccount.bank_name} · ${bankAccount.account_number}`
+                    : "All your payouts go to this account."}
+                </p>
+                {bankAccount && !hasBankAccount && (
+                  <p className="text-red-2 text-meta">
+                    We can&apos;t pay into this account yet. Please enter it again.
+                  </p>
+                )}
+              </div>
+              <Button variant="outline" onClick={toggleModal}>
+                {bankAccount ? "Change" : "Add account"}
+              </Button>
+            </div>
+          )}
           <div>
             <div className="laptop:w-171 flex w-full flex-col rounded-xl bg-white">
               <div className="border-b p-4">
@@ -293,7 +313,7 @@ function WalletSettingsClient() {
             </div>
           </div>
         </section>
-        <RequestPayoutModal isOpen={isOpen} toggle={toggleModal} />
+        {isOpen && <BankAccountModal isOpen toggle={toggleModal} onSaved={toggleModal} />}
       </section>
     </MainLayout>
   );

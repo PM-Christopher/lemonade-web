@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import BusinessBankModal from "./BusinessBankModal";
+import BankAccountModal from "./BankAccountModal";
 
 const mocks = vi.hoisted(() => ({
   lookUp: vi.fn(),
   save: vi.fn(),
+  update: vi.fn(),
+  saved: { bank_account: null as null | object },
   dispatch: vi.fn(),
 }));
 
@@ -21,11 +23,15 @@ vi.mock("@/features/shared/mutations", () => ({
 }));
 vi.mock("@/features/settings/mutations", () => ({
   useCreateBankAccountMutation: () => ({ mutateAsync: mocks.save }),
+  useUpdateBankAccountMutation: () => ({ mutateAsync: mocks.update }),
+}));
+vi.mock("@/features/settings/queries", () => ({
+  useBankAccountQuery: () => ({ data: mocks.saved }),
 }));
 
 const setup = () => {
   const onSaved = vi.fn();
-  render(<BusinessBankModal isOpen toggle={vi.fn()} onSaved={onSaved} />);
+  render(<BankAccountModal isOpen toggle={vi.fn()} onSaved={onSaved} />);
   return { onSaved };
 };
 
@@ -35,7 +41,7 @@ const fillIn = () => {
   fireEvent.change(screen.getByLabelText("Account number"), { target: { value: "2209123122" } });
 };
 
-describe("BusinessBankModal", () => {
+describe("BankAccountModal", () => {
   it("looks up the account name once the bank and a 10-digit number are in", async () => {
     mocks.lookUp.mockImplementation((_args, options) =>
       options.onSuccess({ account_name: "Christine Joseph" }),
@@ -62,7 +68,7 @@ describe("BusinessBankModal", () => {
     fillIn();
     await screen.findByDisplayValue("Christine Joseph");
 
-    fireEvent.submit(document.getElementById("business-bank-form")!);
+    fireEvent.submit(document.getElementById("bank-account-form")!);
 
     await waitFor(() =>
       expect(mocks.save).toHaveBeenCalledWith({
@@ -75,10 +81,28 @@ describe("BusinessBankModal", () => {
     expect(onSaved).toHaveBeenCalled();
   });
 
+  it("updates the account when one is already saved", async () => {
+    mocks.saved = { bank_account: { bank_name: "Old Bank" } };
+    mocks.lookUp.mockImplementation((_args, options) =>
+      options.onSuccess({ account_name: "Christine Joseph" }),
+    );
+    mocks.update.mockResolvedValue({});
+    mocks.save.mockClear();
+    setup();
+    fillIn();
+    await screen.findByDisplayValue("Christine Joseph");
+
+    fireEvent.submit(document.getElementById("bank-account-form")!);
+
+    await waitFor(() => expect(mocks.update).toHaveBeenCalled());
+    expect(mocks.save).not.toHaveBeenCalled();
+    mocks.saved = { bank_account: null };
+  });
+
   it("does not save until a bank is picked", async () => {
     setup();
 
-    fireEvent.submit(document.getElementById("business-bank-form")!);
+    fireEvent.submit(document.getElementById("bank-account-form")!);
 
     expect(await screen.findByText("Bank name is required")).toBeInTheDocument();
     expect(mocks.save).not.toHaveBeenCalled();
