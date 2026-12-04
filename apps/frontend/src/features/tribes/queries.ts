@@ -46,6 +46,8 @@ export function useFeedQuery(
     initialPageParam: 1,
     getNextPageParam: (last) => (last.has_more ? last.page + 1 : undefined),
     staleTime: 60_000,
+    // Refreshes every minute so new posts show up without reloading.
+    refetchInterval: 60_000,
     enabled: options?.enabled,
   });
 }
