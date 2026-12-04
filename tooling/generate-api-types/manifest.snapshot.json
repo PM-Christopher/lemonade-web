@@ -661,6 +661,14 @@
         "fields": null
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/admin/events/{id}/confirm-held",
+        "name": "v1.admin.events.confirm-held",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
         "method": "DELETE",
         "uri": "/v1/admin/events/{id}/delete-event",
         "name": "v1.admin.events.delete",
@@ -686,6 +694,14 @@
         "method": "GET",
         "uri": "/v1/admin/events",
         "name": "v1.admin.events.list",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/events/{id}/payout-hold",
+        "name": "v1.admin.events.payout-hold",
         "guard": "admin",
         "formRequest": null,
         "fields": null

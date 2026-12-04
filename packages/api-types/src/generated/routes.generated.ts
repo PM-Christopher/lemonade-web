@@ -77,9 +77,11 @@ export const adminEventPromotionsRoutes = Object.freeze({
 export const adminEventsRoutes = Object.freeze({
   ACTIVATE: "/admin/events/{id}/activate-event", // PATCH
   APPROVE: "/admin/events/{id}/approve", // PATCH
+  CONFIRM_HELD: "/admin/events/{id}/confirm-held", // PATCH
   DELETE: "/admin/events/{id}/delete-event", // DELETE
   FILTER: "/admin/events/filter-events", // GET
   LIST: "/admin/events", // GET
+  PAYOUT_HOLD: "/admin/events/{id}/payout-hold", // GET
   PENDING: "/admin/events/pending", // GET
   REJECT: "/admin/events/{id}/reject", // PATCH
   SEARCH: "/admin/events/search-events", // GET
