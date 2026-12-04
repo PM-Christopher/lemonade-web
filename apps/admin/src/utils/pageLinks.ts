@@ -8,6 +8,7 @@ import {
   CircleAlert,
   CreditCard,
   Gavel,
+  IdCard,
   KeyRound,
   LayoutDashboard,
   Megaphone,
@@ -43,6 +44,12 @@ const links: PageLink[] = [
     permission: ADMIN_PERMISSIONS.transactionsView,
   },
   { name: "Users", icon: User, path: routes.USERS, permission: ADMIN_PERMISSIONS.usersView },
+  {
+    name: "Identity checks",
+    icon: IdCard,
+    path: routes.IDENTITY_CHECKS,
+    permission: ADMIN_PERMISSIONS.identityView,
+  },
   {
     name: "Businesses",
     icon: Briefcase,

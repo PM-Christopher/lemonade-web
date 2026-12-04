@@ -23,6 +23,8 @@ export const ADMIN_PERMISSIONS = {
   rolesUpdate: "roles.update",
   rolesDelete: "roles.delete",
   auditView: "audit.view",
+  identityView: "identity.view",
+  identityDecide: "identity.decide",
   settingsManage: "settings.manage",
   pagesEdit: "pages.edit",
   faqsManage: "faqs.manage",

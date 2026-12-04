@@ -44,6 +44,7 @@ export const routes = {
   FORUM: "/forum",
   TEAM: "/team",
   AUDIT_LOG: "/audit-log",
+  IDENTITY_CHECKS: "/identity-checks",
   ROLES: "/roles",
   SETTINGS: "/settings",
   PAYMENTS_REVIEW: "/payments-review",
