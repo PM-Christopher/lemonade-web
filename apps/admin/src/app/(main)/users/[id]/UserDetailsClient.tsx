@@ -31,6 +31,9 @@ const UserStatusActionModal = dynamic(() => import("@/modals/users/UserStatusAct
 const ReactivateUserModal = dynamic(() => import("@/modals/users/ReactivateUserModal"), {
   ssr: false,
 });
+const ProfileListingModal = dynamic(() => import("@/modals/users/ProfileListingModal"), {
+  ssr: false,
+});
 const AccountPlanModal = dynamic(() => import("@/modals/users/AccountPlanModal"), { ssr: false });
 const ChatModal = dynamic(() => import("@/modals/users/ChatModal"), { ssr: false });
 const UserTribeModal = dynamic(() => import("@/modals/users/UserTribeModal"), { ssr: false });
@@ -59,6 +62,7 @@ function UserDetailsClient({ id }: { id: string }) {
   const [statusAction, setStatusAction] = useState<"suspend" | "deactivate" | null>(null);
   const [reactivateOpen, setReactivateOpen] = useState(false);
   const [planOpen, setPlanOpen] = useState(false);
+  const [listingOpen, setListingOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const queryClient = useQueryClient();
   const [openTribeId, setOpenTribeId] = useState<string | number | undefined>(undefined);
@@ -227,6 +231,20 @@ function UserDetailsClient({ id }: { id: string }) {
               <p className="text-body-s font-medium">{user.status_reason}</p>
             </Row>
           )}
+          <Row label="Connect">
+            <div className="flex gap-2">
+              <p className="text-body-s font-medium">
+                {user?.delisted_at ? `Delisted: ${user.delisted_reason}` : "Listed"}
+              </p>
+              <button
+                type="button"
+                className="text-light-green text-body-s cursor-pointer font-medium"
+                onClick={() => setListingOpen(true)}
+              >
+                {user?.delisted_at ? "List again" : "Delist"}
+              </button>
+            </div>
+          </Row>
           <Row label="Email Address">
             <p className="text-body-s font-medium">{user?.email}</p>
           </Row>
@@ -311,6 +329,13 @@ function UserDetailsClient({ id }: { id: string }) {
           }}
           userId={id}
           userName={user?.fullname}
+        />
+      )}
+      {listingOpen && (
+        <ProfileListingModal
+          id={id}
+          delisted={Boolean(user?.delisted_at)}
+          toggle={() => setListingOpen(false)}
         />
       )}
       {planOpen && <AccountPlanModal isOpen toggle={() => setPlanOpen(false)} id={id} />}

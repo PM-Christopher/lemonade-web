@@ -42,6 +42,10 @@ const CONTENT_TABS: ReadonlyArray<{ type: ModerationContentType; label: string }
   { type: "forum-comments", label: "Forum comments" },
   { type: "threads", label: "Threads" },
   { type: "thread-comments", label: "Thread comments" },
+  { type: "stories", label: "Stories" },
+  { type: "gallery-items", label: "Gallery" },
+  { type: "business-offers", label: "Business offers" },
+  { type: "broadcasts", label: "Broadcasts" },
 ];
 
 function ForumClient() {
@@ -100,8 +104,8 @@ function ForumClient() {
           </div>
         </div>
 
-        <div className={"flex items-center justify-between px-5"}>
-          <div className={"flex gap-2"}>
+        <div className={"flex flex-wrap items-center justify-between gap-3 px-5"}>
+          <div className={"flex flex-wrap gap-2"}>
             {CONTENT_TABS.map((tab) => (
               <button
                 key={tab.type}
@@ -167,7 +171,7 @@ function ForumClient() {
                       return (
                         <tr key={row.id} className="border-grey-20 h-18 border-b">
                           <td className={"max-w-80 truncate p-4 font-sans text-sm font-medium"}>
-                            {row.title ?? row.body ?? "—"}
+                            {row.title ?? row.body ?? (row.media?.length ? "Photo or video" : "—")}
                           </td>
                           <td className={"max-w-56 truncate p-4 font-sans text-sm font-medium"}>
                             {row.context ?? "—"}

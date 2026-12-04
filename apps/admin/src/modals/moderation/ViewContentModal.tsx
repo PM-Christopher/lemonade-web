@@ -44,6 +44,19 @@ function ViewContentModal({ isOpen, toggle, type, id }: ViewContentModalProps) {
               <>
                 {item.title ? <p className={"font-semiBold text-body-l"}>{item.title}</p> : null}
                 <p className={"text-body-s font-normal whitespace-pre-wrap"}>{item.body ?? "—"}</p>
+                {item.media?.map((url) =>
+                  /\.(mp4|webm|mov)(\?|$)|\/video\/upload\//i.test(url) ? (
+                    <video key={url} src={url} controls className="max-h-80 w-full rounded-xl" />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={url}
+                      src={url}
+                      alt="Uploaded content"
+                      className="max-h-80 w-full rounded-xl object-contain"
+                    />
+                  ),
+                )}
                 <div className={"text-text-grey text-meta flex flex-col gap-1"}>
                   <p>By {item.author?.name ?? "—"}</p>
                   <p>{dayjs(item.created_at).format("DD MMM, YYYY hh:mmA")}</p>

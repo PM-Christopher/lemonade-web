@@ -2,7 +2,15 @@
 import { browserApi } from "@/lib/browser-api";
 import { adminModerationRoutes, buildPath } from "@lemonade/api-types/generated";
 
-export type ModerationContentType = "forums" | "forum-comments" | "threads" | "thread-comments";
+export type ModerationContentType =
+  | "forums"
+  | "forum-comments"
+  | "threads"
+  | "thread-comments"
+  | "stories"
+  | "gallery-items"
+  | "business-offers"
+  | "broadcasts";
 
 export type ForumStatus = "active" | "inactive" | "suspended";
 
@@ -19,6 +27,8 @@ export interface ModerationContentItem {
   type_label: string;
   title: string | null;
   body: string | null;
+  // Pictures and videos to check.
+  media?: string[];
   // Where it was posted, such as the tribe a thread is in.
   context: string | null;
   status: string | null;

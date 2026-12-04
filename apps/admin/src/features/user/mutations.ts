@@ -26,6 +26,19 @@ export function useDeactivateUserMutation(id: string | number | undefined) {
   });
 }
 
+// A reason delists the profile, null lists it again.
+export function useProfileListingMutation(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (reason: string | null) =>
+      reason === null ? userApi.relistUser(id) : userApi.delistUser(id, reason),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: userKeys.detail(id) });
+    },
+  });
+}
+
 export function useReactivateUserMutation(id: string | number | undefined) {
   const queryClient = useQueryClient();
 

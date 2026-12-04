@@ -24,6 +24,9 @@ export interface AdminUser {
   events_created: number;
   // Why the account was suspended or deactivated.
   status_reason: string | null;
+  // Set while the profile is hidden from Connect.
+  delisted_at?: string | null;
+  delisted_reason?: string | null;
 }
 
 export interface PaginationMeta {
@@ -454,6 +457,12 @@ export const userApi = {
     browserApi.patch<UserActionResponse>(buildPath(adminUsersRoutes.DEACTIVATE, { id }), {
       reason,
     }),
+
+  delistUser: (id: string | number, reason: string) =>
+    browserApi.patch<UserActionResponse>(buildPath(adminUsersRoutes.DELIST, { id }), { reason }),
+
+  relistUser: (id: string | number) =>
+    browserApi.patch<UserActionResponse>(buildPath(adminUsersRoutes.RELIST, { id }), {}),
 
   reactivateUser: (id: string | number) =>
     browserApi.patch<UserActionResponse>(buildPath(adminUsersRoutes.REACTIVATE, { id }), {}),
