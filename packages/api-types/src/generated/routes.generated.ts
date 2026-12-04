@@ -231,11 +231,13 @@ export const adminUsersRoutes = Object.freeze({
   CANCEL_PLAN: "/admin/users/{id}/cancel-plan", // PATCH
   CHANGE_PLAN: "/admin/users/{id}/change-plan", // PATCH
   DEACTIVATE: "/admin/users/{id}/deactivate-user", // PATCH
+  DELIST: "/admin/users/{id}/delist", // PATCH
   EVENTS: "/admin/users/{id}/user-events", // GET
   LIST: "/admin/users", // GET
   LOGS: "/admin/users/{id}/user-logs", // GET
   PAYOUT_HISTORY: "/admin/users/{id}/payout-history", // GET
   REACTIVATE: "/admin/users/{id}/reactivate-user", // PATCH
+  RELIST: "/admin/users/{id}/relist", // PATCH
   SHOW: "/admin/users/{id}", // GET
   SUPPORT_CHAT: "/admin/users/{id}/support-chat", // GET
   SUPPORT_CHAT_EDIT: "/admin/users/{id}/support-chat/{messageId}", // PATCH

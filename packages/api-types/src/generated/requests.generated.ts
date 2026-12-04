@@ -348,6 +348,10 @@ export interface DeleteTribeRequest {
   reason?: string;
 }
 
+export interface DelistUserRequest {
+  reason: string;
+}
+
 export interface DiscoveryFeedRequest {
   seed?: number;
   page?: number;

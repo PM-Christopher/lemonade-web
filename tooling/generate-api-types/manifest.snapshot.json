@@ -2507,6 +2507,20 @@
         }
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/admin/users/{id}/delist",
+        "name": "v1.admin.users.delist",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Admin\\DelistUserRequest",
+        "fields": {
+            "reason": [
+                "required",
+                "string",
+                "max:500"
+            ]
+        }
+    },
+    {
         "method": "GET",
         "uri": "/v1/admin/users/{id}/user-events",
         "name": "v1.admin.users.events",
@@ -2542,6 +2556,14 @@
         "method": "PATCH",
         "uri": "/v1/admin/users/{id}/reactivate-user",
         "name": "v1.admin.users.reactivate",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "PATCH",
+        "uri": "/v1/admin/users/{id}/relist",
+        "name": "v1.admin.users.relist",
         "guard": "admin",
         "formRequest": null,
         "fields": null
