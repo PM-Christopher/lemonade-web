@@ -24,7 +24,12 @@ export default function BroadcastModal({
     event.preventDefault();
     broadcast.mutate(message.trim(), {
       onSuccess: (result) => {
-        toast(`Sent to ${result.recipients} followers`, "success");
+        toast(
+          result.followers > result.recipients
+            ? `Sent to your ${result.recipients} newest followers. A paid plan reaches all of them.`
+            : `Sent to ${result.recipients} followers`,
+          "success",
+        );
         onClose();
       },
       onError: (error) => toast(errorMessage(error, "We couldn't send your message."), "error"),
@@ -37,7 +42,8 @@ export default function BroadcastModal({
         <form onSubmit={send} className="flex flex-col gap-4">
           <DialogTitle className="text-body-xl font-semibold">Message your followers</DialogTitle>
           <p className="text-text-grey text-meta">
-            Goes to all {followers} followers as a notification. You can send up to 3 a day.
+            Goes to your {followers} followers as a notification. Without a paid plan it reaches
+            only your newest followers. You can send up to 3 a day.
           </p>
           <textarea
             aria-label="Message"

@@ -24,7 +24,7 @@ const FIELDS = [
   "contact_name",
 ] as const;
 
-// Sends BVN and NIN (and business details) so all ticket money can be withdrawn.
+// Records BVN and NIN (and business details) so all ticket money can be withdrawn.
 export default function IdentityClient() {
   const dispatch = useAppDispatch();
   const { isLoggedIn } = useAppSelector((state) => state.auth);
@@ -91,8 +91,9 @@ export default function IdentityClient() {
           )}
           {data && record?.status !== "approved" && (
             <p className="bg-light-tint text-body-s rounded-xl p-4">
-              Until you are verified you can withdraw {data.unverified_payout_percent}% of your
-              ticket earnings. Once approved you can withdraw all of it.
+              Without your identity details you can withdraw {data.unverified_payout_percent}% of
+              your ticket earnings before an event. The rest is released after the event. Add your
+              details to withdraw all of it straight away.
             </p>
           )}
           {record?.status === "pending" && (
@@ -103,7 +104,7 @@ export default function IdentityClient() {
           )}
           {record?.status === "approved" && (
             <p className="text-body-s rounded-xl bg-white p-4" role="status">
-              Your identity is verified.
+              Your details are saved. You can withdraw all your ticket earnings.
             </p>
           )}
           {record?.status === "rejected" && (
@@ -144,7 +145,7 @@ export default function IdentityClient() {
                 loading={submit.isPending}
                 className="bg-gradient-green h-12 rounded-xl"
               >
-                Send for checking
+                Save my details
               </Button>
             </form>
           )}

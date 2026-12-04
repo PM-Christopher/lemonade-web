@@ -15,12 +15,12 @@ import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import type { AppDispatch } from "@/redux/store";
 
-const STATUSES: IdentityStatus[] = ["pending", "approved", "rejected"];
+const STATUSES: IdentityStatus[] = ["approved", "pending", "rejected"];
 
-// Identity checks waiting for a decision. Full numbers appear only when one is opened.
+// Identity records. Rejecting one holds the user's ticket money again. Full numbers show only when opened.
 export default function IdentityChecksClient() {
   const dispatch = useDispatch<AppDispatch>();
-  const [status, setStatus] = useState<IdentityStatus>("pending");
+  const [status, setStatus] = useState<IdentityStatus>("approved");
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
   const [reason, setReason] = useState("");
@@ -151,7 +151,7 @@ export default function IdentityChecksClient() {
                 )}
               </p>
               {record.status === "rejected" && <p>Rejected: {record.rejection_reason}</p>}
-              {record.status === "pending" && (
+              {record.status !== "rejected" && (
                 <>
                   <textarea
                     aria-label="Reason for rejecting"
@@ -169,9 +169,11 @@ export default function IdentityChecksClient() {
                     >
                       Reject
                     </Button>
-                    <Button disabled={decide.isPending} onClick={() => send()}>
-                      Approve
-                    </Button>
+                    {record.status === "pending" && (
+                      <Button disabled={decide.isPending} onClick={() => send()}>
+                        Approve
+                      </Button>
+                    )}
                   </div>
                 </>
               )}

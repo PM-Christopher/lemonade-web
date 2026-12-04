@@ -10,6 +10,7 @@ import type { EventTicket } from "@/features/events/api";
 import { useApproveEventMutation } from "@/features/events/mutations";
 import Link from "next/link";
 import { AvatarName } from "@/components/global/AvatarName";
+import { PayoutHoldPanel } from "@/components/events/PayoutHoldPanel";
 import { SocialLink } from "@/components/global/SocialLink";
 import { routes } from "@/lib/routes";
 import { naira } from "@/views/transactions/transactionFormat";
@@ -90,6 +91,7 @@ const EventDetailsClient = ({ id }: { id: string }) => {
 
   return (
     <>
+      <PayoutHoldPanel eventId={id} enabled={isLoggedIn} />
       <section className="flex w-full max-w-full flex-col gap-4 overflow-x-hidden p-4 md:gap-5 md:p-5 lg:flex-row lg:items-start">
         <div className={"flex h-fit w-full shrink-0 flex-col rounded-xl bg-white lg:w-150"}>
           <div className={"flex items-center justify-between border-b p-6"}>

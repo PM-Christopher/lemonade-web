@@ -212,7 +212,10 @@ export const connectApi = {
     browserApi.delete<{ deleted: boolean }>(buildPath(userConnectRoutes.STORIES_DELETE, { id })),
 
   sendBroadcast: (message: string) =>
-    browserApi.post<{ recipients: number }>(userConnectRoutes.BROADCAST, { message }),
+    browserApi.post<{ recipients: number; followers: number; limit: number | null }>(
+      userConnectRoutes.BROADCAST,
+      { message },
+    ),
 
   getMap: () => browserApi.get<ConnectMap>(userConnectRoutes.MAP_SHOW),
 

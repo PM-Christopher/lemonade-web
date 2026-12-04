@@ -30,6 +30,7 @@ export interface PricingPlan {
   lemon_id?: boolean;
   event_creation?: number;
   sales_commission?: number;
+  ticket_flat_fee?: string;
   service_commission?: number;
   connection_range?: string;
   offline_benefits?: boolean;
@@ -137,13 +138,10 @@ const PricingCard: React.FC<PricingInterface> = ({
               <TicketIcon />
               <p className="font-semi-normal text-body-s">Ticket commission</p>
             </div>
-            {Number(subscription?.sales_commission) === 0 ? (
-              <p className="font-semi-normal text-text-grey text-body-s">None</p>
-            ) : (
-              <p className="font-semi-normal text-text-grey text-body-s">
-                {subscription?.sales_commission}%
-              </p>
-            )}
+            <p className="font-semi-normal text-text-grey text-body-s">
+              {subscription?.sales_commission}%
+              {subscription?.ticket_flat_fee ? ` + ${subscription.ticket_flat_fee} a ticket` : ""}
+            </p>
           </div>
           <div className="flex justify-between">
             <div className="flex items-center gap-2">

@@ -2,6 +2,7 @@
 // and the Roles screen reads the full list from the API, so only the ones the UI gates on live here.
 export const ADMIN_PERMISSIONS = {
   walletView: "wallet.view",
+  walletWithdrawalsDecide: "wallet.withdrawals.decide",
   transactionsView: "transactions.view",
   paymentsView: "payments.view",
   usersView: "users.view",
