@@ -27,7 +27,18 @@ const ConfirmReportActionModal = dynamic(
 );
 
 // Moderation deletes threads (and the like); events and businesses are only shown.
-const DELETABLE = ["thread", "threads", "forum", "forums", "tribe", "tribes"];
+const DELETABLE = [
+  "thread",
+  "threads",
+  "forum",
+  "forums",
+  "tribe",
+  "tribes",
+  "stories",
+  "gallery items",
+  "business offers",
+  "broadcasts",
+];
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -60,6 +71,30 @@ function Person({ person }: { person: { name: string; image: string | null } | n
 function Content({ preview }: { preview: ReportPreview | null }) {
   if (!preview) {
     return <p className="text-text-grey text-body-s p-6 text-center">No content available</p>;
+  }
+
+  // Stories, gallery items, offers and broadcasts are the only previews with `text`.
+  if ("text" in preview) {
+    return (
+      <div className="flex flex-col gap-3 p-6">
+        <Person person={preview.owner} />
+        {preview.title && <p className="text-body-l font-semibold">{preview.title}</p>}
+        {preview.text && <p className="text-body-s whitespace-pre-wrap">{preview.text}</p>}
+        {preview.media.map((url) =>
+          /\.(mp4|webm|mov)(\?|$)|\/video\/upload\//i.test(url) ? (
+            <video key={url} src={url} controls className="max-h-96 w-full rounded-xl" />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={url}
+              src={url}
+              alt="Reported content"
+              className="max-h-96 w-full rounded-xl object-contain"
+            />
+          ),
+        )}
+      </div>
+    );
   }
 
   if (preview.type === "thread") {
@@ -210,7 +245,7 @@ function ReportDetailsClient({ id }: { id: string }) {
     isPending && reportedId
       ? category.startsWith("event")
         ? routes.EVENT_DETAIL(reportedId)
-        : category.startsWith("business")
+        : category === "business" || category === "businesses"
           ? routes.BUSINESS_DETAIL(reportedId)
           : null
       : null;

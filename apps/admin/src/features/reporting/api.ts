@@ -51,6 +51,13 @@ type Person = { name: string; image: string | null } | null;
 // The reported item, read from the copy saved with the report.
 export type ReportPreview =
   | {
+      type: "story" | "gallery item" | "business offer" | "broadcast";
+      title: string | null;
+      text: string | null;
+      media: string[];
+      owner: Person;
+    }
+  | {
       type: "thread";
       id?: string;
       topic: string | null;
