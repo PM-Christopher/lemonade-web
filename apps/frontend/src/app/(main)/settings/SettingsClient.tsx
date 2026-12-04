@@ -61,6 +61,8 @@ const accountSettings: SettingsItem[] = [
 const earnSettings: SettingsItem[] = [
   { title: "Wallet", icon: WalletIcon, path: routes.SETTINGS_WALLET },
   { title: "Referrals", icon: ReferralIcon, path: routes.SETTINGS_REFERRAL },
+  { title: "Verify your identity", icon: ProfileIcon, path: routes.SETTINGS_IDENTITY },
+  { title: "Promotions", icon: PricingIcon, path: routes.SETTINGS_PROMOTIONS },
 ];
 
 // Profile card and settings menu for the signed-in user.

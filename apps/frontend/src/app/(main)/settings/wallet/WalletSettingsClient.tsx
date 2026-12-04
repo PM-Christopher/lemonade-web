@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Link from "next/link";
 import { BackHeader } from "@/components/global/BackHeader";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@lemonade/ui";
@@ -38,8 +39,10 @@ function WalletSettingsClient() {
   const redeemPointsMutation = useRedeemPointsMutation();
   const profileLoading = requestPayoutMutation.isPending;
   // Payouts open once earnings reach the minimum the admin set.
+  // Compares the server's own figures for what can be taken out now.
   const reachedThreshold =
-    (Number(data?.total_amount_earned) || 0) >= (Number(data?.withdrawal_threshold) || 0);
+    (data?.withdrawable_minor ?? 0) > 0 &&
+    (data?.withdrawable_minor ?? 0) >= (data?.withdrawal_threshold_minor ?? 0);
   const [isRewardsOpen, setIsRewardsOpen] = useState(false);
   const [isTribeHistoryOpen, setIsTribeHistoryOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -177,6 +180,25 @@ function WalletSettingsClient() {
                   </button>
                 </div>
               </div>
+              {(data?.locked_minor ?? 0) > 0 && (
+                <div className="mt-6 flex flex-col gap-1 rounded-xl bg-white p-4">
+                  <p className="text-body-s">
+                    You can withdraw ₦{formatNumberWithCommas(Number(data?.withdrawable) || 0)} now.
+                    ₦{formatNumberWithCommas(Number(data?.locked) || 0)} of your ticket earnings is
+                    held until you verify your identity.
+                  </p>
+                  {data?.identity_status === "pending" ? (
+                    <p className="text-meta text-text-grey">We are checking your details.</p>
+                  ) : (
+                    <Link
+                      href={routes.SETTINGS_IDENTITY}
+                      className="text-body-s w-fit font-semibold underline"
+                    >
+                      Verify your identity
+                    </Link>
+                  )}
+                </div>
+              )}
               {data?.payout_request && (
                 <div className="bg-light-tint mt-6 flex flex-col rounded-xl p-4">
                   <p className="text-light-black text-body-l font-normal">

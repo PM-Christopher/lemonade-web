@@ -12,6 +12,7 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { AutoRail } from "@/components/home/AutoRail";
 import { HomeFeed } from "@/components/home/HomeFeed";
 import { FeaturedTribes } from "@/components/home/FeaturedTribes";
+import { PromotedRow } from "@/components/home/PromotedRow";
 import { CreatePostButton } from "@/components/home/CreatePostButton";
 import TribeCard from "@/components/dashboard/TribeCard";
 import EventCard from "@/components/dashboard/EventCard";
@@ -142,7 +143,12 @@ const HomeClient = () => {
             Hello{firstName ? `, ${firstName}` : ""}
           </h1>
           <FeaturedTribes />
-          <HomeFeed rails={rails} enabled={isLoggedIn} />
+          <PromotedRow />
+          <HomeFeed
+            rails={rails}
+            enabled={isLoggedIn}
+            viewerUsername={user?.username ?? undefined}
+          />
         </div>
 
         <aside className="laptop:flex sticky top-24 hidden flex-col gap-4">

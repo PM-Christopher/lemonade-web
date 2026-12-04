@@ -138,6 +138,9 @@ describe("WalletSettingsClient — Points balance", () => {
 
 const walletData = {
   total_amount_earned: "150000.00",
+  withdrawable_minor: 15_000_000,
+  withdrawal_threshold_minor: 0,
+  locked_minor: 0,
   points_balance: 0,
   rewards_earned: "0.00",
   payout_history: [],
@@ -239,7 +242,7 @@ describe("WalletSettingsClient — payout eligibility", () => {
 
   it("keeps the payout button disabled while earnings are below the withdrawal threshold", () => {
     walletQueryMock.mockReturnValue({
-      data: { ...walletData, total_amount_earned: "4999.00", withdrawal_threshold: "5000.00" },
+      data: { ...walletData, withdrawable_minor: 499_900, withdrawal_threshold_minor: 500_000 },
       isLoading: false,
     });
     render(<WalletSettingsClient />);
@@ -249,12 +252,32 @@ describe("WalletSettingsClient — payout eligibility", () => {
 
   it("enables the payout button once earnings reach the withdrawal threshold", () => {
     walletQueryMock.mockReturnValue({
-      data: { ...walletData, total_amount_earned: "5000.00", withdrawal_threshold: "5000.00" },
+      data: { ...walletData, withdrawable_minor: 500_000, withdrawal_threshold_minor: 500_000 },
       isLoading: false,
     });
     render(<WalletSettingsClient />);
 
     expect(screen.getByRole("button", { name: /request pay ?out/i })).toBeEnabled();
+  });
+
+  it("says how much is held and links to the identity check", () => {
+    walletQueryMock.mockReturnValue({
+      data: {
+        ...walletData,
+        locked_minor: 700_000,
+        locked: "7000.00",
+        withdrawable: "3000.00",
+        identity_status: "none",
+      },
+      isLoading: false,
+    });
+    render(<WalletSettingsClient />);
+
+    expect(screen.getByText(/₦7,000 of your ticket earnings is held/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Verify your identity" })).toHaveAttribute(
+      "href",
+      "/settings/identity",
+    );
   });
 
   it("keeps the payout button disabled until the bank account has loaded", () => {

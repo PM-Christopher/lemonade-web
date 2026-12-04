@@ -137,4 +137,15 @@ describe("FeedCard", () => {
     fireEvent.click(screen.getByRole("button", { name: "Like" }));
     expect(push).not.toHaveBeenCalled();
   });
+
+  it("offers Promote only on the reader's own post", () => {
+    const { rerender } = render(<FeedCard thread={thread()} viewerUsername="someone" />);
+    expect(screen.queryByRole("link", { name: "Promote" })).not.toBeInTheDocument();
+
+    rerender(<FeedCard thread={thread()} viewerUsername="ada" />);
+    expect(screen.getByRole("link", { name: "Promote" })).toHaveAttribute(
+      "href",
+      "/settings/promotions?post=thread-1",
+    );
+  });
 });

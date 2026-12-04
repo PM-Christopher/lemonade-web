@@ -25,7 +25,14 @@ const cut = (value: string, limit: number) =>
   value.length > limit ? `${value.slice(0, limit).trimEnd()}...` : value;
 
 /** One thread in the feed, with the tribe it came from and a way into that tribe. */
-export function FeedCard({ thread }: { thread: FeedThread }) {
+export function FeedCard({
+  thread,
+  viewerUsername,
+}: {
+  thread: FeedThread;
+  // The signed-in reader, so their own posts offer "Promote".
+  viewerUsername?: string;
+}) {
   const dispatch = useAppDispatch();
   const { push } = useNavigation();
   const likeMutation = useLikeThreadMutation();
@@ -40,6 +47,7 @@ export function FeedCard({ thread }: { thread: FeedThread }) {
   const tribeHref = routes.TRIBE_DETAIL(thread.tribe.slug);
   const text = thread.thoughts ?? "";
   const isLong = text.length > PREVIEW_CHARS;
+  const isMine = Boolean(viewerUsername) && author?.username === viewerUsername;
 
   const toggleLike = () => {
     const wasLiked = hasLiked;
@@ -233,6 +241,15 @@ export function FeedCard({ thread }: { thread: FeedThread }) {
             <ShareIcon className="h-4 w-4" />
           </button>
         </div>
+
+        {isMine && (
+          <Link
+            href={routes.PROMOTE_POST(thread.id)}
+            className="text-light-green text-body-s font-sans font-semibold"
+          >
+            Promote
+          </Link>
+        )}
 
         {!thread.from_joined_tribe && (
           <Link

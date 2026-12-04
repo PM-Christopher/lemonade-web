@@ -71,6 +71,13 @@ export interface WalletSettings {
   withdrawal_threshold_minor: number;
   withdrawal_threshold: string;
   payout_request: boolean;
+  // Part of ticket money stays locked until the identity check is approved.
+  identity_status: "none" | "pending" | "approved" | "rejected";
+  unverified_payout_percent: number;
+  locked_minor: number;
+  locked: string;
+  withdrawable_minor: number;
+  withdrawable: string;
 }
 
 export interface RewardsHistoryItem {

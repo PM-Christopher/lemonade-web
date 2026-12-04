@@ -10,7 +10,15 @@ const POSTS_BETWEEN = 4;
 const SEED = Math.floor(Math.random() * 1_000_000);
 
 /** A vertical feed that loads as you scroll, with the sliding rows looping between posts. */
-export function HomeFeed({ rails, enabled }: { rails: React.ReactNode[]; enabled: boolean }) {
+export function HomeFeed({
+  rails,
+  enabled,
+  viewerUsername,
+}: {
+  rails: React.ReactNode[];
+  enabled: boolean;
+  viewerUsername?: string;
+}) {
   const { data, isLoading, isError, hasNextPage, fetchNextPage, isFetchingNextPage, refetch } =
     useHomeFeedQuery(SEED, { enabled });
   const threads = data?.pages.flatMap((page) => page.threads) ?? [];
@@ -61,7 +69,7 @@ export function HomeFeed({ rails, enabled }: { rails: React.ReactNode[]; enabled
 
         return (
           <Fragment key={thread.id}>
-            <FeedCard thread={thread} />
+            <FeedCard thread={thread} viewerUsername={viewerUsername} />
             {showRail && rails[slot % rails.length]}
           </Fragment>
         );
