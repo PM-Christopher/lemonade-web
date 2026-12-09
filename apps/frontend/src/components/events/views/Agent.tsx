@@ -51,9 +51,9 @@ function AgentSectionView({}) {
   };
   return (
     <section className="mt-6">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <section className="laptop:px-0 mt-6 px-4 sm:px-6">
-          <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full max-w-7xl px-4">
+        <section className="mt-6">
+          <div className="w-full">
             {/* lg = laptop */}
             <div className="laptop:flex-row laptop:items-stretch flex flex-col gap-6">
               {/* Left card */}

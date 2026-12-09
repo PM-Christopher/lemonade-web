@@ -75,14 +75,14 @@ const TopNav = () => {
 
   return (
     <div ref={wrapperRef} className="sticky top-0 z-50">
-      <nav className="flex flex-wrap items-center justify-between bg-white p-2 px-10">
-        <div>
+      <nav className="laptop:px-10 flex flex-wrap items-center justify-between bg-white p-2 px-4">
+        <Link href={routes.HOME} aria-label="Go to the dashboard" className="shrink-0">
           {isMobile ? (
             <BrandLogo width={73} height={32} className="h-8 w-auto object-contain" />
           ) : (
             <BrandLogo width={127} height={56} className="h-14 w-auto object-contain" />
           )}
-        </div>
+        </Link>
 
         <div className="tablet:flex hidden items-center justify-center gap-8">
           {navLinks.map((link, idx) => {

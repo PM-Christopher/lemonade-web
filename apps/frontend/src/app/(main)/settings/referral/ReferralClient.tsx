@@ -79,16 +79,16 @@ function ReferralClient() {
                 <Image src={images.GIFT} alt="gift_image" width={160} height={171} />
               </div>
 
-              <div className="laptop:w-140 flex w-screen flex-col gap-2 p-6">
+              <div className="laptop:w-140 flex w-full flex-col gap-2 p-6">
                 {/* Username Row */}
                 <div className="flex items-center justify-between gap-0.5">
-                  <div className="bg-light-tint-4 w-full rounded-tl-xl rounded-bl-xl p-2.75 px-3">
+                  <div className="bg-light-tint-4 w-full min-w-0 rounded-tl-xl rounded-bl-xl p-2.75 px-3">
                     <p className="text-mid-green text-body-xl font-bold">
                       {user?.username?.toUpperCase()}
                     </p>
                   </div>
                   <div
-                    className="bg-light-tint-4 flex h-12 w-fit cursor-pointer items-center rounded-tr-xl rounded-br-xl px-3"
+                    className="bg-light-tint-4 flex h-12 w-fit shrink-0 cursor-pointer items-center rounded-tr-xl rounded-br-xl px-3"
                     onClick={handleCopy}
                   >
                     <CopyIcon />
@@ -97,13 +97,13 @@ function ReferralClient() {
 
                 {/* Referral Link Row */}
                 <div className="relative flex items-center justify-between gap-0.5">
-                  <div className="bg-light-tint-4 flex h-12 w-full items-center rounded-tl-xl rounded-bl-xl px-3">
+                  <div className="bg-light-tint-4 flex h-12 w-full min-w-0 items-center rounded-tl-xl rounded-bl-xl px-3">
                     <p className="font-semi-normal text-mid-green text-body-s truncate">
                       {referralLink}
                     </p>
                   </div>
                   <div
-                    className="bg-light-tint-4 flex h-12 w-fit cursor-pointer items-center rounded-tr-xl rounded-br-xl px-3"
+                    className="bg-light-tint-4 flex h-12 w-fit shrink-0 cursor-pointer items-center rounded-tr-xl rounded-br-xl px-3"
                     onClick={() => setShowShareOptions(!showShareOptions)}
                   >
                     <ShareIcon />

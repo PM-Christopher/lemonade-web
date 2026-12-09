@@ -45,8 +45,8 @@ const FeaturedBusiness: React.FC<BusinessIF> = ({ business }) => {
 
       <div className="p-4 pt-10">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <div className="flex min-w-0 justify-between">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 justify-between gap-2">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
               <p className="text-light-black text-body-s truncate font-sans font-semibold">
                 {business.name}
               </p>
@@ -55,7 +55,7 @@ const FeaturedBusiness: React.FC<BusinessIF> = ({ business }) => {
                 {business.city}, {formatCountry(business.country)}
               </p>
             </div>
-            <div className="bg-mid-grey flex items-center gap-1 self-start rounded-xl p-2 sm:self-center">
+            <div className="bg-mid-grey flex shrink-0 items-center gap-1 self-start rounded-xl p-2 sm:self-center">
               <Image src={medal} alt="medal" width={16} height={16} />
               <p className="font-semi-normal text-primary-black text-body-s font-sans">
                 {formatNumber(business.rating, 1)}

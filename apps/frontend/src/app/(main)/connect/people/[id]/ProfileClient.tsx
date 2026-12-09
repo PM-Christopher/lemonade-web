@@ -148,7 +148,7 @@ export default function ProfileClient({ userId }: { userId: string }) {
                   </p>
                   <p className="text-body-s mt-1">
                     {profile.is_me ? (
-                      <Link href={routes.CONNECT_FOLLOWERS} className="underline">
+                      <Link href={routes.CONNECT_FOLLOWERS} className="hover:text-light-green">
                         <strong>{profile.followers_count}</strong> followers ·{" "}
                         <strong>{profile.following_count}</strong> following
                       </Link>

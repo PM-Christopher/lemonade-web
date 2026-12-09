@@ -215,7 +215,7 @@ const BoostBusinessClient = ({ id }: { id: number }) => {
                         </Label>
                         <select
                           id="duration"
-                          className="form-font bg-light_grey h-12 rounded-xl border-0 px-2"
+                          className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
                           onChange={(e) => {
                             if (e.target.value === "") return;
                             handleSelectedPackage(parseInt(e.target.value, 10));

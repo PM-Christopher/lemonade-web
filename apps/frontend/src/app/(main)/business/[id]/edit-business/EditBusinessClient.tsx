@@ -274,7 +274,7 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                 </Label>
                 <select
                   id="country"
-                  className="form-font bg-light_grey h-12 rounded-xl border-0 px-2"
+                  className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
                   {...register("country")}
                 >
                   <option value="">Select country</option>

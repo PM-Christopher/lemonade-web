@@ -6,6 +6,7 @@ import ChatListCard from "@/components/Jobs/ChatListCard";
 import UserInfoModal from "@/components/connect/Modal/UserInfoModal";
 import SettingsModal from "@/components/connect/Modal/SettingsModal";
 import Link from "next/link";
+import { MapPin, UserRound, Users } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useSelector } from "react-redux";
 import { ChatInterface } from "@/interfaces/ChatInterface";
@@ -113,33 +114,39 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
   return (
     <MainLayout>
       <section className="laptop:bg-light_grey bg-white pb-10">
-        <div className="laptop:px-16 flex items-center justify-between border-t border-b bg-white p-2 px-4">
+        <div className="laptop:px-16 flex items-center justify-between gap-3 border-t border-b bg-white p-2 px-4">
           <div>
-            <p className="text-body-s font-semibold">Connect</p>
+            <p className="text-body-s shrink-0 font-semibold">Connect</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="laptop:gap-2 flex items-center gap-1.5">
             <Link
               href={routes.CONNECT_MAP}
-              className="border-light-grey-50 text-black-light text-body-s font-semi-normal rounded-xl border p-2 px-3.5"
+              aria-label="Map"
+              className="border-light-grey-50 text-black-light text-body-s font-semi-normal laptop:px-3.5 flex items-center gap-2 rounded-xl border p-2 px-2"
             >
-              Map
+              <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="laptop:inline hidden">Map</span>
             </Link>
             <Link
               href={routes.CONNECT_FOLLOWERS}
-              className="border-light-grey-50 text-black-light text-body-s font-semi-normal rounded-xl border p-2 px-3.5"
+              aria-label="Followers"
+              className="border-light-grey-50 text-black-light text-body-s font-semi-normal laptop:px-3.5 flex items-center gap-2 rounded-xl border p-2 px-2"
             >
-              Followers
+              <Users className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="laptop:inline hidden">Followers</span>
             </Link>
             {user?.id && (
               <Link
                 href={routes.CONNECT_PROFILE(String(user.id))}
-                className="border-light-grey-50 text-black-light text-body-s font-semi-normal rounded-xl border p-2 px-3.5"
+                aria-label="Profile"
+                className="border-light-grey-50 text-black-light text-body-s font-semi-normal laptop:px-3.5 flex items-center gap-2 rounded-xl border p-2 px-2"
               >
-                Profile
+                <UserRound className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="laptop:inline hidden">Profile</span>
               </Link>
             )}
             <Link href={routes.CONNECT_REQUESTS}>
-              <div className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border p-2 px-3.5">
+              <div className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border p-2 px-2 sm:px-3.5">
                 <RequestIcon />
                 <p className="font-semi-normal text-black-light laptop:block text-body-l hidden font-sans">
                   Requests
@@ -155,7 +162,7 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
               </div>
             </Link>
             <div
-              className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border p-2 px-3.5"
+              className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border p-2 px-2 sm:px-3.5"
               onClick={toggleSettingsModal}
             >
               <SettingsIcon />

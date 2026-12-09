@@ -54,7 +54,7 @@ export default function TribeListClient() {
   return (
     <MainLayout>
       <div className="tablet:flex-row flex flex-col items-center justify-between gap-4 border-y border-gray-200 bg-white px-6 py-3">
-        <div className="flex gap-4 sm:gap-6">
+        <div className="hide-scrollbar flex max-w-full gap-2 overflow-x-auto sm:gap-6">
           {[
             { key: "feed", label: "Feed" },
             { key: "discover", label: "Discover" },
@@ -71,7 +71,7 @@ export default function TribeListClient() {
                   changeTribeType(tab.key);
                   setActive("tribe", tab.key);
                 }}
-                className="group flex flex-col items-center px-4 py-2"
+                className="group flex shrink-0 flex-col items-center px-3 py-2 sm:px-4"
               >
                 <span
                   className={[

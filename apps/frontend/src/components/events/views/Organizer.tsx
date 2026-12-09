@@ -46,7 +46,7 @@ const OrganizerSectionView: React.FC<OrganizerSectionInterface> = ({
     <>
       <div className="laptop:justify-between flex items-center justify-center border-b bg-white px-4 pt-2 pb-px">
         <div className="flex gap-10">
-          <div className="flex gap-4 sm:gap-6">
+          <div className="hide-scrollbar flex max-w-full gap-2 overflow-x-auto sm:gap-6">
             {[
               { label: "Upcoming", key: "upcoming" },
               { label: "Past events", key: "past" },

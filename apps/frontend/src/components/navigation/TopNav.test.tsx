@@ -83,3 +83,11 @@ describe("TopNav notifications", () => {
     expect(markRead).toHaveBeenCalledWith("n2");
   });
 });
+
+describe("TopNav logo", () => {
+  it("takes the user back to the dashboard", () => {
+    render(<TopNav />);
+
+    expect(screen.getByRole("link", { name: "Go to the dashboard" })).toHaveAttribute("href", "/");
+  });
+});

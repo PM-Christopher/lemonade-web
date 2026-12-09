@@ -14,7 +14,10 @@ export function UnderlineTabs<T extends string>({
   onChange,
 }: UnderlineTabsProps<T>) {
   return (
-    <div role="tablist" className="flex gap-4 border-b bg-white px-2 sm:gap-6">
+    <div
+      role="tablist"
+      className="hide-scrollbar flex gap-2 overflow-x-auto border-b bg-white px-2 sm:gap-6"
+    >
       {items.map((item) => {
         const isActive = active === item.key;
 
@@ -25,7 +28,7 @@ export function UnderlineTabs<T extends string>({
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(item.key)}
-            className="group flex cursor-pointer flex-col items-center px-4 py-2"
+            className="group flex shrink-0 cursor-pointer flex-col items-center px-3 py-2 sm:px-4"
           >
             <span
               className={`font-sans text-sm leading-5.25 transition-colors duration-200 ${

@@ -8,13 +8,17 @@ interface FeaturedBusinessesProps {
   businesses: BusinessInterface[];
 }
 
-// Featured businesses; each card opens its details page.
+// Featured businesses; one card at a time to swipe through on phones, and a row on large screens.
 const BusinessCarousel: React.FC<FeaturedBusinessesProps> = ({ businesses }) => {
   return (
     <div className="w-full">
-      <div className="mt-3 grid grid-cols-4 gap-3">
+      <div className="hide-scrollbar laptop:grid laptop:grid-cols-4 laptop:overflow-visible mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth">
         {businesses?.map((business: BusinessInterface) => (
-          <Link href={routes.BUSINESS_DETAIL(business.id)} key={business.id}>
+          <Link
+            href={routes.BUSINESS_DETAIL(business.id)}
+            key={business.id}
+            className="tablet:w-[45%] laptop:w-auto w-[88%] min-w-0 shrink-0 snap-start"
+          >
             <FeaturedBusiness business={business} />
           </Link>
         ))}
