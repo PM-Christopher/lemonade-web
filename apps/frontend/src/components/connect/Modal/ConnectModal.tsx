@@ -103,7 +103,8 @@ const ConnectModal: React.FC<ConnectInterface> = ({ toggle, isOpen, users }) => 
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-            <div className="flex items-center gap-2">
+            <p className="text-body-l font-semibold text-gray-800">Connect</p>
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={toggle}
@@ -111,7 +112,6 @@ const ConnectModal: React.FC<ConnectInterface> = ({ toggle, isOpen, users }) => 
               >
                 <CloseIcon className="w-3" />
               </button>
-              <p className="text-body-l font-semibold text-gray-800">Connect</p>
             </div>
           </div>
 

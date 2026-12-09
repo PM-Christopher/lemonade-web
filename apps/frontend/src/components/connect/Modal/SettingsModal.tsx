@@ -58,11 +58,11 @@ const SettingsModal: React.FC<SettingsInterface> = ({ toggle, isOpen, user_conne
         <DialogTitle className="sr-only">{"Visibility settings"}</DialogTitle>
         <div className="laptop:h-[40vh] laptop:w-120 laptop:rounded-lg h-screen w-screen rounded-none bg-white p-6 shadow-lg">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <p className="text-body-l font-semibold">Visibility settings</p>
+            <div className="flex items-center gap-3">
               <div className="cursor-pointer" onClick={toggle}>
                 <CloseIcon className="w-2.75" />
               </div>
-              <p className="text-body-l font-semibold">Visibility settings</p>
             </div>
           </div>
           <div className="mt-6">

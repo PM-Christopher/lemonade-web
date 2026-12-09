@@ -60,7 +60,8 @@ const InviteModal: React.FC<InviteInterface> = ({ toggle, isOpen, invite }) => {
         <div className="hide-scrollbar laptop:h-auto laptop:max-h-[90vh] laptop:w-120 laptop:rounded-lg flex h-screen w-full flex-col justify-between overflow-y-auto rounded-none bg-white p-6 shadow-2xl">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-            <div className="flex items-center gap-2">
+            <p className="text-body-l font-semibold text-gray-900">New Invite</p>
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 className="rounded-full p-2 transition-all hover:bg-gray-100"
@@ -68,7 +69,6 @@ const InviteModal: React.FC<InviteInterface> = ({ toggle, isOpen, invite }) => {
               >
                 <CloseIcon className="w-3" />
               </button>
-              <p className="text-body-l font-semibold text-gray-900">New Invite</p>
             </div>
           </div>
 

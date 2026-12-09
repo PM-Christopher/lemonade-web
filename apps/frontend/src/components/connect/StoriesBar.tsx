@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { Trash2 } from "lucide-react";
 import { Button, Dialog, DialogContentBare, DialogTitle, Textarea } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { isVideo, MediaTile } from "@/components/global/MediaTile";
@@ -30,6 +31,9 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
   const [held, setHeld] = useState(false);
   const [reporting, setReporting] = useState(false);
   const elapsed = useRef(0);
+  // A short tap moves between stories. Holding pauses and does not move.
+  const longPress = useRef(false);
+  const pressTimer = useRef<number | undefined>(undefined);
   const story = person.stories[index];
   const last = index + 1 >= person.stories.length;
   const video = story ? isVideo(story.media_url) : false;
@@ -41,6 +45,28 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
     if (to < 0) return;
     if (to >= person.stories.length) onClose();
     else setIndex(to);
+  };
+
+  const press = () => {
+    longPress.current = false;
+    setHeld(true);
+    window.clearTimeout(pressTimer.current);
+    pressTimer.current = window.setTimeout(() => {
+      longPress.current = true;
+    }, 250);
+  };
+
+  const release = () => {
+    window.clearTimeout(pressTimer.current);
+    setHeld(false);
+  };
+
+  const tap = (to: number) => {
+    if (longPress.current) {
+      longPress.current = false;
+      return;
+    }
+    go(to);
   };
 
   // Photos advance on a timer. Videos advance when they finish.
@@ -59,7 +85,13 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContentBare className="w-[95vw] max-w-lg gap-0 border-0 bg-black p-3 text-white">
+      <DialogContentBare
+        className="w-[95vw] max-w-lg gap-0 border-0 bg-black p-3 text-white"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") go(index + 1);
+          if (event.key === "ArrowLeft") go(index - 1);
+        }}
+      >
         <DialogTitle className="sr-only">{`${person.username}'s story`}</DialogTitle>
         <div className="flex gap-1 pb-3" aria-hidden="true">
           {person.stories.map((item, position) => (
@@ -87,9 +119,9 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
         <div
           key={story.id}
           className="animate-story-in relative h-[70vh] w-full"
-          onPointerDown={() => setHeld(true)}
-          onPointerUp={() => setHeld(false)}
-          onPointerLeave={() => setHeld(false)}
+          onPointerDown={press}
+          onPointerUp={release}
+          onPointerLeave={release}
         >
           {video ? (
             <video
@@ -112,6 +144,19 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
               sizes="(min-width: 640px) 512px, 100vw"
             />
           )}
+          {/* Tap the left side to go back and the right side to go on, leaving a video's controls free. */}
+          <button
+            type="button"
+            aria-label="Previous story"
+            onClick={() => tap(index - 1)}
+            className={`absolute top-0 left-0 w-1/3 cursor-pointer ${video ? "bottom-14" : "bottom-0"}`}
+          />
+          <button
+            type="button"
+            aria-label={last ? "Close story" : "Next story"}
+            onClick={() => tap(index + 1)}
+            className={`absolute top-0 right-0 w-2/3 cursor-pointer ${video ? "bottom-14" : "bottom-0"}`}
+          />
         </div>
         {story.caption && <p className="text-body-s pt-3">{story.caption}</p>}
         <div className="flex items-center justify-between pt-3">
@@ -119,9 +164,10 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
             <button
               type="button"
               onClick={() => remove.mutate(story.id, { onSuccess: onClose })}
-              className="text-body-s cursor-pointer text-red-300"
+              aria-label="Delete story"
+              className="cursor-pointer text-red-300"
             >
-              Delete
+              <Trash2 className="h-5 w-5" aria-hidden="true" />
             </button>
           ) : (
             <ReportButton
@@ -133,23 +179,6 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
               className="text-body-s cursor-pointer text-gray-300 underline"
             />
           )}
-          <div className="flex gap-4">
-            <button
-              type="button"
-              disabled={index === 0}
-              onClick={() => go(index - 1)}
-              className="text-body-s cursor-pointer disabled:opacity-40"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              onClick={() => go(index + 1)}
-              className="text-body-s cursor-pointer font-semibold"
-            >
-              {last ? "Done" : "Next"}
-            </button>
-          </div>
         </div>
       </DialogContentBare>
     </Dialog>
