@@ -76,6 +76,24 @@ const PaymentSettingsModal: React.FC<PaymentSettingsInterface> = ({ toggle, opti
             <RadioGroup value={paymentType} onValueChange={setSelectedType}>
               <div className="flex gap-2">
                 <RadioGroupItem
+                  value="daily"
+                  id="daily"
+                  className="border-light-grey-60 checked:border-step-color checked:bg-gradient-green focus:border-step-color border-3 text-green-500"
+                />
+                <div className="flex flex-col">
+                  <Label
+                    htmlFor="daily"
+                    className="font-semi-normal tracking-custom text-black-light text-body-l font-sans"
+                  >
+                    Daily payment
+                  </Label>
+                  <span className="text-text-grey text-meta font-sans leading-4.25 font-normal">
+                    Ticket earnings will be transferred to the account details every day
+                  </span>
+                </div>
+              </div>
+              <div className="mt-6 flex gap-2">
+                <RadioGroupItem
                   value="weekly"
                   id="weekly"
                   className="border-light-grey-60 checked:border-step-color checked:bg-gradient-green focus:border-step-color border-3 text-green-500"
