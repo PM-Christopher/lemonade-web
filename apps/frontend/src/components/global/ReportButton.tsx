@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Dialog, DialogContent, DialogHeader, DialogTitle } from "@lemonade/ui";
 import { useReportContentMutation } from "@/features/connect/mutations";
 import { useReportCategoriesQuery } from "@/features/tribes/queries";
@@ -14,6 +14,8 @@ type ReportButtonProps = {
   // What is being reported, such as "story".
   noun: string;
   className?: string;
+  // Tells the page when the report window opens or closes, e.g. to pause a story.
+  onOpenChange?: (open: boolean) => void;
 };
 
 function ReportForm({
@@ -76,6 +78,8 @@ function ReportForm({
 
 export default function ReportButton(props: ReportButtonProps) {
   const [open, setOpen] = useState(false);
+  const { onOpenChange } = props;
+  useEffect(() => onOpenChange?.(open), [open, onOpenChange]);
 
   return (
     <>

@@ -1,9 +1,9 @@
 "use client";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Button, Dialog, DialogContentBare, DialogTitle, Textarea } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
-import { MediaTile } from "@/components/global/MediaTile";
+import { isVideo, MediaTile } from "@/components/global/MediaTile";
 import ReportButton from "@/components/global/ReportButton";
 import { MEDIA_ACCEPT } from "@/components/connect/useUploadOne";
 import { textareaClass } from "@/lib/ui-classes";
@@ -17,18 +17,62 @@ import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
 import type { StoryPerson } from "@/features/connect/api";
 
+// How long a photo stays before the next story opens.
+const STORY_SECONDS = 10;
+const TICK_MS = 100;
+
 function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => void }) {
   const { remove } = useStoryMutations();
   const [index, setIndex] = useState(0);
+  // Share of the current story already shown, from 0 to 1.
+  const [progress, setProgress] = useState(0);
+  // Held while a finger or the mouse is pressed, or a window is open over the story.
+  const [held, setHeld] = useState(false);
+  const [reporting, setReporting] = useState(false);
+  const elapsed = useRef(0);
   const story = person.stories[index];
-  if (!story) return null;
+  const last = index + 1 >= person.stories.length;
+  const video = story ? isVideo(story.media_url) : false;
+  const paused = held || reporting;
 
-  const next = () => (index + 1 < person.stories.length ? setIndex(index + 1) : onClose());
+  const go = (to: number) => {
+    elapsed.current = 0;
+    setProgress(0);
+    if (to < 0) return;
+    if (to >= person.stories.length) onClose();
+    else setIndex(to);
+  };
+
+  // Photos advance on a timer. Videos advance when they finish.
+  useEffect(() => {
+    if (!story || video || paused) return;
+    const timer = setInterval(() => {
+      elapsed.current += TICK_MS;
+      if (elapsed.current >= STORY_SECONDS * 1000) go(index + 1);
+      else setProgress(elapsed.current / (STORY_SECONDS * 1000));
+    }, TICK_MS);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- go only uses what is listed
+  }, [story, video, paused, index]);
+
+  if (!story) return null;
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContentBare className="w-[95vw] max-w-sm gap-0 border-0 bg-black p-3 text-white">
+      <DialogContentBare className="w-[95vw] max-w-lg gap-0 border-0 bg-black p-3 text-white">
         <DialogTitle className="sr-only">{`${person.username}'s story`}</DialogTitle>
+        <div className="flex gap-1 pb-3" aria-hidden="true">
+          {person.stories.map((item, position) => (
+            <div key={item.id} className="h-1 flex-1 overflow-hidden rounded-full bg-white/30">
+              <div
+                className="h-full bg-white"
+                style={{
+                  width: `${position < index ? 100 : position === index ? progress * 100 : 0}%`,
+                }}
+              />
+            </div>
+          ))}
+        </div>
         <div className="flex items-center justify-between gap-3 pb-3">
           <Link href={routes.CONNECT_PROFILE(person.user_id)} className="text-body-s font-semibold">
             {person.username}
@@ -40,8 +84,34 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
             Close
           </button>
         </div>
-        <div className="relative h-[65vh] w-full">
-          <MediaTile url={story.media_url} alt={story.caption ?? "Story"} />
+        <div
+          key={story.id}
+          className="animate-story-in relative h-[70vh] w-full"
+          onPointerDown={() => setHeld(true)}
+          onPointerUp={() => setHeld(false)}
+          onPointerLeave={() => setHeld(false)}
+        >
+          {video ? (
+            <video
+              src={story.media_url}
+              controls
+              autoPlay
+              playsInline
+              aria-label={story.caption ?? "Story"}
+              className="absolute inset-0 h-full w-full bg-black object-contain"
+              onTimeUpdate={(event) => {
+                const { currentTime, duration } = event.currentTarget;
+                if (duration > 0) setProgress(currentTime / duration);
+              }}
+              onEnded={() => go(index + 1)}
+            />
+          ) : (
+            <MediaTile
+              url={story.media_url}
+              alt={story.caption ?? "Story"}
+              sizes="(min-width: 640px) 512px, 100vw"
+            />
+          )}
         </div>
         {story.caption && <p className="text-body-s pt-3">{story.caption}</p>}
         <div className="flex items-center justify-between pt-3">
@@ -59,12 +129,27 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
               type="stories"
               contentId={story.id}
               noun="story"
+              onOpenChange={setReporting}
               className="text-body-s cursor-pointer text-gray-300 underline"
             />
           )}
-          <button type="button" onClick={next} className="text-body-s cursor-pointer font-semibold">
-            {index + 1 < person.stories.length ? "Next" : "Done"}
-          </button>
+          <div className="flex gap-4">
+            <button
+              type="button"
+              disabled={index === 0}
+              onClick={() => go(index - 1)}
+              className="text-body-s cursor-pointer disabled:opacity-40"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              className="text-body-s cursor-pointer font-semibold"
+            >
+              {last ? "Done" : "Next"}
+            </button>
+          </div>
         </div>
       </DialogContentBare>
     </Dialog>
