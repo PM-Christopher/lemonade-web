@@ -7,7 +7,6 @@ import {
   CalendarPlus as EventIcon,
   MessageCircle as ConnectIcon,
   Users as TribeIcon,
-  type LucideIcon,
 } from "lucide-react";
 import MainLayout from "@/components/layouts/MainLayout";
 import { AutoRail } from "@/components/home/AutoRail";
@@ -25,6 +24,8 @@ import {
 } from "@/features/dashboard/queries";
 import { ConnectCard } from "@/components/home/ConnectCard";
 import { usePromotedItemsQuery } from "@/features/campaigns/queries";
+import { FallbackImage } from "@/components/global/FallbackImage";
+import { images } from "@/lib/images";
 import { formatName } from "@/lib/helper";
 import { routes } from "@/lib/routes";
 import type { RootState } from "@/redux/store";
@@ -41,12 +42,12 @@ const QUICK_ACTIONS = [
 
 const SideList = ({
   title,
-  Icon,
+  fallback,
   items,
 }: {
   title: string;
-  Icon: LucideIcon;
-  items: { id: string | number; label: string; href: string }[];
+  fallback: string;
+  items: { id: string | number; label: string; href: string; image?: string | null }[];
 }) =>
   items.length === 0 ? null : (
     <section className="rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5">
@@ -58,7 +59,14 @@ const SideList = ({
               href={item.href}
               className="text-body-s hover:bg-light_grey flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold"
             >
-              <Icon className="text-light-green h-5 w-5 shrink-0" aria-hidden="true" />
+              <FallbackImage
+                src={item.image}
+                fallbackSrc={fallback}
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-lg object-cover"
+              />
               <span className="truncate">{item.label}</span>
             </Link>
           </li>
@@ -156,11 +164,12 @@ const HomeClient = () => {
           </nav>
           <SideList
             title="Tribes to try"
-            Icon={TribeIcon}
+            fallback={images.DEFAULT_TRIBE}
             items={tribes.slice(0, 5).map((tribe) => ({
               id: tribe.id,
               label: tribe.tribe_name,
               href: routes.TRIBE_DETAIL(tribe.slug),
+              image: tribe.image,
             }))}
           />
         </aside>
@@ -180,20 +189,22 @@ const HomeClient = () => {
         <aside className="laptop:flex sticky top-24 hidden flex-col gap-4">
           <SideList
             title="Featured events"
-            Icon={EventIcon}
+            fallback={images.DEFAULT_EVENT}
             items={events.slice(0, 5).map((event) => ({
               id: event.id,
               label: event.event_name,
               href: routes.EVENT_DETAIL(event.id),
+              image: event.event_image,
             }))}
           />
           <SideList
             title="Featured businesses"
-            Icon={BusinessIcon}
+            fallback={images.BUSINESS_1}
             items={businesses.slice(0, 5).map((business) => ({
               id: business.id,
               label: business.name,
               href: routes.BUSINESS_DETAIL(business.id),
+              image: business.image,
             }))}
           />
         </aside>
