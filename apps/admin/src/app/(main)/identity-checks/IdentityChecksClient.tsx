@@ -77,7 +77,7 @@ export default function IdentityChecksClient() {
         <p className="font-semiBold text-body-l">{list.data?.total ?? 0} Identity checks</p>
       </div>
       <div className="flex flex-col px-5">
-        <div className="border-grey-20 flex flex-col rounded-xl border">
+        <div className="border-grey-20 rounded-xl border bg-white">
           <PillTabs
             items={STATUSES.map((value) => ({ key: value, label: statusLabel(value) }))}
             active={status}
@@ -86,7 +86,7 @@ export default function IdentityChecksClient() {
               setPage(1);
             }}
           />
-          <div className="mt-2 rounded-lg bg-white shadow-md">
+          <div className="mt-2">
             <table className="min-w-full table-auto border-collapse">
               <thead>
                 <tr className="bg-mid-grey">
