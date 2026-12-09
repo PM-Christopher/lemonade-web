@@ -148,6 +148,17 @@ export default function MapClient() {
             issue={locationIssue}
             device={detectDevice(typeof navigator === "undefined" ? "" : navigator.userAgent)}
             onClose={() => setLocationIssue(null)}
+            saving={updateMap.isPending}
+            onChooseArea={({ latitude, longitude }) => {
+              updateMap.mutate(
+                { on_map: true, latitude, longitude },
+                {
+                  onSuccess: () => setLocationIssue(null),
+                  onError: (error) =>
+                    fail(errorMessage(error, "We couldn't update your map settings.")),
+                },
+              );
+            }}
             onRetry={() => {
               setLocationIssue(null);
               joinMap();

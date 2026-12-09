@@ -1,7 +1,8 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Dialog, DialogContentBare, DialogDescription, DialogTitle } from "@lemonade/ui";
 import CloseIcon from "@/images/icons/close.svg";
+import AreaPicker, { type PickedArea } from "@/components/connect/AreaPicker";
 import { primaryButtonClass } from "@/lib/ui-classes";
 
 export type LocationIssue = "denied" | "unavailable" | "timeout";
@@ -75,6 +76,9 @@ type LocationHelpModalProps = {
   device: DeviceKind;
   onRetry: () => void;
   onClose: () => void;
+  // Saves the area the person tapped when their device cannot find them.
+  onChooseArea: (area: PickedArea) => void;
+  saving?: boolean;
 };
 
 /** Explains why the map could not get a location and what to change to fix it. */
@@ -83,14 +87,22 @@ export default function LocationHelpModal({
   device,
   onRetry,
   onClose,
+  onChooseArea,
+  saving = false,
 }: LocationHelpModalProps) {
+  const [choosing, setChoosing] = useState(false);
+  const [picked, setPicked] = useState<PickedArea | null>(null);
   const steps = issue === "denied" ? BROWSER_ALLOW_STEPS : DEVICE_STEPS[device];
 
   return (
     <Dialog
       open={issue !== null}
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open) {
+          setChoosing(false);
+          setPicked(null);
+          onClose();
+        }
       }}
     >
       <DialogContentBare className="laptop:w-136 w-[95vw] max-w-none gap-0 rounded-2xl border-0 bg-white p-6">
@@ -104,26 +116,67 @@ export default function LocationHelpModal({
                 <CloseIcon />
               </button>
             </div>
-            <DialogDescription className="text-text-grey text-body-s mt-2">
-              {INTROS[issue]}
-            </DialogDescription>
-            <ol className="bg-light_grey text-body-s mt-4 flex list-decimal flex-col gap-3 rounded-xl p-4 pl-9">
-              {steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            <div className="mt-5 flex justify-end gap-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="text-body-s cursor-pointer px-3 font-semibold"
-              >
-                Not now
-              </button>
-              <button type="button" onClick={onRetry} className={primaryButtonClass}>
-                Try again
-              </button>
-            </div>
+            {choosing ? (
+              <>
+                <DialogDescription className="text-text-grey text-body-s mt-2">
+                  Tap the map where you are. Zoom in first if you can. Others only see an area about
+                  a kilometre wide, never your exact spot.
+                </DialogDescription>
+                <div className="mt-4">
+                  <AreaPicker onPick={setPicked} />
+                </div>
+                <div className="mt-5 flex justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setChoosing(false)}
+                    className="text-body-s cursor-pointer px-3 font-semibold"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!picked || saving}
+                    onClick={() => picked && onChooseArea(picked)}
+                    className={`${primaryButtonClass} disabled:cursor-not-allowed disabled:opacity-60`}
+                  >
+                    {saving ? "Saving..." : "Use this area"}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <DialogDescription className="text-text-grey text-body-s mt-2">
+                  {INTROS[issue]}
+                </DialogDescription>
+                <ol className="bg-light_grey text-body-s mt-4 flex list-decimal flex-col gap-3 rounded-xl p-4 pl-9">
+                  {steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                <p className="text-text-grey text-body-s mt-4">
+                  Still not working? You can choose your area on a map instead.
+                </p>
+                <div className="mt-4 flex flex-wrap justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="text-body-s cursor-pointer px-3 font-semibold"
+                  >
+                    Not now
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChoosing(true)}
+                    className="text-light-green text-body-s cursor-pointer px-3 font-semibold"
+                  >
+                    Choose my area on the map
+                  </button>
+                  <button type="button" onClick={onRetry} className={primaryButtonClass}>
+                    Try again
+                  </button>
+                </div>
+              </>
+            )}
           </>
         )}
       </DialogContentBare>

@@ -18,6 +18,13 @@ vi.mock("@/redux/hook", () => ({ useAppDispatch: () => dispatch }));
 vi.mock("@/components/layouts/MainLayout", () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
+vi.mock("@/components/connect/AreaPicker", () => ({
+  default: ({ onPick }: { onPick: (area: { latitude: number; longitude: number }) => void }) => (
+    <button type="button" onClick={() => onPick({ latitude: 6.5, longitude: 3.4 })}>
+      tap map
+    </button>
+  ),
+}));
 vi.mock("@/components/connect/PeopleMap", () => ({ default: () => null }));
 vi.mock("@/components/connect/Modal/ConnectModal", () => ({ default: () => null }));
 
@@ -86,5 +93,22 @@ describe("MapClient", () => {
       expect.anything(),
     );
     expect(screen.queryByText("We couldn't find where you are")).not.toBeInTheDocument();
+  });
+
+  it("lets the person tap their area when the device cannot find them", () => {
+    getCurrentPosition.mockImplementation((_done, fail) =>
+      fail({ code: 2, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 }),
+    );
+    render(<MapClient />);
+    fireEvent.click(screen.getByRole("button", { name: "Show me on the map" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Choose my area on the map" }));
+    fireEvent.click(screen.getByRole("button", { name: "tap map" }));
+    fireEvent.click(screen.getByRole("button", { name: "Use this area" }));
+
+    expect(mutate).toHaveBeenCalledWith(
+      { on_map: true, latitude: 6.5, longitude: 3.4 },
+      expect.anything(),
+    );
   });
 });
