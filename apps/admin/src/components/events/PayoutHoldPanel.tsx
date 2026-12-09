@@ -49,8 +49,8 @@ export function PayoutHoldPanel({ eventId, enabled }: { eventId: string; enabled
         <div className="flex flex-col gap-2 text-sm">
           <p className="font-semibold">{naira(data.held)} of ticket money is held</p>
           <p className="text-gray-500">
-            The organiser has not added identity details. {data.checked_in} of {data.attendees}{" "}
-            ticket holders were checked in.
+            The organiser's identity is not approved. {data.checked_in} of {data.attendees} ticket
+            holders were checked in.
           </p>
           {!data.ended && <p className="text-gray-500">The event has not ended yet.</p>}
           {data.ended && canConfirm && !asking && (

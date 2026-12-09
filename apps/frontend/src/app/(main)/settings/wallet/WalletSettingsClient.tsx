@@ -228,7 +228,7 @@ function WalletSettingsClient() {
                   <p className="text-body-s">
                     You can withdraw ₦{formatNumberWithCommas(Number(data?.withdrawable) || 0)} now.
                     ₦{formatNumberWithCommas(Number(data?.locked) || 0)} of your ticket earnings is
-                    held until your event has happened, or until you add your identity details.
+                    held until your event has happened, or until your identity is approved.
                   </p>
                   {data?.identity_status === "pending" ? (
                     <p className="text-meta text-text-grey">We are checking your details.</p>

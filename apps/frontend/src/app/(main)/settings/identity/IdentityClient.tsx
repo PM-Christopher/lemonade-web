@@ -102,9 +102,9 @@ export default function IdentityClient() {
           )}
           {data && record?.status !== "approved" && (
             <p className="bg-light-tint text-body-s rounded-xl p-4">
-              Without your identity details you can withdraw {data.unverified_payout_percent}% of
-              your ticket earnings before an event. The rest is released after the event. Add your
-              details to withdraw all of it straight away.
+              Until your identity is approved you can withdraw {data.unverified_payout_percent}% of
+              your ticket earnings before an event. The rest is released after the event. Send your
+              details and, once an admin approves them, you can withdraw all of it straight away.
             </p>
           )}
           {record?.status === "pending" && (
@@ -115,7 +115,7 @@ export default function IdentityClient() {
           )}
           {record?.status === "approved" && (
             <p className="text-body-s rounded-xl bg-white p-4" role="status">
-              Your details are saved. You can withdraw all your ticket earnings.
+              Your identity is approved. You can withdraw all your ticket earnings.
             </p>
           )}
           {record?.status === "rejected" && (
