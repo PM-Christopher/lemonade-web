@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 import { XIcon } from "lucide-react";
-import { Button, Dialog, DialogContentBare, DialogTitle, Label } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Label } from "@lemonade/ui";
 import {
   useDecideIdentityMutation,
   useIdentityDetailQuery,
@@ -15,13 +15,14 @@ import { ADMIN_PERMISSIONS } from "@/features/authentication/permissions";
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import type { AppDispatch } from "@/redux/store";
+import { ActionMenu } from "@/components/global/ActionMenu";
 import { Avatar } from "@/components/global/Avatar";
 import PaginationComp from "@/components/global/Pagination";
 import { PillTabs } from "@/components/global/PillTabs";
 import { GetStatusClass } from "@/utils/helper";
 
 const STATUSES: IdentityStatus[] = ["pending", "approved", "rejected"];
-const TABLE_HEADERS = ["Name", "Email", "Type", "Sent", "Status", "Action"];
+const TABLE_HEADERS = ["Name", "Email", "Type", "Sent", "Status", ""];
 
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -197,13 +198,10 @@ export default function IdentityChecksClient() {
                       </td>
                       <td className="p-4 font-sans text-sm font-medium">
                         {canDecide && (
-                          <Button
-                            variant="outline"
-                            className="border-grey-20 h-9 rounded-xl border bg-white px-4 font-semibold"
-                            onClick={() => setOpenId(item.id)}
-                          >
-                            Review
-                          </Button>
+                          <ActionMenu
+                            label={`Actions for ${item.user.fullname ?? "this identity check"}`}
+                            items={[{ label: "Review", onSelect: () => setOpenId(item.id) }]}
+                          />
                         )}
                       </td>
                     </tr>

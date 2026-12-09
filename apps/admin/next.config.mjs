@@ -30,7 +30,8 @@ const nextConfig = {
     // (confirmed via grep: no code references images.unsplash.com or
     // encrypted-tbn0.gstatic.com, the two dropped here).
     remotePatterns: [
-      { protocol: "https", hostname: "dev-lemonade-bucket.lon1.digitaloceanspaces.com" },
+      // Any DigitalOcean Spaces bucket, plain or CDN, so dev and live buckets both load.
+      { protocol: "https", hostname: "**.digitaloceanspaces.com" },
       { protocol: "https", hostname: "res.cloudinary.com" },
       ...(localBackend
         ? [

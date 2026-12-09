@@ -65,6 +65,11 @@ vi.mock("@/features/identity/queries", () => ({
   useDecideIdentityMutation: () => ({ mutate: decide, isPending: false }),
 }));
 
+const openReview = () => {
+  fireEvent.click(screen.getByRole("button", { name: /Actions for/ }));
+  fireEvent.click(screen.getByRole("menuitem", { name: "Review" }));
+};
+
 describe("IdentityChecksClient", () => {
   beforeEach(() => {
     decide.mockReset();
@@ -75,7 +80,7 @@ describe("IdentityChecksClient", () => {
     render(<IdentityChecksClient />);
     expect(screen.queryByText("22345678901")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Review" }));
+    openReview();
 
     expect(screen.getByText("22345678901")).toBeInTheDocument();
     expect(screen.getByText("Also used on another account")).toBeInTheDocument();
@@ -83,7 +88,7 @@ describe("IdentityChecksClient", () => {
 
   it("needs a reason to reject, and approves without one", () => {
     render(<IdentityChecksClient />);
-    fireEvent.click(screen.getByRole("button", { name: "Review" }));
+    openReview();
     expect(screen.getByRole("button", { name: "Reject" })).toBeDisabled();
 
     fireEvent.click(screen.getByRole("button", { name: "Approve" }));
@@ -103,12 +108,12 @@ describe("IdentityChecksClient", () => {
     permissions = ["identity.view"];
     render(<IdentityChecksClient />);
 
-    expect(screen.queryByRole("button", { name: "Review" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Actions for/ })).not.toBeInTheDocument();
   });
 
   it("shows an earlier rejection and what changed in the next try", () => {
     render(<IdentityChecksClient />);
-    fireEvent.click(screen.getByRole("button", { name: "Review" }));
+    openReview();
 
     expect(screen.getByText("Reason: NIN does not match")).toBeInTheDocument();
     expect(screen.getByText("Changed: NIN (12345678909)")).toBeInTheDocument();
