@@ -13,7 +13,7 @@ import { AutoRail } from "@/components/home/AutoRail";
 import { HomeFeed } from "@/components/home/HomeFeed";
 import { SponsoredTribes } from "@/components/home/SponsoredTribes";
 import { SponsoredCard } from "@/components/home/SponsoredCard";
-import { TribeList } from "@/components/home/TribeList";
+import TribeCard from "@/components/dashboard/TribeCard";
 import { CreatePostButton } from "@/components/home/CreatePostButton";
 import EventCard from "@/components/dashboard/EventCard";
 import BusinessCard from "@/components/dashboard/BusinessCard";
@@ -80,7 +80,15 @@ const HomeClient = () => {
   const connectCard = <ConnectCard key="connect" enabled={isLoggedIn} />;
 
   const rails = [
-    tribes.length > 0 && <TribeList key="tribes" tribes={tribes} />,
+    tribes.length > 0 && (
+      <AutoRail key="tribes" title="Discover tribes" href={routes.TRIBE}>
+        {tribes.map((tribe) => (
+          <div key={tribe.id} className="w-[75vw] max-w-72 shrink-0">
+            <TribeCard tribe={tribe} />
+          </div>
+        ))}
+      </AutoRail>
+    ),
     (events.length > 0 || promotedEvents.length > 0) && (
       <AutoRail key="events" title="Featured events" href={routes.EVENT}>
         {promotedEvents.map((item) => (
