@@ -9,17 +9,21 @@ import { formatDate, formatLongTime } from "@/lib/dateTimeFormatter";
 
 type EventCardIF = {
   event: EventInterface;
+  // Fills the width of its container, for narrow columns like the featured list.
+  fluid?: boolean;
 };
-const EventCard: React.FC<EventCardIF> = ({ event }) => {
+const EventCard: React.FC<EventCardIF> = ({ event, fluid = false }) => {
   return (
-    <div className="laptop:w-79 mb-4 flex w-41.25 flex-col rounded-xl bg-white">
+    <div
+      className={`flex flex-col rounded-xl bg-white ${fluid ? "w-full" : "laptop:w-79 mb-4 w-41.25"}`}
+    >
       <FallbackImage
         src={event?.event_image}
         fallbackSrc={images.DEFAULT_EVENT}
         alt="event_1"
         width={316}
         height={316}
-        className="laptop:h-79 laptop:w-79 h-41.25 w-41.25 rounded-t-xl"
+        className={`rounded-t-xl ${fluid ? "aspect-square h-auto w-full" : "laptop:h-79 laptop:w-79 h-41.25 w-41.25"}`}
       />
       <div className="p-2">
         <p className="tracking-custom laptop:text-body-xl text-body-s my-2 font-sans leading-6.75 font-semibold">

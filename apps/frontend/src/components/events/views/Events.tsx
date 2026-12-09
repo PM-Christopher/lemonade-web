@@ -153,7 +153,7 @@ const EventsSectionView: React.FC<EventsInterface> = ({
           <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
             {events.trending.map((event) => (
               <Link href={routes.EVENT_DETAIL(event.id)} key={event.id}>
-                <EventCard event={event} />
+                <EventCard event={event} fluid />
               </Link>
             ))}
           </div>
