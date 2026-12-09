@@ -20,7 +20,7 @@ import PaginationComp from "@/components/global/Pagination";
 import { PillTabs } from "@/components/global/PillTabs";
 import { GetStatusClass } from "@/utils/helper";
 
-const STATUSES: IdentityStatus[] = ["approved", "pending", "rejected"];
+const STATUSES: IdentityStatus[] = ["pending", "approved", "rejected"];
 const TABLE_HEADERS = ["Name", "Email", "Type", "Sent", "Status", "Action"];
 
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
@@ -43,7 +43,7 @@ function ReuseWarning() {
 // Identity records. Rejecting one holds the user's ticket money again. Full numbers show only when opened.
 export default function IdentityChecksClient() {
   const dispatch = useDispatch<AppDispatch>();
-  const [status, setStatus] = useState<IdentityStatus>("approved");
+  const [status, setStatus] = useState<IdentityStatus>("pending");
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
   const [reason, setReason] = useState("");
