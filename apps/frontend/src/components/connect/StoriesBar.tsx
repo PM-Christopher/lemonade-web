@@ -6,6 +6,7 @@ import { FallbackImage } from "@/components/global/FallbackImage";
 import { MediaTile } from "@/components/global/MediaTile";
 import ReportButton from "@/components/global/ReportButton";
 import { MEDIA_ACCEPT } from "@/components/connect/useUploadOne";
+import { textareaClass } from "@/lib/ui-classes";
 import { sharedApi } from "@/features/shared";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -150,11 +151,16 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
           value={caption}
           onChange={(event) => setCaption(event.target.value)}
           maxLength={200}
+          className={textareaClass}
           placeholder="Add a description (optional)"
           aria-label="Story description"
           disabled={posting}
         />
-        <Button onClick={post} disabled={posting || files.length === 0}>
+        <Button
+          onClick={post}
+          disabled={posting || files.length === 0}
+          className="bg-gradient-green h-12 rounded-xl font-semibold text-white"
+        >
           {posting ? "Posting..." : "Post story"}
         </Button>
       </DialogContentBare>

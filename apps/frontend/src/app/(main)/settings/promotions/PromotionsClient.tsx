@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
+import { fieldClass, labelClass, selectClass } from "@/lib/ui-classes";
 import { Button, FieldError, Input, Label, MoneyInput } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { BackHeader } from "@/components/global/BackHeader";
@@ -147,10 +148,12 @@ export default function PromotionsClient({ paymentReference, postId }: Promotion
               Set what you want to spend. A bigger daily budget is shown more often.
             </p>
             <div className="flex flex-col gap-1">
-              <Label htmlFor="type">What to promote</Label>
+              <Label htmlFor="type" className={labelClass}>
+                What to promote
+              </Label>
               <select
                 id="type"
-                className="h-11 rounded-md border bg-white px-3"
+                className={selectClass}
                 value={type}
                 onChange={(e) => {
                   setType(e.target.value as CampaignTarget);
@@ -165,10 +168,12 @@ export default function PromotionsClient({ paymentReference, postId }: Promotion
               </select>
             </div>
             <div className="flex flex-col gap-1">
-              <Label htmlFor="target">Which one</Label>
+              <Label htmlFor="target" className={labelClass}>
+                Which one
+              </Label>
               <select
                 id="target"
-                className="h-11 rounded-md border bg-white px-3"
+                className={selectClass}
                 value={targetId}
                 onChange={(e) => setTargetId(e.target.value)}
               >
@@ -182,19 +187,25 @@ export default function PromotionsClient({ paymentReference, postId }: Promotion
             </div>
             <div className="flex gap-3">
               <div className="flex flex-1 flex-col gap-1">
-                <Label htmlFor="budget">Daily budget (at least {naira(minimum)})</Label>
+                <Label htmlFor="budget" className={labelClass}>
+                  Daily budget (at least {naira(minimum)})
+                </Label>
                 <MoneyInput
                   id="budget"
                   inputMode="numeric"
                   allowDecimals={false}
+                  className={fieldClass}
                   value={budget}
                   onValueChange={setBudget}
                 />
               </div>
               <div className="flex w-28 flex-col gap-1">
-                <Label htmlFor="days">Days (1-{maxDays})</Label>
+                <Label htmlFor="days" className={labelClass}>
+                  Days (1-{maxDays})
+                </Label>
                 <Input
                   id="days"
+                  className={fieldClass}
                   inputMode="numeric"
                   value={days}
                   onChange={(e) => setDays(e.target.value.replace(/[^\d]/g, ""))}

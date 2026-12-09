@@ -3,6 +3,7 @@ import { images } from "@/lib/images";
 import React from "react";
 import CloseIcon from "@/images/icons/close.svg";
 import { Button, Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { primaryButtonClass, secondaryButtonClass } from "@/lib/ui-classes";
 import { useProfileQuery } from "@/features/connect/queries";
 import { useFollowMutation } from "@/features/connect/mutations";
 import { SocialLinks } from "@/components/global/SocialLinks";
@@ -35,7 +36,7 @@ function FollowButton({ userId }: { userId: string }) {
 
   return (
     <Button
-      className={profile.is_following ? "mt-4" : "bg-gradient-green mt-4 text-white"}
+      className={`mt-4 ${profile.is_following ? secondaryButtonClass : primaryButtonClass}`}
       variant={profile.is_following ? "outline" : "default"}
       disabled={follow.isPending}
       onClick={() => follow.mutate(!profile.is_following)}

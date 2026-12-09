@@ -54,17 +54,28 @@ export function PayoutHoldPanel({ eventId, enabled }: { eventId: string; enabled
           </p>
           {!data.ended && <p className="text-gray-500">The event has not ended yet.</p>}
           {data.ended && canConfirm && !asking && (
-            <Button className="w-fit" onClick={() => setAsking(true)}>
+            <Button
+              className="border-step-color bg-gradient-green h-10 w-fit rounded-xl border px-6 font-semibold text-white"
+              onClick={() => setAsking(true)}
+            >
               Event happened, release money
             </Button>
           )}
           {asking && (
             <div className="flex flex-wrap items-center gap-2">
               <span>Have you checked that this event really took place?</span>
-              <Button disabled={confirm.isPending} onClick={release}>
+              <Button
+                className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 font-semibold text-white"
+                disabled={confirm.isPending}
+                onClick={release}
+              >
                 Yes, release
               </Button>
-              <Button variant="outline" onClick={() => setAsking(false)}>
+              <Button
+                variant="outline"
+                className="border-grey-20 h-10 rounded-xl border bg-white px-5 font-semibold"
+                onClick={() => setAsking(false)}
+              >
                 Not yet
               </Button>
             </div>

@@ -13,10 +13,12 @@ import type { FollowListType, FollowPerson } from "@/features/connect/api";
 import { errorMessage } from "@/lib/api-error";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
+import { primaryButtonClass, secondaryButtonClass } from "@/lib/ui-classes";
+import { UnderlineTabs } from "@/components/global/UnderlineTabs";
 
-const TABS: { type: FollowListType; label: string }[] = [
-  { type: "followers", label: "Followers" },
-  { type: "following", label: "Following" },
+const TABS: { key: FollowListType; label: string }[] = [
+  { key: "followers", label: "Followers" },
+  { key: "following", label: "Following" },
 ];
 
 function followLabel(person: FollowPerson) {
@@ -55,19 +57,7 @@ export default function FollowersClient() {
       <section className="bg-light_grey min-h-screen pb-10">
         <BackHeader title="Followers" href={routes.CONNECT} />
         <div className="laptop:w-145 mx-auto mt-4 flex w-full flex-col gap-4 px-4">
-          <div role="tablist" className="flex gap-2">
-            {TABS.map((tab) => (
-              <Button
-                key={tab.type}
-                role="tab"
-                aria-selected={type === tab.type}
-                variant={type === tab.type ? "default" : "outline"}
-                onClick={() => setType(tab.type)}
-              >
-                {tab.label}
-              </Button>
-            ))}
-          </div>
+          <UnderlineTabs items={TABS} active={type} onChange={setType} />
 
           {list.isLoading && <p className="text-text-grey text-body-s">Loading...</p>}
           {list.isError && (
@@ -113,7 +103,7 @@ export default function FollowersClient() {
                     </Link>
                     <Button
                       variant={person.is_following ? "outline" : "default"}
-                      className={person.is_following ? "" : "bg-gradient-green text-white"}
+                      className={person.is_following ? secondaryButtonClass : primaryButtonClass}
                       disabled={setFollow.isPending}
                       onClick={() => toggle(person)}
                     >
@@ -125,6 +115,7 @@ export default function FollowersClient() {
               {list.hasNextPage && (
                 <Button
                   variant="outline"
+                  className={secondaryButtonClass}
                   disabled={list.isFetchingNextPage}
                   onClick={() => list.fetchNextPage()}
                 >

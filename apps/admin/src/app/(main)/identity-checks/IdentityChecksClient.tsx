@@ -14,8 +14,12 @@ import { ADMIN_PERMISSIONS } from "@/features/authentication/permissions";
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import type { AppDispatch } from "@/redux/store";
+import PaginationComp from "@/components/global/Pagination";
+import { PillTabs } from "@/components/global/PillTabs";
+import { GetStatusClass } from "@/utils/helper";
 
 const STATUSES: IdentityStatus[] = ["approved", "pending", "rejected"];
+const TABLE_HEADERS = ["Name", "Email", "Type", "Sent", "Status", "Action"];
 
 // Identity records. Rejecting one holds the user's ticket money again. Full numbers show only when opened.
 export default function IdentityChecksClient() {
@@ -64,61 +68,97 @@ export default function IdentityChecksClient() {
     );
   };
 
+  const items = list.data?.items ?? [];
+  const statusLabel = (value: IdentityStatus) => value.charAt(0).toUpperCase() + value.slice(1);
+
   return (
-    <section className="flex flex-col gap-4 p-4">
-      <h1 className="text-lg font-semibold">Identity checks</h1>
-      <div className="flex gap-2">
-        {STATUSES.map((value) => (
-          <Button
-            key={value}
-            variant={status === value ? "default" : "outline"}
-            className="capitalize"
-            onClick={() => {
+    <section className="mt-6 flex flex-col gap-5">
+      <div className="flex items-center justify-between px-5">
+        <p className="font-semiBold text-body-l">{list.data?.total ?? 0} Identity checks</p>
+      </div>
+      <div className="flex flex-col px-5">
+        <div className="border-grey-20 flex flex-col rounded-xl border">
+          <PillTabs
+            items={STATUSES.map((value) => ({ key: value, label: statusLabel(value) }))}
+            active={status}
+            onChange={(value) => {
               setStatus(value);
               setPage(1);
             }}
-          >
-            {value}
-          </Button>
-        ))}
-      </div>
-
-      {list.isLoading && <p className="text-sm text-gray-500">Loading...</p>}
-      {list.isError && <p className="text-sm text-red-600">Couldn&apos;t load the list.</p>}
-      {list.data?.items.length === 0 && <p className="text-sm text-gray-500">Nothing here.</p>}
-
-      <ul className="flex flex-col divide-y rounded-xl bg-white">
-        {list.data?.items.map((item) => (
-          <li key={item.id} className="flex items-center justify-between gap-3 p-4">
-            <div className="min-w-0">
-              <p className="truncate font-semibold">{item.business_name ?? item.user.fullname}</p>
-              <p className="truncate text-sm text-gray-500">
-                {item.user.email} · {item.type} · sent{" "}
-                {dayjs(item.submitted_at).format("D MMM YYYY, h:mm A")}
-              </p>
-            </div>
-            {canDecide && (
-              <Button variant="outline" onClick={() => setOpenId(item.id)}>
-                Review
-              </Button>
-            )}
-          </li>
-        ))}
-      </ul>
-
-      {pages > 1 && (
-        <div className="flex items-center gap-3">
-          <Button variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-            Previous
-          </Button>
-          <span className="text-sm">
-            Page {page} of {pages}
-          </span>
-          <Button variant="outline" disabled={page >= pages} onClick={() => setPage(page + 1)}>
-            Next
-          </Button>
+          />
+          <div className="mt-2 rounded-lg bg-white shadow-md">
+            <table className="min-w-full table-auto border-collapse">
+              <thead>
+                <tr className="bg-mid-grey">
+                  {TABLE_HEADERS.map((header) => (
+                    <th
+                      className="font-semiBold text-text-grey text-meta p-4 text-left leading-normal"
+                      key={header}
+                    >
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {items.length > 0 ? (
+                  items.map((item) => (
+                    <tr key={item.id} className="border-grey-20 h-18 border-b">
+                      <td className="p-4 font-sans text-sm font-medium">
+                        {item.business_name ?? item.user.fullname ?? "N/A"}
+                      </td>
+                      <td className="p-4 font-sans text-sm font-medium">
+                        {item.user.email ?? "N/A"}
+                      </td>
+                      <td className="p-4 font-sans text-sm font-medium capitalize">{item.type}</td>
+                      <td className="p-4 font-sans text-sm font-medium">
+                        {dayjs(item.submitted_at).format("DD MMM, YYYY hh:mm A")}
+                      </td>
+                      <td
+                        className={`p-4 font-sans text-sm font-medium ${GetStatusClass(
+                          item.status === "approved" ? "Successful" : statusLabel(item.status),
+                        )}`}
+                      >
+                        {statusLabel(item.status)}
+                      </td>
+                      <td className="p-4 font-sans text-sm font-medium">
+                        {canDecide && (
+                          <Button
+                            variant="outline"
+                            className="border-grey-20 h-9 rounded-xl border bg-white px-4 font-semibold"
+                            onClick={() => setOpenId(item.id)}
+                          >
+                            Review
+                          </Button>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan={TABLE_HEADERS.length}
+                      className="p-4 text-center text-sm text-gray-500"
+                    >
+                      {list.isLoading
+                        ? "Loading..."
+                        : list.isError
+                          ? "Couldn't load the list."
+                          : "Nothing here."}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+            <PaginationComp
+              currentPage={page}
+              totalPages={pages}
+              onPageChange={setPage}
+              perPage={list.data?.per_page ?? 20}
+            />
+          </div>
         </div>
-      )}
+      </div>
 
       <Dialog open={openId !== null} onOpenChange={(open) => !open && close()}>
         <DialogContent className="max-h-[80vh] overflow-y-auto">
@@ -159,18 +199,23 @@ export default function IdentityChecksClient() {
                     maxLength={500}
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    className="h-20 rounded-md border p-2"
+                    className="form-font bg-light-grey min-h-24 rounded-xl border-0 p-3"
                   />
                   <div className="flex justify-end gap-2">
                     <Button
                       variant="outline"
+                      className="border-grey-20 h-10 rounded-xl border bg-white px-5 font-semibold text-red-600"
                       disabled={!reason.trim() || decide.isPending}
                       onClick={() => send(reason.trim())}
                     >
                       Reject
                     </Button>
                     {record.status === "pending" && (
-                      <Button disabled={decide.isPending} onClick={() => send()}>
+                      <Button
+                        className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 font-semibold text-white"
+                        disabled={decide.isPending}
+                        onClick={() => send()}
+                      >
                         Approve
                       </Button>
                     )}

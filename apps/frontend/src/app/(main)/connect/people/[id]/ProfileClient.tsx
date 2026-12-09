@@ -16,6 +16,8 @@ import { useFollowMutation, useGalleryMutations } from "@/features/connect/mutat
 import type { ConnectProfile, ProfileLink } from "@/features/connect/api";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
+import { primaryButtonClass, secondaryButtonClass } from "@/lib/ui-classes";
+import { UnderlineTabs } from "@/components/global/UnderlineTabs";
 
 const TABS = ["Gallery", "Tribes", "Businesses", "Events"] as const;
 type Tab = (typeof TABS)[number];
@@ -167,6 +169,7 @@ export default function ProfileClient({ userId }: { userId: string }) {
                 {profile.is_me ? (
                   <Button
                     variant="outline"
+                    className={secondaryButtonClass}
                     onClick={() => setBroadcasting(true)}
                     disabled={profile.followers_count === 0}
                   >
@@ -175,7 +178,7 @@ export default function ProfileClient({ userId }: { userId: string }) {
                 ) : (
                   <>
                     <Button
-                      className={profile.is_following ? "" : "bg-gradient-green text-white"}
+                      className={profile.is_following ? secondaryButtonClass : primaryButtonClass}
                       variant={profile.is_following ? "outline" : "default"}
                       disabled={follow.isPending}
                       onClick={() => follow.mutate(!profile.is_following)}
@@ -183,12 +186,13 @@ export default function ProfileClient({ userId }: { userId: string }) {
                       {profile.is_following ? "Unfollow" : "Follow"}
                     </Button>
                     {profile.connection === "connected" ? (
-                      <Button asChild variant="outline">
+                      <Button asChild variant="outline" className={secondaryButtonClass}>
                         <Link href={routes.CONNECT_CHAT(profile.id)}>Message</Link>
                       </Button>
                     ) : (
                       <Button
                         variant="outline"
+                        className={secondaryButtonClass}
                         disabled={profile.connection === "pending"}
                         onClick={() => setConnecting(true)}
                       >
@@ -204,23 +208,12 @@ export default function ProfileClient({ userId }: { userId: string }) {
                 </div>
               )}
 
-              <div role="tablist" className="border-mid-grey mt-6 flex border-b">
-                {TABS.map((name) => (
-                  <button
-                    key={name}
-                    type="button"
-                    role="tab"
-                    aria-selected={tab === name}
-                    onClick={() => setTab(name)}
-                    className={`text-body-s flex-1 cursor-pointer py-2 ${
-                      tab === name
-                        ? "border-light-green border-b-2 font-semibold"
-                        : "text-text-grey"
-                    }`}
-                  >
-                    {name}
-                  </button>
-                ))}
+              <div className="mt-6">
+                <UnderlineTabs
+                  items={TABS.map((name) => ({ key: name, label: name }))}
+                  active={tab}
+                  onChange={setTab}
+                />
               </div>
               <div className="pt-4">
                 {tab === "Gallery" && <Gallery profile={profile} />}

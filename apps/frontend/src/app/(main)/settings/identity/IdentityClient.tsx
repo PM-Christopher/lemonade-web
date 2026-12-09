@@ -8,6 +8,7 @@ import { BackHeader } from "@/components/global/BackHeader";
 import { useQueryClient } from "@tanstack/react-query";
 import { settingsKeys } from "@/features/settings/queries";
 import { useIdentityQuery, useSubmitIdentityMutation } from "@/features/identity/queries";
+import { fieldClass, labelClass } from "@/lib/ui-classes";
 import { identitySchema, type IdentityInput } from "@/features/identity/schema";
 import { errorMessage } from "@/lib/api-error";
 import { applyServerErrors } from "@/lib/form-errors";
@@ -68,10 +69,13 @@ export default function IdentityClient() {
 
   const field = (name: (typeof FIELDS)[number], label: string, numeric = false) => (
     <div className="flex flex-col gap-1">
-      <Label htmlFor={name}>{label}</Label>
+      <Label htmlFor={name} className={labelClass}>
+        {label}
+      </Label>
       <Input
         id={name}
         autoComplete="off"
+        className={fieldClass}
         inputMode={numeric ? "numeric" : "text"}
         maxLength={numeric ? 11 : 150}
         {...register(name, {

@@ -23,6 +23,7 @@ import {
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { routes } from "@/lib/routes";
+import { secondaryButtonClass } from "@/lib/ui-classes";
 
 // Loaded only when the bank account form is opened.
 const BankAccountModal = dynamic(() => import("@/components/global/BankAccountModal"), {
@@ -353,7 +354,7 @@ function WalletSettingsClient() {
                       {history?.can_cancel && (
                         <Button
                           variant="outline"
-                          className="h-8 px-3"
+                          className={secondaryButtonClass}
                           disabled={cancelPayoutMutation.isPending}
                           onClick={() => handleCancelPayout(history.id)}
                         >
