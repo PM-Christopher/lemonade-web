@@ -3696,6 +3696,31 @@
         "fields": null
     },
     {
+        "method": "GET",
+        "uri": "/v1/user/connect/followers",
+        "name": "v1.user.connect.followers",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Connect\\ListFollowersRequest",
+        "fields": {
+            "type": [
+                "nullable",
+                "string",
+                "in:followers,following"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "min:1",
+                "max:50"
+            ]
+        }
+    },
+    {
         "method": "POST",
         "uri": "/v1/user/connect/gallery",
         "name": "v1.user.connect.gallery.add",

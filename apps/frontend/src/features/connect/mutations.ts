@@ -112,6 +112,21 @@ export function useFollowMutation(userId: string) {
   });
 }
 
+// Follow or unfollow someone from a list, so it works for any row.
+export function useSetFollowMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ userId, follow }: { userId: string; follow: boolean }) =>
+      connectApi.setFollow(userId, follow),
+    onSuccess: (_result, { userId }) => {
+      queryClient.invalidateQueries({ queryKey: connectKeys.followList() });
+      queryClient.invalidateQueries({ queryKey: connectKeys.profile(userId) });
+      queryClient.invalidateQueries({ queryKey: connectKeys.stories() });
+    },
+  });
+}
+
 export function useGalleryMutations(userId: string) {
   const queryClient = useQueryClient();
   const refresh = () => queryClient.invalidateQueries({ queryKey: connectKeys.profile(userId) });

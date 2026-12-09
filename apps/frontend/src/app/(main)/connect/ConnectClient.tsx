@@ -124,6 +124,12 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
             >
               Map
             </Link>
+            <Link
+              href={routes.CONNECT_FOLLOWERS}
+              className="border-light-grey-50 text-black-light text-body-s font-semi-normal rounded-xl border p-2 px-3.5"
+            >
+              Followers
+            </Link>
             {user?.id && (
               <Link
                 href={routes.CONNECT_PROFILE(String(user.id))}

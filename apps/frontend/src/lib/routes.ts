@@ -42,6 +42,7 @@ export const routes = {
   CONNECT_CHAT: (userId: string) => `/connect?chat=${encodeURIComponent(userId)}` as const,
   CONNECT_REQUESTS: "/connect/requests",
   CONNECT_MAP: "/connect/map",
+  CONNECT_FOLLOWERS: "/connect/followers",
   CONNECT_PROFILE: (userId: string) => `/connect/people/${encodeURIComponent(userId)}` as const,
 
   SETTINGS: "/settings",

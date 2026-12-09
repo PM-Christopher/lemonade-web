@@ -419,6 +419,12 @@ export interface GetSingleChatRequest {
   receiver_id: string;
 }
 
+export interface ListFollowersRequest {
+  type?: "followers" | "following";
+  page?: number;
+  per_page?: number;
+}
+
 export interface ListIdentityRequest {
   status?: unknown;
   page?: number;

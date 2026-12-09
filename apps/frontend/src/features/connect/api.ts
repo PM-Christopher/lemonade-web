@@ -121,6 +121,31 @@ export interface GalleryItem {
   caption: string | null;
 }
 
+export interface FollowPerson {
+  id: string;
+  username: string;
+  fullname: string;
+  avatar: string | null;
+  industry: string | null;
+  lemon_id: string;
+  // The signed-in user follows them.
+  is_following: boolean;
+  // They follow the signed-in user.
+  follows_you: boolean;
+  since: string | null;
+}
+
+export type FollowListType = "followers" | "following";
+
+export interface FollowListPage {
+  type: FollowListType;
+  people: FollowPerson[];
+  page: number;
+  per_page: number;
+  total: number;
+  has_more: boolean;
+}
+
 export interface ConnectProfile {
   id: string;
   username: string;
@@ -189,6 +214,11 @@ export const connectApi = {
 
   getProfile: (userId: string) =>
     browserApi.get<{ profile: ConnectProfile }>(buildPath(userConnectRoutes.PROFILE, { userId })),
+
+  getFollowList: (type: FollowListType, page: number) =>
+    browserApi.get<FollowListPage>(userConnectRoutes.FOLLOWERS, {
+      params: { type, page, per_page: 20 },
+    }),
 
   setFollow: (userId: string, follow: boolean) =>
     follow

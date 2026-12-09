@@ -358,6 +358,7 @@ export const userConnectRoutes = Object.freeze({
   BROADCAST: "/user/connect/broadcast", // POST
   FIND_USER: "/user/connect/find-user", // GET
   FOLLOW: "/user/connect/follow/{userId}", // POST
+  FOLLOWERS: "/user/connect/followers", // GET
   GALLERY_ADD: "/user/connect/gallery", // POST
   GALLERY_DELETE: "/user/connect/gallery/{id}", // DELETE
   INDEX: "/user/connect", // GET

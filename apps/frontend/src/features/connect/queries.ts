@@ -1,8 +1,9 @@
-import { useQuery, type QueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, type QueryClient } from "@tanstack/react-query";
 import { ApiError } from "@lemonade/api-client";
 import {
   connectApi,
   type ChatDetailResponse,
+  type FollowListType,
   type FoundUser,
   type OutgoingChatMessage,
 } from "./api";
@@ -18,6 +19,8 @@ export const connectKeys = {
   userSearch: (term: string) => [...connectKeys.all(), "user-search", term] as const,
   profile: (userId: string) => [...connectKeys.all(), "profile", userId] as const,
   stories: () => [...connectKeys.all(), "stories"] as const,
+  followList: (type?: FollowListType) =>
+    [...connectKeys.all(), "follow-list", ...(type ? [type] : [])] as const,
   map: () => [...connectKeys.all(), "map"] as const,
 };
 
@@ -77,6 +80,18 @@ export function useProfileQuery(userId: string) {
     queryFn: () => connectApi.getProfile(userId),
     staleTime: 60_000,
     retry: false,
+  });
+}
+
+// People who follow the user, or whom the user follows, loaded a page at a time.
+export function useFollowListQuery(type: FollowListType, options?: { enabled?: boolean }) {
+  return useInfiniteQuery({
+    queryKey: connectKeys.followList(type),
+    queryFn: ({ pageParam }) => connectApi.getFollowList(type, pageParam),
+    initialPageParam: 1,
+    getNextPageParam: (last) => (last.has_more ? last.page + 1 : undefined),
+    staleTime: 60_000,
+    enabled: options?.enabled,
   });
 }
 

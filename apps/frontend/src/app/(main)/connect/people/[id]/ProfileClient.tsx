@@ -144,8 +144,17 @@ export default function ProfileClient({ userId }: { userId: string }) {
                     {[profile.fullname, profile.industry].filter(Boolean).join(" · ")}
                   </p>
                   <p className="text-body-s mt-1">
-                    <strong>{profile.followers_count}</strong> followers ·{" "}
-                    <strong>{profile.following_count}</strong> following
+                    {profile.is_me ? (
+                      <Link href={routes.CONNECT_FOLLOWERS} className="underline">
+                        <strong>{profile.followers_count}</strong> followers ·{" "}
+                        <strong>{profile.following_count}</strong> following
+                      </Link>
+                    ) : (
+                      <>
+                        <strong>{profile.followers_count}</strong> followers ·{" "}
+                        <strong>{profile.following_count}</strong> following
+                      </>
+                    )}
                   </p>
                 </div>
               </header>
