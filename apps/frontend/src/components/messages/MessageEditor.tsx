@@ -10,7 +10,13 @@ type MessageEditorProps = {
 };
 
 // Inline box for changing the text of a message you sent.
-export function MessageEditor({ initial, maxLength, saving, onSave, onCancel }: MessageEditorProps) {
+export function MessageEditor({
+  initial,
+  maxLength,
+  saving,
+  onSave,
+  onCancel,
+}: MessageEditorProps) {
   const [text, setText] = useState(initial);
   const next = text.trim();
   const canSave = next !== "" && next !== initial.trim() && !saving;
