@@ -6,6 +6,10 @@ import MainLayout from "@/components/layouts/MainLayout";
 import PeopleMap from "@/components/connect/PeopleMap";
 import BackBar from "@/components/connect/BackBar";
 import SafetyNotice from "@/components/connect/SafetyNotice";
+import LocationHelpModal, {
+  detectDevice,
+  type LocationIssue,
+} from "@/components/connect/Modal/LocationHelpModal";
 import ConnectModal from "@/components/connect/Modal/ConnectModal";
 import { toFoundUser } from "@/components/connect/toFoundUser";
 import { useMapQuery } from "@/features/connect/queries";
@@ -16,15 +20,11 @@ import { errorMessage } from "@/lib/api-error";
 import { routes } from "@/lib/routes";
 import type { MapPerson } from "@/features/connect/api";
 
-// Says what actually went wrong, so people who already allowed access are not told to allow it.
-function locationFailureMessage(error: GeolocationPositionError) {
-  if (error.code === error.PERMISSION_DENIED) {
-    return "Allow location access to appear on the map.";
-  }
-  if (error.code === error.TIMEOUT) {
-    return "Finding your location took too long. Please try again.";
-  }
-  return "We couldn't work out where you are. Check that Location Services and Wi-Fi are on, then try again.";
+// Maps the browser's error code to the help shown to the user.
+function locationIssueFor(error: GeolocationPositionError): LocationIssue {
+  if (error.code === error.PERMISSION_DENIED) return "denied";
+  if (error.code === error.TIMEOUT) return "timeout";
+  return "unavailable";
 }
 
 export default function MapClient() {
@@ -34,6 +34,7 @@ export default function MapClient() {
   const [locating, setLocating] = useState(false);
   const [selected, setSelected] = useState<MapPerson | null>(null);
   const [connecting, setConnecting] = useState(false);
+  const [locationIssue, setLocationIssue] = useState<LocationIssue | null>(null);
 
   const fail = (message: string) =>
     dispatch(updateToastifyReducer({ show: true, message, type: "error" }));
@@ -54,7 +55,7 @@ export default function MapClient() {
       },
       (error) => {
         setLocating(false);
-        fail(locationFailureMessage(error));
+        setLocationIssue(locationIssueFor(error));
       },
       { timeout: 15_000, maximumAge: 5 * 60_000 },
     );
@@ -143,6 +144,15 @@ export default function MapClient() {
               </div>
             </div>
           )}
+          <LocationHelpModal
+            issue={locationIssue}
+            device={detectDevice(typeof navigator === "undefined" ? "" : navigator.userAgent)}
+            onClose={() => setLocationIssue(null)}
+            onRetry={() => {
+              setLocationIssue(null);
+              joinMap();
+            }}
+          />
           {connecting && selected && (
             <ConnectModal
               users={[toFoundUser(selected)]}

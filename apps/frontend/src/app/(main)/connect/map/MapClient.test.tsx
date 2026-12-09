@@ -52,10 +52,10 @@ describe("MapClient", () => {
   });
 
   it.each([
-    [1, "Allow location access"],
-    [2, "Location Services and Wi-Fi"],
-    [3, "took too long"],
-  ])("explains a location failure with code %i", (code, text) => {
+    [1, "Location is turned off for Lemonade"],
+    [2, "We couldn't find where you are"],
+    [3, "Finding your location is taking too long"],
+  ])("opens help with steps when the location fails with code %i", (code, title) => {
     getCurrentPosition.mockImplementation((_done, fail) =>
       fail({ code, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 }),
     );
@@ -64,10 +64,27 @@ describe("MapClient", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show me on the map" }));
 
     expect(mutate).not.toHaveBeenCalled();
-    expect(dispatch).toHaveBeenCalledWith(
-      expect.objectContaining({
-        payload: expect.objectContaining({ message: expect.stringContaining(text) }),
-      }),
+    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("tries again from the help window", () => {
+    getCurrentPosition.mockImplementationOnce((_done, fail) =>
+      fail({ code: 2, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 }),
     );
+    render(<MapClient />);
+    fireEvent.click(screen.getByRole("button", { name: "Show me on the map" }));
+
+    getCurrentPosition.mockImplementationOnce((done) =>
+      done({ coords: { latitude: 6.5, longitude: 3.4 } }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(getCurrentPosition).toHaveBeenCalledTimes(2);
+    expect(mutate).toHaveBeenCalledWith(
+      { on_map: true, latitude: 6.5, longitude: 3.4 },
+      expect.anything(),
+    );
+    expect(screen.queryByText("We couldn't find where you are")).not.toBeInTheDocument();
   });
 });
