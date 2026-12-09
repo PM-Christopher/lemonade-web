@@ -15,6 +15,7 @@ import { ADMIN_PERMISSIONS } from "@/features/authentication/permissions";
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import type { AppDispatch } from "@/redux/store";
+import { Avatar } from "@/components/global/Avatar";
 import PaginationComp from "@/components/global/Pagination";
 import { PillTabs } from "@/components/global/PillTabs";
 import { GetStatusClass } from "@/utils/helper";
@@ -123,7 +124,10 @@ export default function IdentityChecksClient() {
                   items.map((item) => (
                     <tr key={item.id} className="border-grey-20 h-18 border-b">
                       <td className="p-4 font-sans text-sm font-medium">
-                        {item.business_name ?? item.user.fullname ?? "N/A"}
+                        <div className="flex items-center gap-3">
+                          <Avatar name={item.user.fullname} image={item.user.avatar} />
+                          <span>{item.business_name ?? item.user.fullname ?? "N/A"}</span>
+                        </div>
                       </td>
                       <td className="p-4 font-sans text-sm font-medium">
                         {item.user.email ?? "N/A"}
@@ -195,10 +199,13 @@ export default function IdentityChecksClient() {
               )}
               {record && (
                 <>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-body-l truncate font-semibold">{record.user.fullname}</p>
-                      <p className="text-text-grey text-body-s truncate">{record.user.email}</p>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <Avatar name={record.user.fullname} image={record.user.avatar} size="lg" />
+                      <div className="min-w-0">
+                        <p className="text-body-l truncate font-semibold">{record.user.fullname}</p>
+                        <p className="text-text-grey text-body-s truncate">{record.user.email}</p>
+                      </div>
                     </div>
                     <span className="bg-mid-grey text-body-s shrink-0 rounded-lg px-2 py-1 font-medium capitalize">
                       {record.type}

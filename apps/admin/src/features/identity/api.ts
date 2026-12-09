@@ -8,7 +8,7 @@ export interface IdentityRow {
   id: string;
   type: "individual" | "business";
   status: IdentityStatus;
-  user: { id: string; fullname: string | null; email: string | null };
+  user: { id: string; fullname: string | null; email: string | null; avatar: string | null };
   business_name: string | null;
   submitted_at: string;
 }
