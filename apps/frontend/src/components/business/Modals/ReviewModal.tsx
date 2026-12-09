@@ -75,19 +75,19 @@ const ReviewModal: React.FC<ReviewInterface> = ({ isOpen, toggleMenu, submit }) 
           className="laptop:h-auto laptop:w-160 laptop:rounded-lg laptop:p-6 flex h-screen w-screen flex-col bg-white p-5 shadow-lg"
         >
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <p className="tracking-custom text-body-xl font-sans font-semibold">Write a review</p>
+            <div className="flex items-center gap-3">
+              <div className="laptop:block hidden">
+                <SubmitButton
+                  title="Submit review"
+                  isValid={isValid}
+                  loading={isSubmitting}
+                  classes="h-10 rounded-xl px-3.5"
+                />
+              </div>
               <button type="button" aria-label="Close" onClick={toggleMenu}>
                 <CloseIcon />
               </button>
-              <p className="tracking-custom text-body-xl font-sans font-semibold">Write a review</p>
-            </div>
-            <div className="laptop:block hidden">
-              <SubmitButton
-                title="Submit review"
-                isValid={isValid}
-                loading={isSubmitting}
-                classes="h-10 rounded-xl px-3.5"
-              />
             </div>
           </div>
           <div className="mt-10 flex flex-1 flex-col">

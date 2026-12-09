@@ -74,11 +74,11 @@ const UserInfoModal: React.FC<UserInfoInterface> = ({ toggle, isOpen, user, trib
         <DialogTitle className="sr-only">User Info</DialogTitle>
         <div className="w-120 rounded-lg bg-white p-6 shadow-lg">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <p className="text-body-l font-semibold">User Info</p>
+            <div className="flex items-center gap-3">
               <div className="cursor-pointer" onClick={toggle}>
                 <CloseIcon className="w-2.75" />
               </div>
-              <p className="text-body-l font-semibold">User Info</p>
             </div>
           </div>
           <div className="mt-6">

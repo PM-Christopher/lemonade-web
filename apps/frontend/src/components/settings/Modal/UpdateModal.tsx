@@ -261,19 +261,19 @@ const UpdateForm: React.FC<UpdateFormProps> = ({ toggle, type, user }) => {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="laptop:h-full laptop:w-120 laptop:rounded-lg h-screen w-screen rounded-none bg-white p-6 shadow-lg">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <p className="text-body-l font-semibold">{profileTypeTitle(type)}</p>
+          <div className="flex items-center gap-3">
+            <div className="laptop:block hidden">
+              <SubmitButton
+                title="Save changes"
+                isValid={isValid}
+                loading={isSubmitting}
+                classes="max-w-33.75 p-2 max-h-9.75 rounded-xl border"
+              />
+            </div>
             <div className="cursor-pointer" onClick={toggle}>
               <CloseIcon className="w-2.75" />
             </div>
-            <p className="text-body-l font-semibold">{profileTypeTitle(type)}</p>
-          </div>
-          <div className="laptop:block hidden">
-            <SubmitButton
-              title="Save changes"
-              isValid={isValid}
-              loading={isSubmitting}
-              classes="max-w-33.75 p-2 max-h-9.75 rounded-xl border"
-            />
           </div>
         </div>
         <div className="mt-6">

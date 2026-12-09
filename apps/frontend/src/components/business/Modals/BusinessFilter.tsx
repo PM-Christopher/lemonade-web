@@ -73,11 +73,11 @@ const BusinessFilter = ({ toggle, isOpen, values, onApply, onReset }: FilterBusi
           onSubmit={handleSubmit(onSubmit)}
           className="laptop:h-auto laptop:min-h-136 laptop:max-h-[90vh] laptop:w-120 laptop:rounded-lg laptop:p-6 flex h-screen w-screen flex-col overflow-y-auto bg-white p-5 shadow-lg"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center justify-between gap-2">
+            <p className="tracking-custom text-body-l font-sans font-semibold">Business filter</p>
             <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
               <CloseIcon />
             </button>
-            <p className="tracking-custom text-body-l font-sans font-semibold">Business filter</p>
           </div>
 
           <div className="mt-6 flex flex-1 flex-col gap-6">

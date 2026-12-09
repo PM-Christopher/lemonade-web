@@ -84,25 +84,24 @@ const SubmitDisputeModal: React.FC<SubmitDisputeModalProps> = ({
         >
           {/* Header */}
           <div className="sticky top-0 z-10 mb-6 flex items-center justify-between bg-white pt-2 pb-4">
+            <h2 className="laptop:text-body-xl text-body-l font-sans font-semibold text-black">
+              Dispute job
+            </h2>
             <div className="flex items-center gap-3">
+              <div className="laptop:block hidden">
+                <SubmitButton
+                  title="Submit"
+                  classes="h-10 w-22.5 rounded-xl"
+                  loading={isSubmitting}
+                  isValid={isValid}
+                />
+              </div>
               <div
                 className="cursor-pointer rounded-full p-1 transition hover:bg-gray-100"
                 onClick={toggle}
               >
                 <CloseIcon />
               </div>
-              <h2 className="laptop:text-body-xl text-body-l font-sans font-semibold text-black">
-                Dispute job
-              </h2>
-            </div>
-
-            <div className="laptop:block hidden">
-              <SubmitButton
-                title="Submit"
-                classes="h-10 w-22.5 rounded-xl"
-                loading={isSubmitting}
-                isValid={isValid}
-              />
             </div>
           </div>
 

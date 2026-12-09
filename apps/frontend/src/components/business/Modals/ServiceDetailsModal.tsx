@@ -139,13 +139,11 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
         <div className="laptop:w-160 laptop:px-4 laptop:py-[5vh] w-screen">
           <div className="hide-scrollbar laptop:max-h-[90vh] laptop:rounded-2xl laptop:h-auto relative h-screen w-full overflow-y-auto bg-white shadow-lg">
             <div className="sticky top-0 z-10 flex items-center justify-between bg-white px-6 py-4">
+              <p className="text-body-xl font-semibold tracking-wide text-black">Service details</p>
               <div className="flex items-center gap-3">
                 <button type="button" aria-label="Close" onClick={toggleMenu}>
                   <CloseIcon className="text-gray-600 transition-colors duration-200 hover:text-black" />
                 </button>
-                <p className="text-body-xl font-semibold tracking-wide text-black">
-                  Service details
-                </p>
               </div>
             </div>
 

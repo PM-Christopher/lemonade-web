@@ -169,17 +169,17 @@ const CreateTribeModal = ({ modalFlag, activateModal }: CreateTribeModalProps) =
         <div className="hide-scrollbar laptop:h-auto laptop:max-h-[90vh] laptop:w-160 laptop:rounded-lg flex h-screen w-full flex-col justify-between overflow-y-auto rounded-none bg-white p-6 shadow-2xl">
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <p className="font-semiBold text-body-xl">Create Tribe</p>
+              <div className="flex items-center gap-3">
+                <div className="tablet:block hidden">
+                  <SubmitButton
+                    title="Create tribe"
+                    isValid={isValid}
+                    loading={isSubmitting}
+                    classes="px-3.5 p-2.5 rounded-xl border-step-color"
+                  />
+                </div>
                 <CloseIcon onClick={activateModal} className="cursor-pointer" />
-                <p className="font-semiBold text-body-xl">Create Tribe</p>
-              </div>
-              <div className="tablet:block hidden">
-                <SubmitButton
-                  title="Create tribe"
-                  isValid={isValid}
-                  loading={isSubmitting}
-                  classes="px-3.5 p-2.5 rounded-xl border-step-color"
-                />
               </div>
             </div>
             <div className="tablet:mt-6 mt-12 flex justify-center">

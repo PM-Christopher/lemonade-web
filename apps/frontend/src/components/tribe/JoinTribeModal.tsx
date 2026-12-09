@@ -99,15 +99,15 @@ const JoinTribeModal: React.FC<JoinTribeInterface> = ({ toggle, isOpen, tribe })
         <DialogTitle className="sr-only">Unlock Exclusive content!</DialogTitle>
         <div className="laptop:w-160 laptop:rounded-lg w-full rounded-t-2xl bg-white p-6 shadow-lg">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <p className="text-body-xl laptop:block hidden font-sans font-semibold">
+              Unlock Exclusive content!
+            </p>
+            <div className="flex items-center gap-3">
+              <div className="laptop:block hidden">{joinButton}</div>
               <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />
               </button>
-              <p className="text-body-xl laptop:block hidden font-sans font-semibold">
-                Unlock Exclusive content!
-              </p>
             </div>
-            <div className="laptop:block hidden">{joinButton}</div>
           </div>
           <p className="text-body-xl laptop:hidden mt-6 text-center font-sans font-semibold">
             Unlock Exclusive Content!

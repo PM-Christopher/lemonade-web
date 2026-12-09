@@ -34,7 +34,7 @@ const VerifyBoost = ({
       className={`bg-opacity-50 fixed inset-0 z-50 items-center justify-center bg-gray-800 ${isOpen ? "flex" : "hidden"}`}
     >
       <div className="laptop:h-screen laptop:w-120 h-full w-screen rounded-lg bg-white p-6 shadow-lg">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-end">
           <div className="flex items-center gap-2">
             <div className="cursor-pointer" onClick={toggleMenu}>
               <CloseIcon />

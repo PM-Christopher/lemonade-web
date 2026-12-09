@@ -22,7 +22,7 @@ const CheckedInModal: React.FC<CheckedInInterface> = ({ toggle, isOpen, guestDet
       <DialogContentBare className="w-[calc(100vw-2rem)] max-w-120 gap-0 border-0 bg-transparent p-0 shadow-none">
         <DialogTitle className="sr-only">{"Check in Successful!"}</DialogTitle>
         <div className="w-full rounded-lg bg-white p-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-end">
             <div className="flex items-center gap-2">
               <div className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />

@@ -96,21 +96,20 @@ const VerifiedSubscriptionModal: React.FC<VerifiedSuccessProps> = ({ isOpen, tog
         <DialogTitle className="sr-only">Welcome to Membership</DialogTitle>
         <div className="hide-scrollbar animate-scaleIn flex max-h-[90vh] w-160 max-w-[92%] flex-col overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
           {/* Header */}
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white pb-3">
-            <button
-              aria-label="Close"
-              className="cursor-pointer transition hover:opacity-80"
-              onClick={toggle}
-            >
-              <CloseIcon />
-            </button>
-
+          <div className="sticky top-0 z-10 flex items-center justify-end gap-3 border-b border-gray-100 bg-white pb-3">
             <button
               type="button"
               onClick={toggle}
               className="border-step-color bg-gradient-green text-body-l flex items-center justify-center gap-2 rounded-xl border px-4 py-2 font-sans font-medium text-white transition-all duration-300"
             >
               <span>Done</span>
+            </button>
+            <button
+              aria-label="Close"
+              className="cursor-pointer transition hover:opacity-80"
+              onClick={toggle}
+            >
+              <CloseIcon />
             </button>
           </div>
 

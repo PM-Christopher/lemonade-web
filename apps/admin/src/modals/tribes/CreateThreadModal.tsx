@@ -138,10 +138,7 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
           onSubmit={handleSubmit(onSubmit)}
           className="flex max-h-[90vh] w-170 max-w-[94vw] flex-col overflow-hidden rounded-xl bg-white"
         >
-          <div className="flex items-center justify-between p-4">
-            <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
-              <XIcon />
-            </button>
+          <div className="flex items-center justify-end gap-3 p-4">
             <button
               type="submit"
               disabled={isSubmitting || isUploading}
@@ -150,6 +147,9 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
               <p className="text-body-s font-medium text-white">
                 {isSubmitting ? "Posting..." : "Post"}
               </p>
+            </button>
+            <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
+              <XIcon />
             </button>
           </div>
           <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4">

@@ -105,7 +105,50 @@ const UpgradePlanModal = ({ isOpen, toggle, sub_id, subMode, pricing }: UpgradeP
         <form>
           <div className="w-160 rounded-lg bg-white p-6 shadow-lg">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <p className="tracking-custom font-sans text-lg leading-6.75 font-semibold">
+                Membership
+              </p>
+              <div className="flex items-center gap-3">
+                <div>
+                  <button
+                    type="button"
+                    onClick={handleSubUpgrade}
+                    disabled={!selected || upgradeLoading}
+                    className={`text-body-l flex h-9.75 w-fit items-center justify-center gap-2 rounded-xl px-4 py-2 font-sans font-medium text-white transition-all duration-300 ${
+                      selected && !upgradeLoading
+                        ? "border-step-color bg-gradient-green border"
+                        : "bg-mid-green cursor-not-allowed opacity-70"
+                    }`}
+                  >
+                    {upgradeLoading ? (
+                      <>
+                        <svg
+                          className="h-4 w-4 animate-spin text-white"
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                          />
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                          />
+                        </svg>
+                        <span>Loading...</span>
+                      </>
+                    ) : (
+                      <span>Pay now</span>
+                    )}
+                  </button>
+                </div>
                 <button
                   type="button"
                   aria-label="Close"
@@ -113,49 +156,6 @@ const UpgradePlanModal = ({ isOpen, toggle, sub_id, subMode, pricing }: UpgradeP
                   onClick={toggle}
                 >
                   <CloseIcon />
-                </button>
-                <p className="tracking-custom font-sans text-lg leading-6.75 font-semibold">
-                  Membership
-                </p>
-              </div>
-              <div>
-                <button
-                  type="button"
-                  onClick={handleSubUpgrade}
-                  disabled={!selected || upgradeLoading}
-                  className={`text-body-l flex h-9.75 w-fit items-center justify-center gap-2 rounded-xl px-4 py-2 font-sans font-medium text-white transition-all duration-300 ${
-                    selected && !upgradeLoading
-                      ? "border-step-color bg-gradient-green border"
-                      : "bg-mid-green cursor-not-allowed opacity-70"
-                  }`}
-                >
-                  {upgradeLoading ? (
-                    <>
-                      <svg
-                        className="h-4 w-4 animate-spin text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                        />
-                      </svg>
-                      <span>Loading...</span>
-                    </>
-                  ) : (
-                    <span>Pay now</span>
-                  )}
                 </button>
               </div>
             </div>

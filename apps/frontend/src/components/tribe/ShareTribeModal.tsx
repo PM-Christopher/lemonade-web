@@ -77,11 +77,11 @@ const ShareTribeModal: React.FC<ShareTribeInterface> = ({ toggle, isOpen, tribe 
         <div className="laptop:w-120 flex w-screen flex-col rounded-xl bg-white">
           <div className={`p-6`}>
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <p className="font-semiBold">Share tribe</p>
+              <div className="flex items-center gap-3">
                 <div className="cursor-pointer" onClick={toggle}>
                   <CloseIcon />
                 </div>
-                <p className="font-semiBold">Share tribe</p>
               </div>
             </div>
           </div>

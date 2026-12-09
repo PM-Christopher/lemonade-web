@@ -64,22 +64,22 @@ const ReportThreadModal: React.FC<ReportThreadIF> = ({ toggle, isOpen, threadId 
         <DialogTitle className="sr-only">Report thread</DialogTitle>
         <div className="w-160 rounded-lg bg-white p-6 shadow-lg">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <p className="text-body-xl font-sans font-semibold">Report thread</p>
+            <div className="flex items-center gap-3">
+              <div>
+                <Button
+                  className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
+                  type="button"
+                  onClick={submitThread}
+                  loading={reportThreadMutation.isPending}
+                  disabled={selectedReport === ""}
+                >
+                  <p className="font-semi-normal text-meta font-sans leading-normal">Submit</p>
+                </Button>
+              </div>
               <div className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />
               </div>
-              <p className="text-body-xl font-sans font-semibold">Report thread</p>
-            </div>
-            <div>
-              <Button
-                className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
-                type="button"
-                onClick={submitThread}
-                loading={reportThreadMutation.isPending}
-                disabled={selectedReport === ""}
-              >
-                <p className="font-semi-normal text-meta font-sans leading-normal">Submit</p>
-              </Button>
             </div>
           </div>
           <div className="mt-6 flex flex-col gap-4 p-6">

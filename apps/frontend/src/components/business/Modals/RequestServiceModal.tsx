@@ -113,13 +113,13 @@ const RequestServiceModal: React.FC<RequestServiceInterface> = ({
         {picking ? (
           <div className="laptop:w-160 w-screen px-4 py-[5vh]">
             <div className="hide-scrollbar max-h-[90vh] w-full overflow-y-auto rounded-lg bg-white p-6 shadow-lg">
-              <div className="flex items-center gap-2">
-                <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
-                  <CloseIcon />
-                </button>
+              <div className="flex w-full items-center justify-between gap-2">
                 <p className="tracking-custom text-body-xl font-sans font-semibold">
                   Request service
                 </p>
+                <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
+                  <CloseIcon />
+                </button>
               </div>
               <OfferPicker
                 businessId={id}

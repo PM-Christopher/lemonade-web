@@ -136,13 +136,13 @@ const FilterEventModal = ({ toggle, isOpen, filterEventsMutation }: FilterEventI
         className="h-dvh w-full max-w-none content-start gap-0 overflow-y-auto border-0 bg-white p-0 shadow-none sm:h-auto sm:max-h-[90dvh] sm:max-w-120 sm:rounded-xl"
       >
         <div className="flex min-h-dvh flex-col p-4 sm:min-h-0 sm:p-6">
-          <div className="flex items-center gap-3">
-            <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
-              <CloseIcon />
-            </button>
+          <div className="flex w-full items-center justify-between gap-3">
             <DialogTitle className="text-body-l font-semibold tracking-normal">
               Event filter
             </DialogTitle>
+            <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
+              <CloseIcon />
+            </button>
           </div>
 
           <div className="mt-6 flex flex-col gap-6">

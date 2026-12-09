@@ -54,22 +54,24 @@ const PaymentSettingsModal: React.FC<PaymentSettingsInterface> = ({ toggle, opti
         <DialogTitle className="sr-only">{"Payment settings"}</DialogTitle>
         <div className="w-full rounded-lg bg-white p-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <p className="tracking-custom font-sans leading-6.75 font-semibold text-[18p]">
+              Payment settings
+            </p>
+            <div className="flex items-center gap-3">
+              <div>
+                <Button
+                  className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
+                  onClick={handleUpdate}
+                  loading={updatePaymentSettingMutation.isPending}
+                >
+                  <p className="font-semi-normal text-meta font-sans leading-normal">
+                    Save changes
+                  </p>
+                </Button>
+              </div>
               <div className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />
               </div>
-              <p className="tracking-custom font-sans leading-6.75 font-semibold text-[18p]">
-                Payment settings
-              </p>
-            </div>
-            <div>
-              <Button
-                className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
-                onClick={handleUpdate}
-                loading={updatePaymentSettingMutation.isPending}
-              >
-                <p className="font-semi-normal text-meta font-sans leading-normal">Save changes</p>
-              </Button>
             </div>
           </div>
           <div className="mt-10">

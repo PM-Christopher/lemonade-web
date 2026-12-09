@@ -112,21 +112,21 @@ const CreatePromotionModal: React.FC<CreatePromotionModalProps> = ({
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className={"px-4 py-1"}>
               <div className="flex items-center justify-between">
-                <div className={"flex items-center gap-2"}>
+                <p className="text-body-xl font-sans font-semibold">{promotionTitle}</p>
+                <div className="flex items-center gap-3">
+                  <div className="cursor-pointer">
+                    <SubmitButton
+                      loading={
+                        isSubmitting ||
+                        createPromotionMutation.isPending ||
+                        updatePromotionMutation.isPending
+                      }
+                      title={promotionTitle}
+                      isValid={isValid}
+                      classes="border px-3.5 py-2.75 rounded-xl w-full"
+                    />
+                  </div>
                   <XIcon onClick={toggle} className={"cursor-pointer"} />
-                  <p className="text-body-xl font-sans font-semibold">{promotionTitle}</p>
-                </div>
-                <div className="cursor-pointer">
-                  <SubmitButton
-                    loading={
-                      isSubmitting ||
-                      createPromotionMutation.isPending ||
-                      updatePromotionMutation.isPending
-                    }
-                    title={promotionTitle}
-                    isValid={isValid}
-                    classes="border px-3.5 py-2.75 rounded-xl w-full"
-                  />
                 </div>
               </div>
             </div>

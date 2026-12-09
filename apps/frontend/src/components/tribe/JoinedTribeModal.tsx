@@ -21,7 +21,7 @@ const JoinedTribeModal: React.FC<JoinTribeInterface> = ({ toggle, isOpen, tribe 
       <DialogContentBare className="laptop:top-[50%] laptop:bottom-auto laptop:left-[50%] laptop:w-fit laptop:translate-x-[-50%] laptop:translate-y-[-50%] laptop:rounded-lg fixed top-auto bottom-0 left-0 w-full max-w-none translate-x-0 translate-y-0 gap-0 rounded-t-2xl rounded-b-none border-0 bg-transparent p-0 shadow-none">
         <DialogTitle className="sr-only">Welcome to {tribe?.tribe_name}</DialogTitle>
         <div className="laptop:w-160 laptop:rounded-lg w-full rounded-t-2xl bg-white p-6 shadow-lg">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-end">
             <div className="flex items-center gap-2">
               <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />

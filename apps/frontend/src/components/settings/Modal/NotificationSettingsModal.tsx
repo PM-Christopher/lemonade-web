@@ -97,15 +97,15 @@ const NotificationSettingsModal: React.FC<NotificationSettingsInterface> = ({
             >
               <div className="">
                 <div className="flex items-center justify-between">
-                  <div className="flex gap-2">
+                  <div className="flex flex-col">
+                    <p className="text-body-l font-semibold">{renderHeader()?.title}</p>
+                    <p className="text-text-grey text-body-s font-normal">
+                      {renderHeader()?.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
                     <div className="cursor-pointer" onClick={toggle}>
                       <CloseIcon className="w-2.75" />
-                    </div>
-                    <div className="flex flex-col">
-                      <p className="text-body-l font-semibold">{renderHeader()?.title}</p>
-                      <p className="text-text-grey text-body-s font-normal">
-                        {renderHeader()?.description}
-                      </p>
                     </div>
                   </div>
                 </div>

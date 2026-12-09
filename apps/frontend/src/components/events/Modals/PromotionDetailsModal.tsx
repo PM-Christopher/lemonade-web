@@ -27,7 +27,7 @@ const PromotionDetailsModal: React.FC<PDInterface> = ({ toggle, isOpen, promotio
       <DialogContentBare className="w-[calc(100vw-2rem)] max-w-120 gap-0 border-0 bg-transparent p-0 shadow-none">
         <DialogTitle className="sr-only">{promotion?.name || "Promotion details"}</DialogTitle>
         <div className="w-full rounded-lg bg-white p-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-end">
             <div className="flex items-center gap-2">
               <div className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />

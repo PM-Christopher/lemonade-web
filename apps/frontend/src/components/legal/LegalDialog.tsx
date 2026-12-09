@@ -22,11 +22,11 @@ export function LegalDialog({ category, title, open, onClose }: LegalDialogProps
       <DialogContentBare className="w-fit max-w-none gap-0 border-0 bg-transparent p-0 shadow-none">
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <div className="flex h-[90vh] w-full max-w-200 flex-col overflow-hidden rounded-lg bg-white shadow-lg">
-          <div className="flex items-center gap-2 border-b p-4">
+          <div className="flex w-full items-center justify-between gap-2 border-b p-4">
+            <p className="tracking-custom text-body-xl font-sans font-semibold">{title}</p>
             <button type="button" aria-label="Close" className="cursor-pointer" onClick={onClose}>
               <CloseIcon />
             </button>
-            <p className="tracking-custom text-body-xl font-sans font-semibold">{title}</p>
           </div>
           <div className="scrollbar-hide overflow-y-auto px-6 py-4">
             {data ? (

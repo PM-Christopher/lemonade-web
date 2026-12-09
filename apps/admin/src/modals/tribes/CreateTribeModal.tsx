@@ -119,15 +119,15 @@ const CreateTribeModal = ({ isOpen, toggle }: CreateTribeModalProps) => {
         <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
           <div className="tablet:max-h-[90vh] tablet:h-auto tablet:w-160 flex h-screen w-full flex-col overflow-y-auto rounded-lg bg-white p-6 px-12 pb-12 shadow-lg">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <p className="font-semiBold text-body-xl">Create Tribe</p>
+              <div className="flex items-center gap-3">
+                <Button type="submit" disabled={isSubmitting || isUploading}>
+                  <p className="text-body-l font-medium text-white">
+                    {isSubmitting ? "Creating..." : "Create tribe"}
+                  </p>
+                </Button>
                 <XIcon onClick={closeAndReset} className="cursor-pointer" />
-                <p className="font-semiBold text-body-xl">Create Tribe</p>
               </div>
-              <Button type="submit" disabled={isSubmitting || isUploading}>
-                <p className="text-body-l font-medium text-white">
-                  {isSubmitting ? "Creating..." : "Create tribe"}
-                </p>
-              </Button>
             </div>
             <div className="tablet:mt-6 mt-12 flex flex-col items-center">
               {image ? (

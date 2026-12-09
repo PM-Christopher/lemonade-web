@@ -72,20 +72,20 @@ const AddMemberModal: React.FC<AddMemberIF> = ({ isOpen, toggle, id }) => {
         <DialogTitle className="sr-only">Add member</DialogTitle>
         <div className="w-160 rounded-lg bg-white p-4 shadow-lg">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <p className="text-body-xl font-sans font-semibold">Add member</p>
+            <div className="flex items-center gap-3">
+              <div>
+                <Button
+                  className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
+                  onClick={handleAddTribeMember}
+                  loading={addTribeMemberMutation.isPending}
+                >
+                  <p className="font-semi-normal text-meta font-sans leading-normal">Add member</p>
+                </Button>
+              </div>
               <div className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />
               </div>
-              <p className="text-body-xl font-sans font-semibold">Add member</p>
-            </div>
-            <div>
-              <Button
-                className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
-                onClick={handleAddTribeMember}
-                loading={addTribeMemberMutation.isPending}
-              >
-                <p className="font-semi-normal text-meta font-sans leading-normal">Add member</p>
-              </Button>
             </div>
           </div>
           <div className="mt-10 flex flex-col px-6">

@@ -292,12 +292,12 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="laptop:h-full laptop:w-200 flex h-screen w-screen flex-col rounded-xl bg-white">
             <div className={`p-6`}>
-              <div className="flex items-center justify-between">
-                <div className="cursor-pointer" onClick={toggle}>
-                  <CloseIcon />
-                </div>
+              <div className="flex items-center justify-end gap-3">
                 <div>
                   <SubmitButton loading={isSubmitting} title="Post" isValid={isValid} />
+                </div>
+                <div className="cursor-pointer" onClick={toggle}>
+                  <CloseIcon />
                 </div>
               </div>
               <div className="mt-2">
