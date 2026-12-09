@@ -82,4 +82,13 @@ describe("StoriesBar", () => {
 
     expect(screen.getAllByRole("img", { name: /Selected/ })).toHaveLength(1);
   });
+
+  it("can be closed without posting", () => {
+    render(<StoriesBar />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Add story" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+
+    expect(screen.queryByText("Add to your story")).not.toBeInTheDocument();
+  });
 });

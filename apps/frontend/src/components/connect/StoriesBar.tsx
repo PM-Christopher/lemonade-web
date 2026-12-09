@@ -123,8 +123,19 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
 
   return (
     <Dialog open onOpenChange={(open) => !open && !posting && onClose()}>
-      <DialogContentBare className="w-[95vw] max-w-sm gap-3 bg-white p-4">
-        <DialogTitle>Add to your story</DialogTitle>
+      <DialogContentBare className="w-[95vw] max-w-lg gap-4 bg-white p-6">
+        <div className="flex items-center justify-between">
+          <DialogTitle>Add to your story</DialogTitle>
+          <button
+            type="button"
+            aria-label="Close"
+            disabled={posting}
+            onClick={onClose}
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-xl text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+          >
+            ×
+          </button>
+        </div>
         <ul className="grid grid-cols-3 gap-2">
           {previews.map((item, index) => (
             <li key={item.url} className="relative aspect-square overflow-hidden rounded-xl">
