@@ -136,7 +136,7 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
             ×
           </button>
         </div>
-        <ul className="grid grid-cols-3 gap-2">
+        <ul className="grid grid-cols-4 gap-2">
           {previews.map((item, index) => (
             <li key={item.url} className="relative aspect-square overflow-hidden rounded-xl">
               {item.isVideo ? (
@@ -161,7 +161,7 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
             </li>
           ))}
           {files.length < room && (
-            <li className="aspect-square">
+            <li className="aspect-square max-h-24 max-w-24">
               <label className="bg-light_grey flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-gray-300 text-gray-500">
                 <span className="text-title-r leading-none" aria-hidden="true">
                   +
