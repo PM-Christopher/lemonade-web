@@ -23,7 +23,7 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEventQuery, eventKeys } from "@/features/events/queries";
 import { useEventPromotionMutation } from "@/features/events/mutations";
-import { formatNumberWithCommas } from "@/lib/formatNumber";
+import { formatMinorNaira } from "@/lib/formatNumber";
 
 import { formatLongDate, formatTime } from "@/lib/dateTimeFormatter";
 import { EventProgramDetailSkeleton } from "@/components/Skeletons";
@@ -186,7 +186,7 @@ const EventDetailsClient = ({ id }: { id: number }) => {
                         Sales Revenue
                       </p>
                       <p className="tracking-custom text-black-light text-body-xl font-sans font-semibold">
-                        ₦{formatNumberWithCommas(event?.breakdown?.sales_revenue)}
+                        {formatMinorNaira(event?.breakdown?.sales_revenue)}
                       </p>
                     </div>
                     <div className="border-t-grey-20 my-4 border-t"></div>
@@ -256,7 +256,7 @@ const EventDetailsClient = ({ id }: { id: number }) => {
                           <p className="text-label mt-4 font-sans font-normal">{ticket?.name}</p>
                           <div className="mt-0.5 flex justify-between">
                             <p className="tracking-custom text-body-xl font-sans font-semibold">
-                              ₦{formatNumberWithCommas(ticket?.price)}
+                              {formatMinorNaira(ticket?.price)}
                             </p>
                             <p className="font-semi-normal tracking-custom text-body-s font-sans">
                               {ticket?.bought}/

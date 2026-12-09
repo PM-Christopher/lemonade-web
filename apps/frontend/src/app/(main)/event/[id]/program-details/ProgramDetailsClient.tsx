@@ -18,7 +18,7 @@ import { updateToastifyReducer } from "@/redux/toastifySlice";
 
 import { useAffiliateEventDetailQuery } from "@/features/events/queries";
 import { formatLongDate, formatTime } from "@/lib/dateTimeFormatter";
-import { formatNumberWithCommas } from "@/lib/formatNumber";
+import { formatMinorNaira, formatNumberWithCommas } from "@/lib/formatNumber";
 
 interface TicketBreakdown {
   id?: number;
@@ -188,7 +188,7 @@ const ProgramDetailsClient = ({ id }: { id: number }) => {
                             </p>
                             <div className="mt-0.5 flex justify-between">
                               <p className="tracking-custom text-body-xl font-sans font-semibold">
-                                N{formatNumberWithCommas(commission?.price)}
+                                {formatMinorNaira(commission?.price)}
                               </p>
                               <p className="font-semi-normal tracking-custom text-body-s font-sans">
                                 {commission?.count}/

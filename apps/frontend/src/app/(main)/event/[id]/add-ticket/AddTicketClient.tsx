@@ -19,6 +19,7 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { errorMessage } from "@/lib/api-error";
+import { minorToNaira } from "@/lib/formatNumber";
 
 const PURCHASE_LIMITS = Array.from({ length: 10 }, (_, index) => index + 1);
 
@@ -72,13 +73,13 @@ const AddTicketClient = ({ id }: { id: number }) => {
   useEffect(() => {
     const eventTickets = eventTicketsData?.tickets;
     if (!Array.isArray(eventTickets) || eventTickets.length === 0) return;
-    // API returns price in minor units; keep existing prefill (no /100) for edit continuity.
+    // The API sends kobo; the form works in naira.
     reset({
       tickets: (eventTickets as RawTicket[]).map((t) => ({
         ticket_id: t.ticket_id ?? "",
         ticket_type: t.ticket_type ?? "",
         name: t.name ?? "",
-        price: t.price !== null && t.price !== undefined ? String(t.price) : "",
+        price: t.price !== null && t.price !== undefined ? String(minorToNaira(t.price)) : "",
         transfer_commission: Boolean(t.transfer_commission),
         stock_type: t.stock_type ?? "",
         ticket_stock:

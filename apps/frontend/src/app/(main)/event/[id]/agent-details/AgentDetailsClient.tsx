@@ -24,7 +24,7 @@ import { useAffiliateEventDetailQuery } from "@/features/events/queries";
 import { useGenerateAffiliateLinkMutation } from "@/features/events/mutations";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
-import { formatNumberWithCommas } from "@/lib/formatNumber";
+import { formatMinorNaira, formatNumberWithCommas } from "@/lib/formatNumber";
 
 import { formatLongDate, formatLongTime } from "@/lib/dateTimeFormatter";
 import { routes } from "@/lib/routes";
@@ -304,9 +304,7 @@ const AgentDetailsClient = ({ id }: { id: number }) => {
                           </p>
                         </div>
                         <p className="font-semi-normal text-body-s text-gray-900">
-                          {ticket.ticket_type === "free"
-                            ? "Free"
-                            : `₦${formatNumberWithCommas(ticket.price)}`}
+                          {ticket.ticket_type === "free" ? "Free" : formatMinorNaira(ticket.price)}
                         </p>
                       </div>
                     ))}
