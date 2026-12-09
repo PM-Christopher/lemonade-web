@@ -9,7 +9,7 @@ import {
   useIdentityDetailQuery,
   useIdentityListQuery,
 } from "@/features/identity/queries";
-import type { IdentityStatus } from "@/features/identity/api";
+import type { IdentityHistoryItem, IdentityStatus } from "@/features/identity/api";
 import { useHasPermission } from "@/features/authentication/queries";
 import { ADMIN_PERMISSIONS } from "@/features/authentication/permissions";
 import { errorMessage } from "@/lib/api-error";
@@ -29,6 +29,58 @@ function Detail({ label, children }: { label: string; children: React.ReactNode 
       <dt className="text-text-grey text-body-s">{label}</dt>
       <dd className="text-body-s font-medium">{children}</dd>
     </>
+  );
+}
+
+const FIELD_LABELS: Record<string, string> = {
+  type: "Type",
+  bvn: "BVN",
+  nin: "NIN",
+  business_name: "Business name",
+  registration_number: "Registration no.",
+  contact_name: "Contact person",
+};
+
+// Every try and decision in order, with the fields that changed since the last try.
+function History({ items }: { items: IdentityHistoryItem[] }) {
+  return (
+    <div className="grid gap-2">
+      <p className="text-text-grey text-body-s">History</p>
+      <ol className="border-grey-20 flex flex-col gap-3 rounded-xl border p-4">
+        {items.map((item, index) => (
+          <li key={`${item.event}-${index}`} className="text-body-s flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-medium capitalize">
+                {item.event === "submitted"
+                  ? index === 0
+                    ? "Details sent"
+                    : "Sent again"
+                  : item.event}
+                {item.event !== "submitted" && item.admin ? ` by ${item.admin}` : ""}
+              </span>
+              <span className="text-text-grey text-xs">
+                {dayjs(item.at).format("D MMM YYYY, h:mm A")}
+              </span>
+            </div>
+            {item.event === "rejected" && item.reason && (
+              <p className="text-red-1">Reason: {item.reason}</p>
+            )}
+            {item.event === "submitted" && index > 0 && (
+              <p className="text-text-grey">
+                {item.changed.length === 0
+                  ? "Same details as before."
+                  : `Changed: ${item.changed
+                      .map(
+                        (field) =>
+                          `${FIELD_LABELS[field] ?? field} (${item.details[field as keyof typeof item.details] ?? "none"})`,
+                      )
+                      .join(", ")}`}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -52,6 +104,7 @@ export default function IdentityChecksClient() {
   const decide = useDecideIdentityMutation();
   const canDecide = useHasPermission(ADMIN_PERMISSIONS.identityDecide);
   const record = detail.data?.verification;
+  const history = detail.data?.history ?? [];
   const pages = list.data ? Math.max(1, Math.ceil(list.data.total / list.data.per_page)) : 1;
 
   const close = () => {
@@ -234,6 +287,8 @@ export default function IdentityChecksClient() {
                       <Detail label="Reason">{record.rejection_reason}</Detail>
                     )}
                   </dl>
+
+                  {history.length > 1 && <History items={history} />}
 
                   {record.status !== "rejected" && (
                     <div className="grid gap-2">

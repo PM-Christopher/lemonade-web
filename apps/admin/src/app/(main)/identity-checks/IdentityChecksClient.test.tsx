@@ -39,6 +39,26 @@ vi.mock("@/features/identity/queries", () => ({
             bvn_used_elsewhere: true,
             nin_used_elsewhere: false,
           },
+          history: [
+            {
+              event: "submitted",
+              at: "2026-12-01T10:00:00Z",
+              details: { nin: "11111111111" },
+              changed: [],
+            },
+            {
+              event: "rejected",
+              at: "2026-12-02T10:00:00Z",
+              reason: "NIN does not match",
+              admin: "Sade",
+            },
+            {
+              event: "submitted",
+              at: "2026-12-03T10:00:00Z",
+              details: { nin: "12345678909" },
+              changed: ["nin"],
+            },
+          ],
         }
       : undefined,
   }),
@@ -84,5 +104,13 @@ describe("IdentityChecksClient", () => {
     render(<IdentityChecksClient />);
 
     expect(screen.queryByRole("button", { name: "Review" })).not.toBeInTheDocument();
+  });
+
+  it("shows an earlier rejection and what changed in the next try", () => {
+    render(<IdentityChecksClient />);
+    fireEvent.click(screen.getByRole("button", { name: "Review" }));
+
+    expect(screen.getByText("Reason: NIN does not match")).toBeInTheDocument();
+    expect(screen.getByText("Changed: NIN (12345678909)")).toBeInTheDocument();
   });
 });
