@@ -16,6 +16,17 @@ import { errorMessage } from "@/lib/api-error";
 import { routes } from "@/lib/routes";
 import type { MapPerson } from "@/features/connect/api";
 
+// Says what actually went wrong, so people who already allowed access are not told to allow it.
+function locationFailureMessage(error: GeolocationPositionError) {
+  if (error.code === error.PERMISSION_DENIED) {
+    return "Allow location access to appear on the map.";
+  }
+  if (error.code === error.TIMEOUT) {
+    return "Finding your location took too long. Please try again.";
+  }
+  return "We couldn't work out where you are. Check that Location Services and Wi-Fi are on, then try again.";
+}
+
 export default function MapClient() {
   const dispatch = useAppDispatch();
   const { data, isLoading } = useMapQuery();
@@ -41,11 +52,11 @@ export default function MapClient() {
         setLocating(false);
         save({ on_map: true, latitude: coords.latitude, longitude: coords.longitude });
       },
-      () => {
+      (error) => {
         setLocating(false);
-        fail("Allow location access to appear on the map.");
+        fail(locationFailureMessage(error));
       },
-      { timeout: 10_000 },
+      { timeout: 15_000, maximumAge: 5 * 60_000 },
     );
   };
 
