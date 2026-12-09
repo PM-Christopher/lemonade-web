@@ -35,7 +35,7 @@ describe("MapClient", () => {
   it("warns about meeting people and asks for a location only after opting in", () => {
     render(<MapClient />);
 
-    expect(screen.getByRole("note")).toHaveTextContent("public place");
+    expect(screen.getByRole("note")).toHaveTextContent("Always meet in public");
     expect(getCurrentPosition).not.toHaveBeenCalled();
 
     getCurrentPosition.mockImplementation((done) =>
