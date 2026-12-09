@@ -1,6 +1,7 @@
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
+import { formatNairaWhole } from "@/lib/formatNumber";
 import { useNavigation } from "@/hooks/useNavigation";
 import React from "react";
 import Image from "next/image";
@@ -13,7 +14,11 @@ type TribeIF = {
 const TribeCard: React.FC<TribeIF> = ({ tribe }) => {
   const { push } = useNavigation();
   return (
-    <div className="bg-light-yellow flex w-full flex-col rounded-2xl p-4 shadow-none">
+    <div
+      className={`bg-light-yellow flex w-full flex-col rounded-2xl p-4 shadow-none ${
+        tribe?.monetized ? "ring-1 ring-amber-300" : ""
+      }`}
+    >
       <div className="flex flex-shrink-0 items-start justify-between">
         <FallbackImage
           src={tribe?.image}
@@ -24,11 +29,11 @@ const TribeCard: React.FC<TribeIF> = ({ tribe }) => {
           className="h-12 w-12 rounded-lg object-cover"
         />
         <span
-          className={`text-meta rounded-full px-2 py-0.5 font-semibold ${
-            tribe?.monetized ? "bg-amber-200 text-amber-900" : "text-light-green bg-white"
+          className={`text-meta rounded-full px-2.5 py-1 font-semibold ${
+            tribe?.monetized ? "bg-amber-200 text-amber-900" : "bg-light-green-10 text-light-green"
           }`}
         >
-          {tribe?.monetized ? "Paid" : "Free"}
+          {tribe?.monetized ? `Paid · ${formatNairaWhole(tribe?.membership_fee)}` : "Free to join"}
         </span>
       </div>
 
