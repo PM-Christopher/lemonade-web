@@ -10,6 +10,8 @@ import { cn } from "./lib/utils";
 // which makes the whole page, navbar included, unclickable until a refresh. Once nothing is open, clear it.
 function releaseStuckPointerEvents() {
   setTimeout(() => {
+    // The page can be gone by now, for example when a test environment shuts down.
+    if (typeof document === "undefined") return;
     const stillOpen = document.querySelector(
       '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
     );
