@@ -106,7 +106,7 @@ function CommissionModal({ isOpen, toggle, current }: CommissionModalProps) {
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="bg-gradient-green h-12 w-39 rounded-xl border text-center disabled:opacity-60"
+              className="bg-gradient-green h-12 w-39 rounded-xl text-center disabled:opacity-60"
             >
               <p className="text-body-l font-medium text-white">
                 {mutation.isPending ? "Saving..." : "Save"}

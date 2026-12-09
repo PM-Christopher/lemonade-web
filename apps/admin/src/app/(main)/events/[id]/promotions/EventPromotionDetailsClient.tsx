@@ -107,7 +107,7 @@ const EventPromotionDetailsClient = ({ id }: { id: string }) => {
                 </button>
                 <button
                   className={
-                    "border-step-color bg-gradient-green text-body-l h-12 flex-1 rounded-xl border px-6 font-medium text-white"
+                    "bg-gradient-green text-body-l h-12 flex-1 rounded-xl px-6 font-medium text-white"
                   }
                   type={"button"}
                   onClick={() => setIsScheduleOpen(true)}

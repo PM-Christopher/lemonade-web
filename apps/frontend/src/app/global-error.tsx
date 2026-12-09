@@ -39,7 +39,7 @@ export default function GlobalError({
           </p>
           <button
             onClick={() => reset()}
-            className="border-step-color bg-gradient-green mt-2 rounded-xl border px-6 py-2.75"
+            className="bg-gradient-green mt-2 rounded-xl px-6 py-2.75"
           >
             <p className="text-body-l font-medium text-white">Try again</p>
           </button>

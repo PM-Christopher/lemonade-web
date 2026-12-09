@@ -163,10 +163,7 @@ function TransactionsClient() {
             />
           )}
           <div className={isStandaloneTab ? "hidden" : undefined}>
-            <Button
-              onClick={exportCSV}
-              className={"border-step-color bg-gradient-green flex h-10 rounded-xl"}
-            >
+            <Button onClick={exportCSV} className={"bg-gradient-green flex h-10 rounded-xl"}>
               <UploadIcon className={"h-3.75 w-3.75 text-white"} />
               <p className={"text-body-l font-medium text-white"}>Export</p>
             </Button>

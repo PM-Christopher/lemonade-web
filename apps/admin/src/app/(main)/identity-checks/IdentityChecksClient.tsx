@@ -333,7 +333,7 @@ export default function IdentityChecksClient() {
                       type="button"
                       disabled={decide.isPending}
                       onClick={() => send()}
-                      className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 disabled:opacity-60"
+                      className="bg-gradient-green h-10 rounded-xl px-6 disabled:opacity-60"
                     >
                       <p className="text-body-s font-medium text-white">Approve</p>
                     </button>

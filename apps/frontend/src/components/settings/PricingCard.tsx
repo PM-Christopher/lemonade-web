@@ -180,7 +180,7 @@ const PricingCard: React.FC<PricingInterface> = ({
         </span>
       )}
       <Button
-        className={`mt-14 h-12 rounded-xl border p-3.5 px-17.5 shadow-none ${!active ? "bg-gradient-green" : "border-light-grey-70 bg-light-grey-70"}`}
+        className={`mt-14 h-12 rounded-xl p-3.5 px-17.5 shadow-none ${!active ? "bg-gradient-green" : "border-light-grey-70 bg-light-grey-70 border"}`}
       >
         {!active ? (
           <p

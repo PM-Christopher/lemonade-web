@@ -100,7 +100,7 @@ function EditCommissionModal({ isOpen, toggle, commissionCharge }: EditCommissio
                   isValid={isValid}
                   classes="border px-3.5 py-2.75 rounded-xl w-39"
                 />
-                {/*<button className={"h-12 border bg-gradient-green rounded-xl w-39 text-center"}>*/}
+                {/*<button className={"h-12 bg-gradient-green rounded-xl w-39 text-center"}>*/}
                 {/*    <p className={"text-body-l font-medium text-white"}>Save</p>*/}
                 {/*</button>*/}
               </div>

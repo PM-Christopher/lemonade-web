@@ -107,7 +107,7 @@ const EventDetailsClient = ({ id }: { id: string }) => {
                   </button>
                 )}
                 <button
-                  className={"bg-gradient-green h-11 w-31 rounded-xl border text-center"}
+                  className={"bg-gradient-green h-11 w-31 rounded-xl text-center"}
                   onClick={approveEvent}
                   disabled={approveEventMutation.isPending}
                 >
@@ -116,7 +116,7 @@ const EventDetailsClient = ({ id }: { id: string }) => {
               </div>
             ) : event?.event?.status !== "ACTIVE" ? (
               <button
-                className={"bg-gradient-green h-11 w-39 rounded-xl border text-center"}
+                className={"bg-gradient-green h-11 w-39 rounded-xl text-center"}
                 onClick={() => setUnsuspendOpen(true)}
               >
                 <p className={"text-body-l font-medium text-white"}>

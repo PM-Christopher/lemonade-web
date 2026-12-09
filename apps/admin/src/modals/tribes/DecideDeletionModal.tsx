@@ -85,7 +85,7 @@ function DecideDeletionModal({ request, decision, toggle }: DecideDeletionModalP
             <button
               type="button"
               disabled={mutation.isPending}
-              className={`h-12 w-39 rounded-xl border text-center disabled:opacity-60 ${isApprove ? "border-red-2 bg-red-1" : "bg-gradient-green"}`}
+              className={`h-12 w-39 rounded-xl text-center disabled:opacity-60 ${isApprove ? "border-red-2 bg-red-1 border" : "bg-gradient-green"}`}
               onClick={confirm}
             >
               <p className="text-body-l font-medium text-white">

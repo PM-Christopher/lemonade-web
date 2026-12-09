@@ -128,10 +128,7 @@ const EventsClient = () => {
           {menuOption === "events" && (
             <>
               <div>
-                <Button
-                  onClick={exportFunc}
-                  className={"border-step-color bg-gradient-green flex h-10 rounded-xl"}
-                >
+                <Button onClick={exportFunc} className={"bg-gradient-green flex h-10 rounded-xl"}>
                   <UploadIcon className={"h-3.75 w-3.75 text-white"} />
                   <p className={"text-body-l font-medium text-white"}>
                     {isLoading ? "Exporting..." : "Export"}

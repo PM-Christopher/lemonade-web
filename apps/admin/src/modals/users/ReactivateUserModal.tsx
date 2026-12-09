@@ -72,7 +72,7 @@ function ReactivateUserModal({ isOpen, toggle, id }: ReactivateUserModalProps) {
                 <p className="text-body-l font-medium text-black">Cancel</p>
               </button>
               <button
-                className="border-step-color bg-gradient-green h-12 w-39 rounded-xl border text-center disabled:opacity-60"
+                className="bg-gradient-green h-12 w-39 rounded-xl text-center disabled:opacity-60"
                 onClick={submit}
                 disabled={mutation.isPending}
               >

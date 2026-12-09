@@ -102,7 +102,7 @@ export function CategoryDialog({ type, category, onClose, onSaved, onError }: Ca
             <button
               type="submit"
               disabled={save.isPending}
-              className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 disabled:opacity-60"
+              className="bg-gradient-green h-10 rounded-xl px-6 disabled:opacity-60"
             >
               <p className="text-body-s font-medium text-white">
                 {save.isPending ? "Saving…" : "Save category"}

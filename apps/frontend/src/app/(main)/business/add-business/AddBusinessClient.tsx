@@ -438,7 +438,7 @@ const AddBusinessClient = () => {
                 title="List business"
                 isValid={isValid}
                 loading={isSubmitting}
-                classes="mt-8 h-12 p-3.5 px-12 rounded-xl border border-step-color"
+                classes="mt-8 h-12 p-3.5 px-12 rounded-xl"
               />
             </div>
           </form>

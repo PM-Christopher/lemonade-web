@@ -181,7 +181,7 @@ const TribeDetailClient = ({ id }: { id: string }) => {
             <p className="text-body-l font-semibold">Tribe details</p>
             {isRestricted ? (
               <button
-                className="bg-gradient-green h-11 w-39 rounded-xl border text-center"
+                className="bg-gradient-green h-11 w-39 rounded-xl text-center"
                 onClick={() => setReactivateModalOpen(true)}
               >
                 <p className="text-body-l font-medium text-white">Reactivate Tribe</p>

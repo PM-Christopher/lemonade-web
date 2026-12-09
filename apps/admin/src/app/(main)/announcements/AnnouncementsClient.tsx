@@ -65,7 +65,7 @@ const AnnouncementsClient = () => {
             />
             <div>
               <Button
-                className={"border-step-color bg-gradient-green flex h-10 rounded-xl"}
+                className={"bg-gradient-green flex h-10 rounded-xl"}
                 onClick={() => setCreateOpen(true)}
               >
                 <PlusIcon className={"h-3.75 w-3.75 text-white"} />

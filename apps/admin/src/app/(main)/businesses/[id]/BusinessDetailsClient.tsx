@@ -92,7 +92,7 @@ function BusinessDetailsClient({ id }: { id: string }) {
   const isLongAbout = description.length > ABOUT_PREVIEW;
   const about =
     isLongAbout && !aboutOpen ? `${description.slice(0, ABOUT_PREVIEW).trimEnd()}...` : description;
-  const gradient = "border-step-color bg-gradient-green h-11 rounded-xl border px-5 text-center";
+  const gradient = "bg-gradient-green h-11 rounded-xl px-5 text-center";
 
   return (
     <>

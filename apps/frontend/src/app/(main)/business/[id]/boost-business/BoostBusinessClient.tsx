@@ -335,7 +335,7 @@ const BoostBusinessClient = ({ id }: { id: number }) => {
                       title="Pay now"
                       isValid={isValid}
                       loading={isSubmitting}
-                      classes="px-12 p-3.5 h-12 flex items-center rounded-xl border-step-color"
+                      classes="px-12 p-3.5 h-12 flex items-center rounded-xl"
                     />
                   </div>
                 </div>
@@ -357,7 +357,7 @@ const BoostBusinessClient = ({ id }: { id: number }) => {
               title="Pay now"
               isValid={isValid}
               loading={isSubmitting}
-              classes="px-12 p-3.5 h-12 flex items-center rounded-xl border-step-color"
+              classes="px-12 p-3.5 h-12 flex items-center rounded-xl"
             />
           </div>
           <Dialog open={summaryOpen} onOpenChange={setSummaryOpen}>
@@ -376,7 +376,7 @@ const BoostBusinessClient = ({ id }: { id: number }) => {
                   title="Pay now"
                   isValid={isValid}
                   loading={isSubmitting}
-                  classes="px-12 p-3.5 h-12 flex items-center rounded-xl border-step-color"
+                  classes="px-12 p-3.5 h-12 flex items-center rounded-xl"
                 />
               </div>
             </DialogContentBare>

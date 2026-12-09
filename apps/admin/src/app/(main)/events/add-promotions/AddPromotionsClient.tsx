@@ -40,7 +40,7 @@ function AddPromotionsClient() {
           </p>
           <div className={"flex justify-between gap-3"}>
             <div>
-              <Button className={"border-step-color bg-gradient-green flex h-10 rounded-xl"}>
+              <Button className={"bg-gradient-green flex h-10 rounded-xl"}>
                 <PlusIcon className={"h-3.75 w-3.75 text-white"} />
                 <p className={"text-body-l font-medium text-white"} onClick={togglePromotionModal}>
                   Add promotion

@@ -46,10 +46,7 @@ const CheckedInModal: React.FC<CheckedInInterface> = ({ toggle, isOpen, guestDet
             </div>
           </div>
           <div className="mt-10">
-            <button
-              className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
-              onClick={toggle}
-            >
+            <button className="auth-button rounded-xl p-2.5 px-3.5" onClick={toggle}>
               <p className="font-semi-normal text-body-l font-sans text-white">Done</p>
             </button>
           </div>

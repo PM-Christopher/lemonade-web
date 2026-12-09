@@ -123,7 +123,7 @@ function UpdatePasswordModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="border-step-color bg-gradient-green h-12 w-full rounded-xl border text-center disabled:opacity-60"
+              className="bg-gradient-green h-12 w-full rounded-xl text-center disabled:opacity-60"
             >
               <p className="text-body-l font-medium text-white">Save password</p>
             </button>

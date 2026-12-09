@@ -327,7 +327,7 @@ const AssignTicketClient = ({ id }: { id: number }) => {
                     title="Pay now"
                     loading={isSubmitting || loading}
                     isValid={isValid && !isExpired}
-                    classes="w-full h-12 gap-2 rounded-xl border-b-2 border-step-color"
+                    classes="w-full h-12 gap-2 rounded-xl border-b-2"
                   />
                 </div>
               </section>

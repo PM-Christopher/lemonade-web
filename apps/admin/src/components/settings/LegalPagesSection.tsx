@@ -51,7 +51,7 @@ function PageEditor({ page }: { page: PolicyPage }) {
         type="button"
         disabled={save.isPending || (draft === null && !page.is_default)}
         onClick={onSave}
-        className="border-step-color bg-gradient-green h-10 w-fit rounded-xl border px-6 disabled:opacity-60"
+        className="bg-gradient-green h-10 w-fit rounded-xl px-6 disabled:opacity-60"
       >
         <p className="text-body-s font-medium text-white">
           {save.isPending ? "Saving…" : "Save page"}

@@ -79,10 +79,7 @@ function TeamClient() {
               placeholder="Search member, role..."
             />
             <div>
-              <Button
-                className={"border-step-color bg-gradient-green flex h-10 rounded-xl"}
-                onClick={toggelModal}
-              >
+              <Button className={"bg-gradient-green flex h-10 rounded-xl"} onClick={toggelModal}>
                 <PlusIcon className={"h-3.75 w-3.75 text-white"} />
                 <p className={"text-body-l font-medium text-white"}>Add Member</p>
               </Button>

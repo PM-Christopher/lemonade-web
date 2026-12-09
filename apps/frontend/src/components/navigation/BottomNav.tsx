@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { navLinks } from "../../../pageLinks";
 import Link from "next/link";
@@ -11,20 +10,25 @@ const BottomNav = () => {
   return (
     <nav className="fixed bottom-0 left-0 flex w-full flex-wrap items-center justify-center bg-white p-2 px-10">
       <div className="flex items-center justify-between gap-8">
-        {navLinks.map((link, idx) => (
-          <Link href={link.path} key={idx}>
-            <div
-              className={`flex flex-col items-center gap-2 ${isActiveLink(pathname, link.path, true) ? "bg-light-green-10 text-light-green rounded-lg p-2" : "text-text-grey"} `}
-            >
-              <Image src={link.icon} alt="home" width={12.8} />
-              <p
-                className={`text-meta ${isActiveLink(pathname, link.path, true) ? "font-semibold" : "font-normal"}`}
+        {navLinks.map((link, idx) => {
+          const active = isActiveLink(pathname, link.path, true);
+          return (
+            <Link href={link.path} key={idx}>
+              <div
+                className={`flex min-w-14 flex-col items-center gap-1 rounded-lg px-2 py-1.5 ${active ? "bg-light-green-10 text-light-green" : "text-text-grey"}`}
               >
-                {link.name}
-              </p>
-            </div>
-          </Link>
-        ))}
+                <link.Icon
+                  className="h-5 w-5"
+                  strokeWidth={active ? 2.25 : 1.75}
+                  aria-hidden="true"
+                />
+                <p className={`text-meta ${active ? "font-semibold" : "font-normal"}`}>
+                  {link.name}
+                </p>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );

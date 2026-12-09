@@ -32,7 +32,7 @@ export function ExportMenu({ onExport, isBusy = false }: ExportMenuProps) {
       <Button
         aria-haspopup="menu"
         aria-expanded={open}
-        className={"border-step-color bg-gradient-green flex h-10 rounded-xl"}
+        className={"bg-gradient-green flex h-10 rounded-xl"}
         onClick={() => setOpen((value) => !value)}
         disabled={isBusy}
       >

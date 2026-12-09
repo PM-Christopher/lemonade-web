@@ -176,7 +176,7 @@ const CreateTribeModal = ({ modalFlag, activateModal }: CreateTribeModalProps) =
                     title="Create tribe"
                     isValid={isValid}
                     loading={isSubmitting}
-                    classes="px-3.5 p-2.5 rounded-xl border-step-color"
+                    classes="px-3.5 p-2.5 rounded-xl"
                   />
                 </div>
                 <CloseIcon onClick={activateModal} className="cursor-pointer" />
@@ -373,7 +373,7 @@ const CreateTribeModal = ({ modalFlag, activateModal }: CreateTribeModalProps) =
                     title="Create tribe"
                     isValid={isValid}
                     loading={isSubmitting}
-                    classes="w-85.75 px-3.5 p-2.5 rounded-xl border-step-color h-12"
+                    classes="w-85.75 px-3.5 p-2.5 rounded-xl h-12"
                   />
                 </div>
               </div>

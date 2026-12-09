@@ -53,8 +53,8 @@ function ConfirmReportActionModal({
                 <p className="text-body-l font-medium text-black">Cancel</p>
               </button>
               <button
-                className={`h-12 w-39 rounded-xl border text-center disabled:opacity-60 ${
-                  tone === "red" ? "border-red-2 bg-red-1" : "border-step-color bg-gradient-green"
+                className={`h-12 w-39 rounded-xl text-center disabled:opacity-60 ${
+                  tone === "red" ? "border-red-2 bg-red-1 border" : "bg-gradient-green"
                 }`}
                 onClick={onConfirm}
                 disabled={pending}

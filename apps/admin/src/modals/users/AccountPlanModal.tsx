@@ -199,7 +199,7 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
                 <p className="text-body-l font-medium text-black">Cancel</p>
               </button>
               <button
-                className="border-step-color bg-gradient-green h-12 w-full rounded-xl border disabled:opacity-60"
+                className="bg-gradient-green h-12 w-full rounded-xl disabled:opacity-60"
                 onClick={cancelRenewal}
                 disabled={cancelMutation.isPending}
               >
@@ -240,7 +240,7 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
                 <p className="text-body-l font-medium text-black">Cancel</p>
               </button>
               <button
-                className="border-step-color bg-gradient-green h-12 w-full rounded-xl border disabled:opacity-60"
+                className="bg-gradient-green h-12 w-full rounded-xl disabled:opacity-60"
                 onClick={changePlan}
                 disabled={changeMutation.isPending || !selectedPlan}
               >

@@ -145,7 +145,7 @@ const WithdrawalDecisionModal: React.FC<WithdrawalDecisionModalProps> = ({
                 type="button"
                 disabled={decide.isPending || (needsReview && !reviewed)}
                 className={`w-full rounded-xl border px-12 py-3 text-base font-medium text-white disabled:opacity-70 ${
-                  decision === "approve" ? "border-step-color bg-gradient-green" : "bg-[#DB0000]"
+                  decision === "approve" ? "bg-gradient-green" : "bg-[#DB0000]"
                 }`}
                 onClick={confirm}
               >

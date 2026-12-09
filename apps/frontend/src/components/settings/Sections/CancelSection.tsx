@@ -123,9 +123,7 @@ const CancelSection = ({}) => {
       <div className="laptop:flex-row mt-6 flex flex-col justify-between gap-4">
         <Button
           className={`h-12 w-full rounded-xl ${
-            !upgradeLoading
-              ? "border-step-color bg-gradient-green border"
-              : "bg-mid-green cursor-not-allowed opacity-70"
+            !upgradeLoading ? "bg-gradient-green" : "bg-mid-green cursor-not-allowed opacity-70"
           } `}
           onClick={downgradePlan}
         >

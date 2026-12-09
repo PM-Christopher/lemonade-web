@@ -58,9 +58,7 @@ function DisputeDetailsClient({ id }: { id: string }) {
                   <p className={"text-body-l font-medium text-white"}>Refund client</p>
                 </button>
                 <button
-                  className={
-                    "border-step-color bg-gradient-green h-11 rounded-xl border px-5 text-center"
-                  }
+                  className={"bg-gradient-green h-11 rounded-xl px-5 text-center"}
                   onClick={() => setResolution("release")}
                 >
                   <p className={"text-body-l font-medium text-white"}>Pay business owner</p>

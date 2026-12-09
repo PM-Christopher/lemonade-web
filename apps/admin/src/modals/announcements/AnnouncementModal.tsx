@@ -167,7 +167,7 @@ function AnnouncementModal({ isOpen, toggle, announcement }: AnnouncementModalPr
               </button>
               <button
                 type="button"
-                className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 disabled:opacity-60"
+                className="bg-gradient-green h-10 rounded-xl px-6 disabled:opacity-60"
                 onClick={openSchedule}
                 disabled={saveMutation.isPending}
               >

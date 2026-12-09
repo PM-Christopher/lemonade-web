@@ -4,7 +4,7 @@ export default function SafetyNotice() {
   return (
     <p
       role="note"
-      className="text-meta rounded-xl border border-amber-200 bg-amber-50 p-3 leading-normal text-amber-900"
+      className="text-meta border-step-color/40 bg-light-green-10 rounded-xl border p-3 leading-normal text-black"
     >
       <strong>Stay safe.</strong> Lemonade does not verify who people are. If you meet someone in
       person, choose a public place, tell someone you trust where you are going, and never send

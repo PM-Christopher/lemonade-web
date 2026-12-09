@@ -268,7 +268,7 @@ const UpdateForm: React.FC<UpdateFormProps> = ({ toggle, type, user }) => {
                 title="Save changes"
                 isValid={isValid}
                 loading={isSubmitting}
-                classes="max-w-33.75 p-2 max-h-9.75 rounded-xl border"
+                classes="max-w-33.75 p-2 max-h-9.75 rounded-xl"
               />
             </div>
             <div className="cursor-pointer" onClick={toggle}>
@@ -493,7 +493,7 @@ const UpdateForm: React.FC<UpdateFormProps> = ({ toggle, type, user }) => {
                 title="Save changes"
                 isValid={isValid}
                 loading={isSubmitting}
-                classes="w-full laptop:max-w-33.75 p-2 h-12 laptop:max-h-9.75 rounded-xl border"
+                classes="w-full laptop:max-w-33.75 p-2 h-12 laptop:max-h-9.75 rounded-xl"
               />
             </div>
           </div>

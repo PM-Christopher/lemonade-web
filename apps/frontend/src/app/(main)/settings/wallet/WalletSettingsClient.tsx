@@ -251,7 +251,7 @@ function WalletSettingsClient() {
                   <Button
                     className={`bg-gradient-green mt-4 h-12 w-fit rounded-xl p-3.5 px-12 ${
                       !profileLoading && reachedThreshold
-                        ? "border-step-color bg-gradient-green border"
+                        ? "bg-gradient-green"
                         : "bg-mid-green cursor-not-allowed opacity-70"
                     } `}
                     onClick={handlePayoutRequest}

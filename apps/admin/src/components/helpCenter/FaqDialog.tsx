@@ -152,7 +152,7 @@ export function FaqDialog({ faq, categories, isOpen, onClose, onSaved, onError }
             <button
               type="submit"
               disabled={save.isPending}
-              className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 disabled:opacity-60"
+              className="bg-gradient-green h-10 rounded-xl px-6 disabled:opacity-60"
             >
               <p className="text-body-s font-medium text-white">
                 {save.isPending ? "Saving…" : "Save article"}

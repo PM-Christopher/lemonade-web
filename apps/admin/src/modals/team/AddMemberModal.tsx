@@ -235,9 +235,7 @@ const AddMember: React.FC<BalanceModalProps> = ({ isOpen, toggle }) => {
             </button>
             <button
               onClick={handleSubmit(onSubmit)}
-              className={
-                "border-step-color bg-gradient-green w-full rounded-xl border px-12 py-2.75"
-              }
+              className={"bg-gradient-green w-full rounded-xl px-12 py-2.75"}
             >
               <p className={"text-body-l font-medium text-white"}>Confirm</p>
             </button>

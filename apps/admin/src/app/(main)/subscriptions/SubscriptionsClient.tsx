@@ -89,10 +89,7 @@ function SubscriptionsClient() {
         <div className={"flex justify-between px-5"}>
           <p className={"font-semiBold text-body-l"}>{plans.length} Plans</p>
           <div>
-            <Button
-              className={"border-step-color bg-gradient-green flex h-10 rounded-xl"}
-              onClick={openCreateModal}
-            >
+            <Button className={"bg-gradient-green flex h-10 rounded-xl"} onClick={openCreateModal}>
               <PlusIcon className={"h-3.75 w-3.75 text-white"} />
               <p className={"text-body-l font-medium text-white"}>Create plan</p>
             </Button>

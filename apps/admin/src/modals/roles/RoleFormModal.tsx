@@ -207,7 +207,7 @@ function RoleFormModal({ isOpen, toggle, role }: RoleFormModalProps) {
                 loading={createRole.isPending || updateRole.isPending}
                 title={role ? "Save changes" : "Create role"}
                 isValid={isValid}
-                classes="w-full rounded-xl border border-step-color px-12 py-2.75"
+                classes="w-full rounded-xl px-12 py-2.75"
               />
             </div>
           </form>

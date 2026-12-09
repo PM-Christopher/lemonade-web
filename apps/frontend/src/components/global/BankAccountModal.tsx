@@ -126,9 +126,7 @@ const BankAccountModal = ({ isOpen, toggle, onSaved }: BankAccountModalProps) =>
           <div className="flex items-center justify-between">
             <p className="tracking-custom text-body-l font-sans font-semibold">Bank account</p>
             <div className="flex items-center gap-3">
-              <div className="laptop:block hidden">
-                {submit("h-10 rounded-xl px-5 border-step-color")}
-              </div>
+              <div className="laptop:block hidden">{submit("h-10 rounded-xl px-5")}</div>
               <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
                 <CloseIcon />
               </button>
@@ -206,9 +204,7 @@ const BankAccountModal = ({ isOpen, toggle, onSaved }: BankAccountModalProps) =>
             </div>
           </form>
 
-          <div className="laptop:hidden mt-6">
-            {submit("h-12 w-full rounded-xl border-step-color")}
-          </div>
+          <div className="laptop:hidden mt-6">{submit("h-12 w-full rounded-xl")}</div>
         </div>
       </DialogContentBare>
     </Dialog>

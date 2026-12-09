@@ -121,9 +121,7 @@ function WalletManagementDetailsClient({ id }: { id: string }) {
                 <p className={"text-body-l font-medium text-black"}>Reject withdrawal</p>
               </button>
               <button
-                className={
-                  "border-step-color bg-gradient-green w-full rounded-xl border px-6 py-2.75"
-                }
+                className={"bg-gradient-green w-full rounded-xl px-6 py-2.75"}
                 onClick={() => setDecision("approve")}
               >
                 <p className={"text-body-l font-medium text-white"}>Approve withdrawal</p>
@@ -132,9 +130,7 @@ function WalletManagementDetailsClient({ id }: { id: string }) {
           )}
           {status === "failed" && (
             <button
-              className={
-                "border-step-color bg-gradient-green w-full rounded-xl border px-6 py-2.75 disabled:opacity-70"
-              }
+              className={"bg-gradient-green w-full rounded-xl px-6 py-2.75 disabled:opacity-70"}
               onClick={retryPayout}
               disabled={retryMutation.isPending}
             >

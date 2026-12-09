@@ -60,7 +60,7 @@ const PaymentSettingsModal: React.FC<PaymentSettingsInterface> = ({ toggle, opti
             <div className="flex items-center gap-3">
               <div>
                 <Button
-                  className="auth-button border-step-color rounded-xl p-2.5 px-3.5"
+                  className="auth-button rounded-xl p-2.5 px-3.5"
                   onClick={handleUpdate}
                   loading={updatePaymentSettingMutation.isPending}
                 >

@@ -171,7 +171,7 @@ function ScheduleModal({ isOpen, toggle, initial, onSave }: ScheduleModalProps) 
             </button>
             <button
               type="button"
-              className="border-step-color bg-gradient-green h-12 w-full rounded-xl border text-center"
+              className="bg-gradient-green h-12 w-full rounded-xl text-center"
               onClick={save}
             >
               <p className="text-body-l font-medium text-white">Save</p>

@@ -174,7 +174,7 @@ function ConfirmPlanActionModal({
                   className={
                     copy.danger
                       ? "border-red-2 bg-red-1 h-12 w-39 rounded-xl border text-center"
-                      : "border-step-color bg-gradient-green h-12 w-39 rounded-xl border text-center"
+                      : "bg-gradient-green h-12 w-39 rounded-xl text-center"
                   }
                   onClick={handleConfirm}
                   disabled={mutation.isPending}

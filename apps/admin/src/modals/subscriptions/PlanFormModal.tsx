@@ -451,7 +451,7 @@ const PlanFormModal: React.FC<PlanFormModalProps> = ({ isOpen, toggle, plan }) =
                 loading={createPlanMutation.isPending || updatePlanMutation.isPending}
                 title="Confirm"
                 isValid={isValid}
-                classes="w-full rounded-xl border border-step-color px-12 py-2.75"
+                classes="w-full rounded-xl px-12 py-2.75"
               />
             </div>
           </form>

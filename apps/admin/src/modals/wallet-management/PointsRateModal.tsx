@@ -122,9 +122,7 @@ const PointsRateModal: React.FC<PointsRateModalInterface> = ({
                 </button>
                 <button
                   onClick={handleSubmit(onSubmit)}
-                  className={
-                    "border-step-color bg-gradient-green h-12 w-full rounded-xl border px-12 py-3.5"
-                  }
+                  className={"bg-gradient-green h-12 w-full rounded-xl px-12 py-3.5"}
                 >
                   <p className={"text-body-l font-medium text-white"}>
                     {updateRate.isPending ? "Loading..." : "Submit"}

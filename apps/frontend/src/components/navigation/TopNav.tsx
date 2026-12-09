@@ -3,7 +3,7 @@ import ReportButton from "@/components/global/ReportButton";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import React, { useEffect, useRef, useState, type CSSProperties } from "react";
-import Image from "next/image";
+import { Bell } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "../../../pageLinks";
@@ -85,32 +85,35 @@ const TopNav = () => {
         </div>
 
         <div className="tablet:flex hidden items-center justify-center gap-8">
-          {navLinks.map((link, idx) => (
-            <Link
-              href={link.path}
-              key={idx}
-              onClick={() => {
-                setSelectedMenu(link.title);
-              }}
-            >
-              <div
-                className={`flex flex-col items-center gap-2 ${
-                  isActiveLink(pathname, link.path, true)
-                    ? "bg-light-green-10 text-light-green rounded-lg p-2"
-                    : "text-text-grey"
-                } `}
+          {navLinks.map((link, idx) => {
+            const active = isActiveLink(pathname, link.path, true);
+            return (
+              <Link
+                href={link.path}
+                key={idx}
+                onClick={() => {
+                  setSelectedMenu(link.title);
+                }}
               >
-                <Image src={link.icon} alt="home" width={16} height={16} />
-                <p
-                  className={`text-meta ${
-                    isActiveLink(pathname, link.path, true) ? "font-semibold" : "font-normal"
-                  }`}
+                <div
+                  className={`flex min-w-16 flex-col items-center gap-1.5 rounded-lg px-3 py-2 transition-colors ${
+                    active
+                      ? "bg-light-green-10 text-light-green"
+                      : "text-text-grey hover:bg-light_grey"
+                  } `}
                 >
-                  {link.name}
-                </p>
-              </div>
-            </Link>
-          ))}
+                  <link.Icon
+                    className="h-5 w-5"
+                    strokeWidth={active ? 2.25 : 1.75}
+                    aria-hidden="true"
+                  />
+                  <p className={`text-meta ${active ? "font-semibold" : "font-normal"}`}>
+                    {link.name}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -130,7 +133,7 @@ const TopNav = () => {
               setOpenNotifications(true);
             }}
           >
-            <Image src={images.BELL} alt="" width={28} height={28} />
+            <Bell className="text-text-grey h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
             {unreadCount > 0 && (
               <span className="text-meta absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 leading-none font-semibold text-white">
                 {formatBadgeCount(unreadCount)}

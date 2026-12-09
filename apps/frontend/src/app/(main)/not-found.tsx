@@ -14,10 +14,7 @@ export default function MainNotFound() {
     <MainLayout>
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-2 p-6 text-center">
         <p className="font-semiBold text-light-black text-body-xl">This page could not be found</p>
-        <Link
-          href={routes.HOME}
-          className="border-step-color bg-gradient-green mt-2 rounded-xl border px-6 py-2.75"
-        >
+        <Link href={routes.HOME} className="bg-gradient-green mt-2 rounded-xl px-6 py-2.75">
           <p className="text-body-l font-medium text-white">Go home</p>
         </Link>
       </div>

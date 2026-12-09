@@ -162,7 +162,7 @@
     @apply h-14 w-14 rounded-xl border;
   }
   .auth-button {
-    @apply bg-gradient-green border-step-color h-12 w-full rounded-xl border py-4;
+    @apply bg-gradient-green h-12 w-full rounded-xl py-4;
   }
   .custom-editor .e-toolbar {
     @apply absolute bottom-0 left-0 w-full; /* Move toolbar to the bottom */

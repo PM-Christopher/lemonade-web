@@ -100,7 +100,7 @@ export default function TribeListClient() {
         <div className="flex items-center gap-3">
           {/* Create Button */}
           <Button
-            className="auth-button border-step-color flex items-center gap-2 rounded-xl px-4 py-2"
+            className="auth-button flex items-center gap-2 rounded-xl px-4 py-2"
             onClick={activateModal}
           >
             <span className="text-base font-medium">{isMobile ? "+" : "+ Create Tribe"}</span>

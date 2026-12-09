@@ -74,9 +74,7 @@ function ApproveModal({ isOpen, toggle, id }: ApproveModalProps) {
                 <p className={"text-body-l font-medium text-black"}>Cancel</p>
               </button>
               <button
-                className={
-                  "border-step-color bg-gradient-green h-12 w-39 rounded-xl border text-center"
-                }
+                className={"bg-gradient-green h-12 w-39 rounded-xl text-center"}
                 onClick={submitAction}
               >
                 <p className={"text-body-l font-medium text-white"}>Approve</p>

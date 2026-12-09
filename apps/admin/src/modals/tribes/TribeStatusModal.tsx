@@ -67,7 +67,7 @@ function TribeStatusModal({ isOpen, toggle, id }: TribeStatusModalProps) {
                 <p className={"text-body-l font-medium text-black"}>Cancel</p>
               </button>
               <button
-                className={"bg-gradient-green h-12 w-39 rounded-xl border text-center"}
+                className={"bg-gradient-green h-12 w-39 rounded-xl text-center"}
                 onClick={submitAction}
                 disabled={reactivateTribeMutation.isPending}
               >

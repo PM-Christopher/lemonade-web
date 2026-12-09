@@ -152,9 +152,7 @@ const UpdateBalance: React.FC<UpdateBalanceInterface> = ({
                 <p className={"text-body-l font-medium text-black"}>Cancel</p>
               </button>
               <button
-                className={
-                  "border-step-color bg-gradient-green w-full rounded-xl border px-12 py-2.75"
-                }
+                className={"bg-gradient-green w-full rounded-xl px-12 py-2.75"}
                 onClick={handleSubmit(onSubmit)}
               >
                 <p className={"text-body-l font-medium text-white"}>Confirm</p>

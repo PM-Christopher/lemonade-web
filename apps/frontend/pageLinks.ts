@@ -1,39 +1,35 @@
-import home_icon from "./src/images/icons/HomeIcon.png";
-import tribe_icon from "./src/images/icons/ChatIcon.png";
-import event_icon from "./src/images/icons/CalendarIcon.png";
-import business_icon from "./src/images/icons/CaseIcon.png";
-import connect_icon from "./src/images/icons/WorldIcon.png";
+import { CalendarDays, House, MessagesSquare, Store, Users } from "lucide-react";
 import { routes } from "./src/lib/routes";
 
 export const navLinks = [
   {
     name: "Home",
     path: routes.HOME,
-    icon: home_icon,
+    Icon: House,
     title: "home",
   },
   {
     name: "Tribe",
     path: routes.TRIBE,
-    icon: tribe_icon,
+    Icon: Users,
     title: "tribe",
   },
   {
     name: "Events",
     path: routes.EVENT,
-    icon: event_icon,
+    Icon: CalendarDays,
     title: "event",
   },
   {
     name: "Business",
     path: routes.BUSINESS,
-    icon: business_icon,
+    Icon: Store,
     title: "business",
   },
   {
     name: "Connect",
     path: routes.CONNECT,
-    icon: connect_icon,
+    Icon: MessagesSquare,
     title: "connect",
   },
 ] as const;

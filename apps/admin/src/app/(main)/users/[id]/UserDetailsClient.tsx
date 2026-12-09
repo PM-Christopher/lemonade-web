@@ -158,7 +158,7 @@ function UserDetailsClient({ id }: { id: string }) {
 
               {user && !isActive ? (
                 <button
-                  className="bg-gradient-green h-11 w-39 cursor-pointer rounded-xl border text-center"
+                  className="bg-gradient-green h-11 w-39 cursor-pointer rounded-xl text-center"
                   onClick={() => setReactivateOpen(true)}
                 >
                   <p className="text-body-l font-medium text-white">Reactivate user</p>
