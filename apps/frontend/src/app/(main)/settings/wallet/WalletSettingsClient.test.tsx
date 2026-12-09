@@ -59,6 +59,7 @@ const savedBank = {
 let bankQueryResult: { data?: unknown; isSuccess: boolean } = savedBank;
 const redeemMutateMock = vi.fn();
 const payoutMutateMock = vi.fn();
+const cancelMutateMock = vi.fn();
 
 vi.mock("@/features/settings/queries", () => ({
   useWalletSettingsQuery: (...args: unknown[]) => walletQueryMock(...args),
@@ -67,6 +68,7 @@ vi.mock("@/features/settings/queries", () => ({
 
 vi.mock("@/features/settings/mutations", () => ({
   useRequestPayoutMutation: () => ({ mutate: payoutMutateMock, isPending: false }),
+  useCancelPayoutMutation: () => ({ mutate: cancelMutateMock, isPending: false }),
   useRedeemPointsMutation: () => ({ mutate: redeemMutateMock, isPending: false }),
 }));
 
@@ -312,5 +314,42 @@ describe("WalletSettingsClient — bank account", () => {
 
     expect(screen.getByText("Demo · Zenith Bank · 0")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Change" })).toBeInTheDocument();
+  });
+
+  it("sits in the same card as the earnings figures", () => {
+    render(<WalletSettingsClient />);
+
+    const card = screen.getByText("Total Amount Earned").closest("div.rounded-xl");
+    expect(card).toContainElement(screen.getByText("Demo · Zenith Bank · 0"));
+  });
+});
+
+describe("WalletSettingsClient — cancelling a payout", () => {
+  beforeEach(() => {
+    cancelMutateMock.mockReset();
+    walletQueryMock.mockReturnValue({
+      data: {
+        ...walletData,
+        payout_history: [
+          { id: "w1", amount: "1000.00", status: "pending", can_cancel: true, date: "1 Dec" },
+          { id: "w2", amount: "2000.00", status: "processing", can_cancel: false, date: "2 Dec" },
+        ],
+      },
+      isLoading: false,
+    });
+  });
+
+  it("offers Cancel only on a payout Lemonade has not started processing", () => {
+    render(<WalletSettingsClient />);
+
+    expect(screen.getAllByRole("button", { name: "Cancel" })).toHaveLength(1);
+  });
+
+  it("cancels that payout", () => {
+    render(<WalletSettingsClient />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+
+    expect(cancelMutateMock).toHaveBeenCalledWith("w1", expect.any(Object));
   });
 });

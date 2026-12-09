@@ -117,7 +117,15 @@ export interface WalletDetail {
 export interface WithdrawalDecisionResult {
   status: string;
   payout_status:
-    "pending" | "approved" | "processing" | "paid" | "failed" | "reversed" | "rejected" | null;
+    | "pending"
+    | "approved"
+    | "processing"
+    | "paid"
+    | "failed"
+    | "reversed"
+    | "rejected"
+    | "cancelled"
+    | null;
   failure_reason: string | null;
 }
 

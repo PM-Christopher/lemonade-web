@@ -15,7 +15,11 @@ import dynamic from "next/dynamic";
 import { RootState } from "@/redux/store";
 import { useAppDispatch } from "@/redux/hook";
 import { useBankAccountQuery, useWalletSettingsQuery } from "@/features/settings/queries";
-import { useRequestPayoutMutation, useRedeemPointsMutation } from "@/features/settings/mutations";
+import {
+  useCancelPayoutMutation,
+  useRequestPayoutMutation,
+  useRedeemPointsMutation,
+} from "@/features/settings/mutations";
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { routes } from "@/lib/routes";
@@ -37,6 +41,7 @@ function WalletSettingsClient() {
   const hasBankAccount = Boolean(bankAccount) && bankAccount?.is_payable !== false;
   const requestPayoutMutation = useRequestPayoutMutation();
   const redeemPointsMutation = useRedeemPointsMutation();
+  const cancelPayoutMutation = useCancelPayoutMutation();
   const profileLoading = requestPayoutMutation.isPending;
   // Payouts open once earnings reach the minimum the admin set.
   // Compares the server's own figures for what can be taken out now.
@@ -84,6 +89,23 @@ function WalletSettingsClient() {
     } else {
       toggleModal();
     }
+  };
+
+  const handleCancelPayout = (id: string) => {
+    cancelPayoutMutation.mutate(id, {
+      onSuccess: (result) => {
+        dispatch(updateToastifyReducer({ show: true, message: result.message, type: "success" }));
+      },
+      onError: (error) => {
+        dispatch(
+          updateToastifyReducer({
+            show: true,
+            message: errorMessage(error, "We couldn't cancel that payout."),
+            type: "error",
+          }),
+        );
+      },
+    });
   };
 
   const handleRedeemPoints = () => {
@@ -179,6 +201,26 @@ function WalletSettingsClient() {
                     <ChevronRight />
                   </button>
                 </div>
+                {bankAccountQuery.isSuccess && (
+                  <div className="border-b-mid-grey flex items-center justify-between gap-4 border-t p-4">
+                    <div className="min-w-0">
+                      <p className="text-text-grey text-body-s font-normal">Bank account</p>
+                      <p className="text-body-l truncate font-semibold">
+                        {bankAccount
+                          ? `${bankAccount.account_name} · ${bankAccount.bank_name} · ${bankAccount.account_number}`
+                          : "All your payouts go to this account."}
+                      </p>
+                      {bankAccount && !hasBankAccount && (
+                        <p className="text-red-2 text-meta">
+                          We can&apos;t pay into this account yet. Please enter it again.
+                        </p>
+                      )}
+                    </div>
+                    <Button variant="outline" onClick={toggleModal}>
+                      {bankAccount ? "Change" : "Add account"}
+                    </Button>
+                  </div>
+                )}
               </div>
               {(data?.locked_minor ?? 0) > 0 && (
                 <div className="mt-6 flex flex-col gap-1 rounded-xl bg-white p-4">
@@ -246,26 +288,6 @@ function WalletSettingsClient() {
               )}
             </div>
           )}
-          {bankAccountQuery.isSuccess && (
-            <div className="laptop:w-171 flex w-full items-center justify-between gap-4 rounded-xl bg-white p-4">
-              <div className="min-w-0">
-                <p className="text-body-l font-semibold">Bank account</p>
-                <p className="text-text-grey text-body-s">
-                  {bankAccount
-                    ? `${bankAccount.account_name} · ${bankAccount.bank_name} · ${bankAccount.account_number}`
-                    : "All your payouts go to this account."}
-                </p>
-                {bankAccount && !hasBankAccount && (
-                  <p className="text-red-2 text-meta">
-                    We can&apos;t pay into this account yet. Please enter it again.
-                  </p>
-                )}
-              </div>
-              <Button variant="outline" onClick={toggleModal}>
-                {bankAccount ? "Change" : "Add account"}
-              </Button>
-            </div>
-          )}
           <div>
             <div className="laptop:w-171 flex w-full flex-col rounded-xl bg-white">
               <div className="border-b p-4">
@@ -313,6 +335,30 @@ function WalletSettingsClient() {
                             Pending
                           </p>
                         </div>
+                      )}
+                      {history?.status === "cancelled" && (
+                        <div className="bg-light_grey rounded-lg px-2 py-1">
+                          <p className="font-semi-normal text-text-grey text-meta leading-normal">
+                            Cancelled
+                          </p>
+                        </div>
+                      )}
+                      {history?.status === "rejected" && (
+                        <div className="bg-red-3 rounded-lg px-2 py-1">
+                          <p className="font-semi-normal text-red-1 text-meta leading-normal">
+                            Declined
+                          </p>
+                        </div>
+                      )}
+                      {history?.can_cancel && (
+                        <Button
+                          variant="outline"
+                          className="h-8 px-3"
+                          disabled={cancelPayoutMutation.isPending}
+                          onClick={() => handleCancelPayout(history.id)}
+                        >
+                          Cancel
+                        </Button>
                       )}
                     </div>
                   ))}

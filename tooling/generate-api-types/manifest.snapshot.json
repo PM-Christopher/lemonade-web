@@ -5721,6 +5721,14 @@
         "fields": null
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/user/profile/wallet/withdrawals/{id}/cancel",
+        "name": "v1.user.profile.wallet.cancel-payout",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
         "method": "POST",
         "uri": "/v1/user/profile/wallet/request-payout",
         "name": "v1.user.profile.wallet.request-payout",

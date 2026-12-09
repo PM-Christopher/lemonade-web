@@ -49,6 +49,9 @@ export interface UserProfile {
 }
 
 export interface PayoutHistoryItem {
+  id: string;
+  // True until Lemonade starts processing the payout.
+  can_cancel: boolean;
   amount_minor: number;
   amount: string;
   status: string;
@@ -230,6 +233,11 @@ export const settingsApi = {
 
   getWallet: () => browserApi.get<WalletSettings>(userProfileRoutes.WALLET_SHOW),
 
+  cancelPayout: (id: string) =>
+    browserApi.patch<{ message: string; status: string }>(
+      buildPath(userProfileRoutes.WALLET_CANCEL_PAYOUT, { id }),
+      {},
+    ),
   requestPayout: (data: RequestPayoutPayload) =>
     browserApi.post<RequestPayoutResponse>(userProfileRoutes.WALLET_REQUEST_PAYOUT, data),
 

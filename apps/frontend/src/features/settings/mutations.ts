@@ -21,6 +21,17 @@ export function useRequestPayoutMutation() {
   });
 }
 
+export function useCancelPayoutMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => settingsApi.cancelPayout(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: settingsKeys.wallet() });
+    },
+  });
+}
+
 export function useCreateBankAccountMutation() {
   const queryClient = useQueryClient();
 

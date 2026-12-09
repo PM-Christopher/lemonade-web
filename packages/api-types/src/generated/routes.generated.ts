@@ -513,6 +513,7 @@ export const userProfileRoutes = Object.freeze({
   SUBSCRIPTION_RESUME: "/user/profile/subscription/resume", // POST
   SUBSCRIPTION_SHOW: "/user/profile/subscription", // GET
   SUGGESTED_INTERESTS: "/user/profile/suggested-interests", // GET
+  WALLET_CANCEL_PAYOUT: "/user/profile/wallet/withdrawals/{id}/cancel", // PATCH
   WALLET_REQUEST_PAYOUT: "/user/profile/wallet/request-payout", // POST
   WALLET_SHOW: "/user/profile/wallet", // GET
 });
