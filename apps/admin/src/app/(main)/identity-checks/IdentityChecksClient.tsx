@@ -2,7 +2,8 @@
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
-import { Button, Dialog, DialogContent, DialogHeader, DialogTitle } from "@lemonade/ui";
+import { XIcon } from "lucide-react";
+import { Button, Dialog, DialogContentBare, DialogTitle, Label } from "@lemonade/ui";
 import {
   useDecideIdentityMutation,
   useIdentityDetailQuery,
@@ -20,6 +21,23 @@ import { GetStatusClass } from "@/utils/helper";
 
 const STATUSES: IdentityStatus[] = ["approved", "pending", "rejected"];
 const TABLE_HEADERS = ["Name", "Email", "Type", "Sent", "Status", "Action"];
+
+function Detail({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <>
+      <dt className="text-text-grey text-body-s">{label}</dt>
+      <dd className="text-body-s font-medium">{children}</dd>
+    </>
+  );
+}
+
+function ReuseWarning() {
+  return (
+    <span className="text-red-1 ml-2 rounded-lg bg-red-50 px-2 py-0.5 text-xs font-medium">
+      Also used on another account
+    </span>
+  );
+}
 
 // Identity records. Rejecting one holds the user's ticket money again. Full numbers show only when opened.
 export default function IdentityChecksClient() {
@@ -161,70 +179,111 @@ export default function IdentityChecksClient() {
       </div>
 
       <Dialog open={openId !== null} onOpenChange={(open) => !open && close()}>
-        <DialogContent className="max-h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Review identity</DialogTitle>
-          </DialogHeader>
-          {detail.isLoading && <p className="text-sm text-gray-500">Loading...</p>}
-          {detail.isError && <p className="text-sm text-red-600">Couldn&apos;t load this one.</p>}
-          {record && (
-            <div className="flex flex-col gap-3 text-sm">
-              <p>
-                {record.user.fullname} ({record.user.email})
-              </p>
-              {record.type === "business" && (
-                <p>
-                  {record.business_name}, registration {record.registration_number}. Contact:{" "}
-                  {record.contact_name}
-                </p>
+        <DialogContentBare className="w-fit max-w-none gap-0 border-0 bg-transparent p-0 shadow-none">
+          <DialogTitle className="sr-only">Review identity</DialogTitle>
+          <div className="flex max-h-[92vh] w-130 max-w-[94vw] flex-col rounded-xl bg-white">
+            <div className="border-b-grey-20 flex items-center justify-between border-b p-5">
+              <p className="text-body-l font-semibold">Review identity</p>
+              <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
+                <XIcon />
+              </button>
+            </div>
+            <div className="flex flex-col gap-5 overflow-y-auto p-5">
+              {detail.isLoading && <p className="text-sm text-gray-500">Loading...</p>}
+              {detail.isError && (
+                <p className="text-sm text-red-600">Couldn&apos;t load this one.</p>
               )}
-              <p>
-                BVN: <span className="font-mono">{record.bvn}</span>
-                {record.bvn_used_elsewhere && (
-                  <span className="ml-2 text-red-600">Also used on another account</span>
-                )}
-              </p>
-              <p>
-                NIN: <span className="font-mono">{record.nin}</span>
-                {record.nin_used_elsewhere && (
-                  <span className="ml-2 text-red-600">Also used on another account</span>
-                )}
-              </p>
-              {record.status === "rejected" && <p>Rejected: {record.rejection_reason}</p>}
-              {record.status !== "rejected" && (
+              {record && (
                 <>
-                  <textarea
-                    aria-label="Reason for rejecting"
-                    placeholder="Reason (needed to reject)"
-                    maxLength={500}
-                    value={reason}
-                    onChange={(e) => setReason(e.target.value)}
-                    className="form-font bg-light-grey min-h-24 rounded-xl border-0 p-3"
-                  />
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      variant="outline"
-                      className="border-grey-20 h-10 rounded-xl border bg-white px-5 font-semibold text-red-600"
-                      disabled={!reason.trim() || decide.isPending}
-                      onClick={() => send(reason.trim())}
-                    >
-                      Reject
-                    </Button>
-                    {record.status === "pending" && (
-                      <Button
-                        className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 font-semibold text-white"
-                        disabled={decide.isPending}
-                        onClick={() => send()}
-                      >
-                        Approve
-                      </Button>
-                    )}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-body-l truncate font-semibold">{record.user.fullname}</p>
+                      <p className="text-text-grey text-body-s truncate">{record.user.email}</p>
+                    </div>
+                    <span className="bg-mid-grey text-body-s shrink-0 rounded-lg px-2 py-1 font-medium capitalize">
+                      {record.type}
+                    </span>
                   </div>
+
+                  <dl className="border-grey-20 grid grid-cols-[9rem_1fr] gap-x-4 gap-y-3 rounded-xl border p-4">
+                    {record.type === "business" && (
+                      <>
+                        <Detail label="Business name">{record.business_name}</Detail>
+                        <Detail label="Registration no.">{record.registration_number}</Detail>
+                        <Detail label="Contact person">{record.contact_name}</Detail>
+                      </>
+                    )}
+                    <Detail label={record.type === "business" ? "Contact's BVN" : "BVN"}>
+                      <span className="font-mono">{record.bvn}</span>
+                      {record.bvn_used_elsewhere && <ReuseWarning />}
+                    </Detail>
+                    <Detail label={record.type === "business" ? "Contact's NIN" : "NIN"}>
+                      <span className="font-mono">{record.nin}</span>
+                      {record.nin_used_elsewhere && <ReuseWarning />}
+                    </Detail>
+                    <Detail label="Status">
+                      <span className="capitalize">{record.status}</span>
+                    </Detail>
+                    {record.status === "rejected" && (
+                      <Detail label="Reason">{record.rejection_reason}</Detail>
+                    )}
+                  </dl>
+
+                  {record.status !== "rejected" && (
+                    <div className="grid gap-2">
+                      <Label
+                        htmlFor="reject-reason"
+                        className="text-text-grey text-body-s font-normal"
+                      >
+                        Reason for rejecting
+                      </Label>
+                      <textarea
+                        id="reject-reason"
+                        aria-label="Reason for rejecting"
+                        placeholder="Needed only if you reject"
+                        maxLength={500}
+                        value={reason}
+                        onChange={(e) => setReason(e.target.value)}
+                        className="form-font bg-light-grey min-h-24 rounded-xl border-0 p-3"
+                      />
+                    </div>
+                  )}
                 </>
               )}
             </div>
-          )}
-        </DialogContent>
+            <div className="border-t-grey-20 flex justify-end gap-3 border-t p-5">
+              <button
+                type="button"
+                className="border-light-grey-50 h-10 rounded-xl border bg-white px-6"
+                onClick={close}
+              >
+                <p className="text-body-s font-medium text-black">Close</p>
+              </button>
+              {record && record.status !== "rejected" && (
+                <>
+                  <button
+                    type="button"
+                    disabled={!reason.trim() || decide.isPending}
+                    onClick={() => send(reason.trim())}
+                    className="border-light-grey-50 h-10 rounded-xl border bg-white px-6 disabled:opacity-60"
+                  >
+                    <p className="text-body-s font-medium text-red-600">Reject</p>
+                  </button>
+                  {record.status === "pending" && (
+                    <button
+                      type="button"
+                      disabled={decide.isPending}
+                      onClick={() => send()}
+                      className="border-step-color bg-gradient-green h-10 rounded-xl border px-6 disabled:opacity-60"
+                    >
+                      <p className="text-body-s font-medium text-white">Approve</p>
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        </DialogContentBare>
       </Dialog>
     </section>
   );
