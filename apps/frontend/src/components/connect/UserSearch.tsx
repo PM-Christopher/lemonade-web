@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useId, useRef, useState } from "react";
 import SearchIcon from "@/images/icons/search.svg";
+import { FallbackImage } from "@/components/global/FallbackImage";
+import { images } from "@/lib/images";
 import useDebounce from "@/hooks/useDebounce";
 import { useFindUsersQuery } from "@/features/connect/queries";
 import type { FoundUser } from "@/features/connect/api";
@@ -80,12 +82,23 @@ const UserSearch: React.FC<UserSearchProps> = ({
                 className="flex w-full items-center justify-between gap-2 px-4 py-2 text-left hover:bg-gray-50"
                 onClick={() => handleSelect(user)}
               >
-                <span className="min-w-0">
-                  <span className="text-body-s block truncate font-semibold text-gray-900">
-                    {user.username}
-                  </span>
-                  <span className="text-meta block truncate leading-normal text-gray-500">
-                    {user.fullname}
+                <span className="flex min-w-0 items-center gap-3">
+                  <FallbackImage
+                    src={user.profile_image}
+                    fallbackSrc={images.AVATAR_4}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 shrink-0 rounded-full object-cover"
+                  />
+                  <span className="min-w-0">
+                    <span className="text-body-s block truncate font-semibold text-gray-900">
+                      {user.username}
+                    </span>
+                    <span className="text-meta block truncate leading-normal text-gray-500">
+                      {user.fullname}
+                      {user.industry ? ` · ${user.industry}` : ""}
+                    </span>
                   </span>
                 </span>
                 {user.hasConnected && (

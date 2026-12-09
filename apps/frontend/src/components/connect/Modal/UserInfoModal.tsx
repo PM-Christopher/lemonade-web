@@ -2,13 +2,15 @@ import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import React from "react";
 import CloseIcon from "@/images/icons/close.svg";
-import LocationIcon from "@/images/icons/locationPinGreenIcon.svg";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Button, Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { useProfileQuery } from "@/features/connect/queries";
+import { useFollowMutation } from "@/features/connect/mutations";
 import { SocialLinks } from "@/components/global/SocialLinks";
 import { formatString } from "@/lib/helper";
 
 interface ConnectUserInfo {
   receiver?: {
+    id?: string;
     avatar?: string;
     username?: string;
     lemon_id?: string;
@@ -23,6 +25,25 @@ type UserInfoInterface = {
   isOpen: boolean;
   userInfo: ConnectUserInfo | null;
 };
+
+// Follow or unfollow the person in this chat.
+function FollowButton({ userId }: { userId: string }) {
+  const { data } = useProfileQuery(userId);
+  const follow = useFollowMutation(userId);
+  const profile = data?.profile;
+  if (!profile || profile.is_me) return null;
+
+  return (
+    <Button
+      className={profile.is_following ? "mt-4" : "bg-gradient-green mt-4 text-white"}
+      variant={profile.is_following ? "outline" : "default"}
+      disabled={follow.isPending}
+      onClick={() => follow.mutate(!profile.is_following)}
+    >
+      {profile.is_following ? "Unfollow" : "Follow"}
+    </Button>
+  );
+}
 
 const UserInfoModal: React.FC<UserInfoInterface> = ({ toggle, isOpen, userInfo }) => {
   return (
@@ -61,18 +82,12 @@ const UserInfoModal: React.FC<UserInfoInterface> = ({ toggle, isOpen, userInfo }
               <p className="text-text-grey text-meta leading-normal font-normal">
                 {formatString(userInfo?.receiver?.industry ?? undefined)}
               </p>
-              <div className="mt-4 flex items-center gap-2">
-                <LocationIcon />
+              <div className="bg-light-green-10 mt-4 rounded-lg p-1 px-2">
                 <p className="font-semi-normal text-mid-green text-meta leading-normal">
-                  3kms away
+                  Connected
                 </p>
-                <p className="text-grey-80">|</p>
-                <div className="bg-light-green-10 rounded-lg p-1 px-2">
-                  <p className="font-semi-normal text-mid-green text-meta leading-normal">
-                    connected
-                  </p>
-                </div>
               </div>
+              {isOpen && userInfo?.receiver?.id && <FollowButton userId={userInfo.receiver.id} />}
               <p className="text-light-black text-body-s mt-4 max-w-104 text-center font-normal">
                 {userInfo?.receiver?.bio}
               </p>

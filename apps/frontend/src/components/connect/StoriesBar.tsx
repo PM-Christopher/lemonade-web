@@ -1,11 +1,15 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Button, Dialog, DialogContentBare, DialogTitle, Textarea } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { MediaTile } from "@/components/global/MediaTile";
 import ReportButton from "@/components/global/ReportButton";
-import { MEDIA_ACCEPT, useUploadOne } from "@/components/connect/useUploadOne";
+import { MEDIA_ACCEPT } from "@/components/connect/useUploadOne";
+import { sharedApi } from "@/features/shared";
+import { useAppDispatch } from "@/redux/hook";
+import { updateToastifyReducer } from "@/redux/toastifySlice";
+import { errorMessage } from "@/lib/api-error";
 import { useStoriesQuery } from "@/features/connect/queries";
 import { useStoryMutations } from "@/features/connect/mutations";
 import { images } from "@/lib/images";
@@ -66,31 +70,121 @@ function StoryViewer({ person, onClose }: { person: StoryPerson; onClose: () => 
   );
 }
 
+const MAX_STORIES = 10;
+
+// Pick one or more photos or videos, add an optional description, and post them.
+function StoryComposer({ room, onClose }: { room: number; onClose: () => void }) {
+  const dispatch = useAppDispatch();
+  const { add } = useStoryMutations();
+  const [files, setFiles] = useState<File[]>([]);
+  const [caption, setCaption] = useState("");
+  const [posting, setPosting] = useState(false);
+
+  const pick = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const picked = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    setFiles((current) => [...current, ...picked].slice(0, room));
+  };
+
+  const post = async () => {
+    if (files.length === 0) return;
+    const formData = new FormData();
+    files.forEach((file) => formData.append("files[]", file));
+    setPosting(true);
+    try {
+      const result = await sharedApi.uploadMultipleFiles(formData);
+      for (const url of result.images) {
+        await add.mutateAsync({ url, caption: caption.trim() || null });
+      }
+      onClose();
+    } catch (error) {
+      dispatch(
+        updateToastifyReducer({
+          show: true,
+          message: errorMessage(error, "We couldn't post your story."),
+          type: "error",
+        }),
+      );
+    } finally {
+      setPosting(false);
+    }
+  };
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && !posting && onClose()}>
+      <DialogContentBare className="w-[95vw] max-w-sm gap-3 bg-white p-4">
+        <DialogTitle>Add to your story</DialogTitle>
+        <label className="bg-light_grey text-body-s flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-gray-300 p-4">
+          {files.length === 0 ? "Choose photos or videos" : "Add more"}
+          <input
+            type="file"
+            multiple
+            accept={MEDIA_ACCEPT}
+            aria-label="Choose story photos or videos"
+            className="sr-only"
+            onChange={pick}
+            disabled={posting || files.length >= room}
+          />
+        </label>
+        {files.length > 0 && (
+          <ul className="flex flex-col gap-1">
+            {files.map((file, index) => (
+              <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-2">
+                <span className="text-body-s truncate">{file.name}</span>
+                <button
+                  type="button"
+                  className="text-meta cursor-pointer underline"
+                  disabled={posting}
+                  onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-meta text-text-grey">
+          {files.length} of {room} you can still add
+        </p>
+        <Textarea
+          value={caption}
+          onChange={(event) => setCaption(event.target.value)}
+          maxLength={200}
+          placeholder="Add a description (optional)"
+          aria-label="Story description"
+          disabled={posting}
+        />
+        <Button onClick={post} disabled={posting || files.length === 0}>
+          {posting ? "Posting..." : "Post story"}
+        </Button>
+      </DialogContentBare>
+    </Dialog>
+  );
+}
+
 export default function StoriesBar() {
   const { data } = useStoriesQuery();
-  const { add } = useStoryMutations();
-  const { upload, uploading } = useUploadOne((url) => add.mutateAsync({ url, caption: null }));
   const [open, setOpen] = useState<StoryPerson | null>(null);
+  const [composing, setComposing] = useState(false);
   const people = data?.people ?? [];
+  const room = MAX_STORIES - (people.find((person) => person.is_me)?.stories.length ?? 0);
 
   return (
     <section aria-label="Stories" className="w-full bg-white px-4 py-3">
       <ul className="scrollbar-hide flex gap-4 overflow-x-auto">
         <li className="shrink-0">
-          <label className="flex w-16 cursor-pointer flex-col items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setComposing(true)}
+            disabled={room <= 0}
+            aria-label="Add story"
+            className="flex w-16 cursor-pointer flex-col items-center gap-1 disabled:cursor-not-allowed disabled:opacity-50"
+          >
             <span className="bg-light_grey text-title-r flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-gray-300">
               +
             </span>
-            <span className="text-meta">{uploading ? "Adding..." : "Add story"}</span>
-            <input
-              type="file"
-              accept={MEDIA_ACCEPT}
-              aria-label="Add story"
-              className="sr-only"
-              onChange={upload}
-              disabled={uploading}
-            />
-          </label>
+            <span className="text-meta">Add story</span>
+          </button>
         </li>
         {people.map((person) => (
           <li key={person.user_id} className="shrink-0">
@@ -116,6 +210,7 @@ export default function StoriesBar() {
           </li>
         ))}
       </ul>
+      {composing && <StoryComposer room={room} onClose={() => setComposing(false)} />}
       {open && <StoryViewer person={open} onClose={() => setOpen(null)} />}
     </section>
   );

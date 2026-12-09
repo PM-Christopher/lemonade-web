@@ -61,4 +61,17 @@ describe("UserSearch", () => {
 
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
   });
+
+  it("shows each person's profile picture so same names can be told apart", async () => {
+    search.mockReturnValue([
+      { ...found, id: "u1", profile_image: "https://res.cloudinary.com/demo/a.jpg" },
+      { ...found, id: "u2", username: "xand3rx2", profile_image: null },
+    ]);
+    const { container } = render(<UserSearch onSelect={vi.fn()} />);
+
+    type("anthony");
+    await screen.findByRole("button", { name: /xand3rx2/ });
+
+    expect(container.querySelectorAll("img")).toHaveLength(2);
+  });
 });
