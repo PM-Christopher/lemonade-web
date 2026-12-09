@@ -19,7 +19,6 @@ export const formatName = (name: string) => {
 // image — treat it the same as a missing image instead.
 // In development the local backend's own host is allowed too (set in next.config.mjs).
 const ALLOWED_IMAGE_HOSTS = [
-  "dev-lemonade-bucket.lon1.digitaloceanspaces.com",
   "res.cloudinary.com",
   ...(process.env.NEXT_PUBLIC_LOCAL_IMAGE_HOST ? [process.env.NEXT_PUBLIC_LOCAL_IMAGE_HOST] : []),
 ];
@@ -27,7 +26,10 @@ const ALLOWED_IMAGE_HOSTS = [
 export const getSafeImageSrc = (url: string | null | undefined, fallback: string) => {
   if (!url) return fallback;
   try {
-    return ALLOWED_IMAGE_HOSTS.includes(new URL(url).hostname) ? url : fallback;
+    const host = new URL(url).hostname;
+    return ALLOWED_IMAGE_HOSTS.includes(host) || host.endsWith(".digitaloceanspaces.com")
+      ? url
+      : fallback;
   } catch {
     return fallback;
   }

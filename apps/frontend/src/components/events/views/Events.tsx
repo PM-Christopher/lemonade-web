@@ -147,14 +147,16 @@ const EventsSectionView: React.FC<EventsInterface> = ({
       {events.trending.length > 0 && (
         <aside
           aria-label="Featured events"
-          className="sticky top-24 mt-4 hidden w-64 shrink-0 flex-col gap-3 xl:flex"
+          className="sticky top-24 mt-4 hidden max-h-[calc(100vh-7rem)] w-64 shrink-0 flex-col gap-3 xl:flex"
         >
           <p className="text-title-r font-sans font-semibold">Featured events</p>
-          {events.trending.map((event) => (
-            <Link href={routes.EVENT_DETAIL(event.id)} key={event.id}>
-              <EventCard event={event} />
-            </Link>
-          ))}
+          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
+            {events.trending.map((event) => (
+              <Link href={routes.EVENT_DETAIL(event.id)} key={event.id}>
+                <EventCard event={event} />
+              </Link>
+            ))}
+          </div>
         </aside>
       )}
     </div>
