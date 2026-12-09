@@ -10,7 +10,7 @@ import {
   useIdentityListQuery,
 } from "@/features/identity/queries";
 import type { IdentityStatus } from "@/features/identity/api";
-import { useCurrentAdminQuery } from "@/features/authentication/queries";
+import { useHasPermission } from "@/features/authentication/queries";
 import { ADMIN_PERMISSIONS } from "@/features/authentication/permissions";
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -50,8 +50,7 @@ export default function IdentityChecksClient() {
   const list = useIdentityListQuery(status, page);
   const detail = useIdentityDetailQuery(openId);
   const decide = useDecideIdentityMutation();
-  const { data: admin } = useCurrentAdminQuery();
-  const canDecide = admin?.permissions.includes(ADMIN_PERMISSIONS.identityDecide) ?? false;
+  const canDecide = useHasPermission(ADMIN_PERMISSIONS.identityDecide);
   const record = detail.data?.verification;
   const pages = list.data ? Math.max(1, Math.ceil(list.data.total / list.data.per_page)) : 1;
 

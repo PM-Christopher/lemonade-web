@@ -12,7 +12,7 @@ vi.mock("@/features/events/payoutHold", () => ({
   useConfirmEventHeldMutation: () => ({ mutate, isPending: false }),
 }));
 vi.mock("@/features/authentication/queries", () => ({
-  useCurrentAdminQuery: () => ({ data: { permissions } }),
+  useHasPermission: (permission: string) => permissions.includes(permission),
 }));
 
 const release = "Event happened, release money";

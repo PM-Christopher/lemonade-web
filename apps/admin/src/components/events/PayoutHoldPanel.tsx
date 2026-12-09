@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 import { Button } from "@lemonade/ui";
 import { useConfirmEventHeldMutation, usePayoutHoldQuery } from "@/features/events/payoutHold";
-import { useCurrentAdminQuery } from "@/features/authentication/queries";
+import { useHasPermission } from "@/features/authentication/queries";
 import { ADMIN_PERMISSIONS } from "@/features/authentication/permissions";
 import { naira } from "@/views/transactions/transactionFormat";
 import { errorMessage } from "@/lib/api-error";
@@ -16,9 +16,8 @@ export function PayoutHoldPanel({ eventId, enabled }: { eventId: string; enabled
   const dispatch = useDispatch<AppDispatch>();
   const { data } = usePayoutHoldQuery(eventId, { enabled });
   const confirm = useConfirmEventHeldMutation(eventId);
-  const { data: admin } = useCurrentAdminQuery();
   const [asking, setAsking] = useState(false);
-  const canConfirm = admin?.permissions.includes(ADMIN_PERMISSIONS.walletWithdrawalsDecide);
+  const canConfirm = useHasPermission(ADMIN_PERMISSIONS.walletWithdrawalsDecide);
 
   // Nothing to decide while the event is still running and nothing is held.
   if (!data || (!data.confirmed_at && data.held_minor === 0)) return null;
@@ -49,7 +48,7 @@ export function PayoutHoldPanel({ eventId, enabled }: { eventId: string; enabled
         <div className="flex flex-col gap-2 text-sm">
           <p className="font-semibold">{naira(data.held)} of ticket money is held</p>
           <p className="text-gray-500">
-            The organiser's identity is not approved. {data.checked_in} of {data.attendees} ticket
+            The organiser&apos;s identity is not approved. {data.checked_in} of {data.attendees} ticket
             holders were checked in.
           </p>
           {!data.ended && <p className="text-gray-500">The event has not ended yet.</p>}

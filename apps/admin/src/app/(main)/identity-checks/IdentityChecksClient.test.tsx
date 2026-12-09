@@ -7,7 +7,7 @@ let permissions = ["identity.view", "identity.decide"];
 
 vi.mock("react-redux", () => ({ useDispatch: () => vi.fn() }));
 vi.mock("@/features/authentication/queries", () => ({
-  useCurrentAdminQuery: () => ({ data: { permissions } }),
+  useHasPermission: (permission: string) => permissions.includes(permission),
 }));
 vi.mock("@/features/identity/queries", () => ({
   useIdentityListQuery: () => ({
