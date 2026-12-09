@@ -327,6 +327,7 @@ const TopNav = () => {
               )}
 
               {(selectedNotification?.type === "follow" ||
+                selectedNotification?.type === "story" ||
                 selectedNotification?.type === "broadcast") &&
                 selectedNotification.meta?.from_user_id && (
                   <Button asChild className="bg-gradient-green mt-2 w-full">
