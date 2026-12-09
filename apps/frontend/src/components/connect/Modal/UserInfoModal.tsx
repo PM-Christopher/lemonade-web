@@ -79,19 +79,21 @@ const UserInfoModal: React.FC<UserInfoInterface> = ({ toggle, isOpen, userInfo }
                 Lemon {userInfo?.receiver?.lemon_id} (L
                 {userInfo?.receiver?.lemon_id})
               </p>
-              <p className="text-text-grey text-meta leading-normal font-normal">
-                {formatString(userInfo?.receiver?.industry ?? undefined)}
-              </p>
               <div className="bg-light-green-10 mt-4 rounded-lg p-1 px-2">
                 <p className="font-semi-normal text-mid-green text-meta leading-normal">
                   Connected
                 </p>
               </div>
               {isOpen && userInfo?.receiver?.id && <FollowButton userId={userInfo.receiver.id} />}
-              <p className="text-light-black text-body-s mt-4 max-w-104 text-center font-normal">
+              <p className="text-light-black text-body-s mt-6 max-w-104 text-center font-normal">
                 {userInfo?.receiver?.bio}
               </p>
-              <SocialLinks socials={userInfo?.receiver?.socials} />
+              <p className="text-text-grey text-meta mt-6 leading-normal font-normal">
+                {formatString(userInfo?.receiver?.industry ?? undefined)}
+              </p>
+              <div className="mt-6">
+                <SocialLinks socials={userInfo?.receiver?.socials} />
+              </div>
             </div>
           </div>
         </div>

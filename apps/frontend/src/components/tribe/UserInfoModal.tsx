@@ -99,13 +99,15 @@ const UserInfoModal: React.FC<UserInfoInterface> = ({ toggle, isOpen, user, trib
               )}
 
               <p className="text-body-xl mt-4 font-semibold">{user?.username}</p>
-              <p className="text-text-grey text-meta leading-normal font-normal">
-                {formatString(user?.industry)}
-              </p>
-              <p className="text-light-black text-body-s mt-4 max-w-104 text-center font-normal">
+              <p className="text-light-black text-body-s mt-6 max-w-104 text-center font-normal">
                 {user?.bio}
               </p>
-              <SocialLinks socials={user?.socials} />
+              <p className="text-text-grey text-meta mt-6 leading-normal font-normal">
+                {formatString(user?.industry)}
+              </p>
+              <div className="mt-6">
+                <SocialLinks socials={user?.socials} />
+              </div>
               {!tribe?.owner &&
                 (user?.has_connected ? (
                   <Link href={routes.CONNECT}>
