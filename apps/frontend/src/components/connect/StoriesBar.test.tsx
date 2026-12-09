@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import StoriesBar from "./StoriesBar";
 
@@ -16,6 +16,11 @@ vi.mock("@/features/connect/mutations", () => ({
     remove: { mutate: vi.fn() },
   }),
 }));
+
+beforeAll(() => {
+  URL.createObjectURL = vi.fn(() => "blob:preview");
+  URL.revokeObjectURL = vi.fn();
+});
 
 describe("StoriesBar", () => {
   it("posts every chosen photo as its own story with the same description", async () => {
@@ -55,5 +60,26 @@ describe("StoriesBar", () => {
     await waitFor(() =>
       expect(addStory).toHaveBeenCalledWith({ url: "https://x.test/a.jpg", caption: null }),
     );
+  });
+
+  it("shows the chosen pictures, not their names, and lets you take one out", () => {
+    render(<StoriesBar />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Add story" }));
+    fireEvent.change(screen.getByLabelText("Choose story photos or videos"), {
+      target: {
+        files: [
+          new File(["a"], "a.jpg", { type: "image/jpeg" }),
+          new File(["b"], "b.jpg", { type: "image/jpeg" }),
+        ],
+      },
+    });
+
+    expect(screen.getAllByRole("img", { name: /Selected/ })).toHaveLength(2);
+    expect(screen.queryByText("a.jpg")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove 1" }));
+
+    expect(screen.getAllByRole("img", { name: /Selected/ })).toHaveLength(1);
   });
 });

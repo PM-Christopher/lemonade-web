@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button, Dialog, DialogContentBare, DialogTitle, Textarea } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
@@ -80,6 +80,16 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
   const [files, setFiles] = useState<File[]>([]);
   const [caption, setCaption] = useState("");
   const [posting, setPosting] = useState(false);
+  // Pictures of what was chosen, released when the list changes or the window closes.
+  const previews = useMemo(
+    () =>
+      files.map((file) => ({
+        url: URL.createObjectURL(file),
+        isVideo: file.type.startsWith("video/"),
+      })),
+    [files],
+  );
+  useEffect(() => () => previews.forEach((item) => URL.revokeObjectURL(item.url)), [previews]);
 
   const pick = (event: React.ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(event.target.files ?? []);
@@ -115,37 +125,52 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
     <Dialog open onOpenChange={(open) => !open && !posting && onClose()}>
       <DialogContentBare className="w-[95vw] max-w-sm gap-3 bg-white p-4">
         <DialogTitle>Add to your story</DialogTitle>
-        <label className="bg-light_grey text-body-s flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-gray-300 p-4">
-          {files.length === 0 ? "Choose photos or videos" : "Add more"}
-          <input
-            type="file"
-            multiple
-            accept={MEDIA_ACCEPT}
-            aria-label="Choose story photos or videos"
-            className="sr-only"
-            onChange={pick}
-            disabled={posting || files.length >= room}
-          />
-        </label>
-        {files.length > 0 && (
-          <ul className="flex flex-col gap-1">
-            {files.map((file, index) => (
-              <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-2">
-                <span className="text-body-s truncate">{file.name}</span>
-                <button
-                  type="button"
-                  className="text-meta cursor-pointer underline"
+        <ul className="grid grid-cols-3 gap-2">
+          {previews.map((item, index) => (
+            <li key={item.url} className="relative aspect-square overflow-hidden rounded-xl">
+              {item.isVideo ? (
+                <video src={item.url} muted className="h-full w-full object-cover" />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- a local preview, not a hosted image
+                <img
+                  src={item.url}
+                  alt={`Selected ${index + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              )}
+              <button
+                type="button"
+                aria-label={`Remove ${index + 1}`}
+                disabled={posting}
+                onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                className="absolute top-1 right-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white"
+              >
+                ×
+              </button>
+            </li>
+          ))}
+          {files.length < room && (
+            <li className="aspect-square">
+              <label className="bg-light_grey flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-gray-300 text-gray-500">
+                <span className="text-title-r leading-none" aria-hidden="true">
+                  +
+                </span>
+                {files.length === 0 && <span className="text-meta">Photos or videos</span>}
+                <input
+                  type="file"
+                  multiple
+                  accept={MEDIA_ACCEPT}
+                  aria-label="Choose story photos or videos"
+                  className="sr-only"
+                  onChange={pick}
                   disabled={posting}
-                  onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
-                >
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+                />
+              </label>
+            </li>
+          )}
+        </ul>
         <p className="text-meta text-text-grey">
-          {files.length} of {room} you can still add
+          {files.length} of {room} you can add
         </p>
         <Textarea
           value={caption}
