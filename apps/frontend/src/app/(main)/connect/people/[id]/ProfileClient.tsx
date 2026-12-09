@@ -24,10 +24,13 @@ function LinkList({
   items,
   href,
   empty,
+  fallback,
 }: {
   items: ProfileLink[];
   href: (id: string) => string;
   empty: string;
+  // Shown when the item has no picture, same as the main lists.
+  fallback: string;
 }) {
   if (items.length === 0) return <p className="text-text-grey text-body-s py-6">{empty}</p>;
 
@@ -41,7 +44,7 @@ function LinkList({
           >
             <FallbackImage
               src={item.image}
-              fallbackSrc={images.PLACEHOLDER}
+              fallbackSrc={fallback}
               alt=""
               width={48}
               height={48}
@@ -226,6 +229,7 @@ export default function ProfileClient({ userId }: { userId: string }) {
                     items={profile.tribes}
                     href={routes.TRIBE_DETAIL}
                     empty="No tribes to show."
+                    fallback={images.DEFAULT_TRIBE}
                   />
                 )}
                 {tab === "Businesses" && (
@@ -233,6 +237,7 @@ export default function ProfileClient({ userId }: { userId: string }) {
                     items={profile.businesses}
                     href={routes.BUSINESS_DETAIL}
                     empty="No businesses yet."
+                    fallback={images.BUSINESS_EMPTY}
                   />
                 )}
                 {tab === "Events" && (
@@ -240,6 +245,7 @@ export default function ProfileClient({ userId }: { userId: string }) {
                     items={profile.events}
                     href={routes.EVENT_DETAIL}
                     empty="No events yet."
+                    fallback={images.EVENT_1}
                   />
                 )}
               </div>
