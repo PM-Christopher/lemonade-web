@@ -11,10 +11,10 @@ import {
 import MainLayout from "@/components/layouts/MainLayout";
 import { AutoRail } from "@/components/home/AutoRail";
 import { HomeFeed } from "@/components/home/HomeFeed";
-import { FeaturedTribes } from "@/components/home/FeaturedTribes";
-import { PromotedRow } from "@/components/home/PromotedRow";
+import { SponsoredTribes } from "@/components/home/SponsoredTribes";
+import { SponsoredCard } from "@/components/home/SponsoredCard";
+import { TribeList } from "@/components/home/TribeList";
 import { CreatePostButton } from "@/components/home/CreatePostButton";
-import TribeCard from "@/components/dashboard/TribeCard";
 import EventCard from "@/components/dashboard/EventCard";
 import BusinessCard from "@/components/dashboard/BusinessCard";
 import {
@@ -23,6 +23,7 @@ import {
   useDashboardTribesQuery,
 } from "@/features/dashboard/queries";
 import { ConnectCard } from "@/components/home/ConnectCard";
+import { usePromotedItemsQuery } from "@/features/campaigns/queries";
 import { formatName } from "@/lib/helper";
 import { routes } from "@/lib/routes";
 import type { RootState } from "@/redux/store";
@@ -66,22 +67,25 @@ const HomeClient = () => {
   const events: EventInterface[] = useDashboardEventsQuery(enabled).data?.events ?? [];
   const businesses: BusinessInterface[] =
     useDashboardBusinessesQuery(enabled).data?.businesses ?? [];
+  // Paid events and businesses lead their sliding rows, unless they are already in it.
+  const promoted = usePromotedItemsQuery().data?.items ?? [];
+  const promotedEvents = promoted.filter(
+    (item) => item.type === "event" && !events.some((event) => String(event.id) === item.id),
+  );
+  const promotedBusinesses = promoted.filter(
+    (item) => item.type === "business" && !businesses.some((b) => String(b.id) === item.id),
+  );
   const firstName = user?.fullname ? formatName(user.fullname)?.[0] : "";
 
   const connectCard = <ConnectCard key="connect" enabled={isLoggedIn} />;
 
   const rails = [
-    tribes.length > 0 && (
-      <AutoRail key="tribes" title="Discover tribes" href={routes.TRIBE}>
-        {tribes.map((tribe) => (
-          <div key={tribe.id} className="w-[75vw] max-w-72 shrink-0">
-            <TribeCard tribe={tribe} />
-          </div>
-        ))}
-      </AutoRail>
-    ),
-    events.length > 0 && (
+    tribes.length > 0 && <TribeList key="tribes" tribes={tribes} />,
+    (events.length > 0 || promotedEvents.length > 0) && (
       <AutoRail key="events" title="Featured events" href={routes.EVENT}>
+        {promotedEvents.map((item) => (
+          <SponsoredCard key={item.campaign_id} item={item} href={routes.EVENT_DETAIL(item.id)} />
+        ))}
         {events.map((event) => (
           <Link
             key={event.id}
@@ -93,8 +97,15 @@ const HomeClient = () => {
         ))}
       </AutoRail>
     ),
-    businesses.length > 0 && (
+    (businesses.length > 0 || promotedBusinesses.length > 0) && (
       <AutoRail key="businesses" title="Featured businesses" href={routes.BUSINESS}>
+        {promotedBusinesses.map((item) => (
+          <SponsoredCard
+            key={item.campaign_id}
+            item={item}
+            href={routes.BUSINESS_DETAIL(item.id)}
+          />
+        ))}
         {businesses.map((business) => (
           <Link
             key={business.id}
@@ -142,8 +153,7 @@ const HomeClient = () => {
           <h1 className="text-title-xl font-sans font-semibold">
             Hello{firstName ? `, ${firstName}` : ""}
           </h1>
-          <FeaturedTribes />
-          <PromotedRow />
+          <SponsoredTribes />
           <HomeFeed
             rails={rails}
             enabled={isLoggedIn}

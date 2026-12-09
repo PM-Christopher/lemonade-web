@@ -1,10 +1,14 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const SLIDE_MS = 4000;
+const GAP = 12;
 
-/** A titled row that slides on its own, wraps back to the start and pauses while in use. */
+/**
+ * A titled row that slides on its own and never ends: the cards repeat once the last one is passed.
+ * It pauses while in use and does not repeat when everything already fits on screen.
+ */
 export function AutoRail({
   title,
   href,
@@ -15,19 +19,42 @@ export function AutoRail({
   children: React.ReactNode;
 }) {
   const row = useRef<HTMLDivElement>(null);
+  const first = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
+  const [loops, setLoops] = useState(false);
+
+  // Repeat the cards only when they are wider than the row.
+  useEffect(() => {
+    const measure = () => {
+      const node = row.current;
+      const cards = first.current;
+      if (node && cards) setLoops(cards.offsetWidth > node.clientWidth);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [children]);
+
+  // Once the first set has scrolled past, jump back by one set. The repeat looks the same, so nothing shows.
+  const wrap = useCallback(() => {
+    const node = row.current;
+    if (!node || !copy.current || !first.current) return;
+    const period = copy.current.offsetLeft - first.current.offsetLeft;
+    if (period > 0 && node.scrollLeft >= period) node.scrollLeft -= period;
+  }, []);
 
   useEffect(() => {
-    if (paused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!loops || paused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       const node = row.current;
-      const step = node?.firstElementChild?.clientWidth;
-      if (!node || !step) return;
-      const atEnd = node.scrollLeft + node.clientWidth >= node.scrollWidth - 4;
-      node.scrollTo({ left: atEnd ? 0 : node.scrollLeft + step + 12, behavior: "smooth" });
+      const card = first.current?.firstElementChild;
+      if (!node || !card) return;
+      wrap();
+      node.scrollTo({ left: node.scrollLeft + card.clientWidth + GAP, behavior: "smooth" });
     }, SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [loops, paused, wrap]);
 
   return (
     <section
@@ -48,8 +75,19 @@ export function AutoRail({
           See more
         </Link>
       </div>
-      <div ref={row} className="scrollbar-hide -mx-4 mt-3 flex gap-3 overflow-x-auto px-4 pb-1">
-        {children}
+      <div
+        ref={row}
+        onScroll={loops ? wrap : undefined}
+        className="scrollbar-hide -mx-4 mt-3 flex gap-3 overflow-x-auto px-4 pb-1"
+      >
+        <div ref={first} className="flex shrink-0 gap-3">
+          {children}
+        </div>
+        {loops && (
+          <div ref={copy} aria-hidden="true" inert className="flex shrink-0 gap-3">
+            {children}
+          </div>
+        )}
       </div>
     </section>
   );
