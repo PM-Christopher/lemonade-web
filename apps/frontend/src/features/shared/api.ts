@@ -33,6 +33,8 @@ export interface BusinessCategory {
   name: string;
   slug: string;
   description: string;
+  // Live businesses in this category.
+  business_count?: number;
 }
 
 export interface EventCategory {

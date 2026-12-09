@@ -64,7 +64,10 @@ const BusinessListClient = () => {
   });
   const { canList } = useCanListBusiness();
   const { data: categoryData } = useBusinessCategoriesQuery();
-  const categoryNames = (categoryData?.categories ?? []).map((item: { name: string }) => item.name);
+  const categoryItems = (categoryData?.categories ?? []).map((item) => ({
+    name: item.name,
+    count: item.business_count,
+  }));
   const filterActive = Object.values(filters).some(Boolean);
   const searchParams = {
     search: debouncedSearch,
@@ -108,7 +111,7 @@ const BusinessListClient = () => {
 
   const categoryNav = (
     <CategoryNav
-      categories={categoryNames}
+      categories={categoryItems}
       active={filters.category ?? ""}
       onSelect={(category) => setFilters((current) => ({ ...current, category }))}
     />
