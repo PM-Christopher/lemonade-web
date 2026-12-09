@@ -8,14 +8,14 @@ type CategoryNavProps = {
   onSelect: (category: string) => void;
 };
 
-// A scrolling row on small screens, a side list on large ones.
+// A scrolling row on small screens, and a side list that stays in view while scrolling on large ones.
 export default function CategoryNav({ categories, active, onSelect }: CategoryNavProps) {
   if (categories.length === 0) return null;
 
   return (
     <nav
       aria-label="Business categories"
-      className="laptop:w-60 laptop:shrink-0 laptop:rounded-xl laptop:bg-white laptop:p-3 laptop:shadow-sm w-full"
+      className="laptop:sticky laptop:top-[calc(var(--top-nav-h,4.5rem)+1rem)] laptop:w-60 laptop:shrink-0 laptop:rounded-xl laptop:bg-white laptop:p-3 laptop:shadow-sm w-full"
     >
       <p className="laptop:block text-body-l mb-2 hidden px-2 font-semibold">Categories</p>
       <ul className="scrollbar-hide laptop:max-h-[70vh] laptop:flex-col laptop:overflow-y-auto flex gap-2 overflow-x-auto">
