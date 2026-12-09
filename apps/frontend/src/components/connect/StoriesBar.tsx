@@ -162,11 +162,13 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
           ))}
           {files.length < room && (
             <li className="aspect-square max-h-24 max-w-24">
-              <label className="bg-light_grey flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-gray-300 text-gray-500">
+              <label className="bg-light_grey flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-gray-300 px-2 text-center text-gray-500">
                 <span className="text-title-r leading-none" aria-hidden="true">
                   +
                 </span>
-                {files.length === 0 && <span className="text-meta">Photos or videos</span>}
+                {files.length === 0 && (
+                  <span className="text-meta text-center leading-tight">Photos or videos</span>
+                )}
                 <input
                   type="file"
                   multiple
