@@ -24,6 +24,7 @@ import {
   useLikeThreadMutation,
   useSubmitVoteMutation,
 } from "@/features/tribes/mutations";
+import { useThreadCommentsQuery } from "@/features/tribes/queries";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import type { Thread, TribeInterface } from "@/interfaces/TribeInterface";
@@ -66,6 +67,8 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [showComments, setShowComments] = useState(false);
+  // Comments load the first time they are opened, not with the feed.
+  const commentsQuery = useThreadCommentsQuery(tribe_id, thread.id, { enabled: showComments });
   const [hasLiked, setHasLiked] = useState(thread?.hasLiked || false);
   const [likeCount, setLikeCount] = useState(thread?.likes || 0);
 
@@ -310,7 +313,9 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
 
       {/* Comments */}
       <CommentsSection
-        comments={thread?.all_comments}
+        comments={commentsQuery.data?.comments ?? []}
+        isLoading={commentsQuery.isLoading}
+        isError={commentsQuery.isError}
         isVisible={showComments}
         onToggleVisibility={() => null}
         onLikeComment={() => null}

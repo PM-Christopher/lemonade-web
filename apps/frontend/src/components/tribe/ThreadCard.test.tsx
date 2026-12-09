@@ -3,8 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 import ThreadCard from "./ThreadCard";
 import type { Thread, TribeInterface } from "@/interfaces/TribeInterface";
 
-const { mutation } = vi.hoisted(() => ({
+const { mutation, commentsQuery } = vi.hoisted(() => ({
   mutation: () => ({ mutate: () => undefined, mutateAsync: async () => undefined }),
+  commentsQuery: vi.fn(),
 }));
 
 vi.mock("@/features/tribes/mutations", () => ({
@@ -14,6 +15,12 @@ vi.mock("@/features/tribes/mutations", () => ({
   useDeleteThreadMutation: mutation,
   usePinThreadMutation: mutation,
   useEditThreadMutation: mutation,
+}));
+vi.mock("@/features/tribes/queries", () => ({
+  useThreadCommentsQuery: (...args: unknown[]) => {
+    commentsQuery(...args);
+    return { data: { comments: [] }, isLoading: false, isError: false };
+  },
 }));
 vi.mock("@/redux/hook", () => ({ useAppDispatch: () => vi.fn() }));
 vi.mock("react-redux", () => ({ useSelector: () => ({ user: null }) }));
@@ -51,9 +58,11 @@ describe("ThreadCard", () => {
     );
 
     expect(screen.queryByText("the comments")).not.toBeInTheDocument();
+    expect(commentsQuery).toHaveBeenLastCalledWith(1, "thread-1", { enabled: false });
 
     fireEvent.click(screen.getByRole("button", { name: "Comments" }));
 
     expect(screen.getByText("the comments")).toBeInTheDocument();
+    expect(commentsQuery).toHaveBeenLastCalledWith(1, "thread-1", { enabled: true });
   });
 });

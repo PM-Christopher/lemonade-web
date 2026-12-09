@@ -319,6 +319,12 @@ export const tribesApi = {
       { params: { user_id: userId } },
     ),
 
+  // A post's comments, loaded only when someone opens them.
+  getComments: (tribeId: number | string, threadId: string) =>
+    browserApi.get<{ comments: ThreadComment[] }>(
+      buildPath(userThreadsRoutes.COMMENTS, { tribe_id: tribeId, id: threadId }),
+    ),
+
   postComment: (tribeId: number | string, threadId: string | string, data: PostCommentPayload) =>
     browserApi.post<PostCommentResponse>(
       buildPath(userThreadsRoutes.POST_COMMENT, { tribe_id: tribeId, id: threadId }),

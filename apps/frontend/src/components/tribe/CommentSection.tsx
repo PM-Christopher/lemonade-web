@@ -35,6 +35,9 @@ interface Comment {
 
 interface CommentsProps {
   comments: Comment[];
+  // Set while the comments are being fetched or if that failed.
+  isLoading?: boolean;
+  isError?: boolean;
   isVisible: boolean;
   onToggleVisibility: () => void;
   onLikeComment?: (commentId: string) => void;
@@ -44,7 +47,14 @@ interface CommentsProps {
   tribeSlug: string;
 }
 
-const CommentsSection: React.FC<CommentsProps> = ({ comments, isVisible, thread, tribeSlug }) => {
+const CommentsSection: React.FC<CommentsProps> = ({
+  comments,
+  isLoading = false,
+  isError = false,
+  isVisible,
+  thread,
+  tribeSlug,
+}) => {
   const dispatch = useAppDispatch();
   const editMutation = useEditCommentMutation(tribeSlug, thread?.id ?? "");
   const deleteMutation = useDeleteCommentMutation(tribeSlug, thread?.id ?? "");
@@ -283,7 +293,9 @@ const CommentsSection: React.FC<CommentsProps> = ({ comments, isVisible, thread,
     <div className="mt-6 border-t border-gray-100 pt-4">
       {/* Comments Header */}
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-black-light text-base font-semibold">Comments ({comments.length})</h3>
+        <h3 className="text-black-light text-base font-semibold">
+          Comments ({isLoading || isError ? (thread?.comments ?? 0) : comments.length})
+        </h3>
         {/* <button
                     onClick={onToggleVisibility}
                     className="text-sm text-gray-500 hover:text-light-green transition-colors"
@@ -294,7 +306,11 @@ const CommentsSection: React.FC<CommentsProps> = ({ comments, isVisible, thread,
 
       {/* Comments List */}
       <div className="hide-scrollbar max-h-96 space-y-0 overflow-y-auto">
-        {comments.length > 0 ? (
+        {isLoading ? (
+          <p className="py-8 text-center text-sm text-gray-500">Loading comments...</p>
+        ) : isError ? (
+          <p className="py-8 text-center text-sm text-red-600">We could not load the comments.</p>
+        ) : comments.length > 0 ? (
           comments.map((comment) => renderComment(comment))
         ) : (
           <div className="py-8 text-center">

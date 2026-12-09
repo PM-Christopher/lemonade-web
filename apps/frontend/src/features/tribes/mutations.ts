@@ -11,6 +11,7 @@ import {
   type ThreadsResponse,
 } from "./api";
 import { tribeKeys } from "./queries";
+import type { ThreadComment } from "@/interfaces/TribeInterface";
 
 // Flips a tribe between public and private (owner only); refetch rather than guess the result.
 export function useChangeTribeTypeMutation(slug: string) {
@@ -218,6 +219,17 @@ function patchThread(
   }
 }
 
+// Rewrites a post's loaded comments. Does nothing when they were never opened.
+function patchComments(
+  queryClient: ReturnType<typeof useQueryClient>,
+  threadId: string,
+  change: (comments: ThreadComment[]) => ThreadComment[],
+) {
+  queryClient.setQueryData<{ comments: ThreadComment[] }>(tribeKeys.comments(threadId), (old) =>
+    old ? { comments: change(old.comments) } : old,
+  );
+}
+
 // The author changes a thread's title or content.
 export function useEditThreadMutation(tribeSlug: string) {
   const queryClient = useQueryClient();
@@ -242,14 +254,13 @@ export function useEditCommentMutation(tribeSlug: string, threadId: string) {
   return useMutation({
     mutationFn: ({ id, body }: { id: string; body: string }) => tribesApi.editComment(id, body),
     onSuccess: (result) =>
-      patchThread(queryClient, tribeSlug, threadId, (thread) => ({
-        ...thread,
-        all_comments: (thread.all_comments ?? []).map((comment) =>
+      patchComments(queryClient, threadId, (comments) =>
+        comments.map((comment) =>
           comment.id === result.comment_id
             ? { ...comment, body: result.body, edited_at: result.edited_at }
             : comment,
         ),
-      })),
+      ),
   });
 }
 
@@ -259,14 +270,15 @@ export function useDeleteCommentMutation(tribeSlug: string, threadId: string) {
 
   return useMutation({
     mutationFn: (id: string) => tribesApi.deleteComment(id),
-    onSuccess: (result) =>
+    onSuccess: (result) => {
+      patchComments(queryClient, threadId, (comments) =>
+        comments.filter((comment) => comment.id !== result.comment_id),
+      );
       patchThread(queryClient, tribeSlug, threadId, (thread) => ({
         ...thread,
         comments: Math.max((thread.comments ?? 1) - 1, 0),
-        all_comments: (thread.all_comments ?? []).filter(
-          (comment) => comment.id !== result.comment_id,
-        ),
-      })),
+      }));
+    },
   });
 }
 
@@ -331,16 +343,15 @@ export function usePostCommentMutation(tribeSlug: string) {
       data: PostCommentPayload;
     }) => tribesApi.postComment(tribeId, threadId, data),
     onSuccess: (result) => {
-      queryClient.setQueryData<ThreadsResponse>(tribeKeys.threads(tribeSlug), (old) => {
-        if (!old) return old;
-        return {
-          threads: old.threads.map((t) =>
-            t.id === result.comment.thread_id
-              ? { ...t, all_comments: [result.comment, ...(t.all_comments ?? [])] }
-              : t,
-          ),
-        };
-      });
+      // Add it to the open list, if one was loaded, and count it on the post.
+      patchComments(queryClient, result.comment.thread_id, (comments) => [
+        result.comment,
+        ...comments,
+      ]);
+      patchThread(queryClient, tribeSlug, result.comment.thread_id, (thread) => ({
+        ...thread,
+        comments: (thread.comments ?? 0) + 1,
+      }));
     },
   });
 }

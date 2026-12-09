@@ -80,4 +80,22 @@ describe("CommentsSection", () => {
 
     expect(deleteMutate.mock.calls[0][0]).toBe("c1");
   });
+
+  it("says it is loading, or that loading failed, instead of showing an empty list", () => {
+    const props = {
+      comments: [],
+      isVisible: true,
+      onToggleVisibility: vi.fn(),
+      thread: { id: "th1", comments: 3 } as Thread,
+      tribeSlug: "design-circle",
+    };
+    const { rerender } = render(<CommentsSection {...props} isLoading />);
+
+    expect(screen.getByText("Loading comments...")).toBeInTheDocument();
+    expect(screen.queryByText("No comments yet")).not.toBeInTheDocument();
+
+    rerender(<CommentsSection {...props} isError />);
+
+    expect(screen.getByText("We could not load the comments.")).toBeInTheDocument();
+  });
 });

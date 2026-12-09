@@ -8,6 +8,7 @@ export const tribeKeys = {
   detail: (id: string) => [...tribeKeys.all(), "detail", id] as const,
   feed: (tribe?: string) => [...tribeKeys.all(), "feed", tribe ?? "all"] as const,
   threads: (id: string) => [...tribeKeys.all(), "threads", id] as const,
+  comments: (threadId: string) => [...tribeKeys.all(), "comments", threadId] as const,
   pinnedThreads: (id: string) => [...tribeKeys.all(), "pinnedThreads", id] as const,
   joinRequests: (id: string) => [...tribeKeys.all(), "joinRequests", id] as const,
   categories: () => [...tribeKeys.all(), "categories"] as const,
@@ -49,6 +50,19 @@ export function useFeedQuery(
     // Refreshes every minute so new posts show up without reloading.
     refetchInterval: 60_000,
     enabled: options?.enabled,
+  });
+}
+
+// A post's comments, fetched only once they are opened.
+export function useThreadCommentsQuery(
+  tribeId: number | string | undefined,
+  threadId: string,
+  options?: { enabled?: boolean },
+) {
+  return useQuery({
+    queryKey: tribeKeys.comments(threadId),
+    queryFn: () => tribesApi.getComments(tribeId as number | string, threadId),
+    enabled: Boolean(options?.enabled) && tribeId !== undefined,
   });
 }
 
