@@ -8,6 +8,7 @@ import { MediaTile } from "@/components/global/MediaTile";
 import ReportButton from "@/components/global/ReportButton";
 import ConnectModal from "@/components/connect/Modal/ConnectModal";
 import BroadcastModal from "@/components/connect/Modal/BroadcastModal";
+import BackBar from "@/components/connect/BackBar";
 import SafetyNotice from "@/components/connect/SafetyNotice";
 import { MEDIA_ACCEPT, useUploadOne } from "@/components/connect/useUploadOne";
 import { toFoundUser } from "@/components/connect/toFoundUser";
@@ -123,11 +124,8 @@ export default function ProfileClient({ userId }: { userId: string }) {
   return (
     <MainLayout>
       <section className="bg-light_grey min-h-screen pb-10">
+        <BackBar />
         <div className="laptop:mt-4 mx-auto w-full max-w-3xl bg-white p-4 sm:rounded-xl sm:p-6">
-          <Link href={routes.CONNECT} className="text-light-green text-body-s font-semibold">
-            Back to Connect
-          </Link>
-
           {!profile ? (
             <p className="text-text-grey text-body-s py-10 text-center">
               {isLoading ? "Loading profile..." : "This profile is not available."}

@@ -228,3 +228,39 @@
     cursor: pointer;
   }
 }
+
+/* A person on the map: a green dot with a ring that spreads out and fades. */
+.people-pulse {
+  position: relative;
+}
+.people-pulse-dot,
+.people-pulse-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  background: #2f9e44;
+}
+.people-pulse-dot {
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+.people-pulse-ring {
+  animation: people-pulse 1.8s ease-out infinite;
+}
+@keyframes people-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .people-pulse-ring {
+    animation: none;
+    opacity: 0.25;
+    transform: scale(2);
+  }
+}

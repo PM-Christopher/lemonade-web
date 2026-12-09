@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import PeopleMap from "@/components/connect/PeopleMap";
+import BackBar from "@/components/connect/BackBar";
 import SafetyNotice from "@/components/connect/SafetyNotice";
 import ConnectModal from "@/components/connect/Modal/ConnectModal";
 import { toFoundUser } from "@/components/connect/toFoundUser";
@@ -51,13 +52,9 @@ export default function MapClient() {
   return (
     <MainLayout>
       <section className="bg-light_grey min-h-screen pb-10">
+        <BackBar />
         <div className="laptop:mt-4 mx-auto flex w-full max-w-4xl flex-col gap-4 bg-white p-4 sm:rounded-xl sm:p-6">
-          <div className="flex items-center justify-between gap-3">
-            <h1 className="text-body-xl font-semibold">People around you</h1>
-            <Link href={routes.CONNECT} className="text-light-green text-body-s font-semibold">
-              Back to Connect
-            </Link>
-          </div>
+          <h1 className="text-body-xl font-semibold">People around you</h1>
           <SafetyNotice />
 
           {isLoading ? (

@@ -4,6 +4,9 @@ import MapClient from "./MapClient";
 
 const mutate = vi.fn();
 
+vi.mock("@/hooks/useNavigation", () => ({
+  useNavigation: () => ({ push: vi.fn(), back: vi.fn() }),
+}));
 vi.mock("@/features/connect/queries", () => ({
   useMapQuery: () => ({ data: { on_map: false, center: null, users: [] }, isLoading: false }),
 }));

@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import ProfileClient from "./ProfileClient";
 
+vi.mock("@/hooks/useNavigation", () => ({
+  useNavigation: () => ({ push: vi.fn(), back: vi.fn() }),
+}));
 vi.mock("@/components/layouts/MainLayout", () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));

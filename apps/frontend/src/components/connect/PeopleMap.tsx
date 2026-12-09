@@ -45,9 +45,17 @@ export default function PeopleMap({ center, people, onSelect }: PeopleMapProps) 
       people.forEach((person, index) => {
         // Positions are rounded, so people in one area are fanned out to stay clickable.
         const angle = index * 2.4;
-        L.circleMarker(
+        L.marker(
           [person.latitude + Math.sin(angle) * 0.003, person.longitude + Math.cos(angle) * 0.003],
-          { radius: 10, color: "#ffffff", weight: 2, fillColor: "#2f9e44", fillOpacity: 1 },
+          {
+            icon: L.divIcon({
+              className: "people-pulse",
+              html: '<span class="people-pulse-ring"></span><span class="people-pulse-dot"></span>',
+              iconSize: [24, 24],
+              iconAnchor: [12, 12],
+            }),
+            title: person.username,
+          },
         )
           .addTo(map!)
           .bindTooltip(miniProfile(person))
