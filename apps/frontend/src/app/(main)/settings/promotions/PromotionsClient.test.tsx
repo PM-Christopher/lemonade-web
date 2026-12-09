@@ -117,4 +117,11 @@ describe("PromotionsClient", () => {
       expect.any(Object),
     );
   });
+
+  it("shows the daily budget with thousand separators", () => {
+    render(<PromotionsClient />);
+    pick("25000");
+
+    expect(screen.getByLabelText(/Daily budget/)).toHaveValue("25,000");
+  });
 });

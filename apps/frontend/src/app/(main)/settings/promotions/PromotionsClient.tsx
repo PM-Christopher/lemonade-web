@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
-import { Button, FieldError, Input, Label } from "@lemonade/ui";
+import { Button, FieldError, Input, Label, MoneyInput } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { BackHeader } from "@/components/global/BackHeader";
 import {
@@ -183,11 +183,12 @@ export default function PromotionsClient({ paymentReference, postId }: Promotion
             <div className="flex gap-3">
               <div className="flex flex-1 flex-col gap-1">
                 <Label htmlFor="budget">Daily budget (at least {naira(minimum)})</Label>
-                <Input
+                <MoneyInput
                   id="budget"
                   inputMode="numeric"
+                  allowDecimals={false}
                   value={budget}
-                  onChange={(e) => setBudget(e.target.value.replace(/[^\d]/g, ""))}
+                  onValueChange={setBudget}
                 />
               </div>
               <div className="flex w-28 flex-col gap-1">

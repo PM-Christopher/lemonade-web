@@ -74,7 +74,14 @@ export default function IdentityClient() {
         autoComplete="off"
         inputMode={numeric ? "numeric" : "text"}
         maxLength={numeric ? 11 : 150}
-        {...register(name)}
+        {...register(name, {
+          // BVN and NIN take digits only.
+          onChange: numeric
+            ? (event) => {
+                event.target.value = event.target.value.replace(/\D/g, "").slice(0, 11);
+              }
+            : undefined,
+        })}
       />
       <FieldError message={errors[name]?.message} />
     </div>
