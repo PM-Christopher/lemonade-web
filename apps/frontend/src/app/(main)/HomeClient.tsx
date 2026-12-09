@@ -7,6 +7,7 @@ import {
   CalendarPlus as EventIcon,
   MessageCircle as ConnectIcon,
   Users as TribeIcon,
+  type LucideIcon,
 } from "lucide-react";
 import MainLayout from "@/components/layouts/MainLayout";
 import { AutoRail } from "@/components/home/AutoRail";
@@ -40,19 +41,25 @@ const QUICK_ACTIONS = [
 
 const SideList = ({
   title,
+  Icon,
   items,
 }: {
   title: string;
+  Icon: LucideIcon;
   items: { id: string | number; label: string; href: string }[];
 }) =>
   items.length === 0 ? null : (
-    <section className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5">
-      <h2 className="text-body-s font-semibold">{title}</h2>
-      <ul className="mt-2">
+    <section className="rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5">
+      <h2 className="text-body-s px-3 pt-1 pb-1 font-semibold">{title}</h2>
+      <ul>
         {items.map((item) => (
           <li key={item.id}>
-            <Link href={item.href} className="text-body-s block truncate py-1.5 hover:underline">
-              {item.label}
+            <Link
+              href={item.href}
+              className="text-body-s hover:bg-light_grey flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold"
+            >
+              <Icon className="text-light-green h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{item.label}</span>
             </Link>
           </li>
         ))}
@@ -149,6 +156,7 @@ const HomeClient = () => {
           </nav>
           <SideList
             title="Tribes to try"
+            Icon={TribeIcon}
             items={tribes.slice(0, 5).map((tribe) => ({
               id: tribe.id,
               label: tribe.tribe_name,
@@ -172,6 +180,7 @@ const HomeClient = () => {
         <aside className="laptop:flex sticky top-24 hidden flex-col gap-4">
           <SideList
             title="Featured events"
+            Icon={EventIcon}
             items={events.slice(0, 5).map((event) => ({
               id: event.id,
               label: event.event_name,
@@ -180,6 +189,7 @@ const HomeClient = () => {
           />
           <SideList
             title="Featured businesses"
+            Icon={BusinessIcon}
             items={businesses.slice(0, 5).map((business) => ({
               id: business.id,
               label: business.name,
