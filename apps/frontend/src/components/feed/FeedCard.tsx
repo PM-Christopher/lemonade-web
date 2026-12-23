@@ -3,13 +3,14 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Bookmark as BookmarkIcon,
   Coins as TipIcon,
   Heart as HeartIcon,
   MessageCircle as CommentIcon,
   Share2 as ShareIcon,
 } from "lucide-react";
 import { FallbackImage } from "@/components/global/FallbackImage";
-import { useLikePostMutation } from "@/features/posts/mutations";
+import { useBookmarkPostMutation, useLikePostMutation } from "@/features/posts/mutations";
 import { InlineComments } from "@/components/feed/InlineComments";
 import { TipModal } from "@/components/feed/TipModal";
 import { formatMinorNaira } from "@/lib/formatNumber";
@@ -38,6 +39,8 @@ export function FeedCard({
 }) {
   const dispatch = useAppDispatch();
   const likeMutation = useLikePostMutation();
+  const bookmarkMutation = useBookmarkPostMutation();
+  const [bookmarked, setBookmarked] = useState(Boolean(thread.bookmarked));
   const [hasLiked, setHasLiked] = useState(thread.hasLiked);
   const [likes, setLikes] = useState(thread.likes);
   const [commentsOpen, setCommentsOpen] = useState(false);
@@ -48,7 +51,9 @@ export function FeedCard({
   const tribe = thread.tribe;
   const postHref = routes.POST(thread.id);
   // A tribe post opens its tribe. A public post opens its own page.
-  const detailHref = tribe ? routes.TRIBE_DETAIL(tribe.slug) : postHref;
+  // It opens the tribe at that very thread, so the reader lands on the post they picked.
+  const detailHref = tribe ? `${routes.TRIBE_DETAIL(tribe.slug)}?thread=${thread.id}` : postHref;
+  const tribeHref = tribe ? routes.TRIBE_DETAIL(tribe.slug) : postHref;
   const canComment = !tribe || thread.from_joined_tribe;
   const text = thread.thoughts ?? "";
   const isLong = text.length > PREVIEW_CHARS;
@@ -64,6 +69,19 @@ export function FeedCard({
         setLikes((count) => count + (wasLiked ? 1 : -1));
         dispatch(
           updateToastifyReducer({ show: true, message: "Failed to like post", type: "error" }),
+        );
+      },
+    });
+  };
+
+  const toggleBookmark = () => {
+    const was = bookmarked;
+    setBookmarked(!was);
+    bookmarkMutation.mutate(thread.id, {
+      onError: () => {
+        setBookmarked(was);
+        dispatch(
+          updateToastifyReducer({ show: true, message: "Could not save the post", type: "error" }),
         );
       },
     });
@@ -118,7 +136,7 @@ export function FeedCard({
         </div>
         {tribe ? (
           <Link
-            href={detailHref}
+            href={tribeHref}
             className="bg-light-tint text-light-green text-meta max-w-[45%] shrink-0 truncate rounded-full px-2.5 py-1 font-semibold"
           >
             {tribe.name}
@@ -209,6 +227,17 @@ export function FeedCard({
           >
             <ShareIcon className="h-4 w-4" />
           </button>
+          <button
+            type="button"
+            onClick={toggleBookmark}
+            aria-pressed={bookmarked}
+            aria-label={bookmarked ? "Remove bookmark" : "Bookmark"}
+            className="text-light-black flex items-center"
+          >
+            <BookmarkIcon
+              className={`h-4 w-4 ${bookmarked ? "fill-green-400 text-green-400" : ""}`}
+            />
+          </button>
           {!isMine && (
             <button
               type="button"
@@ -240,7 +269,7 @@ export function FeedCard({
 
         {tribe && !thread.from_joined_tribe && (
           <Link
-            href={detailHref}
+            href={tribeHref}
             className="text-light-green text-body-s font-sans font-semibold transition-opacity hover:opacity-80"
           >
             Join tribe

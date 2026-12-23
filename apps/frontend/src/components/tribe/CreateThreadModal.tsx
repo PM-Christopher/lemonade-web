@@ -95,28 +95,8 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files) {
-      const maxSizeInBytes = 2 * 1024 * 1024; // 2MB
-
       const formData = new FormData();
-      const oversizedFiles: string[] = [];
-
-      Array.from(files).forEach((file) => {
-        if (file.size > maxSizeInBytes) {
-          oversizedFiles.push(file.name);
-        } else {
-          formData.append("files[]", file);
-        }
-      });
-
-      if (oversizedFiles.length > 0) {
-        dispatch(
-          updateToastifyReducer({
-            show: true,
-            message: `The following files exceed 2MB: ${oversizedFiles.join(", ")}`,
-            type: "error",
-          }),
-        );
-      }
+      Array.from(files).forEach((file) => formData.append("files[]", file));
 
       if (formData.has("files[]")) {
         try {
@@ -325,7 +305,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                     id="tribe-name"
                     type="text"
                     className="text-body-xl border-0 font-sans font-semibold shadow-none focus:border-0 focus:border-transparent focus:ring-0 focus:outline-none"
-                    placeholder="Topic"
+                    placeholder="Topic (optional)"
                     {...register("topic")}
                   />
                   <FieldError message={errors.topic?.message} />

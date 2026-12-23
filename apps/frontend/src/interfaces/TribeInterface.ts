@@ -16,6 +16,9 @@ export interface TribeInterface {
   membership_fee: number;
   slug: string;
   owner: boolean;
+  // Owner or admin: can approve people, remove members and moderate posts.
+  can_manage?: boolean;
+  is_admin?: boolean;
   private: boolean;
   status: number;
   threads: number;
@@ -39,6 +42,7 @@ export interface TribeInterface {
 
 export interface TribeMemberInterface {
   id: number;
+  role?: "admin" | "member";
   user: UserInterface;
 }
 
@@ -115,6 +119,7 @@ export interface Thread {
   polls: boolean;
   pinned: boolean;
   hasLiked: boolean;
+  bookmarked?: boolean;
   likes: number;
   comments: number;
   all_comments: ThreadComment[];

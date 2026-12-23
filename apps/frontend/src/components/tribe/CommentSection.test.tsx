@@ -18,6 +18,10 @@ vi.mock("@/components/global/FallbackImage", () => ({
 vi.mock("react-redux", () => ({
   useSelector: (select: (state: unknown) => unknown) => select({ auth: { user: { id: "me" } } }),
 }));
+vi.mock("@/features/posts/mutations", () => ({
+  useLikeCommentMutation: () => ({ mutate: vi.fn() }),
+  useCommentOnPostMutation: () => ({ mutate: vi.fn(), isPending: false }),
+}));
 vi.mock("@/redux/hook", () => ({ useAppDispatch: () => vi.fn() }));
 vi.mock("@/features/tribes/mutations", () => ({
   useEditCommentMutation: () => ({ mutate: editMutate, isPending: false }),

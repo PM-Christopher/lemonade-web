@@ -19,12 +19,37 @@ export function useLikePostMutation() {
   return useMutation({ mutationFn: (id: string) => postsApi.like(id) });
 }
 
+// Comments are cached under both the post and the tribe key, so a change refreshes both.
+function refreshComments(queryClient: ReturnType<typeof useQueryClient>, id: string) {
+  queryClient.invalidateQueries({ queryKey: postKeys.comments(id) });
+  queryClient.invalidateQueries({ queryKey: ["tribes", "comments", id] });
+}
+
 export function useCommentOnPostMutation(id: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (body: string) => postsApi.comment(id, body),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: postKeys.comments(id) }),
+    mutationFn: ({ body, parentId }: { body: string; parentId?: string }) =>
+      postsApi.comment(id, body, parentId),
+    onSuccess: () => refreshComments(queryClient, id),
+  });
+}
+
+export function useLikeCommentMutation(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (commentId: string) => postsApi.likeComment(id, commentId),
+    onSuccess: () => refreshComments(queryClient, id),
+  });
+}
+
+export function useBookmarkPostMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => postsApi.bookmark(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: postKeys.bookmarks() }),
   });
 }
 

@@ -37,4 +37,4 @@ export function useUploadOne(onUploaded: (url: string) => Promise<unknown>) {
   return { upload, uploading };
 }
 
-export const MEDIA_ACCEPT = "image/jpeg,image/png,video/mp4,video/webm,video/quicktime";
+export const MEDIA_ACCEPT = "image/*,video/*";

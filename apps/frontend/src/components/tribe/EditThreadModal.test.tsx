@@ -39,13 +39,15 @@ describe("EditThreadModal", () => {
     });
   });
 
-  it("will not save an empty title", async () => {
+  it("will not save empty content", async () => {
     renderModal();
 
-    fireEvent.change(screen.getByLabelText("Topic"), { target: { value: "  " } });
+    fireEvent.change(screen.getByPlaceholderText("Share your thoughts..."), {
+      target: { value: "  " },
+    });
     fireEvent.click(screen.getByRole("button", { name: /Save changes/ }));
 
-    expect(await screen.findByText("Topic is required")).toBeInTheDocument();
+    expect(await screen.findByText("Thoughts is required")).toBeInTheDocument();
     expect(mutate).not.toHaveBeenCalled();
   });
 });

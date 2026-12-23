@@ -33,6 +33,7 @@ import {
   usePinThreadMutation,
   useViewProfileMutation,
   useChangeTribeTypeMutation,
+  useSetMemberRoleMutation,
   createThreadMutationKey,
 } from "@/features/tribes/mutations";
 import { usePaymentReturn } from "@/features/transaction/usePaymentReturn";
@@ -99,6 +100,7 @@ const TribeClient = ({ id }: { id: string }) => {
   const filterThreadsMutation = useFilterThreadsMutation(id);
   const pinThreadMutation = usePinThreadMutation(id);
   const changeTribeTypeMutation = useChangeTribeTypeMutation(id);
+  const setRoleMutation = useSetMemberRoleMutation(id);
   const [sortBy, setSortBy] = useState("newest");
   const uploadingThread = useIsMutating({ mutationKey: createThreadMutationKey(id) }) > 0;
 
@@ -106,6 +108,8 @@ const TribeClient = ({ id }: { id: string }) => {
   const { push } = useNavigation();
   const { setSearchParams, nxtSearchParams } = useNxtSearchParams();
 
+  // A link from the feed or a share points at one thread. It scrolls into view and is outlined.
+  const targetThread = nxtSearchParams?.get("thread") ?? null;
   const query = nxtSearchParams?.get("search");
   const data = useMemo(() => {
     const q = query?.toLowerCase()?.trim();
@@ -121,6 +125,13 @@ const TribeClient = ({ id }: { id: string }) => {
   useEffect(() => {
     setSearchParams({ search: debouncedValue });
   }, [debouncedValue, setSearchParams]);
+
+  useEffect(() => {
+    if (!targetThread || dataLoading) return;
+    document
+      .getElementById(`pinned-${targetThread}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [targetThread, dataLoading, data.length]);
 
   usePaymentReturn(() => {
     queryClient.invalidateQueries({ queryKey: tribeKeys.detail(id) });
@@ -235,6 +246,32 @@ const TribeClient = ({ id }: { id: string }) => {
     }
   };
 
+  const setMemberRole = (member: { userId: string; username: string; role: "admin" | "member" }) =>
+    setRoleMutation.mutate(
+      { userId: member.userId, role: member.role },
+      {
+        onSuccess: () =>
+          dispatch(
+            updateToastifyReducer({
+              show: true,
+              message:
+                member.role === "admin"
+                  ? `${member.username} is now an admin`
+                  : `${member.username} is no longer an admin`,
+              type: "success",
+            }),
+          ),
+        onError: (error) =>
+          dispatch(
+            updateToastifyReducer({
+              show: true,
+              message: errorMessage(error, "Could not change the role"),
+              type: "error",
+            }),
+          ),
+      },
+    );
+
   const toggleJoinedTribeModal = () => {
     setJoinedTribeModal(!joinedTribeModal);
   };
@@ -332,7 +369,7 @@ const TribeClient = ({ id }: { id: string }) => {
         <div className="mt-4 flex justify-around">
           {/* Left Content Section */}
           <div className="laptop:px-10 flex w-full max-w-250 flex-col px-4">
-            {tribe?.owner && tribe.private && <JoinRequests slug={id} />}
+            {(tribe?.owner || tribe?.can_manage) && tribe.private && <JoinRequests slug={id} />}
 
             {/* Pinned Threads */}
             {pinnedThreads?.length > 0 && (
@@ -379,6 +416,7 @@ const TribeClient = ({ id }: { id: string }) => {
                       pinThread={setPinThread}
                       toggleThreadId={toggleThreadId}
                       toggleDeleteThread={toggleDeleteThreadModal}
+                      highlight={thread.id === targetThread}
                     />
                   ))}
                 </div>
@@ -416,6 +454,7 @@ const TribeClient = ({ id }: { id: string }) => {
                 togglePrivate={togglePrivate}
                 isUpdatingPrivacy={changeTribeTypeMutation.isPending}
                 onRemoveMember={setMemberToRemove}
+                onSetRole={setMemberRole}
                 onDeleteTribe={() => setDeleteTribeOpen(true)}
               />
             </aside>
@@ -443,6 +482,7 @@ const TribeClient = ({ id }: { id: string }) => {
               togglePrivate={togglePrivate}
               isUpdatingPrivacy={changeTribeTypeMutation.isPending}
               onRemoveMember={setMemberToRemove}
+              onSetRole={setMemberRole}
               onDeleteTribe={() => {
                 setDetailsSheetOpen(false);
                 setDeleteTribeOpen(true);

@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import moment from "moment";
 import { FallbackImage } from "@/components/global/FallbackImage";
+import { CommentActions } from "@/components/feed/CommentActions";
 import { usePostCommentsQuery } from "@/features/posts/queries";
 import { useCommentOnPostMutation } from "@/features/posts/mutations";
 import { useAppDispatch } from "@/redux/hook";
@@ -9,6 +10,55 @@ import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { errorMessage } from "@/lib/api-error";
 import { images } from "@/lib/images";
 import type { ThreadComment } from "@/interfaces/TribeInterface";
+
+/** One comment with its like and reply buttons, and the replies under it. */
+function CommentRow({
+  postId,
+  comment,
+  canReply,
+  nested = false,
+}: {
+  postId: string;
+  comment: ThreadComment;
+  canReply: boolean;
+  nested?: boolean;
+}) {
+  return (
+    <li className={`flex gap-2 ${nested ? "ml-9" : ""}`}>
+      <FallbackImage
+        src={comment.user.avatar}
+        fallbackSrc={images.AVATAR_4}
+        alt=""
+        width={28}
+        height={28}
+        className="h-7 w-7 shrink-0 rounded-full object-cover"
+      />
+      <div className="min-w-0 flex-1">
+        <p className="text-meta">
+          <span className="font-semibold">{comment.user.username}</span>{" "}
+          <span className="text-text-grey">{moment(comment.created_at).fromNow()}</span>
+        </p>
+        <p className="text-body-s whitespace-pre-line">{comment.body}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-4">
+          <CommentActions postId={postId} comment={comment} canReply={canReply} />
+        </div>
+        {comment.children?.length > 0 && (
+          <ul className="mt-2 flex flex-col gap-3">
+            {comment.children.map((reply) => (
+              <CommentRow
+                key={reply.id}
+                postId={postId}
+                comment={reply}
+                canReply={canReply}
+                nested
+              />
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  );
+}
 
 /** The comments under a post, with a box to add one, without leaving the page. */
 export function InlineComments({
@@ -31,20 +81,23 @@ export function InlineComments({
     event.preventDefault();
     const body = draft.trim();
     if (!body) return;
-    commentMutation.mutate(body, {
-      onSuccess: () => {
-        setDraft("");
-        onPosted?.();
+    commentMutation.mutate(
+      { body },
+      {
+        onSuccess: () => {
+          setDraft("");
+          onPosted?.();
+        },
+        onError: (error) =>
+          dispatch(
+            updateToastifyReducer({
+              show: true,
+              message: errorMessage(error, "Failed to post comment"),
+              type: "error",
+            }),
+          ),
       },
-      onError: (error) =>
-        dispatch(
-          updateToastifyReducer({
-            show: true,
-            message: errorMessage(error, "Failed to post comment"),
-            type: "error",
-          }),
-        ),
-    });
+    );
   };
 
   return (
@@ -55,23 +108,7 @@ export function InlineComments({
       {comments.length > 0 && (
         <ul className="flex max-h-72 flex-col gap-3 overflow-y-auto">
           {comments.map((comment) => (
-            <li key={comment.id} className="flex gap-2">
-              <FallbackImage
-                src={comment.user.avatar}
-                fallbackSrc={images.AVATAR_4}
-                alt=""
-                width={28}
-                height={28}
-                className="h-7 w-7 shrink-0 rounded-full object-cover"
-              />
-              <div className="min-w-0">
-                <p className="text-meta">
-                  <span className="font-semibold">{comment.user.username}</span>{" "}
-                  <span className="text-text-grey">{moment(comment.created_at).fromNow()}</span>
-                </p>
-                <p className="text-body-s whitespace-pre-line">{comment.body}</p>
-              </div>
-            </li>
+            <CommentRow key={comment.id} postId={postId} comment={comment} canReply={canComment} />
           ))}
         </ul>
       )}

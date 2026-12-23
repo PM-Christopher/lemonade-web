@@ -17,6 +17,11 @@ export interface DashboardBusinessesResponse {
   businesses: BusinessInterface[];
 }
 
+export interface NetworkListingsResponse {
+  events: EventInterface[];
+  businesses: BusinessInterface[];
+}
+
 export interface HomeFeedResponse {
   threads: FeedThread[];
   page: number;
@@ -34,6 +39,7 @@ export interface FeaturedTribe {
 export const dashboardApi = {
   getFeed: (params: { seed: number; page: number }) =>
     browserApi.get<HomeFeedResponse>(userDashboardRoutes.FEED, { params }),
+  getNetwork: () => browserApi.get<NetworkListingsResponse>(userDashboardRoutes.NETWORK),
   getFeaturedTribes: () =>
     browserApi.get<{ tribes: FeaturedTribe[] }>(userDashboardRoutes.FEATURED_TRIBES),
   getTribes: () => browserApi.get<DashboardTribesResponse>(userDashboardRoutes.TRIBES),

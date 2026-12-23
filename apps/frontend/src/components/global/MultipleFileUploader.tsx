@@ -102,7 +102,7 @@ const MultipleFileUploader = ({
               {title}
             </p>
             <p className="text-meta mt-1 text-center leading-normal font-normal text-gray-400">
-              {type === "business" ? "Photos or videos" : "PNG, JPG, JPEG, less than 2MB"}
+              {type === "business" ? "Photos or videos" : "PNG, JPG or JPEG photos"}
             </p>
           </section>
         )}

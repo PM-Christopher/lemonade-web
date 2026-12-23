@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { FeedCard } from "@/components/feed/FeedCard";
-import { FeedTribeStrip } from "@/components/feed/FeedTribeStrip";
+import StoriesBar from "@/components/connect/StoriesBar";
 import { useFeedQuery } from "@/features/tribes/queries";
 import type { RootState } from "@/redux/store";
 import { routes } from "@/lib/routes";
@@ -43,19 +43,16 @@ export function FeedSection({
   return (
     <div className="w-full">
       {showHeading && <p className="text-title-r font-sans font-semibold">Tribe feed</p>}
-      {joinedTribes.length > 0 ? (
-        <div className="mt-3">
-          <FeedTribeStrip tribes={joinedTribes} />
-        </div>
-      ) : (
-        !isLoading && (
-          <p className="text-body-s text-text-grey mt-1">
-            Join a tribe to see its posts first.{" "}
-            <Link href={routes.TRIBE} className="text-light-green font-semibold">
-              Find tribes
-            </Link>
-          </p>
-        )
+      <div className="mt-3 overflow-hidden rounded-2xl ring-1 ring-black/5">
+        <StoriesBar scope="tribes" />
+      </div>
+      {joinedTribes.length === 0 && !isLoading && (
+        <p className="text-body-s text-text-grey mt-3">
+          Join a tribe to see its posts first.{" "}
+          <Link href={routes.TRIBE} className="text-light-green font-semibold">
+            Find tribes
+          </Link>
+        </p>
       )}
 
       {isLoading && (

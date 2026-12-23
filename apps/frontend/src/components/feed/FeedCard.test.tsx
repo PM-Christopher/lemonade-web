@@ -12,6 +12,7 @@ vi.mock("@/redux/hook", () => ({ useAppDispatch: () => vi.fn() }));
 const like = vi.fn();
 vi.mock("@/features/posts/mutations", () => ({
   useLikePostMutation: () => ({ mutate: like }),
+  useBookmarkPostMutation: () => ({ mutate: vi.fn() }),
 }));
 vi.mock("@/components/feed/InlineComments", () => ({
   InlineComments: ({ postId, canComment }: { postId: string; canComment: boolean }) => (
@@ -78,7 +79,7 @@ describe("FeedCard", () => {
     expect(screen.getByText(`${"x".repeat(100)}...`)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Read more" })).toHaveAttribute(
       "href",
-      "/tribe/founders-ab12",
+      "/tribe/founders-ab12?thread=thread-1",
     );
   });
 

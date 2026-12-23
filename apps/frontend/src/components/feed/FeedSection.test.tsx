@@ -7,6 +7,9 @@ vi.mock("next/image", () => ({
   default: ({ alt }: { alt: string }) => <img alt={alt} />,
 }));
 vi.mock("react-redux", () => ({ useSelector: () => true }));
+vi.mock("@/components/connect/StoriesBar", () => ({
+  default: ({ scope }: { scope?: string }) => <p>{`stories:${scope}`}</p>,
+}));
 vi.mock("@/components/feed/FeedCard", () => ({
   FeedCard: ({ thread }: { thread: { topic: string } }) => <p>{thread.topic}</p>,
 }));
@@ -42,7 +45,7 @@ describe("FeedSection", () => {
     expect(screen.getByRole("link", { name: "Find tribes" })).toHaveAttribute("href", "/tribe");
   });
 
-  it("shows the tribe strip, opening each tribe, once tribes are joined", () => {
+  it("shows stories from the reader's tribes instead of a tribe strip once tribes are joined", () => {
     feed.data = {
       pages: [
         page({
@@ -52,10 +55,8 @@ describe("FeedSection", () => {
     };
     render(<FeedSection />);
 
-    expect(screen.getByRole("link", { name: /Creator 101/ })).toHaveAttribute(
-      "href",
-      "/tribe/creator-101",
-    );
+    expect(screen.getByText("stories:tribes")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Creator 101/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Find tribes" })).not.toBeInTheDocument();
   });
 

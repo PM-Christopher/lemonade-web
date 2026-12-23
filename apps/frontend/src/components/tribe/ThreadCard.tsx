@@ -12,7 +12,12 @@ import {
   Pin as PinIcon,
   Pencil as EditIcon,
   User as UserIcon,
+  Bookmark as BookmarkIcon,
+  Share2 as ShareIcon,
 } from "lucide-react";
+import Link from "next/link";
+import { useBookmarkPostMutation } from "@/features/posts/mutations";
+import { routes } from "@/lib/routes";
 import ImageCarousel from "@/components/global/ImageCarousel";
 import CommentsSection from "./CommentSection";
 import { ThreadAttachments } from "./ThreadAttachments";
@@ -44,6 +49,8 @@ interface ThreadCardProps {
   toggleThreadId: (id: string) => void;
   toggleDeleteThread: (id: string) => void;
   tribe: TribeInterface | null;
+  // The thread a shared or feed link points at.
+  highlight?: boolean;
 }
 
 const ThreadCard: React.FC<ThreadCardProps> = ({
@@ -54,6 +61,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
   pinThread,
   toggleThreadId,
   toggleDeleteThread,
+  highlight = false,
 }) => {
   const dispatch = useAppDispatch();
   // Actions use the tribe id; the thread lists are keyed by slug.
@@ -62,6 +70,11 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
   const postCommentMutation = usePostCommentMutation(tribe?.slug ?? "");
   const likeThreadMutation = useLikeThreadMutation();
   const submitVoteMutation = useSubmitVoteMutation(tribe?.slug ?? "");
+  const bookmarkMutation = useBookmarkPostMutation();
+  const [bookmarked, setBookmarked] = useState(Boolean(thread?.bookmarked));
+  // The owner and admins moderate the tribe.
+  const canManage = Boolean(tribe?.can_manage || tribe?.owner);
+  const authorId = thread?.created_by?.user?.id;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [comment, setComment] = useState("");
@@ -158,6 +171,46 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
     }
   }, [hasLiked, likeCount, thread.id, tribe_id, likeThreadMutation, dispatch]);
 
+  // --- Save for later
+  const toggleBookmark = () => {
+    const was = bookmarked;
+    setBookmarked(!was);
+    bookmarkMutation.mutate(thread.id, {
+      onSuccess: (result) =>
+        dispatch(
+          updateToastifyReducer({
+            show: true,
+            message: result.bookmarked ? "Saved to your bookmarks" : "Removed from your bookmarks",
+            type: "success",
+          }),
+        ),
+      onError: () => {
+        setBookmarked(was);
+        dispatch(
+          updateToastifyReducer({ show: true, message: "Could not save the post", type: "error" }),
+        );
+      },
+    });
+  };
+
+  // --- Share a link to this post
+  const share = async () => {
+    const url = `${window.location.origin}${routes.POST(thread.id)}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: thread.topic || "Post on Lemonade", url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      dispatch(updateToastifyReducer({ show: true, message: "Link copied", type: "success" }));
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      dispatch(
+        updateToastifyReducer({ show: true, message: "Could not copy the link", type: "error" }),
+      );
+    }
+  };
+
   // --- Poll vote
   const pollVote = (option_id: number) =>
     submitVoteMutation.mutate(
@@ -201,33 +254,44 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
       : `${thread.thoughts.slice(0, charLimit)}...`;
 
   return (
-    <div className="grid h-full w-full gap-8 p-4" id={`pinned-${thread.id}`}>
+    <div
+      className={`grid h-full w-full gap-8 rounded-xl p-4 transition-shadow ${
+        highlight ? "ring-light-green ring-2" : ""
+      }`}
+      id={`pinned-${thread.id}`}
+    >
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          {thread?.created_by?.user?.avatar ? (
-            <FallbackImage
-              src={thread?.created_by?.user?.avatar}
-              fallbackSrc={images.AVATAR_4}
-              alt="avatar"
-              width={48}
-              height={48}
-              className="h-12 w-12 rounded-2xl border border-gray-200"
-            />
-          ) : (
-            <div className="bg-gradient-green flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#3B4152] text-sm font-medium text-white transition-all duration-300 ease-in-out group-hover:scale-110 group-hover:border-green-400 group-hover:bg-gradient-to-r group-hover:from-green-500 group-hover:to-emerald-600 group-hover:shadow-[0_0_10px_rgba(34,197,94,0.4)]">
-              <p className="font-ruso text-body-xl">
-                {getInitials(thread?.created_by?.user?.fullname)}
-              </p>
-            </div>
-          )}
-
-          <div className="flex items-center gap-1">
-            <p className="text-sm font-semibold">{thread?.created_by?.user?.username}</p>
-            {thread?.created_by?.user?.verified && (
-              <Image src={images.VERIFIED} alt="verified" width={13} height={13} />
+          <Link
+            href={authorId ? routes.CONNECT_PROFILE(authorId) : "#"}
+            aria-label={`View ${thread?.created_by?.user?.username ?? "author"}'s profile`}
+            className="flex items-center gap-2"
+          >
+            {thread?.created_by?.user?.avatar ? (
+              <FallbackImage
+                src={thread?.created_by?.user?.avatar}
+                fallbackSrc={images.AVATAR_4}
+                alt="avatar"
+                width={48}
+                height={48}
+                className="h-12 w-12 rounded-2xl border border-gray-200"
+              />
+            ) : (
+              <div className="bg-gradient-green flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#3B4152] text-sm font-medium text-white transition-all duration-300 ease-in-out group-hover:scale-110 group-hover:border-green-400 group-hover:bg-gradient-to-r group-hover:from-green-500 group-hover:to-emerald-600 group-hover:shadow-[0_0_10px_rgba(34,197,94,0.4)]">
+                <p className="font-ruso text-body-xl">
+                  {getInitials(thread?.created_by?.user?.fullname)}
+                </p>
+              </div>
             )}
-          </div>
+
+            <div className="flex items-center gap-1">
+              <p className="text-sm font-semibold">{thread?.created_by?.user?.username}</p>
+              {thread?.created_by?.user?.verified && (
+                <Image src={images.VERIFIED} alt="verified" width={13} height={13} />
+              )}
+            </div>
+          </Link>
           <span className="text-xs text-gray-500">{thread?.created_at}</span>
           {thread?.edited_at && <span className="text-xs text-gray-400">(edited)</span>}
         </div>
@@ -238,7 +302,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
 
       {/* Content */}
       <div>
-        <p className="text-sm font-semibold">{thread?.topic}</p>
+        {thread?.topic && <p className="text-sm font-semibold">{thread.topic}</p>}
         <p className="mt-2 text-sm text-gray-700">{isExpanded ? thread.thoughts : truncatedText}</p>
         {thread?.thoughts && thread.thoughts.length > charLimit && (
           <button
@@ -309,6 +373,27 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
           <ChatIcon className="h-5 w-5" />
           <span className="text-sm">{thread?.comments}</span>
         </button>
+
+        <button
+          type="button"
+          aria-label="Share post"
+          onClick={share}
+          className="flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1.5"
+        >
+          <ShareIcon className="h-5 w-5" />
+        </button>
+
+        <button
+          type="button"
+          aria-label={bookmarked ? "Remove bookmark" : "Bookmark post"}
+          aria-pressed={bookmarked}
+          onClick={toggleBookmark}
+          className="flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1.5"
+        >
+          <BookmarkIcon
+            className={`h-5 w-5 ${bookmarked ? "fill-green-400 text-green-400" : ""}`}
+          />
+        </button>
       </div>
 
       {/* Comments */}
@@ -322,6 +407,8 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
         onReplyToComment={() => null}
         thread={thread}
         tribeSlug={tribe?.slug ?? ""}
+        canReply={canComment}
+        canModerate={canManage}
       />
 
       {/* Comment Form */}
@@ -366,13 +453,15 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
               onClick={() => switchUserId(thread.created_by.user.id)}
             />
           )}
+          {canManage && (
+            <ModalItem
+              icon={<PinIcon size={16} />}
+              label={thread?.pinned ? "Unpin Thread" : "Pin Thread"}
+              onClick={() => pinThread(thread.id)}
+            />
+          )}
           {tribe?.has_joined && (
             <>
-              <ModalItem
-                icon={<PinIcon size={16} />}
-                label={thread?.pinned ? "Unpin Thread" : "Pin Thread"}
-                onClick={() => pinThread(thread.id)}
-              />
               <ModalItem
                 icon={<FlagIcon size={16} />}
                 label="Report Thread"
@@ -390,7 +479,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
               }}
             />
           )}
-          {thread?.owner && (
+          {(thread?.owner || canManage) && (
             <ModalItem
               icon={<TrashIcon size={16} className="text-red-500" />}
               label="Delete Thread"

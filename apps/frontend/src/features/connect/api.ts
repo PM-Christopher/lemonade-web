@@ -233,7 +233,10 @@ export const connectApi = {
   deleteGalleryItem: (id: string) =>
     browserApi.delete<{ deleted: boolean }>(buildPath(userConnectRoutes.GALLERY_DELETE, { id })),
 
-  getStories: () => browserApi.get<{ people: StoryPerson[] }>(userConnectRoutes.STORIES_LIST),
+  getStories: (scope?: "tribes") =>
+    browserApi.get<{ people: StoryPerson[] }>(userConnectRoutes.STORIES_LIST, {
+      params: scope ? { scope } : undefined,
+    }),
 
   addStory: (data: MediaPostPayload) =>
     browserApi.post<{ story: Story }>(userConnectRoutes.STORIES_CREATE, data),

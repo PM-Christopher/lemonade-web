@@ -18,7 +18,11 @@ export const connectKeys = {
   connection: () => [...connectKeys.all(), "connection"] as const,
   userSearch: (term: string) => [...connectKeys.all(), "user-search", term] as const,
   profile: (userId: string) => [...connectKeys.all(), "profile", userId] as const,
-  stories: () => [...connectKeys.all(), "stories"] as const,
+  // The tribes feed has its own list, kept under the same key so one refresh covers both.
+  stories: (scope?: "tribes") =>
+    (scope
+      ? [...connectKeys.all(), "stories", scope]
+      : [...connectKeys.all(), "stories"]) as readonly string[],
   followList: (type?: FollowListType) =>
     [...connectKeys.all(), "follow-list", ...(type ? [type] : [])] as const,
   map: () => [...connectKeys.all(), "map"] as const,
@@ -95,10 +99,10 @@ export function useFollowListQuery(type: FollowListType, options?: { enabled?: b
   });
 }
 
-export function useStoriesQuery() {
+export function useStoriesQuery(scope?: "tribes") {
   return useQuery({
-    queryKey: connectKeys.stories(),
-    queryFn: connectApi.getStories,
+    queryKey: connectKeys.stories(scope),
+    queryFn: () => connectApi.getStories(scope),
     staleTime: 60_000,
   });
 }

@@ -12,6 +12,7 @@ import { RootState } from "@/redux/store";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { errorMessage } from "@/lib/api-error";
+import { CommentActions } from "@/components/feed/CommentActions";
 import { useDeleteCommentMutation, useEditCommentMutation } from "@/features/tribes/mutations";
 
 interface Comment {
@@ -45,6 +46,9 @@ interface CommentsProps {
   thread: Thread | null;
   // The tribe's slug, to keep its cached threads in step after an edit or delete.
   tribeSlug: string;
+  // Members can reply. Owner and admins can also delete other people's comments.
+  canReply?: boolean;
+  canModerate?: boolean;
 }
 
 const CommentsSection: React.FC<CommentsProps> = ({
@@ -54,6 +58,8 @@ const CommentsSection: React.FC<CommentsProps> = ({
   isVisible,
   thread,
   tribeSlug,
+  canReply = true,
+  canModerate = false,
 }) => {
   const dispatch = useAppDispatch();
   const editMutation = useEditCommentMutation(tribeSlug, thread?.id ?? "");
@@ -88,8 +94,6 @@ const CommentsSection: React.FC<CommentsProps> = ({
       },
       onError: (error) => toast(errorMessage(error, "Could not delete comment"), "error"),
     });
-
-  const [expandedReplies] = useState<Set<string>>(new Set());
 
   // This state forces re-render every minute
   const [, setTick] = useState(0);
@@ -197,7 +201,7 @@ const CommentsSection: React.FC<CommentsProps> = ({
 
           {/* Action Buttons */}
           <div className="flex items-center gap-4">
-            {comment.user_id === user?.id && editingId !== comment.id && (
+            {(comment.user_id === user?.id || canModerate) && editingId !== comment.id && (
               <>
                 {deletingId === comment.id ? (
                   <span className="flex items-center gap-2 text-xs text-gray-600">
@@ -216,16 +220,18 @@ const CommentsSection: React.FC<CommentsProps> = ({
                   </span>
                 ) : (
                   <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDraft(comment.body);
-                        setEditingId(comment.id);
-                      }}
-                      className="hover:text-light-green text-xs text-gray-500"
-                    >
-                      Edit
-                    </button>
+                    {comment.user_id === user?.id && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDraft(comment.body);
+                          setEditingId(comment.id);
+                        }}
+                        className="hover:text-light-green text-xs text-gray-500"
+                      >
+                        Edit
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setDeletingId(comment.id)}
@@ -237,47 +243,11 @@ const CommentsSection: React.FC<CommentsProps> = ({
                 )}
               </>
             )}
-            {/* Like Button */}
-            {/* <button
-                            onClick={() => onLikeComment?.(comment.id)}
-                            className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-light-green transition-colors"
-                        >
-                            {comment.hasLikedComment ? (
-                                <HeartFilledIcon className="w-4 h-4 text-red-500" />
-                            ) : (
-                                <HeartIcon className="w-4 h-4" />
-                            )}
-                            {comment.likes > 0 && (
-                                <span className={comment.hasLikedComment ? 'text-red-500' : ''}>
-                                    {comment.likes}
-                                </span>
-                            )}
-                        </button> */}
-
-            {/* Reply Button */}
-            {/* <button
-                            onClick={() => onReplyToComment?.(comment.id)}
-                            className="text-xs text-gray-500 hover:text-light-green transition-colors"
-                        >
-                            Reply
-                        </button> */}
-
-            {/* Show Replies Button */}
-            {/* {comment.children && comment.children.length > 0 && (
-                            <button
-                                onClick={() => toggleReplies(comment.id)}
-                                className="text-xs text-light-green hover:text-green-600 transition-colors"
-                            >
-                                {expandedReplies.has(comment.id) 
-                                    ? `Hide ${comment.children.length} ${comment.children.length === 1 ? 'reply' : 'replies'}`
-                                    : `Show ${comment.children.length} ${comment.children.length === 1 ? 'reply' : 'replies'}`
-                                }
-                            </button>
-                        )} */}
+            <CommentActions postId={thread?.id ?? ""} comment={comment} canReply={canReply} />
           </div>
 
           {/* Nested Replies */}
-          {comment.children && comment.children.length > 0 && expandedReplies.has(comment.id) && (
+          {comment.children && comment.children.length > 0 && (
             <div className="mt-3 space-y-3">
               {comment.children.map((reply) => renderComment(reply, true))}
             </div>

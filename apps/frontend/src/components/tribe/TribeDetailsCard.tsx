@@ -13,6 +13,8 @@ import type { Thread } from "@/interfaces/TribeInterface";
 import { formatLongDate } from "@/lib/dateTimeFormatter";
 import { formatNairaWhole } from "@/lib/formatNumber";
 import { getInitials } from "@/lib/helper";
+import { routes } from "@/lib/routes";
+import Link from "next/link";
 import { TribeDetailsSkeleton } from "@/components/Skeletons";
 
 type TribeDetailsInterface = {
@@ -27,6 +29,8 @@ type TribeDetailsInterface = {
   isUpdatingPrivacy: boolean;
   // Owner removes a member from the list.
   onRemoveMember?: (member: { userId: string; username: string }) => void;
+  // Owner makes a member an admin, or takes it back.
+  onSetRole?: (member: { userId: string; username: string; role: "admin" | "member" }) => void;
   // Owner starts deleting the tribe.
   onDeleteTribe?: () => void;
   // Mobile sheet only: jump to the thread search.
@@ -46,6 +50,7 @@ const TribeDetailsCard: React.FC<TribeDetailsInterface> = ({
   togglePrivate,
   isUpdatingPrivacy,
   onRemoveMember,
+  onSetRole,
   onDeleteTribe,
   onSearch,
   className = "laptop:w-124",
@@ -144,7 +149,7 @@ const TribeDetailsCard: React.FC<TribeDetailsInterface> = ({
                 <p className="font-semi-normal text-black-light text-body-s font-sans">Share</p>
               </div>
 
-              {tribe?.owner && (
+              {(tribe?.owner || tribe?.can_manage) && (
                 <div
                   className="flex cursor-pointer flex-col items-center"
                   onClick={toggleAddMember}
@@ -240,45 +245,68 @@ const TribeDetailsCard: React.FC<TribeDetailsInterface> = ({
                 tribe?.member_list.map((member: TribeMemberInterface, index: number) => (
                   <React.Fragment key={index}>
                     <div className="flex items-center justify-between py-1">
-                      <div className="flex items-center gap-2">
-                        <div>
-                          {/*<Image src={member?.user?.avatar} alt="avatar" width={20} height={20} className="w-5 h-5 rounded-md"/>*/}
-                          <div className="text-meta flex h-5 w-5 items-center justify-center overflow-hidden rounded-md bg-gray-200 leading-normal font-semibold text-gray-700">
-                            {member?.user?.avatar ? (
-                              <FallbackImage
-                                src={member.user.avatar}
-                                fallbackSrc={images.AVATAR_4}
-                                alt="avatar"
-                                width={20}
-                                height={20}
-                                className="h-5 w-5 object-cover"
-                              />
-                            ) : (
-                              getInitials(member?.user?.fullname)
-                            )}
-                          </div>
+                      <Link
+                        href={member?.user?.id ? routes.CONNECT_PROFILE(member.user.id) : "#"}
+                        aria-label={`View ${member?.user?.username}'s profile`}
+                        className="flex min-w-0 items-center gap-2"
+                      >
+                        <div className="text-meta flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-md bg-gray-200 leading-normal font-semibold text-gray-700">
+                          {member?.user?.avatar ? (
+                            <FallbackImage
+                              src={member.user.avatar}
+                              fallbackSrc={images.AVATAR_4}
+                              alt="avatar"
+                              width={20}
+                              height={20}
+                              className="h-5 w-5 object-cover"
+                            />
+                          ) : (
+                            getInitials(member?.user?.fullname)
+                          )}
                         </div>
-                        <div>
-                          <p className="font-semi-normal text-black-light text-body-s font-sans">
-                            {member?.user?.username}
-                          </p>
-                        </div>
+                        <p className="font-semi-normal text-black-light text-body-s truncate font-sans">
+                          {member?.user?.username}
+                        </p>
+                        {member?.role === "admin" && (
+                          <span className="bg-light-green-10 text-light-green text-meta rounded-full px-2 py-0.5 font-semibold">
+                            Admin
+                          </span>
+                        )}
+                      </Link>
+                      <div className="flex shrink-0 items-center gap-3">
+                        {tribe?.owner && onSetRole && member?.user?.id && (
+                          <button
+                            type="button"
+                            className="text-light-green text-meta cursor-pointer font-semibold"
+                            onClick={() =>
+                              onSetRole({
+                                userId: member.user.id,
+                                username: member.user.username,
+                                role: member.role === "admin" ? "member" : "admin",
+                              })
+                            }
+                          >
+                            {member.role === "admin" ? "Remove admin" : "Make admin"}
+                          </button>
+                        )}
+                        {(tribe?.owner || (tribe?.can_manage && member?.role !== "admin")) &&
+                          onRemoveMember &&
+                          member?.user?.id && (
+                            <button
+                              type="button"
+                              aria-label={`Remove ${member.user.username}`}
+                              className="cursor-pointer"
+                              onClick={() =>
+                                onRemoveMember({
+                                  userId: member.user.id,
+                                  username: member.user.username,
+                                })
+                              }
+                            >
+                              <DeleteIcon />
+                            </button>
+                          )}
                       </div>
-                      {tribe?.owner && onRemoveMember && member?.user?.id && (
-                        <button
-                          type="button"
-                          aria-label={`Remove ${member.user.username}`}
-                          className="cursor-pointer"
-                          onClick={() =>
-                            onRemoveMember({
-                              userId: member.user.id,
-                              username: member.user.username,
-                            })
-                          }
-                        >
-                          <DeleteIcon />
-                        </button>
-                      )}
                     </div>
                     <div className="my-2 border-t"></div>
                   </React.Fragment>

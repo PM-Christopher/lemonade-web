@@ -22,6 +22,7 @@ vi.mock("@/features/tribes/queries", () => ({
     return { data: { comments: [] }, isLoading: false, isError: false };
   },
 }));
+vi.mock("@/features/posts/mutations", () => ({ useBookmarkPostMutation: mutation }));
 vi.mock("@/redux/hook", () => ({ useAppDispatch: () => vi.fn() }));
 vi.mock("react-redux", () => ({ useSelector: () => ({ user: null }) }));
 vi.mock("./CommentSection", () => ({

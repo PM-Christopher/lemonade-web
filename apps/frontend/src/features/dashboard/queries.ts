@@ -7,6 +7,7 @@ export const dashboardKeys = {
   events: () => [...dashboardKeys.all(), "events"] as const,
   businesses: () => [...dashboardKeys.all(), "businesses"] as const,
   feed: (seed: number) => [...dashboardKeys.all(), "feed", seed] as const,
+  network: () => [...dashboardKeys.all(), "network"] as const,
   featuredTribes: () => [...dashboardKeys.all(), "featuredTribes"] as const,
 };
 
@@ -55,6 +56,16 @@ export function useFeaturedTribesQuery(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: dashboardKeys.featuredTribes(),
     queryFn: dashboardApi.getFeaturedTribes,
+    staleTime: 5 * 60_000,
+    enabled: options?.enabled,
+  });
+}
+
+// Upcoming events and businesses from people the reader follows and the people who follow them.
+export function useNetworkQuery(options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: dashboardKeys.network(),
+    queryFn: dashboardApi.getNetwork,
     staleTime: 5 * 60_000,
     enabled: options?.enabled,
   });

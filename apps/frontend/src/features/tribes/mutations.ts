@@ -183,6 +183,17 @@ export function useRemoveTribeMemberMutation(tribeSlug: string) {
   });
 }
 
+// The owner makes a member an admin, or takes it back.
+export function useSetMemberRoleMutation(tribeSlug: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ userId, role }: { userId: string; role: "admin" | "member" }) =>
+      tribesApi.setMemberRole(tribeSlug, userId, role),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: tribeKeys.detail(tribeSlug) }),
+  });
+}
+
 export function useDeleteThreadMutation(tribeSlug: string) {
   const queryClient = useQueryClient();
 

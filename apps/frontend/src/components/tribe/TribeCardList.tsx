@@ -29,7 +29,14 @@ const TribeCardList: React.FC<TribeCardIF> = ({ tribe }) => {
           </div>
           <div className="flex flex-col">
             <div>
-              <p className="text-body-s font-sans font-semibold">{tribe.tribe_name}</p>
+              <p className="text-body-s flex items-center gap-2 font-sans font-semibold">
+                {tribe.tribe_name}
+                {(tribe.owner || tribe.is_admin) && (
+                  <span className="bg-light-green-10 text-light-green text-meta rounded-full px-2 py-0.5 font-semibold">
+                    {tribe.owner ? "Owner" : "Admin"}
+                  </span>
+                )}
+              </p>
             </div>
             <div>
               <p className="text-text-grey text-meta font-sans leading-normal font-normal">

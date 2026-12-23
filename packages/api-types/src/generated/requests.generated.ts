@@ -271,7 +271,7 @@ export interface CreateForumRequest {
 }
 
 export interface CreateForumThreadRequest {
-  topic: string;
+  topic?: string;
   thoughts: string;
   media?: unknown[];
   tags?: unknown[];
@@ -311,7 +311,7 @@ export interface CreateTribeRequest {
 }
 
 export interface CreateTribeThreadRequest {
-  topic: string;
+  topic?: string;
   thoughts: string;
   polls: boolean;
   media?: {}[];
@@ -717,6 +717,11 @@ export interface SendTypingIndicatorRequest {
 
 export interface SetAffiliateCodeRequest {
   code: string;
+}
+
+export interface SetTribeMemberRoleRequest {
+  user_id: string;
+  role: unknown;
 }
 
 export interface SignInAdminRequest {

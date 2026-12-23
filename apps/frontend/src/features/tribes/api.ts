@@ -57,7 +57,7 @@ export interface JoinTribeResponse {
 }
 
 export interface CreateThreadPayload {
-  topic: string;
+  topic?: string;
   thoughts: string;
   media?: string[];
   videos?: string[];
@@ -318,6 +318,12 @@ export const tribesApi = {
       buildPath(userTribesRoutes.REMOVE_MEMBER, { id: slug }),
       { params: { user_id: userId } },
     ),
+
+  setMemberRole: (slug: string, userId: string, role: "admin" | "member") =>
+    browserApi.patch<{ role: string }>(buildPath(userTribesRoutes.MEMBERS_ROLE, { id: slug }), {
+      user_id: userId,
+      role,
+    }),
 
   // A post's comments, loaded only when someone opens them.
   getComments: (tribeId: number | string, threadId: string) =>

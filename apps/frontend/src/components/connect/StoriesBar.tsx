@@ -320,8 +320,9 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
   );
 }
 
-export default function StoriesBar() {
-  const { data } = useStoriesQuery();
+/** `scope="tribes"` shows people from the reader's tribes and their followers. */
+export default function StoriesBar({ scope }: { scope?: "tribes" } = {}) {
+  const { data } = useStoriesQuery(scope);
   const [open, setOpen] = useState<StoryPerson | null>(null);
   const [composing, setComposing] = useState(false);
   const people = data?.people ?? [];

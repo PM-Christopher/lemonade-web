@@ -42,10 +42,22 @@ export const postsApi = {
   comments: (id: string) =>
     browserApi.get<{ comments: ThreadComment[] }>(buildPath(userPostsRoutes.COMMENTS, { id })),
 
-  comment: (id: string, body: string) =>
+  comment: (id: string, body: string, parentId?: string) =>
     browserApi.post<{ comment: ThreadComment }>(buildPath(userPostsRoutes.COMMENT, { id }), {
       body,
+      ...(parentId ? { parent_id: parentId } : {}),
     }),
+
+  likeComment: (id: string, commentId: string) =>
+    browserApi.post<{ liked: boolean; likes: number }>(
+      buildPath(userPostsRoutes.COMMENT_LIKE, { id, commentId }),
+      {},
+    ),
+
+  bookmark: (id: string) =>
+    browserApi.post<{ bookmarked: boolean }>(buildPath(userPostsRoutes.BOOKMARK, { id }), {}),
+
+  bookmarks: () => browserApi.get<{ threads: FeedThread[] }>(userPostsRoutes.BOOKMARKS),
 
   tip: (id: string, data: TipPayload) =>
     browserApi.post<TipResult>(buildPath(userPostsRoutes.TIP, { id }), data),

@@ -27,9 +27,9 @@ export const createTribeSchema = z
 
 export type CreateTribeInput = z.infer<typeof createTribeSchema>;
 
-// Mirrors App\Http\Requests\Tribe\CreateTribeThreadRequest (topic/thoughts required).
+// Mirrors App\Http\Requests\Tribe\CreateTribeThreadRequest (thoughts required, topic optional).
 export const createThreadSchema = z.object({
-  topic: z.string().trim().min(1, { error: "Topic is required" }),
+  topic: z.string().trim().max(255).optional(),
   thoughts: z.string().trim().min(1, { error: "Thoughts is required" }),
   media: z.array(z.string()).optional(),
   videos: z.array(z.string()).optional(),
@@ -44,7 +44,7 @@ export type CreateThreadInput = z.infer<typeof createThreadSchema>;
 
 // Mirrors App\Http\Requests\Tribe\UpdateTribeThreadRequest (title and content, at least one).
 export const editThreadSchema = z.object({
-  topic: z.string().trim().min(1, { error: "Topic is required" }).max(255),
+  topic: z.string().trim().max(255).optional(),
   thoughts: z.string().trim().min(1, { error: "Thoughts is required" }),
 });
 export type EditThreadInput = z.infer<typeof editThreadSchema>;

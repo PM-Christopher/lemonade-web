@@ -383,6 +383,7 @@ export const userDashboardRoutes = Object.freeze({
   EVENTS: "/user/dashboard/events", // GET
   FEATURED_TRIBES: "/user/dashboard/featured-tribes", // GET
   FEED: "/user/dashboard/feed", // GET
+  NETWORK: "/user/dashboard/network", // GET
   TRIBES: "/user/dashboard/tribes", // GET
 });
 
@@ -479,7 +480,10 @@ export const userOtpRoutes = Object.freeze({
 });
 
 export const userPostsRoutes = Object.freeze({
+  BOOKMARK: "/user/posts/{id}/bookmark", // POST
+  BOOKMARKS: "/user/posts/bookmarks", // GET
   COMMENT: "/user/posts/{id}/comments", // POST
+  COMMENT_LIKE: "/user/posts/{id}/comments/{commentId}/like", // POST
   COMMENTS: "/user/posts/{id}/comments", // GET
   CREATE: "/user/posts", // POST
   LIKE: "/user/posts/{id}/like", // POST
@@ -574,6 +578,7 @@ export const userTribesRoutes = Object.freeze({
   JOIN_REQUESTS_LIST: "/user/tribes/{id}/join-requests", // GET
   LIST: "/user/tribes", // GET
   MEMBERS: "/user/tribes/{id}/members", // GET
+  MEMBERS_ROLE: "/user/tribes/{id}/members/role", // PATCH
   PUBLIC: "/user/tribes/public/{slug}", // GET
   REMOVE_MEMBER: "/user/tribes/remove-member/{id}", // DELETE
   SEARCH: "/user/tribes/search-tribe", // POST

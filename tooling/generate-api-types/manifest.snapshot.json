@@ -2772,8 +2772,7 @@
             "file": [
                 "required",
                 "file",
-                "mimes:jpeg,png,jpg,mp4,avi,mov,webm",
-                "mediaFileSize"
+                "mediaFileType"
             ]
         }
     },
@@ -2789,7 +2788,7 @@
             ],
             "files.*": [
                 "file",
-                "mediaFileSize"
+                "mediaFileType"
             ]
         }
     },
@@ -3098,8 +3097,7 @@
             "file": [
                 "required",
                 "file",
-                "mimes:jpeg,png,jpg,mp4,avi,mov,webm",
-                "mediaFileSize"
+                "mediaFileType"
             ]
         }
     },
@@ -3113,8 +3111,7 @@
             "file": [
                 "required",
                 "file",
-                "mimes:pdf,doc,docx,mp3,wav,m4a,mp4a,aac,ogg",
-                "max:20480"
+                "mimes:pdf,doc,docx,mp3,wav,m4a,mp4a,aac,ogg"
             ]
         }
     },
@@ -3130,7 +3127,7 @@
             ],
             "files.*": [
                 "file",
-                "mediaFileSize"
+                "mediaFileType"
             ]
         }
     },
@@ -3983,6 +3980,14 @@
     },
     {
         "method": "GET",
+        "uri": "/v1/user/dashboard/network",
+        "name": "v1.user.dashboard.network",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
         "uri": "/v1/user/dashboard/tribes",
         "name": "v1.user.dashboard.tribes",
         "guard": "user",
@@ -4676,8 +4681,9 @@
         "formRequest": "App\\Http\\Requests\\Forum\\CreateForumThreadRequest",
         "fields": {
             "topic": [
+                "nullable",
                 "string",
-                "required"
+                "max:255"
             ],
             "thoughts": [
                 "string",
@@ -5210,6 +5216,22 @@
     },
     {
         "method": "POST",
+        "uri": "/v1/user/posts/{id}/bookmark",
+        "name": "v1.user.posts.bookmark",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/posts/bookmarks",
+        "name": "v1.user.posts.bookmarks",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "POST",
         "uri": "/v1/user/posts/{id}/comments",
         "name": "v1.user.posts.comment",
         "guard": "user",
@@ -5224,6 +5246,14 @@
                 "exists:thread_comments,id"
             ]
         }
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/posts/{id}/comments/{commentId}/like",
+        "name": "v1.user.posts.comment-like",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
     },
     {
         "method": "GET",
@@ -6323,6 +6353,23 @@
         "fields": null
     },
     {
+        "method": "PATCH",
+        "uri": "/v1/user/tribes/{id}/members/role",
+        "name": "v1.user.tribes.members.role",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Tribe\\SetTribeMemberRoleRequest",
+        "fields": {
+            "user_id": [
+                "required",
+                "uuid"
+            ],
+            "role": [
+                "required",
+                "in"
+            ]
+        }
+    },
+    {
         "method": "GET",
         "uri": "/v1/user/tribes/public/{slug}",
         "name": "v1.user.tribes.public",
@@ -6392,8 +6439,9 @@
         "formRequest": "App\\Http\\Requests\\Tribe\\CreateTribeThreadRequest",
         "fields": {
             "topic": [
-                "required",
-                "string"
+                "nullable",
+                "string",
+                "max:255"
             ],
             "thoughts": [
                 "required",

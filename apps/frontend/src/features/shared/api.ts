@@ -25,8 +25,8 @@ export interface UploadMultipleFilesResponse {
   images: string[];
 }
 
-// Uploads can be large, so they get more time than the default request timeout.
-const UPLOAD_CONFIG = { headers: { "Content-Type": "multipart/form-data" }, timeout: 60_000 };
+// Uploads have no size limit, so a big video gets up to ten minutes.
+const UPLOAD_CONFIG = { headers: { "Content-Type": "multipart/form-data" }, timeout: 600_000 };
 
 export interface BusinessCategory {
   id: number;

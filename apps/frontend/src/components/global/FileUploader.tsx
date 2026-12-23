@@ -95,7 +95,7 @@ export const SingleFileUploader = ({
                     {title}
                   </p>
                   <p className="text-grey-40 text-meta mt-1 w-43.75 items-center text-center font-sans font-normal">
-                    Files must be PNG, JPG, or JPEG format, under 2MB.
+                    Add a PNG, JPG or JPEG photo.
                   </p>
                 </div>
               </div>

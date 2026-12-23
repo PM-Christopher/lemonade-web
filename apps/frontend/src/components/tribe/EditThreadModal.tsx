@@ -82,7 +82,7 @@ const EditThreadModal: React.FC<EditThreadModalProps> = ({
           <div className="mt-6 flex flex-col gap-3">
             <Input
               aria-label="Topic"
-              placeholder="Topic"
+              placeholder="Topic (optional)"
               className="bg-light_grey h-12 rounded-xl border-0"
               {...register("topic")}
             />
