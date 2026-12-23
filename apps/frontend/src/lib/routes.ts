@@ -10,6 +10,7 @@ export const routes = {
   RESET_PASSWORD: "/reset-password",
 
   TRIBE: "/tribe",
+  POST: (id: string) => `/post/${id}` as const,
   TRIBE_DETAIL: (id: string | number) => `/tribe/${id}` as const,
 
   EVENT: "/event",

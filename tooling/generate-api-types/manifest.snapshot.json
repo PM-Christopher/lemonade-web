@@ -4414,7 +4414,7 @@
             "type": [
                 "string",
                 "required",
-                "in:monthly,weekly"
+                "in:daily,weekly,monthly"
             ]
         }
     },
@@ -5205,6 +5205,146 @@
                 "numeric",
                 "required",
                 "digits:4"
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/posts/{id}/comments",
+        "name": "v1.user.posts.comment",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Tribe\\CommentOnTribeThreadRequest",
+        "fields": {
+            "body": [
+                "string",
+                "required"
+            ],
+            "parent_id": [
+                "nullable",
+                "exists:thread_comments,id"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/posts/{id}/comments",
+        "name": "v1.user.posts.comments",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/posts",
+        "name": "v1.user.posts.create",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Post\\CreatePublicPostRequest",
+        "fields": {
+            "topic": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "thoughts": [
+                "required",
+                "string",
+                "max:5000"
+            ],
+            "media": [
+                "sometimes",
+                "array",
+                "max:10"
+            ],
+            "media.*": [
+                "string"
+            ],
+            "videos": [
+                "sometimes",
+                "array",
+                "max:3"
+            ],
+            "videos.*": [
+                "string"
+            ],
+            "attachments": [
+                "sometimes",
+                "array",
+                "max:5"
+            ],
+            "attachments.*.url": [
+                "required",
+                "string",
+                "url:http,https",
+                "max:2048"
+            ],
+            "attachments.*.name": [
+                "required",
+                "string",
+                "max:150"
+            ],
+            "attachments.*.type": [
+                "required",
+                "string",
+                "in:audio,document"
+            ],
+            "tags": [
+                "sometimes",
+                "array",
+                "max:10"
+            ],
+            "tags.*": [
+                "string",
+                "max:50"
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/posts/{id}/like",
+        "name": "v1.user.posts.like",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/posts/{id}/preview",
+        "name": "v1.user.posts.preview",
+        "guard": null,
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/posts/{id}",
+        "name": "v1.user.posts.show",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/posts/{id}/tip",
+        "name": "v1.user.posts.tip",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Post\\TipPostRequest",
+        "fields": {
+            "amount": [
+                "required",
+                "numeric",
+                "decimal:0,2",
+                "min:100",
+                "max:500000"
+            ],
+            "method": [
+                "required",
+                "in"
+            ],
+            "redirect_url": [
+                "sometimes",
+                "string",
+                "url",
+                "max:2048"
             ]
         }
     },

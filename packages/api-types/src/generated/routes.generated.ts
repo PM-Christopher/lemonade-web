@@ -478,6 +478,16 @@ export const userOtpRoutes = Object.freeze({
   VERIFY: "/user/otp/verify", // POST
 });
 
+export const userPostsRoutes = Object.freeze({
+  COMMENT: "/user/posts/{id}/comments", // POST
+  COMMENTS: "/user/posts/{id}/comments", // GET
+  CREATE: "/user/posts", // POST
+  LIKE: "/user/posts/{id}/like", // POST
+  PREVIEW: "/user/posts/{id}/preview", // GET
+  SHOW: "/user/posts/{id}", // GET
+  TIP: "/user/posts/{id}/tip", // POST
+});
+
 export const userProfileRoutes = Object.freeze({
   ADDRESS_SET_UP: "/user/profile/address-set-up", // POST
   BANK_ACCOUNT_CREATE: "/user/profile/bank-account/create-account", // POST

@@ -286,6 +286,19 @@ export interface CreatePromotionRequest {
   breakdown: {}[];
 }
 
+export interface CreatePublicPostRequest {
+  topic?: string;
+  thoughts: string;
+  media?: {}[];
+  videos?: {}[];
+  attachments?: {
+    url: string;
+    name: string;
+    type: "audio" | "document";
+  }[];
+  tags?: {}[];
+}
+
 export interface CreateTribeRequest {
   tribe_name: string;
   category: string;
@@ -773,6 +786,12 @@ export interface SubscriptionPlanRequest {
   active?: boolean;
 }
 
+export interface TipPostRequest {
+  amount: number;
+  method: unknown;
+  redirect_url?: string;
+}
+
 export interface TribeFeedRequest {
   tribe?: string;
   suggested?: boolean;
@@ -800,7 +819,7 @@ export interface UpdateConnectVisibilityRequest {
 }
 
 export interface UpdateEventPaymentSettingsRequest {
-  type: "monthly" | "weekly";
+  type: "daily" | "weekly" | "monthly";
 }
 
 export interface UpdateEventRequest {

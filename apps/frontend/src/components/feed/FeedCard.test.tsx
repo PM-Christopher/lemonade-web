@@ -7,15 +7,19 @@ vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element
   default: ({ alt }: { alt: string }) => <img alt={alt} />,
 }));
-const push = vi.fn();
-vi.mock("@/hooks/useNavigation", () => ({ useNavigation: () => ({ push }) }));
 vi.mock("@/redux/hook", () => ({ useAppDispatch: () => vi.fn() }));
 
-const mutate = vi.fn();
-const postComment = vi.fn();
-vi.mock("@/features/tribes/mutations", () => ({
-  useLikeThreadMutation: () => ({ mutate }),
-  usePostCommentMutation: () => ({ mutate: postComment, isPending: false }),
+const like = vi.fn();
+vi.mock("@/features/posts/mutations", () => ({
+  useLikePostMutation: () => ({ mutate: like }),
+}));
+vi.mock("@/components/feed/InlineComments", () => ({
+  InlineComments: ({ postId, canComment }: { postId: string; canComment: boolean }) => (
+    <div data-testid="comments">{`${postId}:${canComment}`}</div>
+  ),
+}));
+vi.mock("@/components/feed/TipModal", () => ({
+  TipModal: ({ open }: { open: boolean }) => (open ? <div>Tip window</div> : null),
 }));
 
 const thread = (over: Partial<FeedThread> = {}) =>
@@ -37,9 +41,7 @@ const thread = (over: Partial<FeedThread> = {}) =>
 
 describe("FeedCard", () => {
   beforeEach(() => {
-    mutate.mockReset();
-    postComment.mockReset();
-    push.mockReset();
+    like.mockReset();
   });
 
   it("shows the post and links its tribe chip to the tribe", () => {
@@ -52,15 +54,12 @@ describe("FeedCard", () => {
     );
   });
 
-  it("likes with the tribe id and counts it straight away", () => {
+  it("likes by post id and counts it straight away", () => {
     render(<FeedCard thread={thread()} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Like" }));
 
-    expect(mutate).toHaveBeenCalledWith(
-      { tribeId: "tribe-1", threadId: "thread-1" },
-      expect.any(Object),
-    );
+    expect(like).toHaveBeenCalledWith("thread-1", expect.any(Object));
     expect(screen.getByRole("button", { name: "Like" })).toHaveTextContent("5");
   });
 
@@ -90,32 +89,34 @@ describe("FeedCard", () => {
     expect(screen.queryByRole("link", { name: "Read more" })).not.toBeInTheDocument();
   });
 
-  it("lets a member comment on the post without leaving the feed", () => {
-    postComment.mockImplementation((_vars, options) => options.onSuccess());
+  it("opens the comments on the same page for a member", () => {
     render(<FeedCard thread={thread()} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Comment" }));
-    fireEvent.change(screen.getByLabelText("Write a comment"), { target: { value: "Congrats!" } });
-    fireEvent.click(screen.getByRole("button", { name: "Post" }));
 
-    expect(postComment).toHaveBeenCalledWith(
-      { tribeId: "tribe-1", threadId: "thread-1", data: { body: "Congrats!" } },
-      expect.any(Object),
-    );
-    expect(screen.getByRole("button", { name: "Comment" })).toHaveTextContent("3");
+    expect(screen.getByTestId("comments")).toHaveTextContent("thread-1:true");
   });
 
-  it("sends a non-member to the tribe to read the comments, since only members can comment", () => {
+  it("opens the comments on the same page for a non-member too, who can read but not write", () => {
     render(<FeedCard thread={thread({ from_joined_tribe: false })} />);
 
-    expect(screen.getByRole("link", { name: "Comments" })).toHaveAttribute(
-      "href",
-      "/tribe/founders-ab12",
-    );
-    expect(screen.queryByRole("button", { name: "Comment" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+
+    expect(screen.getByTestId("comments")).toHaveTextContent("thread-1:false");
   });
 
-  it("copies the tribe's public link when the browser has no share sheet", async () => {
+  it("lets anyone comment on a public post, which has no tribe", () => {
+    render(
+      <FeedCard thread={thread({ tribe: null, from_joined_tribe: false, visibility: "public" })} />,
+    );
+
+    expect(screen.getByText("Public")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Join tribe" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    expect(screen.getByTestId("comments")).toHaveTextContent("thread-1:true");
+  });
+
+  it("copies a link to the post when the browser has no share sheet", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { share: undefined, clipboard: { writeText } });
     render(<FeedCard thread={thread()} />);
@@ -123,19 +124,29 @@ describe("FeedCard", () => {
     fireEvent.click(screen.getByRole("button", { name: "Share" }));
 
     await vi.waitFor(() =>
-      expect(writeText).toHaveBeenCalledWith(expect.stringContaining("/share/tribe/founders-ab12")),
+      expect(writeText).toHaveBeenCalledWith(expect.stringContaining("/post/thread-1")),
     );
   });
 
-  it("opens the tribe when the card is tapped, but not when a control inside it is", () => {
-    render(<FeedCard thread={thread()} />);
+  it("offers a tip on someone else's post, and not on the reader's own", () => {
+    const { rerender } = render(<FeedCard thread={thread()} viewerUsername="someone" />);
 
-    fireEvent.click(screen.getByText("Launch day"));
-    expect(push).toHaveBeenCalledWith("/tribe/founders-ab12");
+    fireEvent.click(screen.getByRole("button", { name: "Tip" }));
+    expect(screen.getByText("Tip window")).toBeInTheDocument();
 
-    push.mockReset();
-    fireEvent.click(screen.getByRole("button", { name: "Like" }));
-    expect(push).not.toHaveBeenCalled();
+    rerender(<FeedCard thread={thread()} viewerUsername="ada" />);
+    expect(screen.queryByRole("button", { name: "Tip" })).not.toBeInTheDocument();
+  });
+
+  it("shows the author what their tips came to", () => {
+    render(
+      <FeedCard
+        thread={thread({ tips: { count: 2, total_minor: 180000 } })}
+        viewerUsername="ada"
+      />,
+    );
+
+    expect(screen.getByText(/2 tips, ₦1,800 earned/)).toBeInTheDocument();
   });
 
   it("offers Promote only on the reader's own post", () => {

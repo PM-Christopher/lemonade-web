@@ -1,11 +1,12 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import {
   Briefcase as BusinessIcon,
   CalendarPlus as EventIcon,
   MessageCircle as ConnectIcon,
+  SquarePen as PostIcon,
   Users as TribeIcon,
 } from "lucide-react";
 import MainLayout from "@/components/layouts/MainLayout";
@@ -13,10 +14,9 @@ import { AutoRail } from "@/components/home/AutoRail";
 import { HomeFeed } from "@/components/home/HomeFeed";
 import { SponsoredTribes } from "@/components/home/SponsoredTribes";
 import { SponsoredCard } from "@/components/home/SponsoredCard";
-import TribeCard from "@/components/dashboard/TribeCard";
-import { CreatePostButton } from "@/components/home/CreatePostButton";
-import EventCard from "@/components/dashboard/EventCard";
-import BusinessCard from "@/components/dashboard/BusinessCard";
+import { CreatePostButton, CreatePostDialog } from "@/components/home/CreatePostButton";
+import { BusinessFlier, EventFlier, TribeFlier } from "@/components/home/FeaturedFliers";
+import StoriesBar from "@/components/connect/StoriesBar";
 import {
   useDashboardBusinessesQuery,
   useDashboardEventsQuery,
@@ -26,7 +26,6 @@ import { ConnectCard } from "@/components/home/ConnectCard";
 import { usePromotedItemsQuery } from "@/features/campaigns/queries";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
-import { formatName } from "@/lib/helper";
 import { routes } from "@/lib/routes";
 import type { RootState } from "@/redux/store";
 import type { TribeInterface } from "@/interfaces/TribeInterface";
@@ -90,53 +89,49 @@ const HomeClient = () => {
   const promotedBusinesses = promoted.filter(
     (item) => item.type === "business" && !businesses.some((b) => String(b.id) === item.id),
   );
-  const firstName = user?.fullname ? formatName(user.fullname)?.[0] : "";
+  const [posting, setPosting] = useState(false);
 
   const connectCard = <ConnectCard key="connect" enabled={isLoggedIn} />;
 
   const rails = [
     tribes.length > 0 && (
       <AutoRail key="tribes" title="Discover tribes" href={routes.TRIBE}>
-        {tribes.map((tribe) => (
-          <div key={tribe.id} className="w-[75vw] max-w-72 shrink-0">
-            <TribeCard tribe={tribe} />
-          </div>
+        {tribes.map((tribe, index) => (
+          <TribeFlier key={tribe.id} tribe={tribe} index={index} />
         ))}
       </AutoRail>
     ),
     (events.length > 0 || promotedEvents.length > 0) && (
-      <AutoRail key="events" title="Featured events" href={routes.EVENT}>
-        {promotedEvents.map((item) => (
-          <SponsoredCard key={item.campaign_id} item={item} href={routes.EVENT_DETAIL(item.id)} />
+      <AutoRail key="events" title="Discover events" href={routes.EVENT}>
+        {promotedEvents.map((item, index) => (
+          <SponsoredCard
+            key={item.campaign_id}
+            item={item}
+            href={routes.EVENT_DETAIL(item.id)}
+            index={index}
+          />
         ))}
-        {events.map((event) => (
-          <Link
-            key={event.id}
-            href={routes.EVENT_DETAIL(event.id)}
-            className="w-[65vw] max-w-60 shrink-0"
-          >
-            <EventCard event={event} />
-          </Link>
+        {events.map((event, index) => (
+          <EventFlier key={event.id} event={event} index={index + promotedEvents.length} />
         ))}
       </AutoRail>
     ),
     (businesses.length > 0 || promotedBusinesses.length > 0) && (
       <AutoRail key="businesses" title="Featured businesses" href={routes.BUSINESS}>
-        {promotedBusinesses.map((item) => (
+        {promotedBusinesses.map((item, index) => (
           <SponsoredCard
             key={item.campaign_id}
             item={item}
             href={routes.BUSINESS_DETAIL(item.id)}
+            index={index}
           />
         ))}
-        {businesses.map((business) => (
-          <Link
+        {businesses.map((business, index) => (
+          <BusinessFlier
             key={business.id}
-            href={routes.BUSINESS_DETAIL(business.id)}
-            className="w-[75vw] max-w-72 shrink-0"
-          >
-            <BusinessCard business={business} />
-          </Link>
+            business={business}
+            index={index + promotedBusinesses.length}
+          />
         ))}
       </AutoRail>
     ),
@@ -151,6 +146,14 @@ const HomeClient = () => {
             aria-label="Quick actions"
             className="rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5"
           >
+            <button
+              type="button"
+              onClick={() => setPosting(true)}
+              className="text-body-s hover:bg-light_grey flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 font-semibold"
+            >
+              <PostIcon className="text-light-green h-5 w-5" aria-hidden="true" />
+              Create post
+            </button>
             {QUICK_ACTIONS.map(({ label, href, Icon }) => (
               <Link
                 key={label}
@@ -175,9 +178,11 @@ const HomeClient = () => {
         </aside>
 
         <div className="flex min-w-0 flex-col gap-4">
-          <h1 className="text-title-xl font-sans font-semibold">
-            Hello{firstName ? `, ${firstName}` : ""}
-          </h1>
+          {user?.id && (
+            <div className="overflow-hidden rounded-3xl shadow-sm ring-1 ring-black/5">
+              <StoriesBar />
+            </div>
+          )}
           <SponsoredTribes />
           <HomeFeed
             rails={rails}
@@ -209,7 +214,8 @@ const HomeClient = () => {
           />
         </aside>
       </div>
-      <CreatePostButton />
+      <CreatePostButton onClick={() => setPosting(true)} />
+      <CreatePostDialog open={posting} onOpenChange={setPosting} />
     </MainLayout>
   );
 };

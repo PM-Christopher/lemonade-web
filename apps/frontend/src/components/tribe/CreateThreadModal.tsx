@@ -11,6 +11,7 @@ import { createThreadSchema, type CreateThreadInput } from "@/features/tribes/sc
 import { applyServerErrors } from "@/lib/form-errors";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useCreateThreadMutation } from "@/features/tribes/mutations";
+import { useCreatePublicPostMutation } from "@/features/posts/mutations";
 import { useAppDispatch } from "@/redux/hook";
 import { useMediaQuery } from "react-responsive";
 import { tribesApi } from "@/features/tribes/api";
@@ -31,6 +32,8 @@ type CreateThreadInterface = {
   tribe_id: number | undefined;
   // Creating a thread needs the tribe id; the thread lists are keyed by slug.
   tribe_slug: string;
+  // Posts to everyone instead of one tribe, so there are no polls.
+  isPublic?: boolean;
 };
 
 const CreateThreadModal: React.FC<CreateThreadInterface> = ({
@@ -38,10 +41,12 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
   isOpen,
   tribe_id,
   tribe_slug,
+  isPublic = false,
 }) => {
   const isMobile = useMediaQuery({ query: "(max-width: 1023px)" });
   const dispatch = useAppDispatch();
   const createThreadMutation = useCreateThreadMutation(tribe_slug);
+  const publicPostMutation = useCreatePublicPostMutation();
   const [mediaFiles, setMediaFiles] = useState<string[]>([]);
   const [videoFiles, setVideoFiles] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -219,33 +224,47 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
     const data = { ...values, polls: hasPolls, thread_polls };
     // Close right away; the page shows the upload. A failure reopens the form with its content.
     toggle();
-    createThreadMutation.mutate(
-      { tribeId: tribe_id as number, data },
-      {
-        onSuccess: () => {
-          dispatch(
-            updateToastifyReducer({
-              show: true,
-              message: apiMessage("Thread created"),
-              type: "success",
-            }),
-          );
-          reset();
-          setAttachments([]);
-        },
-        onError: (error: Error) => {
-          toggle();
-          if (applyServerErrors(error, setError, ["topic", "thoughts"])) return;
-          dispatch(
-            updateToastifyReducer({
-              show: true,
-              message: "Error creating thread",
-              type: "error",
-            }),
-          );
-        },
+    const callbacks = {
+      onSuccess: () => {
+        dispatch(
+          updateToastifyReducer({
+            show: true,
+            message: apiMessage(isPublic ? "Post shared" : "Thread created"),
+            type: "success",
+          }),
+        );
+        reset();
+        setAttachments([]);
       },
-    );
+      onError: (error: Error) => {
+        toggle();
+        if (applyServerErrors(error, setError, ["topic", "thoughts"])) return;
+        dispatch(
+          updateToastifyReducer({
+            show: true,
+            message: isPublic ? "Error sharing post" : "Error creating thread",
+            type: "error",
+          }),
+        );
+      },
+    };
+
+    if (isPublic) {
+      publicPostMutation.mutate(
+        {
+          topic: values.topic,
+          thoughts: values.thoughts,
+          media: values.media,
+          videos: values.videos,
+          attachments: values.attachments,
+          tags: values.tags,
+        },
+        callbacks,
+      );
+      return;
+    }
+
+    createThreadMutation.mutate({ tribeId: tribe_id as number, data }, callbacks);
   };
 
   const addPollOption = () => {
@@ -288,7 +307,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
       }}
     >
       <DialogContentBare className="w-fit max-w-none gap-0 border-0 bg-transparent p-0 shadow-none">
-        <DialogTitle className="sr-only">Create thread</DialogTitle>
+        <DialogTitle className="sr-only">{isPublic ? "Create post" : "Create thread"}</DialogTitle>
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="laptop:h-full laptop:w-200 flex h-screen w-screen flex-col rounded-xl bg-white">
             <div className={`p-6`}>
@@ -500,7 +519,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
               <div className="bg-mid-grey fixed bottom-0 flex w-full items-center gap-6 rounded-br-xl rounded-bl-xl p-4">
                 <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
                 <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
-                <PollIcon className="cursor-pointer" onClick={handlePolls} />
+                {!isPublic && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
                 <button
                   type="button"
                   aria-label="Attach a file"
@@ -517,7 +536,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
               <div className="bg-mid-grey flex items-center gap-6 rounded-br-xl rounded-bl-xl p-4">
                 <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
                 <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
-                <PollIcon className="cursor-pointer" onClick={handlePolls} />
+                {!isPublic && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
                 <button
                   type="button"
                   aria-label="Attach a file"

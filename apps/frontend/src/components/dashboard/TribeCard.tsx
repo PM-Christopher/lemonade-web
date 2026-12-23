@@ -48,22 +48,7 @@ const TribeCard: React.FC<TribeIF> = ({ tribe }) => {
         </div>
       </div>
 
-      <div className="mt-3 flex justify-between">
-        <div className="flex gap-2">
-          <div className="flex items-center justify-between gap-1">
-            <Image src={images.HEART} alt="like" width={16} height={16} className="h-4 w-4" />
-            <p className="font-semi-normal text-light-black text-body-s font-sans">
-              {tribe?.likes}
-            </p>
-          </div>
-          <div className="flex items-center justify-between gap-1">
-            <Image src={images.CHAT} alt="comment" width={16} height={16} className="h-4 w-4" />
-            <p className="font-semi-normal text-light-black text-body-s font-sans">
-              {tribe?.comments}
-            </p>
-          </div>
-        </div>
-
+      <div className="mt-3 flex justify-end">
         <div
           className="flex cursor-pointer items-center justify-between gap-1 transition-opacity hover:opacity-80"
           onClick={() => push(routes.TRIBE_DETAIL(tribe?.slug))}

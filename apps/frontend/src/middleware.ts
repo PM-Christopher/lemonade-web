@@ -83,7 +83,10 @@ const PUBLIC_PATHS = [
 // /tribe/{slug}, one segment only.
 const GUEST_TRIBE_PATH = /^\/tribe\/([^/]+)\/?$/;
 
-const PROTECTED_PREFIXES = ["/event", "/tribe", "/business", "/", "/settings"];
+const PROTECTED_PREFIXES = ["/event", "/tribe", "/business", "/post", "/", "/settings"];
+
+// /post/{id}, one segment only.
+const GUEST_POST_PATH = /^\/post\/([^/]+)\/?$/;
 
 // Pages a signed-in user has no use for.
 const GUEST_ONLY_PATHS = ["/login", "/signup"];
@@ -147,11 +150,17 @@ export async function middleware(req: NextRequest) {
     Boolean(req.cookies.get(USER_TOKEN_COOKIE)?.value);
   if (signedIn) return next();
 
-  // A shared tribe link shows a read-only preview to visitors who are not signed in.
+  // A shared tribe or post link shows a read-only preview to visitors who are not signed in.
   const tribeSlug = GUEST_TRIBE_PATH.exec(pathname)?.[1];
-  if (tribeSlug) {
+  const postId = GUEST_POST_PATH.exec(pathname)?.[1];
+  const previewPath = tribeSlug
+    ? `/share/tribe/${tribeSlug}`
+    : postId
+      ? `/share/post/${postId}`
+      : null;
+  if (previewPath) {
     const previewUrl = req.nextUrl.clone();
-    previewUrl.pathname = `/share/tribe/${tribeSlug}`;
+    previewUrl.pathname = previewPath;
     const res = NextResponse.rewrite(previewUrl, { request: { headers: requestHeaders } });
     res.headers.set("Content-Security-Policy", csp);
     return res;

@@ -14,6 +14,18 @@ describe("middleware guest tribe links", () => {
     expect(res.status).toBe(200);
   });
 
+  it("rewrites a post link to the guest preview when signed out", async () => {
+    const res = await middleware(request("/post/abc-123"));
+
+    expect(res.headers.get("x-middleware-rewrite")).toContain("/share/post/abc-123");
+  });
+
+  it("leaves a post link alone for a signed-in visitor", async () => {
+    const res = await middleware(request("/post/abc-123", "lemonade_user_token=abc"));
+
+    expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
   it("leaves a tribe link alone for a signed-in visitor", async () => {
     const res = await middleware(request("/tribe/naija-arts", "lemonade_user_token=abc"));
 

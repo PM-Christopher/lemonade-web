@@ -3,19 +3,22 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Coins as TipIcon,
   Heart as HeartIcon,
   MessageCircle as CommentIcon,
   Share2 as ShareIcon,
 } from "lucide-react";
 import { FallbackImage } from "@/components/global/FallbackImage";
-import { useLikeThreadMutation, usePostCommentMutation } from "@/features/tribes/mutations";
+import { useLikePostMutation } from "@/features/posts/mutations";
+import { InlineComments } from "@/components/feed/InlineComments";
+import { TipModal } from "@/components/feed/TipModal";
+import { formatMinorNaira } from "@/lib/formatNumber";
 import type { FeedThread } from "@/features/tribes/api";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { PostVideos } from "@/components/tribe/PostVideos";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
-import { useNavigation } from "@/hooks/useNavigation";
 import { getInitials } from "@/lib/helper";
 
 const TITLE_CHARS = 60;
@@ -34,17 +37,19 @@ export function FeedCard({
   viewerUsername?: string;
 }) {
   const dispatch = useAppDispatch();
-  const { push } = useNavigation();
-  const likeMutation = useLikeThreadMutation();
-  const commentMutation = usePostCommentMutation(thread.tribe.slug);
+  const likeMutation = useLikePostMutation();
   const [hasLiked, setHasLiked] = useState(thread.hasLiked);
   const [likes, setLikes] = useState(thread.likes);
-  const [commentOpen, setCommentOpen] = useState(false);
-  const [comment, setComment] = useState("");
+  const [commentsOpen, setCommentsOpen] = useState(false);
   const [comments, setComments] = useState(thread.comments);
+  const [tipping, setTipping] = useState(false);
 
   const author = thread.created_by?.user;
-  const tribeHref = routes.TRIBE_DETAIL(thread.tribe.slug);
+  const tribe = thread.tribe;
+  const postHref = routes.POST(thread.id);
+  // A tribe post opens its tribe. A public post opens its own page.
+  const detailHref = tribe ? routes.TRIBE_DETAIL(tribe.slug) : postHref;
+  const canComment = !tribe || thread.from_joined_tribe;
   const text = thread.thoughts ?? "";
   const isLong = text.length > PREVIEW_CHARS;
   const isMine = Boolean(viewerUsername) && author?.username === viewerUsername;
@@ -53,69 +58,38 @@ export function FeedCard({
     const wasLiked = hasLiked;
     setHasLiked(!wasLiked);
     setLikes((count) => count + (wasLiked ? -1 : 1));
-    likeMutation.mutate(
-      { tribeId: thread.tribe.id, threadId: thread.id },
-      {
-        onError: () => {
-          setHasLiked(wasLiked);
-          setLikes((count) => count + (wasLiked ? 1 : -1));
-          dispatch(
-            updateToastifyReducer({ show: true, message: "Failed to like post", type: "error" }),
-          );
-        },
+    likeMutation.mutate(thread.id, {
+      onError: () => {
+        setHasLiked(wasLiked);
+        setLikes((count) => count + (wasLiked ? 1 : -1));
+        dispatch(
+          updateToastifyReducer({ show: true, message: "Failed to like post", type: "error" }),
+        );
       },
-    );
+    });
   };
 
-  // The whole card opens the tribe, except where the reader tapped a control inside it.
-  const openTribe = (event: React.MouseEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest("a, button, form, video")) return;
-    push(tribeHref);
-  };
-
-  const submitComment = (event: React.FormEvent) => {
-    event.preventDefault();
-    const body = comment.trim();
-    if (!body) return;
-    commentMutation.mutate(
-      { tribeId: thread.tribe.id, threadId: thread.id, data: { body } },
-      {
-        onSuccess: () => {
-          setComment("");
-          setCommentOpen(false);
-          setComments((count) => count + 1);
-          dispatch(
-            updateToastifyReducer({ show: true, message: "Comment posted", type: "success" }),
-          );
-        },
-        onError: () =>
-          dispatch(
-            updateToastifyReducer({ show: true, message: "Failed to post comment", type: "error" }),
-          ),
-      },
-    );
-  };
-
-  // Shares the tribe's public page, since a post itself has no public link.
+  // Shares a link to this post.
   const share = async () => {
-    const url = `${window.location.origin}/share/tribe/${thread.tribe.slug}`;
+    const url = `${window.location.origin}${postHref}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: thread.topic || thread.tribe.name, url });
-      } else {
-        await navigator.clipboard.writeText(url);
-        dispatch(updateToastifyReducer({ show: true, message: "Link copied", type: "success" }));
+        await navigator.share({ title: thread.topic || "Post on Lemonade", url });
+        return;
       }
-    } catch {
-      // The reader closed the share sheet, so there is nothing to report.
+      await navigator.clipboard.writeText(url);
+      dispatch(updateToastifyReducer({ show: true, message: "Link copied", type: "success" }));
+    } catch (error) {
+      // Closing the share sheet is not a failure.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      dispatch(
+        updateToastifyReducer({ show: true, message: "Could not copy the link", type: "error" }),
+      );
     }
   };
 
   return (
-    <article
-      onClick={openTribe}
-      className="flex h-full w-full cursor-pointer flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-none transition-shadow hover:shadow-md"
-    >
+    <article className="flex h-full w-full flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-none transition-shadow hover:shadow-md">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           {author?.avatar ? (
@@ -142,12 +116,18 @@ export function FeedCard({
             <p className="text-meta text-gray-500">{thread.created_at}</p>
           </div>
         </div>
-        <Link
-          href={tribeHref}
-          className="bg-light-tint text-light-green text-meta max-w-[45%] shrink-0 truncate rounded-full px-2.5 py-1 font-semibold"
-        >
-          {thread.tribe.name}
-        </Link>
+        {tribe ? (
+          <Link
+            href={detailHref}
+            className="bg-light-tint text-light-green text-meta max-w-[45%] shrink-0 truncate rounded-full px-2.5 py-1 font-semibold"
+          >
+            {tribe.name}
+          </Link>
+        ) : (
+          <span className="bg-light_grey text-text-grey text-meta shrink-0 rounded-full px-2.5 py-1 font-semibold">
+            Public
+          </span>
+        )}
       </div>
 
       <div className="mt-3">
@@ -160,7 +140,7 @@ export function FeedCard({
           </p>
         )}
         {isLong && (
-          <Link href={tribeHref} className="text-light-green text-body-s mt-1 inline-block">
+          <Link href={detailHref} className="text-light-green text-body-s mt-1 inline-block">
             Read more
           </Link>
         )}
@@ -168,7 +148,7 @@ export function FeedCard({
 
       {thread.media?.length > 0 && (
         <Link
-          href={tribeHref}
+          href={detailHref}
           className="relative mt-3 block w-full shrink-0 overflow-hidden rounded-xl bg-gray-100"
         >
           <FallbackImage
@@ -192,7 +172,7 @@ export function FeedCard({
 
       {thread.polls && (
         <Link
-          href={tribeHref}
+          href={detailHref}
           className="text-body-s mt-3 block rounded-xl bg-white p-3 font-semibold"
         >
           Poll: {thread.thread_polls?.title}. Open the tribe to vote.
@@ -211,27 +191,16 @@ export function FeedCard({
             <HeartIcon className={`h-4 w-4 ${hasLiked ? "fill-green-400 text-green-400" : ""}`} />
             {likes}
           </button>
-          {thread.from_joined_tribe ? (
-            <button
-              type="button"
-              onClick={() => setCommentOpen((open) => !open)}
-              aria-expanded={commentOpen}
-              aria-label="Comment"
-              className="text-light-black text-body-s flex items-center gap-1 font-sans"
-            >
-              <CommentIcon className="h-4 w-4" />
-              {comments}
-            </button>
-          ) : (
-            <Link
-              href={tribeHref}
-              aria-label="Comments"
-              className="text-light-black text-body-s flex items-center gap-1 font-sans"
-            >
-              <CommentIcon className="h-4 w-4" />
-              {comments}
-            </Link>
-          )}
+          <button
+            type="button"
+            onClick={() => setCommentsOpen((open) => !open)}
+            aria-expanded={commentsOpen}
+            aria-label="Comment"
+            className="text-light-black text-body-s flex items-center gap-1 font-sans"
+          >
+            <CommentIcon className="h-4 w-4" />
+            {comments}
+          </button>
           <button
             type="button"
             onClick={share}
@@ -240,7 +209,25 @@ export function FeedCard({
           >
             <ShareIcon className="h-4 w-4" />
           </button>
+          {!isMine && (
+            <button
+              type="button"
+              onClick={() => setTipping(true)}
+              aria-label="Tip"
+              className="text-light-black text-body-s flex items-center gap-1 font-sans"
+            >
+              <TipIcon className="h-4 w-4" />
+              Tip
+            </button>
+          )}
         </div>
+
+        {isMine && thread.tips && thread.tips.count > 0 && (
+          <span className="text-meta text-text-grey">
+            {thread.tips.count} {thread.tips.count === 1 ? "tip" : "tips"}
+            {thread.tips.total_minor ? `, ${formatMinorNaira(thread.tips.total_minor)} earned` : ""}
+          </span>
+        )}
 
         {isMine && (
           <Link
@@ -251,9 +238,9 @@ export function FeedCard({
           </Link>
         )}
 
-        {!thread.from_joined_tribe && (
+        {tribe && !thread.from_joined_tribe && (
           <Link
-            href={tribeHref}
+            href={detailHref}
             className="text-light-green text-body-s font-sans font-semibold transition-opacity hover:opacity-80"
           >
             Join tribe
@@ -261,34 +248,20 @@ export function FeedCard({
         )}
       </div>
 
-      {commentOpen && (
-        <form onSubmit={submitComment} className="mt-3 flex flex-col gap-2">
-          <textarea
-            value={comment}
-            onChange={(event) => setComment(event.target.value)}
-            placeholder="Write a comment..."
-            aria-label="Write a comment"
-            maxLength={1000}
-            className="focus:ring-light-green h-20 w-full resize-none rounded-md border border-gray-300 bg-white p-2 focus:ring-1"
-          />
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setCommentOpen(false)}
-              className="rounded-md border border-gray-300 px-3 py-1 text-sm"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={commentMutation.isPending || !comment.trim()}
-              className="bg-light-green rounded-md px-4 py-1.5 text-sm text-white disabled:opacity-60"
-            >
-              {commentMutation.isPending ? "Posting..." : "Post"}
-            </button>
-          </div>
-        </form>
+      {commentsOpen && (
+        <InlineComments
+          postId={thread.id}
+          canComment={canComment}
+          onPosted={() => setComments((count) => count + 1)}
+        />
       )}
+
+      <TipModal
+        postId={thread.id}
+        authorName={author?.username ?? author?.fullname ?? "the author"}
+        open={tipping}
+        onClose={() => setTipping(false)}
+      />
     </article>
   );
 }

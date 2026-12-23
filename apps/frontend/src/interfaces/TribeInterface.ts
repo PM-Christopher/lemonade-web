@@ -118,6 +118,9 @@ export interface Thread {
   likes: number;
   comments: number;
   all_comments: ThreadComment[];
+  visibility?: "tribe" | "public";
+  // Paid tips. The total is only filled in for the post's author.
+  tips?: { count: number; total_minor: number | null };
   edited_at?: string | null;
   created_at: string;
   created_by: CreatedBy;
@@ -127,5 +130,6 @@ export interface Thread {
 /** A thread in the feed, with the tribe it came from. */
 export interface FeedThread extends Thread {
   from_joined_tribe: boolean;
-  tribe: { id: string; slug: string; name: string; image: string | null };
+  // Null on a public post, which belongs to no tribe.
+  tribe: { id: string; slug: string; name: string; image: string | null } | null;
 }

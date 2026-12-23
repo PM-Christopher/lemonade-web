@@ -1,6 +1,7 @@
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import React from "react";
+import { MapPin } from "lucide-react";
 import CalendarIcon from "@/images/icons/calendarIcon.svg";
 import DotIcon from "@/images/icons/dot.svg";
 import { EventInterface } from "@/interfaces/EventInterface";
@@ -37,6 +38,12 @@ const EventCard: React.FC<EventIF> = ({ event }) => {
             {formatTime(event?.start_date)}
           </p>
         </div>
+        {event?.location && (
+          <div className="mt-1 flex items-center gap-1 overflow-hidden">
+            <MapPin className="text-text-grey h-4 w-4 shrink-0" aria-hidden="true" />
+            <p className="text-text-grey text-body-s truncate font-sans">{event.location}</p>
+          </div>
+        )}
       </div>
     </div>
   );
