@@ -350,6 +350,7 @@ export const userBusinessRoutes = Object.freeze({
 export const userCampaignsRoutes = Object.freeze({
   CREATE: "/user/campaigns", // POST
   LIST: "/user/campaigns", // GET
+  POSTS: "/user/campaigns/posts", // GET
   PROMOTED: "/user/campaigns/promoted", // GET
   STOP: "/user/campaigns/{id}/stop", // PATCH
 });

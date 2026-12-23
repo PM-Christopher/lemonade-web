@@ -37,10 +37,10 @@ export default function OfferPicker({
       { offer_id: selected, additional_information: note.trim() },
       {
         onSuccess: () => {
-          toast("Request sent", "success");
+          toast("Order placed", "success");
           onSent();
         },
-        onError: (error) => toast(errorMessage(error, "We couldn't send your request."), "error"),
+        onError: (error) => toast(errorMessage(error, "We couldn't place your order."), "error"),
       },
     );
   };
@@ -48,7 +48,7 @@ export default function OfferPicker({
   return (
     <div className="mt-6 flex flex-col gap-4">
       <fieldset className="flex flex-col gap-2">
-        <legend className="text-text-grey text-label mb-2">Choose an offer</legend>
+        <legend className="text-text-grey text-label mb-2">Choose a fixed offer</legend>
         {offers.map((offer) => (
           <label
             key={offer.id}
@@ -66,6 +66,11 @@ export default function OfferPicker({
             <span className="min-w-0">
               <span className="text-body-s block font-semibold">{offer.title}</span>
               <OfferPrice offer={offer} />
+              {selected === offer.id && offer.description && (
+                <span className="text-text-grey text-meta mt-1 block whitespace-pre-line">
+                  {offer.description}
+                </span>
+              )}
             </span>
           </label>
         ))}
@@ -81,20 +86,24 @@ export default function OfferPicker({
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onCustom}
-          className="text-light-green text-body-s cursor-pointer font-semibold"
-        >
-          Make a custom offer
-        </button>
+        <p className="text-text-grey text-body-s max-w-xs">
+          If you have a different offer, go ahead and{" "}
+          <button
+            type="button"
+            onClick={onCustom}
+            className="text-light-green cursor-pointer font-semibold"
+          >
+            request an offer
+          </button>
+          .
+        </p>
         <Button
           type="button"
           className="bg-gradient-green"
           onClick={send}
           disabled={!selected || requestOffer.isPending}
         >
-          <span className="text-white">Send request</span>
+          <span className="text-white">Place order</span>
         </Button>
       </div>
     </div>

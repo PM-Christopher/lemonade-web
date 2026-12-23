@@ -20,6 +20,7 @@ vi.mock("@/components/layouts/MainLayout", () => ({
 vi.mock("@/components/global/BackHeader", () => ({ BackHeader: () => null }));
 vi.mock("@/features/campaigns/queries", () => ({
   campaignKeys: { all: () => ["campaigns"] },
+  usePromotablePostsQuery: () => ({ data: undefined }),
   useCampaignsQuery: () => ({
     data: {
       min_daily_budget_minor: 200_000,

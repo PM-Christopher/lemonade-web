@@ -55,6 +55,14 @@ describe("FeedCard", () => {
     );
   });
 
+  it("marks a paid post with an Ad tag, and leaves other posts alone", () => {
+    const { rerender } = render(<FeedCard thread={thread({ promoted: true })} />);
+    expect(screen.getByText("Ad")).toBeInTheDocument();
+
+    rerender(<FeedCard thread={thread()} />);
+    expect(screen.queryByText("Ad")).not.toBeInTheDocument();
+  });
+
   it("likes by post id and counts it straight away", () => {
     render(<FeedCard thread={thread()} />);
 

@@ -106,7 +106,7 @@ const PlanClient = () => {
         <BackHeader title="Pricing" />
 
         <section className="laptop:px-0 mt-12 flex flex-col items-center px-4">
-          <div className="laptop:flex-row flex flex-col gap-12">
+          <div className="laptop:flex-row laptop:flex-wrap laptop:items-start flex w-full max-w-7xl flex-col items-center justify-center gap-8">
             {loading ? (
               <SubscriptionsSkeleton count={2} dataList={7} />
             ) : (

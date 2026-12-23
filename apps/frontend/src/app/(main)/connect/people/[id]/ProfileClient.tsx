@@ -67,23 +67,34 @@ function Gallery({ profile }: { profile: ConnectProfile }) {
 
   return (
     <>
-      {profile.is_me && (
-        <label className="text-light-green text-body-s mb-3 inline-block cursor-pointer font-semibold">
-          {uploading ? "Adding..." : "Add photo or video"}
-          <input
-            type="file"
-            accept={MEDIA_ACCEPT}
-            aria-label="Add photo or video"
-            className="sr-only"
-            onChange={upload}
-            disabled={uploading}
-          />
-        </label>
-      )}
-      {profile.gallery.length === 0 ? (
-        <p className="text-text-grey text-body-s py-6">Nothing in the gallery yet.</p>
+      {profile.gallery.length === 0 && !profile.is_me ? (
+        <p className="text-text-grey text-body-s py-6 text-center">Nothing in the gallery yet.</p>
       ) : (
         <ul className="grid grid-cols-3 gap-1">
+          {profile.is_me && (
+            <li className="aspect-square">
+              <label
+                className={`border-mid-grey text-text-grey hover:text-light-green flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 border-2 border-dashed ${
+                  uploading ? "opacity-60" : ""
+                }`}
+              >
+                <span aria-hidden className="text-3xl leading-none">
+                  +
+                </span>
+                <span className="text-meta font-semibold">
+                  {uploading ? "Adding..." : "Add photo or video"}
+                </span>
+                <input
+                  type="file"
+                  accept={MEDIA_ACCEPT}
+                  aria-label="Add photo or video"
+                  className="sr-only"
+                  onChange={upload}
+                  disabled={uploading}
+                />
+              </label>
+            </li>
+          )}
           {profile.gallery.map((item, index) => (
             <li key={item.id} className="relative aspect-square overflow-hidden bg-gray-100">
               <MediaTile url={item.url} alt={item.caption ?? `Gallery item ${index + 1}`} />
@@ -132,38 +143,49 @@ export default function ProfileClient({ userId }: { userId: string }) {
             </p>
           ) : (
             <>
-              <header className="mt-4 flex items-center gap-4">
+              <header className="mt-4 flex items-center gap-5 sm:gap-10">
                 <FallbackImage
                   src={profile.avatar}
                   fallbackSrc={images.AVATAR_4}
                   alt=""
-                  width={88}
-                  height={88}
-                  className="h-22 w-22 shrink-0 rounded-full border object-cover"
+                  width={96}
+                  height={96}
+                  className="h-20 w-20 shrink-0 rounded-full border object-cover sm:h-24 sm:w-24"
                 />
-                <div className="min-w-0">
-                  <h1 className="text-body-xl truncate font-semibold">{profile.username}</h1>
-                  <p className="text-text-grey text-meta">
-                    {[profile.fullname, profile.industry].filter(Boolean).join(" · ")}
-                  </p>
-                  <p className="text-body-s mt-1">
-                    {profile.is_me ? (
-                      <Link href={routes.CONNECT_FOLLOWERS} className="hover:text-light-green">
-                        <strong>{profile.followers_count}</strong> followers ·{" "}
-                        <strong>{profile.following_count}</strong> following
-                      </Link>
-                    ) : (
-                      <>
-                        <strong>{profile.followers_count}</strong> followers ·{" "}
-                        <strong>{profile.following_count}</strong> following
-                      </>
-                    )}
-                  </p>
-                </div>
+                <ul className="text-body-s flex flex-1 justify-around text-center">
+                  <li>
+                    <strong className="block text-base">{profile.gallery.length}</strong>
+                    <span className="text-text-grey">posts</span>
+                  </li>
+                  {[
+                    { count: profile.followers_count, label: "followers" },
+                    { count: profile.following_count, label: "following" },
+                  ].map((stat) => (
+                    <li key={stat.label}>
+                      {profile.is_me ? (
+                        <Link href={routes.CONNECT_FOLLOWERS} className="hover:text-light-green">
+                          <strong className="block text-base">{stat.count}</strong>
+                          <span className="text-text-grey">{stat.label}</span>
+                        </Link>
+                      ) : (
+                        <>
+                          <strong className="block text-base">{stat.count}</strong>
+                          <span className="text-text-grey">{stat.label}</span>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </header>
-              {profile.bio && <p className="text-body-s mt-3">{profile.bio}</p>}
+              <div className="mt-3 min-w-0">
+                <h1 className="text-body-s truncate font-semibold">{profile.username}</h1>
+                <p className="text-text-grey text-meta">
+                  {[profile.fullname, profile.industry].filter(Boolean).join(" · ")}
+                </p>
+                {profile.bio && <p className="text-body-s mt-1">{profile.bio}</p>}
+              </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 grid auto-cols-fr grid-flow-col gap-2">
                 {profile.is_me ? (
                   <Button
                     variant="outline"

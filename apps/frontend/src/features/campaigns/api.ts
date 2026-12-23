@@ -34,6 +34,11 @@ export interface PromotedItem {
   slug: string | null;
 }
 
+export interface PromotablePost {
+  id: string;
+  title: string;
+}
+
 export interface CreateCampaignPayload {
   target_type: CampaignTarget;
   target_id: string;
@@ -44,6 +49,7 @@ export interface CreateCampaignPayload {
 
 export const campaignsApi = {
   list: () => browserApi.get<CampaignsResponse>(userCampaignsRoutes.LIST),
+  posts: () => browserApi.get<{ posts: PromotablePost[] }>(userCampaignsRoutes.POSTS),
   promoted: () => browserApi.get<{ items: PromotedItem[] }>(userCampaignsRoutes.PROMOTED),
   create: (payload: CreateCampaignPayload) =>
     browserApi.post<{ authorization_url: string; reference: string }>(

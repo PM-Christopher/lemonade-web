@@ -92,6 +92,7 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
   const business = businessData?.business;
   const offers = businessData?.offers ?? [];
   const [chosenOffer, setChosenOffer] = useState<string | null>(null);
+  const [customRequest, setCustomRequest] = useState(false);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -109,8 +110,9 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
     setBoostDetails(!boostDetails);
   };
 
-  const startRequest = (offerId: string | null = null) => {
+  const startRequest = (offerId: string | null = null, custom = false) => {
     setChosenOffer(offerId);
+    setCustomRequest(custom);
     let seen = false;
     try {
       seen = localStorage.getItem(HOW_IT_WORKS_KEY) === "1";
@@ -505,7 +507,16 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
                           businessId={id}
                           offers={offers}
                           isOwner={Boolean(business?.owner)}
-                          onBook={business?.hasActiveServiceRequest ? undefined : startRequest}
+                          onBook={
+                            business?.hasActiveServiceRequest
+                              ? undefined
+                              : (offerId) => startRequest(offerId)
+                          }
+                          onRequestCustom={
+                            business?.hasActiveServiceRequest
+                              ? undefined
+                              : () => startRequest(null, true)
+                          }
                         />
                       </>
                     )}
@@ -625,7 +636,8 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
           services={business?.services}
           offers={offers}
           initialOfferId={chosenOffer}
-          key={chosenOffer ?? "any"}
+          key={`${chosenOffer ?? "any"}-${customRequest}`}
+          startCustom={customRequest}
         />
         <BoostDetailsModal
           boost={business?.boost}

@@ -135,6 +135,8 @@ export interface Thread {
 /** A thread in the feed, with the tribe it came from. */
 export interface FeedThread extends Thread {
   from_joined_tribe: boolean;
+  // True when the post is shown because someone paid to promote it.
+  promoted?: boolean;
   // Null on a public post, which belongs to no tribe.
   tribe: { id: string; slug: string; name: string; image: string | null } | null;
 }

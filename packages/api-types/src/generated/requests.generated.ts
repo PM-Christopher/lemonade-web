@@ -207,7 +207,7 @@ export interface CreateAdminUserRequest {
 export interface CreateBusinessRequest {
   name: string;
   image: string;
-  categories: unknown[];
+  categories: {}[];
   description: string;
   city: string;
   country: string;
@@ -812,7 +812,7 @@ export interface TribeFeedRequest {
 export interface UpdateBusinessRequest {
   name: string;
   image: string;
-  categories: unknown[];
+  categories: {}[];
   description: string;
   city: string;
   country: string;

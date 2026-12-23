@@ -122,54 +122,49 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
             <Link
               href={routes.CONNECT_MAP}
               aria-label="Map"
-              className="border-light-grey-50 text-black-light text-body-s font-semi-normal laptop:px-3.5 flex items-center gap-2 rounded-xl border p-2 px-2"
+              className="hover:bg-light_grey relative flex h-10 w-10 items-center justify-center rounded-full"
             >
               <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="laptop:inline hidden">Map</span>
             </Link>
             <Link
               href={routes.CONNECT_FOLLOWERS}
               aria-label="Followers"
-              className="border-light-grey-50 text-black-light text-body-s font-semi-normal laptop:px-3.5 flex items-center gap-2 rounded-xl border p-2 px-2"
+              className="hover:bg-light_grey relative flex h-10 w-10 items-center justify-center rounded-full"
             >
               <Users className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="laptop:inline hidden">Followers</span>
             </Link>
             {user?.id && (
               <Link
                 href={routes.CONNECT_PROFILE(String(user.id))}
                 aria-label="Profile"
-                className="border-light-grey-50 text-black-light text-body-s font-semi-normal laptop:px-3.5 flex items-center gap-2 rounded-xl border p-2 px-2"
+                className="hover:bg-light_grey relative flex h-10 w-10 items-center justify-center rounded-full"
               >
                 <UserRound className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="laptop:inline hidden">Profile</span>
               </Link>
             )}
-            <Link href={routes.CONNECT_REQUESTS}>
-              <div className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border p-2 px-2 sm:px-3.5">
-                <RequestIcon />
-                <p className="font-semi-normal text-black-light laptop:block text-body-l hidden font-sans">
-                  Requests
-                </p>
-                {pendingCount > 0 && (
-                  <span
-                    className="text-meta flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 leading-none font-semibold text-white"
-                    aria-label={`${pendingCount} pending requests`}
-                  >
-                    {pendingCount > 99 ? "99+" : pendingCount}
-                  </span>
-                )}
-              </div>
+            <Link
+              href={routes.CONNECT_REQUESTS}
+              aria-label="Requests"
+              className="hover:bg-light_grey relative flex h-10 w-10 items-center justify-center rounded-full"
+            >
+              <RequestIcon />
+              {pendingCount > 0 && (
+                <span
+                  className="text-meta absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 leading-none font-semibold text-white"
+                  aria-label={`${pendingCount} pending requests`}
+                >
+                  {pendingCount > 99 ? "99+" : pendingCount}
+                </span>
+              )}
             </Link>
-            <div
-              className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border p-2 px-2 sm:px-3.5"
+            <button
+              type="button"
+              aria-label="Settings"
+              className="hover:bg-light_grey relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
               onClick={toggleSettingsModal}
             >
               <SettingsIcon />
-              <p className="font-semi-normal text-black-light laptop:block text-body-l hidden font-sans">
-                Settings
-              </p>
-            </div>
+            </button>
           </div>
         </div>
         {user?.id && <StoriesBar />}

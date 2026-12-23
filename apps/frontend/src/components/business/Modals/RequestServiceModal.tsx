@@ -29,6 +29,8 @@ type RequestServiceInterface = {
   id: number | string;
   offers?: BusinessOffer[];
   initialOfferId?: string | null;
+  // Opens on the custom request form, skipping the fixed offers.
+  startCustom?: boolean;
 };
 
 const RequestServiceModal: React.FC<RequestServiceInterface> = ({
@@ -38,9 +40,10 @@ const RequestServiceModal: React.FC<RequestServiceInterface> = ({
   id,
   offers = [],
   initialOfferId,
+  startCustom = false,
 }) => {
   // Listed offers come first; the form below is for anything else.
-  const [custom, setCustom] = useState(false);
+  const [custom, setCustom] = useState(startCustom);
   const picking = offers.length > 0 && !custom;
   const close = () => {
     setCustom(false);

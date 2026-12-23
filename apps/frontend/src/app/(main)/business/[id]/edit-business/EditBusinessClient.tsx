@@ -17,7 +17,7 @@ import ChevronLeft from "@/images/icons/chevron-left.svg";
 import { SingleFileUploader } from "@/components/global/FileUploader";
 import { Label, Input, FieldError, RichTextField, MoneyInput } from "@lemonade/ui";
 import { MAX_DESCRIPTION_WORDS } from "@lemonade/domain";
-import { MultiSelect } from "@/components/ui/multi-select";
+import { CategoryPicker } from "@/components/business/CategoryPicker";
 import CountryList from "country-list-with-dial-code-and-flag";
 import CloseIcon from "@/images/icons/close.svg";
 import MultipleFileUploader from "@/components/global/MultipleFileUploader";
@@ -216,12 +216,10 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                   name="categories"
                   control={control}
                   render={({ field }) => (
-                    <MultiSelect
+                    <CategoryPicker
                       options={frameworksList}
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                      placeholder="Select Category"
-                      className="form-font bg-light_grey h-12 rounded-xl border-0 shadow-none"
+                      value={field.value}
+                      onChange={field.onChange}
                     />
                   )}
                 />

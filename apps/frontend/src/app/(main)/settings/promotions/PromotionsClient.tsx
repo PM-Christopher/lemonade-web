@@ -9,6 +9,7 @@ import {
   campaignKeys,
   useCampaignsQuery,
   useCreateCampaignMutation,
+  usePromotablePostsQuery,
   useStopCampaignMutation,
 } from "@/features/campaigns/queries";
 import type { CampaignTarget } from "@/features/campaigns/api";
@@ -30,12 +31,14 @@ const TYPES: Array<{ value: CampaignTarget; label: string }> = [
   { value: "event", label: "Event" },
   { value: "tribe", label: "Tribe" },
   { value: "business", label: "Business" },
+  { value: "post", label: "Post" },
 ];
 
 const naira = (value: number | string) => `₦${formatNumberWithCommas(Number(value) || 0)}`;
 
 // The user's own items of one kind, for the picker.
 function useOwnItems(type: CampaignTarget, enabled: boolean) {
+  const posts = usePromotablePostsQuery({ enabled: enabled && type === "post" });
   const events = useOrganizerEventsQuery({ enabled: enabled && type === "event" });
   const tribes = useTribesQuery("mine", { enabled: enabled && type === "tribe" });
   const listings = useListingsQuery({ enabled: enabled && type === "business" });
@@ -48,6 +51,9 @@ function useOwnItems(type: CampaignTarget, enabled: boolean) {
   }
   if (type === "business") {
     return (listings.data?.listings ?? []).map((b) => ({ id: String(b.id), label: b.name }));
+  }
+  if (type === "post") {
+    return (posts.data?.posts ?? []).map((post) => ({ id: post.id, label: post.title }));
   }
   return [];
 }
@@ -80,8 +86,11 @@ export default function PromotionsClient({
   const [error, setError] = useState<string | undefined>(undefined);
   const [confirming, setConfirming] = useState<string | null>(null);
   const owned = useOwnItems(type, isLoggedIn);
-  const items = type === "post" && postId ? [{ id: postId, label: "The post you picked" }] : owned;
-  const types = postId ? [...TYPES, { value: "post" as const, label: "Post" }] : TYPES;
+  // A post picked with "Promote" stays in the list even if it is older than the recent ones.
+  const items =
+    type === "post" && postId && !owned.some((item) => item.id === postId)
+      ? [{ id: postId, label: "The post you picked" }, ...owned]
+      : owned;
 
   const minimum = (data?.min_daily_budget_minor ?? 200_000) / 100;
   const maxDays = data?.max_days ?? 30;
@@ -166,7 +175,7 @@ export default function PromotionsClient({
                   setTargetId(e.target.value === "post" ? (postId ?? "") : "");
                 }}
               >
-                {types.map((option) => (
+                {TYPES.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
                   </option>

@@ -16,7 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { createBusinessSchema, type CreateBusinessInput } from "@/features/business/schema";
 import { applyServerErrors } from "@/lib/form-errors";
 import { useAppDispatch } from "@/redux/hook";
-import { MultiSelect } from "@/components/ui/multi-select";
+import { CategoryPicker } from "@/components/business/CategoryPicker";
 import { useBusinessCategoriesQuery } from "@/features/shared/queries";
 import CountryList from "country-list-with-dial-code-and-flag";
 import { SubmitButton } from "@/components/global/SubmitButton";
@@ -238,12 +238,10 @@ const AddBusinessClient = () => {
                   name="categories"
                   control={control}
                   render={({ field }) => (
-                    <MultiSelect
+                    <CategoryPicker
                       options={frameworksList}
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                      placeholder="Select Category"
-                      className="form-font bg-light_grey h-12 rounded-xl border-0 shadow-none"
+                      value={field.value}
+                      onChange={field.onChange}
                     />
                   )}
                 />

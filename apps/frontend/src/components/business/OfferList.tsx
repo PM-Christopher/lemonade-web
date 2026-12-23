@@ -17,9 +17,17 @@ type OfferListProps = {
   isOwner: boolean;
   // Left out when the viewer cannot book, for example with a job already open.
   onBook?: (offerId: string) => void;
+  // Opens the custom request form, for anything not on the list.
+  onRequestCustom?: () => void;
 };
 
-export default function OfferList({ businessId, offers, isOwner, onBook }: OfferListProps) {
+export default function OfferList({
+  businessId,
+  offers,
+  isOwner,
+  onBook,
+  onRequestCustom,
+}: OfferListProps) {
   const dispatch = useAppDispatch();
   const deleteOffer = useDeleteOfferMutation(businessId);
   // undefined is closed, null is a new offer.
@@ -42,23 +50,23 @@ export default function OfferList({ businessId, offers, isOwner, onBook }: Offer
   };
 
   return (
-    <section aria-label="Offers">
+    <section aria-label="Fixed offers">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-body-l font-semibold">Offers</p>
+        <p className="text-body-l font-semibold">Fixed offers</p>
         {isOwner && (
           <button
             type="button"
             onClick={() => setEditing(null)}
             className="text-light-green text-body-s cursor-pointer font-semibold"
           >
-            Add offer
+            Add fixed offer
           </button>
         )}
       </div>
 
       {offers.length === 0 ? (
         <p className="text-text-grey text-body-s mt-2">
-          List what you sell with a price, so customers can book it in one step.
+          Set fixed offers with a price, so customers can order in one step with no back and forth.
         </p>
       ) : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -117,7 +125,7 @@ export default function OfferList({ businessId, offers, isOwner, onBook }: Offer
                           className="bg-gradient-green h-auto px-5 py-2"
                           onClick={() => onBook(offer.id)}
                         >
-                          <span className="text-body-s text-white">Book</span>
+                          <span className="text-body-s text-white">Order</span>
                         </Button>
                       )}
                     </>
@@ -127,6 +135,24 @@ export default function OfferList({ businessId, offers, isOwner, onBook }: Offer
             </li>
           ))}
         </ul>
+      )}
+
+      {!isOwner && offers.length > 0 && (
+        <p className="text-text-grey text-body-s mt-4">
+          If you have a different offer, go ahead and{" "}
+          {onRequestCustom ? (
+            <button
+              type="button"
+              onClick={onRequestCustom}
+              className="text-light-green cursor-pointer font-semibold"
+            >
+              request an offer
+            </button>
+          ) : (
+            "request an offer"
+          )}
+          .
+        </p>
       )}
 
       {editing !== undefined && (

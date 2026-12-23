@@ -27,16 +27,16 @@ describe("OfferPicker", () => {
     render(<OfferPicker businessId="b1" offers={[offer]} onSent={vi.fn()} onCustom={onCustom} />);
 
     expect(screen.getByText("20% off")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Send request" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Place order" })).toBeDisabled();
 
     fireEvent.click(screen.getByRole("radio"));
-    fireEvent.click(screen.getByRole("button", { name: "Send request" }));
+    fireEvent.click(screen.getByRole("button", { name: "Place order" }));
     expect(mutate).toHaveBeenCalledWith(
       { offer_id: "o1", additional_information: "" },
       expect.anything(),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Make a custom offer" }));
+    fireEvent.click(screen.getByRole("button", { name: "request an offer" }));
     expect(onCustom).toHaveBeenCalledOnce();
   });
 });

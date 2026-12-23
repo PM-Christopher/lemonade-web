@@ -131,7 +131,14 @@ export function FeedCard({
                 <Image src={images.VERIFIED} alt="verified" width={13} height={13} />
               )}
             </p>
-            <p className="text-meta text-gray-500">{thread.created_at}</p>
+            <p className="text-meta flex items-center gap-2 text-gray-500">
+              {thread.promoted && (
+                <span className="bg-mid-grey text-text-grey rounded px-1.5 py-0.5 text-[0.6875rem] leading-none font-semibold">
+                  Ad
+                </span>
+              )}
+              {thread.created_at}
+            </p>
           </div>
         </div>
         {tribe ? (
