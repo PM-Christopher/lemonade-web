@@ -2,7 +2,7 @@ import { images } from "@/lib/images";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import React from "react";
 import TicketIcon from "@/images/icons/ticketGreyIcon.svg";
-import { formatNumberWithCommas } from "@/lib/formatNumber";
+import { formatMinorNaira } from "@/lib/formatNumber";
 
 const AgentEventCard = ({
   image,
@@ -32,8 +32,7 @@ const AgentEventCard = ({
       <div className="mt-1 flex items-center gap-2">
         <TicketIcon />
         <p className="text-text-grey text-body-s font-normal">
-          From{" "}
-          <span className="text-black-light font-semibold">₦{formatNumberWithCommas(amount)}</span>
+          From <span className="text-black-light font-semibold">{formatMinorNaira(amount)}</span>
         </p>
       </div>
     </div>

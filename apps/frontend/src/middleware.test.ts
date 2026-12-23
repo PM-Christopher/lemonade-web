@@ -32,11 +32,24 @@ describe("middleware guest tribe links", () => {
     expect(res.headers.get("x-middleware-rewrite")).toBeNull();
   });
 
-  it("still sends other protected pages to login", async () => {
+  it("shows a shared event to someone who is not signed in", async () => {
     const res = await middleware(request("/event/some-event"));
 
+    expect(res.headers.get("x-middleware-rewrite")).toContain("/share/event/some-event");
+  });
+
+  it("does not treat event screens as shared events", async () => {
+    const res = await middleware(request("/event/create-event"));
+
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toContain("/login?next=%2Fevent%2Fsome-event");
+    expect(res.headers.get("location")).toContain("/login?next=%2Fevent%2Fcreate-event");
+  });
+
+  it("still sends other protected pages to login", async () => {
+    const res = await middleware(request("/settings"));
+
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toContain("/login?next=%2Fsettings");
   });
 });
 

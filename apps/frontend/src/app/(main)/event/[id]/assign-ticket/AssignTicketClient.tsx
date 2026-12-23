@@ -16,6 +16,7 @@ import {
   FieldError,
 } from "@lemonade/ui";
 import MultipleTicketCard from "@/components/events/MultipleTicketCard";
+import { OrderSummaryPanel } from "@/components/events/OrderSummaryPanel";
 import { usePathname, useSearchParams } from "next/navigation";
 import Switch from "react-switch";
 import { useSelector } from "react-redux";
@@ -234,8 +235,8 @@ const AssignTicketClient = ({ id }: { id: number }) => {
         </div>
         <section className="mt-4">
           <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="mt-4 flex justify-center">
-              <section className="w-160 gap-6 rounded-xl bg-white p-12">
+            <div className="laptop:flex-row laptop:items-start mt-4 flex flex-col items-center justify-center gap-4 px-4">
+              <section className="laptop:w-160 laptop:p-12 w-full gap-6 rounded-xl bg-white p-6">
                 {isExpired ? (
                   <div role="alert" className="rounded-lg bg-red-50 px-4 py-2">
                     <p className="text-body-s font-sans font-normal text-red-600">
@@ -320,6 +321,11 @@ const AssignTicketClient = ({ id }: { id: number }) => {
                       register={register}
                       setValue={setValue}
                       errors={errors}
+                      me={
+                        currentUser
+                          ? { fullname: currentUser.fullname, email: currentUser.email }
+                          : undefined
+                      }
                     />
                   ))}
                 <div className="mt-6 flex justify-between">
@@ -331,6 +337,7 @@ const AssignTicketClient = ({ id }: { id: number }) => {
                   />
                 </div>
               </section>
+              <OrderSummaryPanel eventId={id} tickets={tickets} />
             </div>
           </form>
         </section>

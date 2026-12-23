@@ -36,6 +36,7 @@ function buildCsp(nonce: string) {
     `'nonce-${nonce}'`,
     "'strict-dynamic'",
     "https://accounts.google.com",
+    "https://maps.googleapis.com",
     ...(process.env.NODE_ENV === "development" ? ["'unsafe-eval'"] : []),
   ];
 
@@ -49,10 +50,10 @@ function buildCsp(nonce: string) {
     "default-src 'self'",
     `script-src ${scriptSrc.join(" ")}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    `img-src 'self' blob: data: https://*.digitaloceanspaces.com https://res.cloudinary.com https://lh3.googleusercontent.com https://tile.openstreetmap.org${localImageOrigin}`,
+    `img-src 'self' blob: data: https://*.digitaloceanspaces.com https://res.cloudinary.com https://lh3.googleusercontent.com https://tile.openstreetmap.org https://maps.googleapis.com https://maps.gstatic.com${localImageOrigin}`,
     `media-src 'self' blob: https://res.cloudinary.com${localImageOrigin}`,
     "font-src 'self' data: https://fonts.gstatic.com",
-    `connect-src 'self' https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com ${reverbWsScheme}://${reverbHost}:${reverbPort}`,
+    `connect-src 'self' https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://places.googleapis.com ${reverbWsScheme}://${reverbHost}:${reverbPort}`,
     "frame-src https://accounts.google.com",
     "worker-src 'self'",
     "object-src 'none'",
@@ -87,6 +88,9 @@ const PROTECTED_PREFIXES = ["/event", "/tribe", "/business", "/post", "/", "/set
 
 // /post/{id}, one segment only.
 const GUEST_POST_PATH = /^\/post\/([^/]+)\/?$/;
+
+// /event/{id}, one segment only. The other single-segment pages are screens, not events.
+const GUEST_EVENT_PATH = /^\/event\/(?!create-event$|add-ticket$)([^/]+)\/?$/;
 
 // Pages a signed-in user has no use for.
 const GUEST_ONLY_PATHS = ["/login", "/signup"];
@@ -150,14 +154,17 @@ export async function middleware(req: NextRequest) {
     Boolean(req.cookies.get(USER_TOKEN_COOKIE)?.value);
   if (signedIn) return next();
 
-  // A shared tribe or post link shows a read-only preview to visitors who are not signed in.
+  // A shared tribe, post or event link shows a read-only preview to visitors who are not signed in.
   const tribeSlug = GUEST_TRIBE_PATH.exec(pathname)?.[1];
   const postId = GUEST_POST_PATH.exec(pathname)?.[1];
+  const eventId = GUEST_EVENT_PATH.exec(pathname)?.[1];
   const previewPath = tribeSlug
     ? `/share/tribe/${tribeSlug}`
     : postId
       ? `/share/post/${postId}`
-      : null;
+      : eventId
+        ? `/share/event/${eventId}`
+        : null;
   if (previewPath) {
     const previewUrl = req.nextUrl.clone();
     previewUrl.pathname = previewPath;

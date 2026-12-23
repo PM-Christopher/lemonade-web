@@ -194,6 +194,8 @@ const assignedTicketSchema = z.object({
   // Empty until assign_multiple is on — refined below when that flag is true.
   fullname: z.string(),
   email: z.string(),
+  // Username or lemon id of a member who gets the ticket, instead of typed details.
+  recipient: z.string().optional(),
 });
 
 // Mirrors App\Http\Requests\Event\AssignEventTicketsRequest.
@@ -215,6 +217,7 @@ export const assignEventTicketsSchema = z
       return;
     }
     data.assigned_tickets.forEach((ticket, index) => {
+      if (ticket.recipient?.trim()) return;
       if (!ticket.fullname.trim()) {
         ctx.addIssue({
           code: "custom",

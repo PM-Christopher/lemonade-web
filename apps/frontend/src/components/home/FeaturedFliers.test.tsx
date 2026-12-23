@@ -40,7 +40,7 @@ describe("featured fliers", () => {
       event_name: "Night Market",
       start_date: "2026-12-30T18:00:00Z",
       location: "Lekki, Lagos",
-      minimum_price: 1500,
+      minimum_price: 150000,
     } as unknown as EventInterface;
 
     render(<EventFlier event={event} index={0} />);

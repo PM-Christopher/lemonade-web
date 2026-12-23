@@ -1,5 +1,7 @@
 "use client";
+import Link from "next/link";
 import { LocationFields } from "@/components/global/LocationFields";
+import { AddressAutocomplete } from "@/components/global/AddressAutocomplete";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 
@@ -427,15 +429,18 @@ const EditEventClient = ({ id }: { id: string }) => {
                     </Label>
                     <div className="bg-light_grey flex items-center gap-3 rounded-xl p-2 px-3">
                       <LocationIcon />
-                      <input
+                      <AddressAutocomplete
                         id="event-location"
-                        type="text"
                         className="bg-light_grey text-body-s w-full rounded-xl border-0 focus:border-transparent focus:ring-0 focus:outline-none"
-                        placeholder="Enter location..."
-                        value={values.location}
-                        onChange={(e) =>
-                          setValue("location", e.target.value, { shouldValidate: true })
-                        }
+                        value={values.location ?? ""}
+                        onChange={(text) => setValue("location", text, { shouldValidate: true })}
+                        onPick={(place) => {
+                          setValue("location", place.address, { shouldValidate: true });
+                          if (place.state) {
+                            setValue("state", place.state);
+                            setValue("lga", place.lga);
+                          }
+                        }}
                       />
                     </div>
                     <LocationFields
@@ -790,6 +795,13 @@ const EditEventClient = ({ id }: { id: string }) => {
                     </div>
                   </div>
                 ))}
+
+                <Link
+                  href={routes.EVENT_ADD_TICKET_ID(id)}
+                  className="border-light-grey-50 text-body-s mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl border font-sans font-semibold"
+                >
+                  Edit tickets
+                </Link>
 
                 <SubmitButton
                   loading={isSubmitting}

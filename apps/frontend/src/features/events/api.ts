@@ -90,6 +90,7 @@ export interface OrganizerEventsResponse {
   drafts: EventInterface[];
   pending: EventInterface[];
   rejected: EventInterface[];
+  suspended?: EventInterface[];
 }
 
 export interface AffiliateEventsResponse {
@@ -105,6 +106,35 @@ export type AffiliateDashboardResponse = [
     find_events: EventInterface[];
   },
 ];
+
+// What a shared event link shows to anyone, signed in or not.
+export interface PublicEvent {
+  id: string;
+  event_name: string;
+  event_image: string | null;
+  event_description: string | null;
+  category: string | null;
+  event_type: string | null;
+  location: string | null;
+  start_date: string;
+  end_date: string;
+  time_zone: string | null;
+  organizer: string | null;
+  minimum_price: number;
+  share_link: string;
+}
+
+export interface PublicEventResponse {
+  event: PublicEvent;
+  tickets: TicketInterface[];
+}
+
+export interface TicketRecipient {
+  id: string;
+  fullname: string | null;
+  username: string | null;
+  profile_image: string | null;
+}
 
 export interface EventTicketDataResponse {
   event: EventInterface;
@@ -217,8 +247,10 @@ export interface BuyTicketPayload {
   assigned_tickets?: {
     id: string;
     quantity: number;
-    fullname: string;
-    email: string;
+    fullname?: string;
+    email?: string;
+    // Username or lemon id of a member who gets the ticket.
+    recipient?: string;
   }[];
   assign_multiple: boolean;
   fullname: string;
@@ -362,6 +394,12 @@ export const eventsApi = {
       buildPath(userEventsRoutes.ATTENDEES_TICKET_QUOTE, { id: eventId }),
       data,
     ),
+
+  // A member found by username or lemon id, to give a ticket to.
+  findTicketRecipient: (q: string) =>
+    browserApi.get<{ user: TicketRecipient }>(userEventsRoutes.ATTENDEES_FIND_RECIPIENT, {
+      params: { q },
+    }),
 
   getEventTicketData: (id: number | string) =>
     browserApi.get<EventTicketDataResponse>(buildPath(userEventsRoutes.ATTENDEES_TICKETS, { id })),

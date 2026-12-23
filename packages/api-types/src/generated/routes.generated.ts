@@ -394,6 +394,7 @@ export const userEventsRoutes = Object.freeze({
   AFFILIATE_LIST: "/user/events/affiliate", // GET
   AFFILIATE_SHOW: "/user/events/affiliate/{id}", // GET
   ATTENDEES_ASSIGN_TICKETS: "/user/events/attendees/{id}/assign-tickets", // POST
+  ATTENDEES_FIND_RECIPIENT: "/user/events/attendees/find-recipient", // GET
   ATTENDEES_LIST: "/user/events/attendees", // GET
   ATTENDEES_MY_TICKET: "/user/events/attendees/my-ticket/{id}", // GET
   ATTENDEES_MY_TICKETS: "/user/events/attendees/my-tickets", // GET
@@ -413,6 +414,7 @@ export const userEventsRoutes = Object.freeze({
   PAYMENT_SETTING_UPDATE: "/user/events/update-payment-setting", // PATCH
   PROMOTE: "/user/events/{id}/promote-event", // POST
   PROMOTIONS: "/user/events/promotions", // GET
+  PUBLIC: "/user/events/public/{id}", // GET
   PUBLISH: "/user/events/publish-event/{id}", // PATCH
   SCAN_TICKET: "/user/events/{id}/scan-ticket", // POST
   SEARCH: "/user/events/search-events", // POST

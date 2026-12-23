@@ -19,9 +19,13 @@ import type {
   EventTicketsResponse,
   PromotionsResponse,
   EventsListResponse,
+  PublicEventResponse,
 } from "./api";
 
 export const eventsServerApi = {
+  getPublicEvent: (id: string) =>
+    backendApi.get<PublicEventResponse>(buildPath(userEventsRoutes.PUBLIC, { id })),
+
   getEvent: (id: number | string) =>
     backendApi.get<EventDetailResponse>(buildPath(userEventsRoutes.SHOW, { id })),
 

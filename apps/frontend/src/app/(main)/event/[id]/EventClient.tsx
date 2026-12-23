@@ -1,6 +1,7 @@
 "use client";
 import { FallbackImage } from "@/components/global/FallbackImage";
-import { formatNumberWithCommas } from "@/lib/formatNumber";
+import { formatMinorNaira } from "@/lib/formatNumber";
+import { ShareEventButton } from "@/components/events/ShareEventButton";
 import { images } from "@/lib/images";
 import React, { useEffect } from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
@@ -56,7 +57,7 @@ const EventClient = ({ id }: { id: number }) => {
       ? "Buy ticket"
       : minimumPrice === 0
         ? "Get free ticket"
-        : `Buy ticket from ₦${formatNumberWithCommas(minimumPrice)}`;
+        : `Buy ticket from ${formatMinorNaira(minimumPrice)}`;
 
   return (
     <MainLayout>
@@ -68,6 +69,7 @@ const EventClient = ({ id }: { id: number }) => {
               <p className="tracking-custom text-body-l font-sans font-semibold">Event details</p>
             </div>
           </Link>
+          <ShareEventButton eventId={id} name={event?.event_name} />
         </div>
 
         {loading ? (

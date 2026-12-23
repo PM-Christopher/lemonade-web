@@ -16,6 +16,9 @@ vi.mock("@/images/icons/chevron-left.svg", () => ({
 vi.mock("@/components/layouts/MainLayout", () => ({
   default: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
 }));
+vi.mock("@/components/events/OrderSummaryPanel", () => ({
+  OrderSummaryPanel: () => <aside>Ticket summary</aside>,
+}));
 vi.mock("@/redux/hook", () => ({ useAppDispatch: () => dispatch }));
 vi.mock("react-redux", () => ({
   useSelector: (select: (state: unknown) => unknown) =>

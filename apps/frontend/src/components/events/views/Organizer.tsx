@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import Upcoming from "@/components/events/views/Organizer/Upcoming";
 import PastEvent from "@/components/events/views/Organizer/PastEvent";
 import Draft from "@/components/events/views/Organizer/Draft";
+import Pending from "@/components/events/views/Organizer/Pending";
 import PaymentSettingsModal from "@/components/events/Modals/PaymentSettingsModal";
 import { PlusIcon } from "lucide-react";
 import { useMediaQuery } from "react-responsive";
@@ -25,12 +26,21 @@ const OrganizerSectionView: React.FC<OrganizerSectionInterface> = ({
   const [orOption, setOrOption] = useState("upcoming");
   const { data: organizer_events, isLoading: eventsLoading } = useOrganizerEventsQuery();
 
+  // Everything sent for review, so a published event never disappears while it waits.
+  const underReview = [
+    ...(organizer_events?.pending ?? []),
+    ...(organizer_events?.suspended ?? []),
+    ...(organizer_events?.rejected ?? []),
+  ];
+
   const renderView = () => {
     switch (orOption) {
       case "upcoming":
         return <Upcoming events={organizer_events?.upcoming ?? []} loading={eventsLoading} />;
       case "past":
         return <PastEvent events={organizer_events?.past ?? []} loading={eventsLoading} />;
+      case "pending":
+        return <Pending events={underReview} loading={eventsLoading} />;
       case "draft":
         return <Draft events={organizer_events?.drafts ?? []} loading={eventsLoading} />;
       default:
@@ -50,6 +60,7 @@ const OrganizerSectionView: React.FC<OrganizerSectionInterface> = ({
             {[
               { label: "Upcoming", key: "upcoming" },
               { label: "Past events", key: "past" },
+              { label: "Pending", key: "pending" },
               { label: "Draft", key: "draft" },
             ].map((tab) => {
               const isActive = orOption === tab.key;

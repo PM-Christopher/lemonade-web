@@ -30,6 +30,8 @@ import { EventProgramDetailSkeleton } from "@/components/Skeletons";
 import { usePaymentReturn } from "@/features/transaction/usePaymentReturn";
 import { PromotionInterface } from "@/interfaces/EventInterface";
 import { routes } from "@/lib/routes";
+import { Share2 } from "lucide-react";
+import { useShareEvent } from "@/components/events/ShareEventButton";
 
 const EventDetailsClient = ({ id }: { id: number }) => {
   const queryClient = useQueryClient();
@@ -37,6 +39,7 @@ const EventDetailsClient = ({ id }: { id: number }) => {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const { data: eventData, isLoading: loading } = useEventQuery(id);
   const event = eventData?.event;
+  const shareEvent = useShareEvent(id, event?.event_name);
   const { back } = useNavigation();
   const [promotionData, setPromotionData] = useState<PaidPromotion | null>(null);
   const [eventPromotion, setEventPromotion] = useState<PromotionInterface | null>(null);
@@ -126,7 +129,7 @@ const EventDetailsClient = ({ id }: { id: number }) => {
                     </div>
                   </div>
                   <div className="laptop:justify-center laptop:gap-8 mt-6 flex items-center justify-between gap-4 px-2">
-                    <Link href={routes.EVENT_PROMOTE(id)}>
+                    <Link href={`${routes.SETTINGS_PROMOTIONS}?event=${id}`}>
                       <div className="flex flex-col items-center gap-2">
                         <div className="border-grey-20 rounded-2xl border p-4">
                           <MicIcon />
@@ -146,6 +149,14 @@ const EventDetailsClient = ({ id }: { id: number }) => {
                         </p>
                       </div>
                     </Link>
+                    <button type="button" onClick={shareEvent} aria-label="Share event">
+                      <div className="flex flex-col items-center gap-2">
+                        <div className="border-grey-20 rounded-2xl border p-4">
+                          <Share2 className="h-5 w-5" />
+                        </div>
+                        <p className="font-semi-normal text-text-grey text-meta font-sans">Share</p>
+                      </div>
+                    </button>
                     <Link href={routes.EVENT_EDIT(id)}>
                       <div className="flex flex-col items-center gap-2">
                         <div className="border-grey-20 rounded-2xl border p-4">

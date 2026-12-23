@@ -41,6 +41,10 @@ export interface EventInterface {
   hosting_platform?: string;
   meeting_link?: string;
   meeting_passcode?: string;
+  // Review state, only filled in for the organizer's own list.
+  status?: string;
+  rejection_reason?: string | null;
+  share_link?: string;
 }
 
 export interface TicketInterface {

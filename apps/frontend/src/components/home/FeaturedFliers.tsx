@@ -39,7 +39,7 @@ export function EventFlier({ event, index }: { event: EventInterface; index: num
       href={routes.EVENT_DETAIL(event.id)}
       image={event.event_image}
       fallbackImage={images.EVENT_1}
-      badge={price > 0 ? `From ${formatNairaWhole(price)}` : "Free"}
+      badge={price > 0 ? `From ${formatMinorNaira(price)}` : "Free"}
       tone={price > 0 ? "green" : "dark"}
       title={event.event_name}
       lines={[

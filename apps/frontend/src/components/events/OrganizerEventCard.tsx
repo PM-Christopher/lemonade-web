@@ -13,17 +13,45 @@ import PencilIcon from "@/images/icons/pencilIcon.svg";
 import TrashIcon from "@/images/icons/trashIcon.svg";
 
 import GoLive from "@/images/icons/goLive.svg";
+import { Share2 as ShareIcon } from "lucide-react";
 import { useAppDispatch } from "@/redux/hook";
 import { useDeleteEventMutation, usePublishEventMutation } from "@/features/events/mutations";
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from "@lemonade/ui";
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
+import { useShareEvent } from "@/components/events/ShareEventButton";
 
 type OrganizerEventInterface = {
   draft: boolean;
   event: EventInterface;
 };
+
+// Where an event sent for review stands. Live and draft events have no bar.
+function reviewBarFor(event: EventInterface) {
+  switch (event.status) {
+    case "PENDING":
+      return {
+        label: "Awaiting approval",
+        note: "We are reviewing this event. It goes live once approved.",
+        className: "bg-warning text-warning-bold",
+      };
+    case "REJECTED":
+      return {
+        label: "Not approved",
+        note: event.rejection_reason ?? undefined,
+        className: "bg-red-50 text-red-600",
+      };
+    case "SUSPENDED":
+      return {
+        label: "Suspended",
+        note: event.rejection_reason ?? undefined,
+        className: "bg-red-50 text-red-600",
+      };
+    default:
+      return null;
+  }
+}
 
 interface ModalPosition {
   top: number;
@@ -40,6 +68,8 @@ const OrganizerEventCard: React.FC<OrganizerEventInterface> = ({ draft, event })
   const deleteEventMutation = useDeleteEventMutation();
   const [isDeleting, setIsDeleting] = useState(false);
   const loading = publishEventMutation.isPending;
+  const reviewBar = reviewBarFor(event);
+  const shareEvent = useShareEvent(event.id, event.event_name);
 
   const handleMoreIconClick = () => {
     if (moreIconRef.current) {
@@ -113,6 +143,15 @@ const OrganizerEventCard: React.FC<OrganizerEventInterface> = ({ draft, event })
             </div>
           )}
         </div>
+        {reviewBar && (
+          <div
+            role="status"
+            className={`mt-2 rounded-lg px-2 py-1.5 text-center ${reviewBar.className}`}
+          >
+            <p className="text-label font-sans font-semibold">{reviewBar.label}</p>
+            {reviewBar.note && <p className="text-meta mt-0.5 font-sans">{reviewBar.note}</p>}
+          </div>
+        )}
         <div className="mt-2 flex justify-between px-2">
           <div className="">
             <p className="tracking-custom laptop:text-body-xl text-body-s max-w-37.5 truncate font-sans leading-6.75 font-semibold">
@@ -148,6 +187,17 @@ const OrganizerEventCard: React.FC<OrganizerEventInterface> = ({ draft, event })
               >
                 <PencilIcon className="h-4 w-4 text-gray-500" />
                 <span className="text-sm font-medium">Edit event</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setModalVisible(false);
+                  shareEvent();
+                }}
+                className="flex w-full items-center gap-2 px-4 py-3 text-left text-gray-700 transition-colors hover:bg-gray-50"
+              >
+                <ShareIcon className="h-4 w-4 text-gray-500" />
+                <span className="text-sm font-medium">Share event</span>
               </button>
 
               {/* Go Live - only if draft */}

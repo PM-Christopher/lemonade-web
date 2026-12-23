@@ -56,9 +56,15 @@ type PromotionsClientProps = {
   paymentReference?: string;
   // Set when the user tapped "Promote" on one of their posts.
   postId?: string;
+  // Set when the user tapped "Promote" on one of their events.
+  eventId?: string;
 };
 
-export default function PromotionsClient({ paymentReference, postId }: PromotionsClientProps) {
+export default function PromotionsClient({
+  paymentReference,
+  postId,
+  eventId,
+}: PromotionsClientProps) {
   const dispatch = useAppDispatch();
   const queryClient = useQueryClient();
   const { replace } = useNavigation();
@@ -68,7 +74,7 @@ export default function PromotionsClient({ paymentReference, postId }: Promotion
   const stop = useStopCampaignMutation();
   const verify = useVerifyTransactionMutation();
   const [type, setType] = useState<CampaignTarget>(postId ? "post" : "event");
-  const [targetId, setTargetId] = useState(postId ?? "");
+  const [targetId, setTargetId] = useState(postId ?? eventId ?? "");
   const [budget, setBudget] = useState("");
   const [days, setDays] = useState("1");
   const [error, setError] = useState<string | undefined>(undefined);

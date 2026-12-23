@@ -1,5 +1,6 @@
 "use client";
 import { LocationFields } from "@/components/global/LocationFields";
+import { AddressAutocomplete } from "@/components/global/AddressAutocomplete";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
@@ -326,14 +327,17 @@ const CreateEventClient = () => {
                         <LocationIcon />
                       </div>
                       <div className="w-full">
-                        <input
+                        <AddressAutocomplete
                           id="search"
-                          type="text"
                           className="bg-light_grey text-body-s w-full border-0 px-1 focus:border-transparent focus:ring-0 focus:outline-none"
-                          placeholder="Enter location..."
-                          value={values.location}
-                          onChange={(e) => {
-                            setValue("location", e.target.value, { shouldValidate: true });
+                          value={values.location ?? ""}
+                          onChange={(text) => setValue("location", text, { shouldValidate: true })}
+                          onPick={(place) => {
+                            setValue("location", place.address, { shouldValidate: true });
+                            if (place.state) {
+                              setValue("state", place.state);
+                              setValue("lga", place.lga);
+                            }
                           }}
                         />
                       </div>

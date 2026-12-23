@@ -4090,18 +4090,39 @@
                 "numeric",
                 "required_if:assign_multiple,true"
             ],
+            "assigned_tickets.*.recipient": [
+                "string",
+                "nullable",
+                "max:100"
+            ],
             "assigned_tickets.*.fullname": [
                 "string",
-                "required_if:assign_multiple,true"
+                "nullable",
+                "required_without:assigned_tickets.*.recipient"
             ],
             "assigned_tickets.*.email": [
                 "string",
                 "email",
-                "required_if:assign_multiple,true"
+                "nullable",
+                "required_without:assigned_tickets.*.recipient"
             ],
             "redirect_url": [
                 "string",
                 "sometimes"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/events/attendees/find-recipient",
+        "name": "v1.user.events.attendees.find-recipient",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Event\\FindTicketRecipientRequest",
+        "fields": {
+            "q": [
+                "required",
+                "string",
+                "max:100"
             ]
         }
     },
@@ -4453,6 +4474,14 @@
         "uri": "/v1/user/events/promotions",
         "name": "v1.user.events.promotions",
         "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/events/public/{id}",
+        "name": "v1.user.events.public",
+        "guard": null,
         "formRequest": null,
         "fields": null
     },

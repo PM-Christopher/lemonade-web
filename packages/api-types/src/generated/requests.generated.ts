@@ -93,6 +93,7 @@ export interface AssignEventTicketsRequest {
   assigned_tickets?: {
     id?: string;
     quantity?: number;
+    recipient?: string;
     fullname?: string;
     email?: string;
   }[];
@@ -426,6 +427,10 @@ export interface FeatureTribeRequest {
 
 export interface FindConnectUserRequest {
   search: string;
+}
+
+export interface FindTicketRecipientRequest {
+  q: string;
 }
 
 export interface GetSingleChatRequest {

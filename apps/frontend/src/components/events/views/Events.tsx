@@ -7,6 +7,10 @@ import Link from "next/link";
 import { EventsSkeleton, TrendingEventsSkeleton } from "@/components/Skeletons";
 import { useEventsQuery } from "@/features/events/queries";
 import { routes } from "@/lib/routes";
+import { FallbackImage } from "@/components/global/FallbackImage";
+import { images } from "@/lib/images";
+import { formatDate } from "@/lib/dateTimeFormatter";
+import { formatMinorNaira } from "@/lib/formatNumber";
 
 type EventsInterface = {
   results: EventInterface[];
@@ -83,7 +87,7 @@ const EventsSectionView: React.FC<EventsInterface> = ({
             </div>
           ) : (
             events.trending.length > 0 && (
-              <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4 xl:hidden">
+              <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">
                 <Carousel events={events.trending} showDots={true} showArrows={false} />
               </div>
             )
@@ -147,16 +151,41 @@ const EventsSectionView: React.FC<EventsInterface> = ({
       {events.trending.length > 0 && (
         <aside
           aria-label="Featured events"
-          className="sticky top-24 mt-4 hidden max-h-[calc(100vh-7rem)] w-64 shrink-0 flex-col gap-3 xl:flex"
+          className="sticky top-24 mt-4 hidden max-h-[calc(100vh-7rem)] w-72 shrink-0 flex-col gap-2 rounded-xl bg-white p-3 xl:flex"
         >
-          <p className="text-title-r font-sans font-semibold">Featured events</p>
-          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
-            {events.trending.map((event) => (
-              <Link href={routes.EVENT_DETAIL(event.id)} key={event.id}>
-                <EventCard event={event} fluid />
-              </Link>
+          <p className="text-body-l font-sans font-semibold">Featured events</p>
+          <ul className="flex min-h-0 flex-col overflow-y-auto">
+            {events.trending.slice(0, 8).map((event) => (
+              <li key={event.id}>
+                <Link
+                  href={routes.EVENT_DETAIL(event.id)}
+                  className="hover:bg-light_grey flex items-center gap-3 rounded-xl p-2"
+                >
+                  <FallbackImage
+                    src={event.event_image}
+                    fallbackSrc={images.DEFAULT_EVENT}
+                    alt=""
+                    width={56}
+                    height={56}
+                    className="h-14 w-14 shrink-0 rounded-lg object-cover"
+                  />
+                  <span className="min-w-0">
+                    <span className="text-body-s block truncate font-semibold">
+                      {event.event_name}
+                    </span>
+                    <span className="text-meta text-text-grey block truncate">
+                      {formatDate(event.start_date)}
+                    </span>
+                    <span className="text-meta text-light-green block font-semibold">
+                      {event.minimum_price > 0
+                        ? `From ${formatMinorNaira(event.minimum_price)}`
+                        : "Free"}
+                    </span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </aside>
       )}
     </div>
