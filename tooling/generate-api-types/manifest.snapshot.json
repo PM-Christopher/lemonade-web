@@ -1141,6 +1141,14 @@
     },
     {
         "method": "GET",
+        "uri": "/v1/admin/promotions/member-campaigns",
+        "name": "v1.admin.promotions.member-campaigns",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
         "uri": "/v1/admin/promotions/{id}",
         "name": "v1.admin.promotions.show",
         "guard": "admin",
@@ -2600,6 +2608,14 @@
     },
     {
         "method": "GET",
+        "uri": "/v1/admin/users/{id}/user-gallery",
+        "name": "v1.admin.users.gallery",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
         "uri": "/v1/admin/users",
         "name": "v1.admin.users.list",
         "guard": "admin",
@@ -3793,6 +3809,37 @@
                 "max:200"
             ]
         }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/connect/gallery/{id}/comments",
+        "name": "v1.user.connect.gallery.comments",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/connect/gallery/{id}/comments",
+        "name": "v1.user.connect.gallery.comments.add",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Connect\\GalleryCommentRequest",
+        "fields": {
+            "body": [
+                "required",
+                "string",
+                "min:1",
+                "max:1000"
+            ]
+        }
+    },
+    {
+        "method": "DELETE",
+        "uri": "/v1/user/connect/gallery/comments/{id}",
+        "name": "v1.user.connect.gallery.comments.delete",
+        "guard": "user",
+        "formRequest": null,
+        "fields": null
     },
     {
         "method": "DELETE",

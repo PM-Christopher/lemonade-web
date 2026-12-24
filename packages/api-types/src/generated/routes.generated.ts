@@ -135,6 +135,7 @@ export const adminPromotionsRoutes = Object.freeze({
   CREATE: "/admin/promotions", // POST
   DELETE: "/admin/promotions/{id}", // DELETE
   LIST: "/admin/promotions", // GET
+  MEMBER_CAMPAIGNS: "/admin/promotions/member-campaigns", // GET
   SHOW: "/admin/promotions/{id}", // GET
   UPDATE: "/admin/promotions/{id}", // PATCH
 });
@@ -242,6 +243,7 @@ export const adminUsersRoutes = Object.freeze({
   DEACTIVATE: "/admin/users/{id}/deactivate-user", // PATCH
   DELIST: "/admin/users/{id}/delist", // PATCH
   EVENTS: "/admin/users/{id}/user-events", // GET
+  GALLERY: "/admin/users/{id}/user-gallery", // GET
   LIST: "/admin/users", // GET
   LOGS: "/admin/users/{id}/user-logs", // GET
   PAYOUT_HISTORY: "/admin/users/{id}/payout-history", // GET
@@ -363,6 +365,9 @@ export const userConnectRoutes = Object.freeze({
   FOLLOW: "/user/connect/follow/{userId}", // POST
   FOLLOWERS: "/user/connect/followers", // GET
   GALLERY_ADD: "/user/connect/gallery", // POST
+  GALLERY_COMMENTS: "/user/connect/gallery/{id}/comments", // GET
+  GALLERY_COMMENTS_ADD: "/user/connect/gallery/{id}/comments", // POST
+  GALLERY_COMMENTS_DELETE: "/user/connect/gallery/comments/{id}", // DELETE
   GALLERY_DELETE: "/user/connect/gallery/{id}", // DELETE
   INDEX: "/user/connect", // GET
   INVITES_LIST: "/user/connect/get-invites", // GET

@@ -1,12 +1,16 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { FormattedText } from "@lemonade/ui";
 import RocketGreenIcon from "@/icons/rocketIconGreen.svg";
 import type { UserBusiness } from "@/features/user/api";
 import { images } from "@/lib/images";
+import { routes } from "@/lib/routes";
+import type { BusinessStatus } from "@/features/businesses/api";
+import { businessStatusClass, businessStatusLabel } from "@/views/businesses/businessFormat";
 
 interface BusinessViewProps {
-  business: UserBusiness | null | undefined;
+  businesses: UserBusiness[] | null | undefined;
   loading: boolean;
 }
 
@@ -17,17 +21,29 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </div>
 );
 
-const BusinessView = ({ business, loading }: BusinessViewProps) => {
-  if (!business) {
-    return (
-      <p className="text-text-grey text-body-s p-6 font-normal">
-        {loading ? "Loading..." : "This user has no business listed."}
-      </p>
-    );
-  }
+// One listing: its status, details and gallery.
+const BusinessCard = ({ business }: { business: UserBusiness }) => {
+  const status = business.status as BusinessStatus;
 
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className={`text-body-s font-semibold ${businessStatusClass(status)}`}>
+          {businessStatusLabel(status) ?? business.status}
+        </p>
+        <Link
+          href={routes.BUSINESS_DETAIL(business.id)}
+          className="text-light-green text-body-s font-medium underline"
+        >
+          Open to review
+        </Link>
+      </div>
+      {business.rejection_reason && (
+        <p className="bg-light-grey text-body-s rounded-lg p-3">
+          <span className="font-semibold">Reason given: </span>
+          {business.rejection_reason}
+        </p>
+      )}
       <div
         className="relative w-full rounded-xl bg-white bg-cover bg-center bg-no-repeat p-4"
         style={{ backgroundImage: `url(${images.BUSINESS_BG})` }}
@@ -87,6 +103,27 @@ const BusinessView = ({ business, loading }: BusinessViewProps) => {
           </div>
         </Section>
       )}
+    </div>
+  );
+};
+
+const BusinessView = ({ businesses, loading }: BusinessViewProps) => {
+  if (!businesses || businesses.length === 0) {
+    return (
+      <p className="text-text-grey text-body-s p-6 font-normal">
+        {loading ? "Loading..." : "This user has no business listed."}
+      </p>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-10 p-6">
+      {businesses.length > 1 && (
+        <p className="text-text-grey text-body-s">{businesses.length} listings</p>
+      )}
+      {businesses.map((business) => (
+        <BusinessCard key={business.id} business={business} />
+      ))}
     </div>
   );
 };

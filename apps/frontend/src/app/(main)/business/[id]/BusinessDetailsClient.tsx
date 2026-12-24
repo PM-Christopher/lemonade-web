@@ -63,7 +63,8 @@ const HOW_IT_WORKS_KEY = "lemonade:business-quote-how-it-works";
 // What the owner is told while their business is not live.
 const STATUS_NOTICE: Record<string, string> = {
   PENDING: "Your business is waiting for approval. It will show in listings once approved.",
-  REJECTED: "Your business wasn't approved.",
+  REJECTED:
+    "Your business wasn't approved. Fix what the reason asks for, then edit and save it to send it for review again.",
   SUSPENDED: "Your business is suspended and hidden from listings.",
   INACTIVE: "Your business is inactive and hidden from listings.",
 };
@@ -620,6 +621,8 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
         <ImageLightbox
           src={previewImage}
           alt={business?.name ?? "Business image"}
+          images={business?.gallery?.filter((item: string) => !isVideo(item))}
+          onChange={setPreviewImage}
           onClose={() => setPreviewImage(null)}
         />
         <VerifyBoost boost={boost} isOpen={isVerifyBoost} toggleMenu={toggleVerifyBoost} />

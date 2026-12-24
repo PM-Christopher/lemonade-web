@@ -70,6 +70,36 @@ describe("TopNav notifications", () => {
     expect(markRead).toHaveBeenCalledWith("n1");
   });
 
+  it("opens the listing when it is approved, and the edit page when it is rejected", () => {
+    notifications = [
+      {
+        id: "n3",
+        title: "Listing Approved",
+        body: "Your listing Shop is now live",
+        type: "business",
+        meta: { business_id: "b1", status: "ACTIVE" },
+        read_at: null,
+      },
+      {
+        id: "n4",
+        title: "Listing Rejected",
+        body: "Your listing Shop was not approved: Unclear photos",
+        type: "business",
+        meta: { business_id: "b2", status: "REJECTED" },
+        read_at: null,
+      },
+    ];
+    render(<TopNav />);
+    open();
+
+    fireEvent.click(screen.getByText("Listing Approved"));
+    expect(push).toHaveBeenLastCalledWith("/business/b1");
+
+    open();
+    fireEvent.click(screen.getByText("Listing Rejected"));
+    expect(push).toHaveBeenLastCalledWith("/business/b2/edit-business");
+  });
+
   it("shows the detail dialog for other notification types", () => {
     notifications = [
       { id: "n2", title: "Welcome", body: "Hello there", type: "general", read_at: null },

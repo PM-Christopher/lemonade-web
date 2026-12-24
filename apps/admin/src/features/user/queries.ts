@@ -122,6 +122,20 @@ export function useUserBusinessQuery(
   );
 }
 
+export function useUserGalleryQuery(
+  id: string | number | undefined,
+  options?: { enabled?: boolean },
+) {
+  return useQuery(
+    detailQuery(
+      [...userKeys.all(), "gallery", id],
+      () => userApi.getGallery(id as string | number),
+      id,
+      options,
+    ),
+  );
+}
+
 export function useUserTribeQuery(
   id: string | number | undefined,
   tribeId: string | number | undefined,

@@ -315,6 +315,8 @@ function BusinessDetailsClient({ id }: { id: string }) {
       <ImageLightbox
         src={previewImage}
         alt={business?.name ?? "Business image"}
+        images={business?.gallery}
+        onChange={setPreviewImage}
         onClose={() => setPreviewImage(null)}
       />
       <ApproveModal isOpen={approveModalOpen} toggle={() => setApproveModalOpen(false)} id={id} />

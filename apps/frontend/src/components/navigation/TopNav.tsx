@@ -69,6 +69,16 @@ const TopNav = () => {
       return;
     }
 
+    // A listing decision opens the listing; a rejected one opens the edit page to fix it.
+    if (notification.type === "business" && notification.meta?.business_id) {
+      push(
+        notification.meta.status === "REJECTED"
+          ? routes.BUSINESS_EDIT(notification.meta.business_id)
+          : routes.BUSINESS_DETAIL(notification.meta.business_id),
+      );
+      return;
+    }
+
     setSelectedNotification(notification);
     setOpenDetailModal(true);
   };

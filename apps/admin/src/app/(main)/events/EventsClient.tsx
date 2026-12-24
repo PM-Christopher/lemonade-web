@@ -7,6 +7,7 @@ import { eventViews } from "@/utils/pageViews";
 import EventView from "@/views/events/EventView";
 import PendingEventsView from "@/views/events/PendingEventsView";
 import PromotionView from "@/views/tribes/PromotionView";
+import MemberCampaignsView from "@/views/events/MemberCampaignsView";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useEventListQuery } from "@/features/events/queries";
@@ -29,6 +30,7 @@ const EVENT_STATUSES = [
 ];
 
 const PROMOTION_STATUSES = ["pending", "scheduled", "completed"];
+const MEMBER_PROMOTION_STATUSES = ["active", "completed", "stopped"];
 
 const EventsClient = () => {
   const { searchParams } = useSearchParams();
@@ -43,7 +45,7 @@ const EventsClient = () => {
 
   const { isLoggedIn } = useSelector((state: RootState) => state.auth);
   const { data: eventData } = useEventListQuery(menuOption, {
-    enabled: isLoggedIn,
+    enabled: isLoggedIn && menuOption !== "member-promotions",
     search: term,
   });
   const [isLoading, setLoading] = useState(false);
@@ -63,6 +65,8 @@ const EventsClient = () => {
         return <AffiliateView key={term} pageData={eventData} range={range} />;
       case "promotions":
         return <PromotionView key={term} pageData={eventData} status={status} range={range} />;
+      case "member-promotions":
+        return <MemberCampaignsView status={status} />;
       default:
         return <></>;
     }
@@ -108,7 +112,9 @@ const EventsClient = () => {
             label="Search events"
             placeholder="Search event, ID..."
           />
-          {(menuOption === "events" || menuOption === "promotions") && (
+          {(menuOption === "events" ||
+            menuOption === "promotions" ||
+            menuOption === "member-promotions") && (
             <select
               aria-label="Filter by status"
               className={"bg-light-grey h-10 rounded-xl px-3"}
@@ -116,7 +122,12 @@ const EventsClient = () => {
               onChange={(e) => setStatus(e.target.value)}
             >
               <option value="">All statuses</option>
-              {(menuOption === "events" ? EVENT_STATUSES : PROMOTION_STATUSES).map((option) => (
+              {(menuOption === "events"
+                ? EVENT_STATUSES
+                : menuOption === "member-promotions"
+                  ? MEMBER_PROMOTION_STATUSES
+                  : PROMOTION_STATUSES
+              ).map((option) => (
                 <option key={option} value={option}>
                   {capitalizeWords(option)}
                 </option>

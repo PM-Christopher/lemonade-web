@@ -9,6 +9,7 @@ import ReportButton from "@/components/global/ReportButton";
 import ConnectModal from "@/components/connect/Modal/ConnectModal";
 import BroadcastModal from "@/components/connect/Modal/BroadcastModal";
 import BackBar from "@/components/connect/BackBar";
+import { GalleryViewer } from "@/components/connect/GalleryViewer";
 import SafetyNotice from "@/components/connect/SafetyNotice";
 import { MEDIA_ACCEPT, useUploadOne } from "@/components/connect/useUploadOne";
 import { toFoundUser } from "@/components/connect/toFoundUser";
@@ -64,6 +65,8 @@ function LinkList({
 function Gallery({ profile }: { profile: ConnectProfile }) {
   const { add, remove } = useGalleryMutations(profile.id);
   const { upload, uploading } = useUploadOne((url) => add.mutateAsync({ url, caption: null }));
+  // The photo open in the full-screen viewer.
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -96,14 +99,24 @@ function Gallery({ profile }: { profile: ConnectProfile }) {
             </li>
           )}
           {profile.gallery.map((item, index) => (
-            <li key={item.id} className="relative aspect-square overflow-hidden bg-gray-100">
+            <li key={item.id} className="group relative aspect-square overflow-hidden bg-gray-100">
               <MediaTile url={item.url} alt={item.caption ?? `Gallery item ${index + 1}`} />
+              <button
+                type="button"
+                aria-label={`Open gallery item ${index + 1}`}
+                onClick={() => setOpenIndex(index)}
+                className="absolute inset-0 flex cursor-pointer items-end justify-start bg-black/0 p-2 text-white transition-colors hover:bg-black/30 focus-visible:bg-black/30"
+              >
+                <span className="text-meta flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
+                  {item.comments_count} {item.comments_count === 1 ? "comment" : "comments"}
+                </span>
+              </button>
               {!profile.is_me && (
                 <ReportButton
                   type="gallery-items"
                   contentId={item.id}
                   noun="photo or video"
-                  className="text-meta absolute right-1 bottom-1 cursor-pointer rounded bg-white/90 px-2 text-gray-700"
+                  className="text-meta absolute right-1 bottom-1 z-10 cursor-pointer rounded bg-white/90 px-2 text-gray-700"
                 />
               )}
               {profile.is_me && (
@@ -111,7 +124,7 @@ function Gallery({ profile }: { profile: ConnectProfile }) {
                   type="button"
                   aria-label={`Remove gallery item ${index + 1}`}
                   onClick={() => remove.mutate(item.id)}
-                  className="absolute top-1 right-1 flex h-6 w-6 items-center justify-center rounded-full bg-white font-bold text-red-500 shadow"
+                  className="absolute top-1 right-1 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-white font-bold text-red-500 shadow"
                 >
                   ×
                 </button>
@@ -120,6 +133,12 @@ function Gallery({ profile }: { profile: ConnectProfile }) {
           ))}
         </ul>
       )}
+      <GalleryViewer
+        profile={profile}
+        index={openIndex}
+        onIndexChange={setOpenIndex}
+        onClose={() => setOpenIndex(null)}
+      />
     </>
   );
 }

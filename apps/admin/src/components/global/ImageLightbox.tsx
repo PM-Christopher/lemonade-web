@@ -1,39 +1,44 @@
 "use client";
+import { useMemo } from "react";
 import Image from "next/image";
-import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { ImageViewer } from "@lemonade/ui";
 
 interface ImageLightboxProps {
   src: string | null;
   alt: string;
   onClose: () => void;
+  // Other pictures in the same set. With these, the viewer gets next and previous arrows.
+  images?: string[];
+  onChange?: (src: string) => void;
 }
 
-// Full-size view of a picture.
-export function ImageLightbox({ src, alt, onClose }: ImageLightboxProps) {
+// Full-size view of a picture, with arrows when it belongs to a set.
+export function ImageLightbox({ src, alt, onClose, images, onChange }: ImageLightboxProps) {
+  const items = useMemo(() => {
+    const list = images && src && images.includes(src) ? images : src ? [src] : [];
+    return list.map((url, i) => ({ key: `${url}-${i}`, src: url, alt: `${alt} ${i + 1}` }));
+  }, [images, src, alt]);
+  const index = src ? items.findIndex((item) => item.src === src) : -1;
+
   return (
-    <Dialog open={Boolean(src)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContentBare className="w-fit max-w-[95vw] gap-0 border-0 bg-transparent p-0 shadow-none">
-        <DialogTitle className="sr-only">Image preview</DialogTitle>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close image preview"
-          className="absolute -top-10 right-0 cursor-pointer rounded-full bg-white p-2 text-black shadow-md hover:bg-gray-100"
-        >
-          <XIcon className="h-4 w-4" aria-hidden="true" />
-        </button>
-        {src && (
-          <Image
-            unoptimized
-            src={src}
-            alt={alt}
-            width={1200}
-            height={1200}
-            className="h-auto max-h-[85vh] w-auto max-w-[95vw] rounded-lg object-contain"
-          />
-        )}
-      </DialogContentBare>
-    </Dialog>
+    <ImageViewer
+      items={items}
+      index={index >= 0 ? index : null}
+      onIndexChange={(next) => {
+        const target = items[next];
+        if (target) onChange?.(target.src);
+      }}
+      onClose={onClose}
+      renderMedia={(item) => (
+        <Image
+          unoptimized
+          src={item.src}
+          alt={items.length > 1 ? item.alt : alt}
+          width={1200}
+          height={1200}
+          className="h-auto max-h-full w-auto max-w-full rounded-lg object-contain"
+        />
+      )}
+    />
   );
 }

@@ -81,14 +81,20 @@ function RejectModal({ isOpen, toggle, id }: RejectModalProps) {
             <p className={"text-light-black text-body-s font-normal"}>
               Are you sure you want to reject this listing? The owner will see your reason.
             </p>
-            <p className={"text-text-grey text-body-s font-normal"}>Reason</p>
+            <p className={"text-text-grey text-body-s font-normal"}>
+              Reason <span className="text-red-1">*</span>
+            </p>
             <Textarea
               className="bg-light-grey min-h-24 rounded-xl"
               placeholder="Explain why this listing is being rejected..."
+              aria-required="true"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               maxLength={MAX_REASON_LENGTH}
             />
+            <p className={"text-text-grey text-meta"}>
+              A reason is required. Say what to fix or what extra information you need.
+            </p>
             <div className={"flex justify-between gap-2.5"}>
               <button
                 className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Globe, Plus } from "lucide-react";
+import { Globe, Megaphone, Plus } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@lemonade/ui";
 import { useTribesQuery } from "@/features/tribes/queries";
 import { routes } from "@/lib/routes";
@@ -12,17 +12,26 @@ const CreateThreadModal = dynamic(() => import("@/components/tribe/CreateThreadM
   ssr: false,
 });
 
-/** Floating button that opens the post picker. */
+/** Floating buttons: the post picker, and on small screens a way into promotions. */
 export function CreatePostButton({ onClick }: { onClick: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="bg-gradient-green text-body-s fixed right-4 bottom-24 z-40 flex items-center gap-2 rounded-full px-5 py-3 font-semibold text-white shadow-lg"
-    >
-      <Plus className="h-4 w-4" aria-hidden="true" />
-      Create post
-    </button>
+    <div className="fixed right-4 bottom-24 z-40 flex flex-col items-end gap-2">
+      <Link
+        href={routes.SETTINGS_PROMOTIONS}
+        className="text-body-s laptop:hidden flex items-center gap-2 rounded-full bg-white px-4 py-2 font-semibold shadow-lg ring-1 ring-black/10"
+      >
+        <Megaphone className="text-light-green h-4 w-4" aria-hidden="true" />
+        Promote
+      </Link>
+      <button
+        type="button"
+        onClick={onClick}
+        className="bg-gradient-green text-body-s flex items-center gap-2 rounded-full px-5 py-3 font-semibold text-white shadow-lg"
+      >
+        <Plus className="h-4 w-4" aria-hidden="true" />
+        Create post
+      </button>
+    </div>
   );
 }
 

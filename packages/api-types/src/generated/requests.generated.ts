@@ -433,6 +433,10 @@ export interface FindTicketRecipientRequest {
   q: string;
 }
 
+export interface GalleryCommentRequest {
+  body: string;
+}
+
 export interface GetSingleChatRequest {
   receiver_id: string;
 }

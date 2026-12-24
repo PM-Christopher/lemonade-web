@@ -18,4 +18,25 @@ describe("ImageLightbox", () => {
     fireEvent.click(screen.getByLabelText("Close image preview"));
     expect(onClose).toHaveBeenCalled();
   });
+
+  it("steps through a set of pictures without closing", () => {
+    const onChange = vi.fn();
+    const set = [
+      "https://res.cloudinary.com/demo/image/upload/a.jpg",
+      "https://res.cloudinary.com/demo/image/upload/b.jpg",
+    ];
+    render(<ImageLightbox src={set[0]!} images={set} onChange={onChange} onClose={vi.fn()} />);
+
+    fireEvent.click(screen.getByLabelText("Next image"));
+
+    expect(onChange).toHaveBeenCalledWith(set[1]);
+  });
+
+  it("has no arrows for a single picture", () => {
+    render(
+      <ImageLightbox src="https://res.cloudinary.com/demo/image/upload/a.jpg" onClose={vi.fn()} />,
+    );
+
+    expect(screen.queryByLabelText("Next image")).toBeNull();
+  });
 });

@@ -8,6 +8,7 @@ import { useAppDispatch, useAppSelector } from "@/redux/hook";
 import { setIsRouting } from "@/redux/tempSlice";
 import { authSuccess } from "@/features/authentication/authSlice";
 import { useCurrentAdminQuery } from "@/features/authentication/queries";
+import { ApiError } from "@lemonade/api-client";
 import { useMediaQuery } from "react-responsive";
 import BottomNav from "../global/BottomNav";
 import { isSigningOut } from "@/lib/signing-out";
@@ -37,7 +38,7 @@ const MainLayout = ({ children }: DashboardLayoutProps) => {
   // protection at the edge already happens in middleware.ts against the
   // real httpOnly cookie; this is the belt-and-suspenders client-side
   // check plus the source for `state.auth.user`.
-  const { isSuccess, isError, data: currentAdmin } = useCurrentAdminQuery({ enabled: !user });
+  const { isSuccess, isError, error, data: currentAdmin } = useCurrentAdminQuery();
 
   useEffect(() => {
     if (isSuccess && currentAdmin) {
@@ -46,10 +47,12 @@ const MainLayout = ({ children }: DashboardLayoutProps) => {
   }, [isSuccess, currentAdmin, dispatch]);
 
   useEffect(() => {
-    if (isError && !user && !isSigningOut()) {
+    // A refused session ends the visit, even when a saved admin is still in memory.
+    const expired = error instanceof ApiError && error.kind === "auth";
+    if (isError && (expired || !user) && !isSigningOut()) {
       push(loginPathWithNext(`${window.location.pathname}${window.location.search}`));
     }
-  }, [isError, user, push]);
+  }, [isError, error, user, push]);
 
   return (
     <div className="flex h-screen overflow-hidden">

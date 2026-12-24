@@ -158,10 +158,33 @@ export interface UserBusiness {
   status: string;
   rating: number;
   boosted: boolean;
+  rejection_reason?: string | null;
 }
 
 export interface UserBusinessResponse {
+  // The latest listing, kept for older callers.
   business: UserBusiness | null;
+  // Every listing the user has, newest first.
+  businesses: UserBusiness[];
+}
+
+export interface UserGalleryComment {
+  id: string;
+  body: string;
+  created_at: string;
+  user: { id: string; fullname: string; username: string; profile_image: string | null };
+}
+
+export interface UserGalleryItem {
+  id: string;
+  url: string;
+  caption: string | null;
+  created_at: string;
+  comments: UserGalleryComment[];
+}
+
+export interface UserGalleryResponse {
+  gallery: UserGalleryItem[];
 }
 
 export interface UserTribeMember {
@@ -381,6 +404,9 @@ export const userApi = {
 
   getBusiness: (id: string | number) =>
     browserApi.get<UserBusinessResponse>(buildPath(adminUsersRoutes.BUSINESS, { id })),
+
+  getGallery: (id: string | number) =>
+    browserApi.get<UserGalleryResponse>(buildPath(adminUsersRoutes.GALLERY, { id })),
 
   getUserTribe: (id: string | number, tribeId: string | number) =>
     browserApi.get<UserTribeDetailResponse>(

@@ -9,6 +9,7 @@ export type ModerationContentType =
   | "thread-comments"
   | "stories"
   | "gallery-items"
+  | "gallery-comments"
   | "business-offers"
   | "broadcasts";
 

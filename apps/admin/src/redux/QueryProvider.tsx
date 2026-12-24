@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ApiError } from "@lemonade/api-client";
+import { redirectToLogin } from "@/lib/session-expired";
 import { store } from "./store";
 import { updateToastifyReducer } from "./toastifySlice";
 
@@ -18,7 +19,11 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
         // A failed load says so, so an empty list is never mistaken for "nothing there".
         queryCache: new QueryCache({
           onError: (error) => {
-            if (error instanceof ApiError && error.kind === "auth") return;
+            if (error instanceof ApiError && error.kind === "auth") {
+              // An expired session goes to login at once.
+              redirectToLogin();
+              return;
+            }
             store.dispatch(
               updateToastifyReducer({
                 show: true,

@@ -143,6 +143,26 @@ export function useGalleryMutations(userId: string) {
   };
 }
 
+export function useGalleryCommentMutations(userId: string, itemId: string) {
+  const queryClient = useQueryClient();
+  const refresh = () => {
+    queryClient.invalidateQueries({ queryKey: connectKeys.galleryComments(itemId) });
+    // The comment count on the tile lives on the profile.
+    queryClient.invalidateQueries({ queryKey: connectKeys.profile(userId) });
+  };
+
+  return {
+    add: useMutation({
+      mutationFn: (body: string) => connectApi.addGalleryComment(itemId, body),
+      onSuccess: refresh,
+    }),
+    remove: useMutation({
+      mutationFn: (commentId: string) => connectApi.deleteGalleryComment(commentId),
+      onSuccess: refresh,
+    }),
+  };
+}
+
 export function useStoryMutations() {
   const queryClient = useQueryClient();
   const refresh = () => queryClient.invalidateQueries({ queryKey: connectKeys.stories() });

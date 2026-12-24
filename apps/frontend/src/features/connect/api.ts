@@ -119,6 +119,23 @@ export interface GalleryItem {
   id: string;
   url: string;
   caption: string | null;
+  // When the photo was added.
+  created_at: string;
+  comments_count: number;
+}
+
+export interface GalleryComment {
+  id: string;
+  body: string;
+  created_at: string;
+  can_delete: boolean;
+  user: { id: string; fullname: string; username: string; profile_image: string | null };
+}
+
+export interface GalleryCommentsResponse {
+  comments: GalleryComment[];
+  // Only the owner, their followers and their connections can write.
+  can_comment: boolean;
 }
 
 export interface FollowPerson {
@@ -232,6 +249,22 @@ export const connectApi = {
 
   deleteGalleryItem: (id: string) =>
     browserApi.delete<{ deleted: boolean }>(buildPath(userConnectRoutes.GALLERY_DELETE, { id })),
+
+  getGalleryComments: (itemId: string) =>
+    browserApi.get<GalleryCommentsResponse>(
+      buildPath(userConnectRoutes.GALLERY_COMMENTS, { id: itemId }),
+    ),
+
+  addGalleryComment: (itemId: string, body: string) =>
+    browserApi.post<{ comment: GalleryComment }>(
+      buildPath(userConnectRoutes.GALLERY_COMMENTS_ADD, { id: itemId }),
+      { body },
+    ),
+
+  deleteGalleryComment: (commentId: string) =>
+    browserApi.delete<{ deleted: boolean }>(
+      buildPath(userConnectRoutes.GALLERY_COMMENTS_DELETE, { id: commentId }),
+    ),
 
   getStories: (scope?: "tribes") =>
     browserApi.get<{ people: StoryPerson[] }>(userConnectRoutes.STORIES_LIST, {

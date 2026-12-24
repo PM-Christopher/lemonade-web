@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import {
   Briefcase as BusinessIcon,
   CalendarPlus as EventIcon,
+  Megaphone as PromoteIcon,
   MessageCircle as ConnectIcon,
   SquarePen as PostIcon,
   Users as TribeIcon,
@@ -37,6 +38,7 @@ const QUICK_ACTIONS = [
   { label: "Add business", href: routes.BUSINESS_ADD, Icon: BusinessIcon },
   { label: "Find tribes", href: routes.TRIBE, Icon: TribeIcon },
   { label: "Connect", href: routes.CONNECT, Icon: ConnectIcon },
+  { label: "Run a promotion", href: routes.SETTINGS_PROMOTIONS, Icon: PromoteIcon },
 ] as const;
 
 const SideList = ({

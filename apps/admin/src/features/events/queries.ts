@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { eventPromotionsApi, eventsApi, promotionsApi } from "./api";
+import { eventPromotionsApi, eventsApi, memberCampaignsApi, promotionsApi } from "./api";
 
 export const eventKeys = {
   all: () => ["event"] as const,
@@ -102,5 +102,14 @@ export function usePromotionDetailQuery(id: number | undefined, options?: { enab
     queryFn: () => promotionsApi.getPromotion(id as number),
     staleTime: 60_000,
     enabled: Boolean(id) && options?.enabled !== false,
+  });
+}
+
+export function useMemberCampaignsQuery(options?: { enabled?: boolean; status?: string }) {
+  return useQuery({
+    queryKey: [...promotionKeys.all(), "member-campaigns", options?.status ?? ""],
+    queryFn: () => memberCampaignsApi.list(options?.status),
+    staleTime: 30_000,
+    enabled: options?.enabled,
   });
 }

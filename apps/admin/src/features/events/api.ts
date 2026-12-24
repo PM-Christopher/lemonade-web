@@ -347,3 +347,26 @@ export const promotionsApi = {
   deletePromotion: (id: number) =>
     browserApi.delete<{ deleted: boolean }>(buildPath(adminPromotionsRoutes.DELETE, { id })),
 };
+
+export interface MemberCampaign {
+  id: string;
+  target_type: string;
+  title: string | null;
+  status: string;
+  days: number;
+  daily_budget: string;
+  amount: string;
+  refunded: string;
+  starts_at: string | null;
+  ends_at: string | null;
+  created_at: string;
+  owner: { id: string; name: string; username: string; email: string } | null;
+}
+
+// What members have paid to promote their own posts, businesses and tribes.
+export const memberCampaignsApi = {
+  list: (status?: string) =>
+    browserApi.get<{ campaigns: MemberCampaign[] }>(adminPromotionsRoutes.MEMBER_CAMPAIGNS, {
+      params: status ? { status } : undefined,
+    }),
+};

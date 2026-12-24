@@ -26,7 +26,18 @@ export const connectKeys = {
   followList: (type?: FollowListType) =>
     [...connectKeys.all(), "follow-list", ...(type ? [type] : [])] as const,
   map: () => [...connectKeys.all(), "map"] as const,
+  galleryComments: (itemId: string) => [...connectKeys.all(), "gallery-comments", itemId] as const,
 };
+
+// Comments on one gallery photo, read while its viewer is open.
+export function useGalleryCommentsQuery(itemId: string | undefined) {
+  return useQuery({
+    queryKey: connectKeys.galleryComments(itemId ?? ""),
+    queryFn: () => connectApi.getGalleryComments(itemId as string),
+    staleTime: 30_000,
+    enabled: Boolean(itemId),
+  });
+}
 
 // Message history (sidebar) and an open chat — not money, but live/social
 // data; CLAUDE.md's "user-owned content" bucket (60s) governs background

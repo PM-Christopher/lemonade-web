@@ -20,6 +20,8 @@ export function useCurrentAdminQuery(options?: { enabled?: boolean }) {
     queryFn: authApi.getCurrentAdmin,
     staleTime: 30_000,
     retry: false,
+    // Checks the session once a minute so an expired one is caught.
+    refetchInterval: 60_000,
     enabled: options?.enabled,
   });
 }

@@ -19,6 +19,7 @@ export const usersDetailPageViews = [
   { key: "activities-log", title: "Activities log" },
   { key: "tribes", title: "Tribes" },
   { key: "business", title: "Business" },
+  { key: "gallery", title: "Gallery" },
   { key: "events", title: "Events" },
   { key: "wallet", title: "Wallet" },
 ];
@@ -35,4 +36,5 @@ export const eventViews = [
   { key: "pending", title: "Pending approval" },
   { key: "affiliates", title: "Affiliates" },
   { key: "promotions", title: "Promotions" },
+  { key: "member-promotions", title: "Member promotions" },
 ];

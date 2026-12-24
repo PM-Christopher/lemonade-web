@@ -17,4 +17,14 @@ describe("ImageLightbox", () => {
     fireEvent.click(screen.getByLabelText("Close image preview"));
     expect(onClose).toHaveBeenCalled();
   });
+
+  it("steps through a set of pictures", () => {
+    const onChange = vi.fn();
+    const set = ["https://cdn.test/a.png", "https://cdn.test/b.png"];
+    render(<ImageLightbox src={set[0]!} alt="Shop" images={set} onChange={onChange} onClose={vi.fn()} />);
+
+    fireEvent.click(screen.getByLabelText("Next image"));
+
+    expect(onChange).toHaveBeenCalledWith(set[1]);
+  });
 });

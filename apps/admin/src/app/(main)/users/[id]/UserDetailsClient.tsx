@@ -9,6 +9,7 @@ import { usersDetailPageViews } from "@/utils/pageViews";
 import ActivitiesViews from "@/views/users/ActivitiesViews";
 import TribeViews from "@/views/users/TribeViews";
 import BusinessView from "@/views/users/BusinessView";
+import GalleryView from "@/views/users/GalleryView";
 import EventView from "@/views/users/EventView";
 import WalletView from "@/views/users/WalletView";
 import { useSelector } from "react-redux";
@@ -18,6 +19,7 @@ import {
   userKeys,
   useAccountInfoQuery,
   useUserBusinessQuery,
+  useUserGalleryQuery,
   useUserDetailQuery,
 } from "@/features/user/queries";
 import type { AdminUser } from "@/features/user/api";
@@ -92,11 +94,15 @@ function UserDetailsClient({ id }: { id: string }) {
         : undefined;
 
   const { data: userDetail } = useAccountInfoQuery(id, menuOption, {
-    enabled: isLoggedIn && menuOption !== "business",
+    enabled: isLoggedIn && menuOption !== "business" && menuOption !== "gallery",
     params,
   });
   const { data: businessData, isLoading: businessLoading } = useUserBusinessQuery(id, {
     enabled: isLoggedIn && menuOption === "business",
+  });
+
+  const { data: galleryData, isLoading: galleryLoading } = useUserGalleryQuery(id, {
+    enabled: isLoggedIn && menuOption === "gallery",
   });
 
   const renderViews = () => {
@@ -118,7 +124,9 @@ function UserDetailsClient({ id }: { id: string }) {
       case "tribes":
         return <TribeViews userDetail={userDetail} onOpen={setOpenTribeId} />;
       case "business":
-        return <BusinessView business={businessData?.business} loading={businessLoading} />;
+        return <BusinessView businesses={businessData?.businesses} loading={businessLoading} />;
+      case "gallery":
+        return <GalleryView items={galleryData?.gallery} loading={galleryLoading} />;
       case "events":
         return (
           <EventView userDetail={userDetail} filter={eventFilter} onFilterChange={setEventFilter} />

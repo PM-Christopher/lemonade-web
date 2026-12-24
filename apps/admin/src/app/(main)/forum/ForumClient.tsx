@@ -44,6 +44,7 @@ const CONTENT_TABS: ReadonlyArray<{ type: ModerationContentType; label: string }
   { type: "thread-comments", label: "Thread comments" },
   { type: "stories", label: "Stories" },
   { type: "gallery-items", label: "Gallery" },
+  { type: "gallery-comments", label: "Gallery comments" },
   { type: "business-offers", label: "Business offers" },
   { type: "broadcasts", label: "Broadcasts" },
 ];

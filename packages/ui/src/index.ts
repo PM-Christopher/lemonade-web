@@ -55,3 +55,4 @@ export {
 export { cn } from "./lib/utils";
 export { FormattedText } from "./formatted-text";
 export { RichTextField } from "./rich-text-field";
+export { ImageViewer, type ImageViewerProps, type ViewerItem } from "./image-viewer";
