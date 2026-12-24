@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { Avatar } from "@/components/global/Avatar";
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
@@ -12,7 +13,7 @@ import {
   useChangeOwnPasswordMutation,
   useChangeProfileImageMutation,
 } from "@/features/profile/mutations";
-import { formatRoleName, GetStatusClass } from "@/utils/helper";
+import { formatRoleName } from "@/utils/helper";
 
 const UpdatePasswordModal = dynamic(() => import("@/modals/team/UpdatePasswordModal"), {
   ssr: false,
@@ -84,7 +85,7 @@ function ProfileClient() {
               <p className="text-body-s font-medium">{profile?.unique_id}</p>
             </Field>
             <Field label="Status">
-              <p className={`text-body-s font-medium ${GetStatusClass(status)}`}>{status}</p>
+              <StatusBadge status={status} />
             </Field>
             <Field label="Role">
               <p className="text-body-s font-medium">{formatRoleName(profile?.role)}</p>

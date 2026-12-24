@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge, type StatusTone } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import React from "react";
@@ -15,10 +16,10 @@ type BusinessCardIF = {
 };
 
 // Where an owner's listing stands, for anything not live yet.
-const STATUS_BADGE: Record<string, { label: string; className: string }> = {
-  PENDING: { label: "Awaiting approval", className: "bg-warning text-warning-bold" },
-  REJECTED: { label: "Not approved", className: "bg-red-50 text-red-600" },
-  SUSPENDED: { label: "Suspended", className: "bg-red-50 text-red-600" },
+const STATUS_BADGE: Record<string, { label: string; tone: StatusTone }> = {
+  PENDING: { label: "Awaiting approval", tone: "warning" },
+  REJECTED: { label: "Not approved", tone: "danger" },
+  SUSPENDED: { label: "Suspended", tone: "danger" },
 };
 
 // A vendor at a glance: their work first, then who they are, where and from how much.
@@ -37,11 +38,12 @@ const AllBusinessCard: React.FC<BusinessCardIF> = ({ business }) => {
           className="object-cover"
         />
         {business.owner && business.status && STATUS_BADGE[business.status] && (
-          <span
-            className={`text-meta absolute top-2 right-2 rounded-full px-2 py-0.5 font-semibold ${STATUS_BADGE[business.status].className}`}
-          >
-            {STATUS_BADGE[business.status].label}
-          </span>
+          <StatusBadge
+            status={business.status}
+            label={STATUS_BADGE[business.status].label}
+            tone={STATUS_BADGE[business.status].tone}
+            className="absolute top-2 right-2"
+          />
         )}
         {!!business.best_discount && (
           <span className="text-meta absolute top-2 left-2 rounded-full bg-red-600 px-2 py-0.5 font-semibold text-white">

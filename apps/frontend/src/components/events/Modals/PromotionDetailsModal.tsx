@@ -1,7 +1,7 @@
 import React from "react";
 import CloseIcon from "@/images/icons/close.svg";
 import ChevronRightFilled from "@/images/icons/chevronRightFilled.svg";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, StatusBadge } from "@lemonade/ui";
 
 interface Promotion {
   name?: string;
@@ -39,19 +39,10 @@ const PromotionDetailsModal: React.FC<PDInterface> = ({ toggle, isOpen, promotio
               <p className="tracking-custom text-body-xl font-sans font-semibold">
                 {promotion?.name}
               </p>
-              {promotion?.status === "active" ? (
-                <div className="bg-light-green-60 w-fit rounded-lg p-1 px-2">
-                  <p className="tracking-custom text-light-green-70 text-body-s font-sans leading-6 font-normal">
-                    Active
-                  </p>
-                </div>
-              ) : (
-                <div className="bg-warning w-fit rounded-lg p-1 px-2">
-                  <p className="tracking-custom text-warning-bold text-body-s font-sans leading-6 font-normal">
-                    Pending
-                  </p>
-                </div>
-              )}
+              <StatusBadge
+                status={promotion?.status === "active" ? "Active" : "Pending"}
+                className="mt-1 w-fit"
+              />
               <div className="bg-green-tint mt-4 rounded-xl p-4">
                 <p className="tracking-custom text-mid-green text-body-s text-center font-sans leading-6 font-semibold">
                   Scheduled for {promotion?.promotion_date}

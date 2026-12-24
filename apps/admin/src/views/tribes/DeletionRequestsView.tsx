@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { usePagination } from "@/hooks/usePagination";
 import PaginationComp from "@/components/global/Pagination";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
@@ -11,7 +12,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { useTribeDeletionRequestsQuery } from "@/features/tribes/queries";
 import type { TribeDeletionRequestItem } from "@/features/tribes/api";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 import { naira } from "@/views/transactions/transactionFormat";
 
 const DecideDeletionModal = dynamic(() => import("@/modals/tribes/DecideDeletionModal"), {
@@ -76,10 +77,13 @@ const DeletionRequestsView = () => {
                 <td className="p-4 font-sans text-sm font-medium">
                   {dayjs(request.requested_at).format("DD MMM, YYYY hh:mm A")}
                 </td>
-                <td
-                  className={`p-4 font-sans text-sm font-medium ${GetStatusClass(capitalizeWords(request.status === "approved" ? "completed" : request.status))}`}
-                >
-                  {capitalizeWords(request.status)}
+                <td className="p-4 font-sans text-sm font-medium">
+                  <StatusBadge
+                    status={capitalizeWords(
+                      request.status === "approved" ? "completed" : request.status,
+                    )}
+                    label={capitalizeWords(request.status)}
+                  />
                 </td>
                 <td className="p-4">
                   {request.status === "pending" && (

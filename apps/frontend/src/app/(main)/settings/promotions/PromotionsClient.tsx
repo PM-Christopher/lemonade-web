@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
 import { fieldClass, labelClass, selectClass } from "@/lib/ui-classes";
-import { Button, FieldError, Input, Label, MoneyInput } from "@lemonade/ui";
+import { Button, FieldError, Input, Label, MoneyInput, StatusBadge } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { BackHeader } from "@/components/global/BackHeader";
 import {
@@ -248,9 +248,14 @@ export default function PromotionsClient({
 
           {(data?.campaigns ?? []).map((campaign) => (
             <div key={campaign.id} className="flex flex-col gap-1 rounded-xl bg-white p-4">
-              <p className="text-body-s font-semibold">{campaign.title ?? "No longer available"}</p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-body-s font-semibold">
+                  {campaign.title ?? "No longer available"}
+                </p>
+                <StatusBadge status={campaign.status} />
+              </div>
               <p className="text-meta text-text-grey">
-                {naira(campaign.daily_budget)} a day for {campaign.days} day(s) · {campaign.status}
+                {naira(campaign.daily_budget)} a day for {campaign.days} day(s)
                 {campaign.status === "active" && campaign.ends_at
                   ? ` · ends ${dayjs(campaign.ends_at).format("D MMM, h:mm A")}`
                   : ""}

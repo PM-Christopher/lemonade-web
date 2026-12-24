@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import React, { useEffect, useRef, useState } from "react";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
@@ -14,7 +15,7 @@ import { PayoutHoldPanel } from "@/components/events/PayoutHoldPanel";
 import { SocialLink } from "@/components/global/SocialLink";
 import { routes } from "@/lib/routes";
 import { naira } from "@/views/transactions/transactionFormat";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 import dynamic from "next/dynamic";
 
 // Off the initial bundle — both are only needed once their triggering
@@ -189,11 +190,7 @@ const EventDetailsClient = ({ id }: { id: string }) => {
                   Event Status:
                 </p>
               </div>
-              <p
-                className={`text-body-s font-medium ${GetStatusClass(capitalizeWords(event?.event?.status))}`}
-              >
-                {capitalizeWords(event?.event?.status)}
-              </p>
+              <StatusBadge status={capitalizeWords(event?.event?.status)} />
             </div>
             {isRejected && event?.event?.rejection_reason ? (
               <div className={"items-center-center flex gap-6"}>

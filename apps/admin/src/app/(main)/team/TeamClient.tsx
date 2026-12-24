@@ -5,12 +5,12 @@ import { centerNumericColumns } from "@/utils/tableAlign";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
 import { PlusIcon } from "lucide-react";
-import { Button } from "@lemonade/ui";
+import { Button, StatusBadge } from "@lemonade/ui";
 import { teamHeaders } from "@/data/tableData";
 
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { capitalizeWords, formatRoleName, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords, formatRoleName } from "@/utils/helper";
 import { AvatarName } from "@/components/global/AvatarName";
 import { shortDate } from "@/views/transactions/transactionFormat";
 import PaginationComp from "@/components/global/Pagination";
@@ -136,10 +136,8 @@ function TeamClient() {
                         <td className={"p-4 font-sans text-sm font-medium whitespace-nowrap"}>
                           {shortDate(row.created_at)}
                         </td>
-                        <td
-                          className={`p-4 font-sans text-sm font-medium ${GetStatusClass(capitalizeWords(row.status))}`}
-                        >
-                          {capitalizeWords(row.status)}
+                        <td className="p-4 font-sans text-sm font-medium">
+                          <StatusBadge status={capitalizeWords(row.status)} />
                         </td>
                       </tr>
                     ))

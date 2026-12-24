@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { formatCount } from "@/lib/formatNumber";
 import { usePagination } from "@/hooks/usePagination";
 import PaginationComp from "@/components/global/Pagination";
@@ -15,7 +16,7 @@ import { useServiceListQuery } from "@/features/businesses/queries";
 import type { BusinessFilters } from "@/features/businesses/api";
 import { naira } from "@/views/transactions/transactionFormat";
 import { Chips } from "./BusinessListView";
-import { serviceStatusClass } from "./businessFormat";
+import { serviceStatusTone } from "./businessFormat";
 
 const HEADERS = [
   "SERVICE ID",
@@ -91,10 +92,8 @@ export function ServiceListView({ filters }: { filters: BusinessFilters }) {
                   <td className="p-4 font-sans text-sm font-medium">
                     {dayjs(service.start_date).format("DD MMM, YYYY hh:mm A")}
                   </td>
-                  <td
-                    className={`p-4 font-sans text-sm font-medium ${serviceStatusClass(service.status)}`}
-                  >
-                    {service.status}
+                  <td className="p-4 font-sans text-sm font-medium">
+                    <StatusBadge status={service.status} tone={serviceStatusTone(service.status)} />
                   </td>
                 </tr>
               ))

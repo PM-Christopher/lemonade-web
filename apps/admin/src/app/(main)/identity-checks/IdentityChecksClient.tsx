@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Label } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Label, StatusBadge } from "@lemonade/ui";
 import {
   useDecideIdentityMutation,
   useIdentityDetailQuery,
@@ -19,7 +19,6 @@ import { ActionMenu } from "@/components/global/ActionMenu";
 import { Avatar } from "@/components/global/Avatar";
 import PaginationComp from "@/components/global/Pagination";
 import { PillTabs } from "@/components/global/PillTabs";
-import { GetStatusClass } from "@/utils/helper";
 
 const STATUSES: IdentityStatus[] = ["pending", "approved", "rejected"];
 const TABLE_HEADERS = ["Name", "Email", "Type", "Sent", "Status", ""];
@@ -189,12 +188,13 @@ export default function IdentityChecksClient() {
                       <td className="p-4 font-sans text-sm font-medium">
                         {dayjs(item.submitted_at).format("DD MMM, YYYY hh:mm A")}
                       </td>
-                      <td
-                        className={`p-4 font-sans text-sm font-medium ${GetStatusClass(
-                          item.status === "approved" ? "Successful" : statusLabel(item.status),
-                        )}`}
-                      >
-                        {statusLabel(item.status)}
+                      <td className="p-4 font-sans text-sm font-medium">
+                        <StatusBadge
+                          status={
+                            item.status === "approved" ? "Successful" : statusLabel(item.status)
+                          }
+                          label={statusLabel(item.status)}
+                        />
                       </td>
                       <td className="p-4 font-sans text-sm font-medium">
                         {canDecide && (

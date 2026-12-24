@@ -20,6 +20,7 @@ export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
 export { FieldError } from "./field-error";
 export { Input, type InputProps } from "./input";
 export { Label } from "./label";
+export { StatusBadge, statusTone, type StatusBadgeProps, type StatusTone } from "./status-badge";
 export {
   MoneyInput,
   formatMoneyInput,

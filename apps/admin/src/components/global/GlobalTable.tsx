@@ -1,6 +1,7 @@
 import React from "react";
 import { centerNumericColumns } from "@/utils/tableAlign";
 import Image from "next/image";
+import { StatusBadge } from "@lemonade/ui";
 import { images } from "@/lib/images";
 
 // Define the type for table props
@@ -18,35 +19,6 @@ const GlobalTable: React.FC<TableProps> = ({
   currentPage = 1,
   totalPages = 1,
 }) => {
-  const getStatusClass = (status: string) => {
-    let color;
-    switch (status) {
-      case "Pending":
-      case "pending":
-      case "Draft":
-        color = "text-warning-bold"; // Text color for Pending
-        break;
-      case "Rejected":
-      case "Suspended":
-      case "Removed":
-        color = "text-red-1"; // Text color for Rejected
-        break;
-      case "Scheduled":
-        color = "text-blue-accent-2"; // Text color for Rejected
-        break;
-      case "Successful":
-      case "Success":
-      case "Completed":
-      case "Resolved":
-      case "Sent":
-      case "Active":
-        color = "text-light-green-70"; // Text color for Successful
-        break;
-      default:
-        color = "black"; // Default text color
-    }
-    return color;
-  };
   return (
     <div className="rounded-lg bg-white shadow-md">
       <table className={`min-w-full table-auto border-collapse ${centerNumericColumns(headers)}`}>
@@ -67,12 +39,7 @@ const GlobalTable: React.FC<TableProps> = ({
             content.map((row, index) => (
               <tr key={index} className="border-grey-20 h-18 border-b">
                 {Object.keys(row).map((key, cellIdx) => (
-                  <td
-                    className={`p-4 font-sans text-sm font-medium ${
-                      key === "status" || key === "STATUS" ? getStatusClass(String(row[key])) : ""
-                    }`}
-                    key={cellIdx}
-                  >
+                  <td className="p-4 font-sans text-sm font-medium" key={cellIdx}>
                     {key === "avatar" ? (
                       <div className="flex items-center gap-2">
                         <Image
@@ -84,6 +51,8 @@ const GlobalTable: React.FC<TableProps> = ({
                         />
                         {row.fullName}
                       </div>
+                    ) : key === "status" || key === "STATUS" ? (
+                      <StatusBadge status={String(row[key] ?? "")} />
                     ) : (
                       row[key]
                     )}

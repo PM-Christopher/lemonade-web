@@ -1,9 +1,10 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { Avatar } from "@/components/global/Avatar";
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { ChevronDown, MessageCircleIcon } from "lucide-react";
+import { ChevronDown, HistoryIcon, MessageCircleIcon } from "lucide-react";
 import { SocialLink } from "@/components/global/SocialLink";
 import { usersDetailPageViews } from "@/utils/pageViews";
 import ActivitiesViews from "@/views/users/ActivitiesViews";
@@ -24,7 +25,7 @@ import {
 } from "@/features/user/queries";
 import type { AdminUser } from "@/features/user/api";
 import { toApiTime, type DateRange } from "@/components/global/DateRangePicker";
-import { GetStatusClass, capitalizeWords } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 
 // Each dialog loads only when its action is used.
 const UserStatusActionModal = dynamic(() => import("@/modals/users/UserStatusActionModal"), {
@@ -218,21 +219,20 @@ function UserDetailsClient({ id }: { id: string }) {
             <p className="text-body-s font-medium">{user?.unique_id}</p>
           </Row>
           <Row label="Account Plan">
-            <div className="flex gap-1">
+            <div className="flex items-center gap-2">
               <p className="text-body-s font-medium capitalize">{user?.account_plan}</p>
               <button
                 type="button"
-                className="text-light-green text-body-s cursor-pointer font-medium"
+                className="text-light-green border-light-green hover:bg-light-green-10 text-body-s flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-0.5 font-semibold underline-offset-2 hover:underline"
                 onClick={() => setPlanOpen(true)}
               >
+                <HistoryIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 View history
               </button>
             </div>
           </Row>
           <Row label="Status">
-            <p className={`text-body-s font-medium ${GetStatusClass(statusLabel)}`}>
-              {statusLabel}
-            </p>
+            <StatusBadge status={statusLabel} />
           </Row>
           {user?.status_reason && (
             <Row label="Reason">

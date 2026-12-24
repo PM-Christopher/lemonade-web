@@ -12,13 +12,20 @@ import dayjs from "dayjs";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@lemonade/ui";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  StatusBadge,
+} from "@lemonade/ui";
 import { useDisputeListQuery } from "@/features/disputes/queries";
 import { useAssignDisputeMutation } from "@/features/disputes/mutations";
 import type { AdminDispute, DisputeFilters } from "@/features/disputes/api";
 import { useCurrentAdminQuery } from "@/features/authentication/queries";
 import { errorMessage } from "@/lib/api-error";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 
 const STATUS_OPTIONS = [
   { value: "pending", label: "Open" },
@@ -329,10 +336,11 @@ function DisputesClient() {
                             <span className="text-text-grey">N/A</span>
                           )}
                         </td>
-                        <td
-                          className={`p-4 font-sans text-sm font-medium ${GetStatusClass(isOpen ? "Pending" : "Resolved")}`}
-                        >
-                          {isOpen ? "Open" : capitalizeWords(dispute.status)}
+                        <td className="p-4 font-sans text-sm font-medium">
+                          <StatusBadge
+                            status={isOpen ? "Pending" : "Resolved"}
+                            label={isOpen ? "Open" : capitalizeWords(dispute.status)}
+                          />
                         </td>
                       </tr>
                     );

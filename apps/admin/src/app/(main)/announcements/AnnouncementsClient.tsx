@@ -10,12 +10,11 @@ import React, { useState } from "react";
 import dayjs from "dayjs";
 import dynamic from "next/dynamic";
 import { PlusIcon } from "lucide-react";
-import { Button } from "@lemonade/ui";
+import { Button, StatusBadge } from "@lemonade/ui";
 import { announcementHeaders } from "@/data/tableData";
 
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { GetStatusClass } from "@/utils/helper";
 import PaginationComp from "@/components/global/Pagination";
 import { useAnnouncementsQuery } from "@/features/announcements/queries";
 import type { AnnouncementRow } from "@/features/announcements/api";
@@ -111,10 +110,8 @@ const AnnouncementsClient = () => {
                         <td className={"p-4 font-sans text-sm font-medium"}>
                           {when(row.scheduled_at)}
                         </td>
-                        <td
-                          className={`p-4 font-sans text-sm font-medium ${GetStatusClass(announcementStatus(row.status))}`}
-                        >
-                          {announcementStatus(row.status)}
+                        <td className="p-4 font-sans text-sm font-medium">
+                          <StatusBadge status={announcementStatus(row.status)} />
                         </td>
                       </tr>
                     ))

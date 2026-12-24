@@ -1,4 +1,5 @@
 import { naira } from "@/views/transactions/transactionFormat";
+import { StatusBadge } from "@lemonade/ui";
 import { routes } from "@/lib/routes";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { centerNumericColumns } from "@/utils/tableAlign";
@@ -9,7 +10,7 @@ import DataCard from "@/components/global/DataCard";
 import PaginationComp from "@/components/global/Pagination";
 import { tribePaymentHeaders } from "@/data/tableData";
 import type { TransactionListResponse } from "@/features/transaction/api";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 
 interface TribePaymentIF {
   trx_data: TransactionListResponse | undefined;
@@ -76,10 +77,8 @@ function TribePaymentViews({ trx_data, page, onPageChange }: TribePaymentIF) {
                   <td className={"p-4 font-sans text-sm font-medium"}>
                     {row.paid_at ? dayjs(row.paid_at).format("DD MMM, YYYY hh:mmA") : "—"}
                   </td>
-                  <td
-                    className={`p-4 font-sans text-sm font-medium ${GetStatusClass(capitalizeWords(row.status))}`}
-                  >
-                    {capitalizeWords(row.status)}
+                  <td className="p-4 font-sans text-sm font-medium">
+                    <StatusBadge status={capitalizeWords(row.status)} />
                   </td>
                 </tr>
               ))

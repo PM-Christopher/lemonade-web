@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { useImageSet } from "@/components/global/useImageSet";
 import React, { useState } from "react";
 import dayjs from "dayjs";
@@ -10,7 +11,7 @@ import { AvatarName } from "@/components/global/AvatarName";
 import { useServiceDetailQuery } from "@/features/businesses/queries";
 import type { ServicePerson } from "@/features/businesses/api";
 import { naira } from "@/views/transactions/transactionFormat";
-import { serviceStatusClass } from "@/views/businesses/businessFormat";
+import { serviceStatusTone } from "@/views/businesses/businessFormat";
 
 const SettleServiceModal = dynamic(() => import("@/modals/businesses/SettleServiceModal"), {
   ssr: false,
@@ -81,7 +82,7 @@ function ServiceDetailsClient({ id }: { id: string }) {
           </Row>
           <Row label="Status">
             {service && (
-              <span className={serviceStatusClass(service.status)}>{service.status}</span>
+              <StatusBadge status={service.status} tone={serviceStatusTone(service.status)} />
             )}
           </Row>
           <Row label="Services Required">

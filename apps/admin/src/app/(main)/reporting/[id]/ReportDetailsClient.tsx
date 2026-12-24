@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { CalendarIcon, ClockIcon, MapPinIcon } from "lucide-react";
-import { FormattedText } from "@lemonade/ui";
+import { FormattedText, StatusBadge } from "@lemonade/ui";
 import { AppDispatch, RootState } from "@/redux/store";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
@@ -17,7 +17,6 @@ import {
   useResolveReportMutation,
 } from "@/features/reporting/mutations";
 import type { ReportPreview } from "@/features/reporting/api";
-import { GetStatusClass } from "@/utils/helper";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { reportStatusLabel } from "../ReportingClient";
@@ -324,7 +323,7 @@ function ReportDetailsClient({ id }: { id: string }) {
               </p>
             </Field>
             <Field label="Status">
-              <p className={`text-body-s font-medium ${GetStatusClass(status)}`}>{status}</p>
+              <StatusBadge status={status} />
             </Field>
             {report && !isPending && report.resolved_by && (
               <>

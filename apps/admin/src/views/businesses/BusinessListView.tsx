@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { usePagination } from "@/hooks/usePagination";
 import PaginationComp from "@/components/global/Pagination";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
@@ -12,7 +13,7 @@ import { routes } from "@/lib/routes";
 import { AvatarName } from "@/components/global/AvatarName";
 import { useBusinessListQuery } from "@/features/businesses/queries";
 import type { BusinessFilters } from "@/features/businesses/api";
-import { businessStatusClass, businessStatusLabel, firstWithCount } from "./businessFormat";
+import { businessStatusLabel, businessStatusTone, firstWithCount } from "./businessFormat";
 
 const HEADERS = [
   "BUSINESS ID",
@@ -84,10 +85,12 @@ export function BusinessListView({ filters }: { filters: BusinessFilters }) {
                 <td className="p-4 font-sans text-sm font-medium">
                   {dayjs(business.date_submitted).format("DD MMM, YYYY hh:mm A")}
                 </td>
-                <td
-                  className={`p-4 font-sans text-sm font-medium ${businessStatusClass(business.status)}`}
-                >
-                  {businessStatusLabel(business.status)}
+                <td className="p-4 font-sans text-sm font-medium">
+                  <StatusBadge
+                    status={business.status}
+                    label={businessStatusLabel(business.status)}
+                    tone={businessStatusTone(business.status)}
+                  />
                 </td>
               </tr>
             ))

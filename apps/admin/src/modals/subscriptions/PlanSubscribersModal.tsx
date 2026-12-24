@@ -4,12 +4,12 @@ import { centerNumericColumns } from "@/utils/tableAlign";
 import { naira } from "@/views/transactions/transactionFormat";
 import { SearchIcon, XIcon } from "lucide-react";
 import dayjs from "dayjs";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, StatusBadge } from "@lemonade/ui";
 import PaginationComp from "@/components/global/Pagination";
 import { usePlanSubscribersQuery } from "@/features/subscriptions/queries";
 import type { SubscriptionStatus } from "@/features/subscriptions/api";
 import useDebounce from "@/hooks/useDebounce";
-import { capitalizeSpecial, GetStatusClass } from "@/utils/helper";
+import { capitalizeSpecial } from "@/utils/helper";
 
 interface PlanSubscribersModalProps {
   isOpen: boolean;
@@ -116,10 +116,8 @@ function PlanSubscribersModal({ isOpen, toggle, planId, planTitle }: PlanSubscri
                       {row.billing_cycle}
                     </td>
                     <td className={"p-4 font-sans text-sm font-medium"}>{naira(row.amount)}</td>
-                    <td
-                      className={`p-4 font-sans text-sm font-medium ${GetStatusClass(capitalizeSpecial(row.status))}`}
-                    >
-                      {capitalizeSpecial(row.status)}
+                    <td className="p-4 font-sans text-sm font-medium">
+                      <StatusBadge status={capitalizeSpecial(row.status)} />
                     </td>
                     <td className={"p-4 font-sans text-sm font-medium"}>
                       {row.current_period_end

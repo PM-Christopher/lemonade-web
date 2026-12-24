@@ -23,6 +23,8 @@ export interface ImageViewerProps {
   renderPanel?: (item: ViewerItem, index: number) => React.ReactNode;
 }
 
+const FADE_MS = 150;
+
 const arrowClass =
   "absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-black shadow-md hover:bg-white focus-visible:outline-2";
 
@@ -38,6 +40,31 @@ export function ImageViewer({
   const open = index !== null && items[index] !== undefined;
   const current = open ? items[index] : null;
   const count = items.length;
+
+  // The picture on screen lags one step behind, so it can fade out before the next one fades in.
+  const [shown, setShown] = React.useState<ViewerItem | null>(null);
+  const [fading, setFading] = React.useState(false);
+  const currentKey = current?.key;
+  React.useEffect(() => {
+    if (!current) {
+      setShown(null);
+      setFading(false);
+      return;
+    }
+    if (!shown || shown.key === current.key) {
+      setShown(current);
+      return;
+    }
+    setFading(true);
+    const timer = window.setTimeout(() => {
+      setShown(current);
+      setFading(false);
+    }, FADE_MS);
+    return () => window.clearTimeout(timer);
+    // Only a change of picture should start a fade.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentKey]);
+  const display = shown ?? current;
 
   const step = React.useCallback(
     (direction: 1 | -1) => {
@@ -79,17 +106,23 @@ export function ImageViewer({
         </button>
 
         <div className="relative flex min-h-0 flex-1 items-center justify-center p-4">
-          {current &&
-            (renderMedia ? (
-              renderMedia(current)
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={current.src}
-                alt={current.alt}
-                className="max-h-full max-w-full rounded-lg object-contain"
-              />
-            ))}
+          {display && (
+            <div
+              data-testid="viewer-media"
+              className={`flex max-h-full max-w-full items-center justify-center transition-opacity duration-150 ease-in-out motion-reduce:transition-none ${fading ? "opacity-0" : "opacity-100"}`}
+            >
+              {renderMedia ? (
+                renderMedia(display)
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={display.src}
+                  alt={display.alt}
+                  className="max-h-full max-w-full rounded-lg object-contain"
+                />
+              )}
+            </div>
+          )}
           {count > 1 && (
             <>
               <button

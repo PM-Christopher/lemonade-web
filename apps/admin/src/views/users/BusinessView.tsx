@@ -1,14 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
+import dynamic from "next/dynamic";
+import { useQueryClient } from "@tanstack/react-query";
+import { userKeys } from "@/features/user/queries";
+import { ChevronRightIcon, XIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FormattedText } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, FormattedText, StatusBadge } from "@lemonade/ui";
 import RocketGreenIcon from "@/icons/rocketIconGreen.svg";
 import type { UserBusiness } from "@/features/user/api";
 import { images } from "@/lib/images";
 import { useImageSet } from "@/components/global/useImageSet";
 import { routes } from "@/lib/routes";
 import type { BusinessStatus } from "@/features/businesses/api";
-import { businessStatusClass, businessStatusLabel } from "@/views/businesses/businessFormat";
+import { businessStatusLabel, businessStatusTone } from "@/views/businesses/businessFormat";
+
+const ApproveModal = dynamic(() => import("@/modals/businesses/ApproveModal"), { ssr: false });
+const RejectModal = dynamic(() => import("@/modals/businesses/RejectModal"), { ssr: false });
 
 interface BusinessViewProps {
   businesses: UserBusiness[] | null | undefined;
@@ -30,14 +37,16 @@ const BusinessCard = ({ business }: { business: UserBusiness }) => {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className={`text-body-s font-semibold ${businessStatusClass(status)}`}>
-          {businessStatusLabel(status) ?? business.status}
-        </p>
+        <StatusBadge
+          status={business.status}
+          label={businessStatusLabel(status) ?? business.status}
+          tone={businessStatusTone(status)}
+        />
         <Link
           href={routes.BUSINESS_DETAIL(business.id)}
           className="text-light-green text-body-s font-medium underline"
         >
-          Open to review
+          Open full page
         </Link>
       </div>
       {business.rejection_reason && (
@@ -117,7 +126,119 @@ const BusinessCard = ({ business }: { business: UserBusiness }) => {
   );
 };
 
+// One row in the list. Clicking it opens the full details.
+const BusinessRow = ({ business, onOpen }: { business: UserBusiness; onOpen: () => void }) => {
+  const status = business.status as BusinessStatus;
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="hover:bg-light-grey flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3 text-left"
+    >
+      <Image
+        unoptimized
+        src={business.image || images.BUSINESS_JOB_LOGO}
+        alt=""
+        className="border-step-color h-12 w-12 shrink-0 rounded-xl border object-cover"
+        width={48}
+        height={48}
+      />
+      <div className="min-w-0 flex-1">
+        <p className="text-body-l truncate font-semibold">{business.name}</p>
+        <p className="text-text-grey text-body-s truncate">
+          {[business.city, business.country].filter(Boolean).join(", ") || "No location"}
+        </p>
+      </div>
+      <StatusBadge
+        status={business.status}
+        label={businessStatusLabel(status) ?? business.status}
+        tone={businessStatusTone(status)}
+      />
+      <ChevronRightIcon className="text-text-grey h-4 w-4 shrink-0" aria-hidden="true" />
+    </button>
+  );
+};
+
+// The full listing in a pop-up, with approve and reject for a pending one.
+const BusinessDetailsModal = ({
+  business,
+  onClose,
+}: {
+  business: UserBusiness | null;
+  onClose: () => void;
+}) => {
+  const queryClient = useQueryClient();
+  const [approveOpen, setApproveOpen] = useState(false);
+  const [rejectOpen, setRejectOpen] = useState(false);
+  // After a decision the list shows the new status.
+  const refresh = () =>
+    queryClient.invalidateQueries({ queryKey: [...userKeys.all(), "business"] });
+  const pending = business?.status === "PENDING";
+
+  return (
+    <>
+      <Dialog open={business !== null} onOpenChange={(open) => !open && onClose()}>
+        <DialogContentBare className="w-fit max-w-none gap-0 border-0 bg-transparent p-0 shadow-none">
+          <DialogTitle className="sr-only">Business details</DialogTitle>
+          <div className="flex max-h-[85vh] w-160 max-w-[92vw] flex-col rounded-xl bg-white">
+            <div className="flex items-center justify-between border-b p-4">
+              <p className="text-body-xl font-semibold">Business details</p>
+              <button type="button" aria-label="Close" onClick={onClose}>
+                <XIcon />
+              </button>
+            </div>
+            <div className="overflow-y-auto p-4">
+              {business && <BusinessCard business={business} />}
+            </div>
+            {pending && (
+              <div className="flex justify-end gap-2 border-t p-4">
+                <button
+                  type="button"
+                  className="border-red-2 bg-red-1 h-11 rounded-xl border px-5 text-white"
+                  onClick={() => setRejectOpen(true)}
+                >
+                  <span className="text-body-l font-medium">Reject</span>
+                </button>
+                <button
+                  type="button"
+                  className="bg-gradient-green h-11 rounded-xl px-5 text-white"
+                  onClick={() => setApproveOpen(true)}
+                >
+                  <span className="text-body-l font-medium">Approve</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </DialogContentBare>
+      </Dialog>
+      {business && (
+        <>
+          <ApproveModal
+            isOpen={approveOpen}
+            toggle={() => {
+              setApproveOpen(false);
+              void refresh();
+            }}
+            id={business.id}
+          />
+          <RejectModal
+            isOpen={rejectOpen}
+            toggle={() => {
+              setRejectOpen(false);
+              void refresh();
+            }}
+            id={business.id}
+          />
+        </>
+      )}
+    </>
+  );
+};
+
 const BusinessView = ({ businesses, loading }: BusinessViewProps) => {
+  const [openId, setOpenId] = useState<string | null>(null);
+
   if (!businesses || businesses.length === 0) {
     return (
       <p className="text-text-grey text-body-s p-6 font-normal">
@@ -127,13 +248,18 @@ const BusinessView = ({ businesses, loading }: BusinessViewProps) => {
   }
 
   return (
-    <div className="flex flex-col gap-10 p-6">
-      {businesses.length > 1 && (
-        <p className="text-text-grey text-body-s">{businesses.length} listings</p>
-      )}
+    <div className="flex flex-col gap-3 p-6">
+      <p className="text-text-grey text-body-s">
+        {businesses.length} {businesses.length === 1 ? "listing" : "listings"}. Select one to see
+        the details.
+      </p>
       {businesses.map((business) => (
-        <BusinessCard key={business.id} business={business} />
+        <BusinessRow key={business.id} business={business} onOpen={() => setOpenId(business.id)} />
       ))}
+      <BusinessDetailsModal
+        business={businesses.find((business) => business.id === openId) ?? null}
+        onClose={() => setOpenId(null)}
+      />
     </div>
   );
 };

@@ -3,10 +3,9 @@ import React, { useState } from "react";
 import dayjs from "dayjs";
 import dynamic from "next/dynamic";
 import { useSelector } from "react-redux";
-import { FormattedText } from "@lemonade/ui";
+import { FormattedText, StatusBadge } from "@lemonade/ui";
 import { RootState } from "@/redux/store";
 import { useAnnouncementDetailQuery } from "@/features/announcements/queries";
-import { GetStatusClass } from "@/utils/helper";
 
 const AnnouncementModal = dynamic(() => import("@/modals/announcements/AnnouncementModal"), {
   ssr: false,
@@ -74,7 +73,7 @@ function AnnouncementDetailsClient({ id }: { id: string }) {
               </Field>
             )}
             <Field label="Status">
-              <p className={`text-body-s font-medium ${GetStatusClass(status)}`}>{status}</p>
+              <StatusBadge status={status} />
             </Field>
           </div>
         </div>

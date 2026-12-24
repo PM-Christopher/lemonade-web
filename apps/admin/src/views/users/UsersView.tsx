@@ -1,11 +1,12 @@
 import { AvatarName } from "@/components/global/AvatarName";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { centerNumericColumns } from "@/utils/tableAlign";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useMemo, useState } from "react";
 import { usersHeaders } from "@/data/tableData";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 import PaginationComp from "@/components/global/Pagination";
 
 import useSearchParams from "@/hooks/useSearchParams";
@@ -123,8 +124,8 @@ function UsersViews({ userData: rawUserData, menuOption, page, onPageChange }: U
                   </td>
                   <td className={"p-4 font-sans text-sm font-medium"}>{row.location}</td>
                   <td className={`p-4 font-sans text-sm font-medium`}>{row.date_joined}</td>
-                  <td className={`p-4 font-sans text-sm font-medium ${GetStatusClass(row.status)}`}>
-                    {capitalizeWords(row.status)}
+                  <td className="p-4 font-sans text-sm font-medium">
+                    <StatusBadge status={row.status} label={capitalizeWords(row.status)} />
                   </td>
                 </tr>
               ))

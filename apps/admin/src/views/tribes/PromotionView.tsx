@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { images } from "@/lib/images";
 import { centerNumericColumns } from "@/utils/tableAlign";
@@ -7,7 +8,7 @@ import DataCard from "@/components/global/DataCard";
 import PaginationComp from "@/components/global/Pagination";
 import { useNavigation } from "@/hooks/useNavigation";
 import { routes } from "@/lib/routes";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 import { promotionMainHeaders } from "@/data/tableData";
 import { AvatarName } from "@/components/global/AvatarName";
 import type { DateRange } from "@/components/global/DateRangePicker";
@@ -107,10 +108,8 @@ const PromotionView = ({
                     <td className={"p-4 font-sans text-sm font-medium"}>
                       {dayjs(row.date_paid).format("DD MMM, YYYY hh:mm A")}
                     </td>
-                    <td
-                      className={`p-4 font-sans text-sm font-medium ${GetStatusClass(capitalizeWords(row.status))}`}
-                    >
-                      {capitalizeWords(row.status)}
+                    <td className="p-4 font-sans text-sm font-medium">
+                      <StatusBadge status={capitalizeWords(row.status)} />
                     </td>
                   </tr>
                 ))

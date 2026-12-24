@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { ImageViewer } from "./image-viewer";
 
 const items = [
@@ -23,6 +23,25 @@ describe("ImageViewer", () => {
     expect(onIndexChange).toHaveBeenLastCalledWith(1);
     fireEvent.click(screen.getByLabelText("Previous image"));
     expect(onIndexChange).toHaveBeenLastCalledWith(2);
+  });
+
+  it("fades the old picture out before the next one fades in", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(
+      <ImageViewer items={items} index={0} onIndexChange={vi.fn()} onClose={vi.fn()} />,
+    );
+    expect(screen.getByAltText("First")).toBeInTheDocument();
+
+    rerender(<ImageViewer items={items} index={1} onIndexChange={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.getByTestId("viewer-media")).toHaveClass("opacity-0");
+    expect(screen.getByAltText("First")).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.getByTestId("viewer-media")).toHaveClass("opacity-100");
+    expect(screen.getByAltText("Second")).toBeInTheDocument();
+    vi.useRealTimers();
   });
 
   it("moves with the arrow keys", () => {

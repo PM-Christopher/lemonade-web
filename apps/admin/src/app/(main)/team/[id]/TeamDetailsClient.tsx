@@ -13,8 +13,15 @@ import { RootState } from "@/redux/store";
 import { useCurrentAdminQuery } from "@/features/authentication/queries";
 import { useTeamActivityLogsQuery, useTeamDetailQuery } from "@/features/team/queries";
 import { useChangeTeamPasswordMutation } from "@/features/team/mutations";
-import { capitalizeWords, formatRoleName, GetStatusClass } from "@/utils/helper";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@lemonade/ui";
+import { capitalizeWords, formatRoleName } from "@/utils/helper";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  StatusBadge,
+} from "@lemonade/ui";
 
 const UpdatePasswordModal = dynamic(() => import("@/modals/team/UpdatePasswordModal"), {
   ssr: false,
@@ -89,11 +96,10 @@ function TeamDetailsClient({ id }: { id: string }) {
               <p className="text-body-s font-medium">{team?.unique_id || "N/A"}</p>
             </Field>
             <Field label="Status">
-              <p
-                className={`text-body-s font-medium ${GetStatusClass(capitalizeWords(team?.status ?? ""))}`}
-              >
-                {team?.status ? capitalizeWords(team.status) : "N/A"}
-              </p>
+              <StatusBadge
+                status={capitalizeWords(team?.status ?? "")}
+                label={team?.status ? capitalizeWords(team.status) : "N/A"}
+              />
             </Field>
             <Field label="Role">
               <p className="text-body-s font-medium">{formatRoleName(team?.role) || "N/A"}</p>

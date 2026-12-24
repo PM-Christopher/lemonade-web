@@ -1,4 +1,5 @@
 import { routes } from "@/lib/routes";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { images } from "@/lib/images";
 import { centerNumericColumns } from "@/utils/tableAlign";
@@ -8,7 +9,7 @@ import DataCard from "@/components/global/DataCard";
 import { eventMainHeaders } from "@/data/tableData";
 import PaginationComp from "@/components/global/Pagination";
 import { AvatarName } from "@/components/global/AvatarName";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
+import { capitalizeWords } from "@/utils/helper";
 import dayjs from "dayjs";
 import type { DateRange } from "@/components/global/DateRangePicker";
 
@@ -131,10 +132,8 @@ const EventView = ({ pageData, status = "", range = null }: EventViewProps) => {
                         ? dayjs(row.date_created_at).format("DD MMM, YYYY hh:mm A")
                         : row?.date_created_at}
                     </td>
-                    <td
-                      className={`p-4 font-sans text-sm font-medium ${GetStatusClass(capitalizeWords(row?.status))}`}
-                    >
-                      {capitalizeWords(row?.status)}
+                    <td className="p-4 font-sans text-sm font-medium">
+                      <StatusBadge status={capitalizeWords(row?.status)} />
                     </td>
                   </tr>
                 ))

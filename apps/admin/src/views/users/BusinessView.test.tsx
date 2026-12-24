@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import type { UserBusiness } from "@/features/user/api";
 
@@ -8,6 +9,8 @@ vi.mock("next/image", () => ({
     <img src={src} alt={alt} />
   ),
 }));
+vi.mock("@/modals/businesses/ApproveModal", () => ({ default: () => null }));
+vi.mock("@/modals/businesses/RejectModal", () => ({ default: () => null }));
 vi.mock("@/icons/rocketIconGreen.svg", () => ({ default: () => null }));
 
 const { default: BusinessView } = await import("./BusinessView");
@@ -32,33 +35,58 @@ const make = (id: string, name: string, status: string, reason?: string): UserBu
   rejection_reason: reason ?? null,
 });
 
-describe("BusinessView", () => {
-  it("shows every listing the user has, each with its status and a review link", () => {
-    render(
-      <BusinessView
-        loading={false}
-        businesses={[
-          make("1", "Third", "PENDING"),
-          make("2", "Second", "PENDING"),
-          make("3", "First", "REJECTED", "Photos are unclear"),
-        ]}
-      />,
-    );
+const renderView = (businesses: UserBusiness[]) =>
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <BusinessView loading={false} businesses={businesses} />
+    </QueryClientProvider>,
+  );
 
-    expect(screen.getByText("3 listings")).toBeInTheDocument();
+describe("BusinessView", () => {
+  it("lists every business as a row with its status", () => {
+    renderView([
+      make("1", "Third", "PENDING"),
+      make("2", "Second", "PENDING"),
+      make("3", "First", "REJECTED", "Photos are unclear"),
+    ]);
+
+    expect(screen.getByText(/3 listings/)).toBeInTheDocument();
     expect(screen.getByText("Third")).toBeInTheDocument();
     expect(screen.getByText("Second")).toBeInTheDocument();
-    expect(screen.getByText("First")).toBeInTheDocument();
     expect(screen.getAllByText("Pending")).toHaveLength(2);
-    expect(screen.getByText("Photos are unclear")).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Open to review" })[2]).toHaveAttribute(
+    expect(screen.getByText("Rejected")).toBeInTheDocument();
+    // Details stay hidden until a row is picked.
+    expect(screen.queryByText("Photos are unclear")).not.toBeInTheDocument();
+  });
+
+  it("opens the full details with approve and reject for a pending listing", () => {
+    renderView([
+      make("1", "Third", "PENDING"),
+      make("3", "First", "REJECTED", "Photos are unclear"),
+    ]);
+
+    fireEvent.click(screen.getByRole("button", { name: /Third/ }));
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open full page" })).toHaveAttribute(
       "href",
-      "/businesses/3",
+      "/businesses/1",
     );
+    expect(screen.getByRole("button", { name: "Approve" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reject" })).toBeInTheDocument();
+  });
+
+  it("shows the reason for a rejected listing and no approve button", () => {
+    renderView([make("3", "First", "REJECTED", "Photos are unclear")]);
+
+    fireEvent.click(screen.getByRole("button", { name: /First/ }));
+
+    expect(screen.getByText("Photos are unclear")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Approve" })).not.toBeInTheDocument();
   });
 
   it("says so when the user has none", () => {
-    render(<BusinessView loading={false} businesses={[]} />);
+    renderView([]);
 
     expect(screen.getByText("This user has no business listed.")).toBeInTheDocument();
   });

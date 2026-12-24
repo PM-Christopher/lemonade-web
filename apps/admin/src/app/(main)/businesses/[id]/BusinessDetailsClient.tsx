@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import type { ServiceJobRow } from "@/features/businesses/api";
 import { useNavigation } from "@/hooks/useNavigation";
 import { routes } from "@/lib/routes";
 import { naira } from "@/views/transactions/transactionFormat";
-import { businessStatusClass, businessStatusLabel } from "@/views/businesses/businessFormat";
+import { businessStatusLabel, businessStatusTone } from "@/views/businesses/businessFormat";
 
 // Off the initial bundle — each modal is only needed once its triggering action fires.
 const ApproveModal = dynamic(() => import("@/modals/businesses/ApproveModal"), { ssr: false });
@@ -244,9 +245,11 @@ function BusinessDetailsClient({ id }: { id: string }) {
             )}
             <p className="flex items-center gap-2">
               {business && (
-                <span className={`text-body-s font-medium ${businessStatusClass(business.status)}`}>
-                  {businessStatusLabel(business.status)}
-                </span>
+                <StatusBadge
+                  status={business.status}
+                  label={businessStatusLabel(business.status)}
+                  tone={businessStatusTone(business.status)}
+                />
               )}
               {status === "SUSPENDED" && business?.rejection_reason && (
                 <span className="text-meta rounded bg-white/70 px-2 py-0.5">

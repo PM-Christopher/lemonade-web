@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import React, { useState } from "react";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
@@ -11,7 +12,6 @@ import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { useEventPromotionQuery } from "@/features/events/queries";
 import { useCompleteEventPromotionMutation } from "@/features/events/mutations";
-import { capitalizeWords, GetStatusClass } from "@/utils/helper";
 
 const ChatModal = dynamic(() => import("@/modals/users/ChatModal"), { ssr: false });
 const SchedulePromotionModal = dynamic(() => import("@/modals/events/SchedulePromotionModal"), {
@@ -89,9 +89,7 @@ const EventPromotionDetailsClient = ({ id }: { id: string }) => {
                 : "N/A"}
             </SummaryRow>
             <SummaryRow label={"Promotion Status:"}>
-              <span className={GetStatusClass(capitalizeWords(summary?.status))}>
-                {capitalizeWords(summary?.status)}
-              </span>
+              <StatusBadge status={summary?.status} />
             </SummaryRow>
             {isCompleted ? null : (
               <div className={"mt-10 flex justify-between gap-6"}>

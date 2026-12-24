@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { BackHeader } from "@/components/global/BackHeader";
 import { ChevronRight } from "lucide-react";
-import { Button } from "@lemonade/ui";
+import { Button, StatusBadge } from "@lemonade/ui";
 import RewardsHistorySideMenu from "@/components/settings/RewardsHistorySideMenu";
 import TribeHistorySideMenu from "@/components/settings/TribeHistorySideMenu";
 
@@ -26,6 +26,17 @@ import { routes } from "@/lib/routes";
 import { secondaryButtonClass } from "@/lib/ui-classes";
 
 // Loaded only when the bank account form is opened.
+// What each payout status reads as on screen.
+const PAYOUT_LABELS: Record<string, string> = {
+  processing: "Processing",
+  completed: "Completed",
+  successful: "Completed",
+  failed: "Failed",
+  pending: "Pending",
+  cancelled: "Cancelled",
+  rejected: "Declined",
+};
+
 const BankAccountModal = dynamic(() => import("@/components/global/BankAccountModal"), {
   ssr: false,
 });
@@ -308,49 +319,11 @@ function WalletSettingsClient() {
                           {history?.date}
                         </p>
                       </div>
-                      {history?.status === "processing" && (
-                        <div className="bg-warning rounded-lg px-2 py-1">
-                          <p className="font-semi-normal text-warning-bold text-meta leading-normal">
-                            Processing
-                          </p>
-                        </div>
-                      )}
-                      {history?.status === "completed" ||
-                        (history?.status === "successful" && (
-                          <div className="bg-light-green-60 rounded-lg px-2 py-1">
-                            <p className="font-semi-normal text-light-green-70 text-meta leading-normal">
-                              Completed
-                            </p>
-                          </div>
-                        ))}
-                      {history?.status === "failed" && (
-                        <div className="bg-red-3 rounded-lg px-2 py-1">
-                          <p className="font-semi-normal text-red-1 text-meta leading-normal">
-                            Failed
-                          </p>
-                        </div>
-                      )}
-                      {history?.status === "pending" && (
-                        <div className="bg-warning rounded-lg px-2 py-1">
-                          <p className="font-semi-normal text-warning-bold text-meta leading-normal">
-                            Pending
-                          </p>
-                        </div>
-                      )}
-                      {history?.status === "cancelled" && (
-                        <div className="bg-light_grey rounded-lg px-2 py-1">
-                          <p className="font-semi-normal text-text-grey text-meta leading-normal">
-                            Cancelled
-                          </p>
-                        </div>
-                      )}
-                      {history?.status === "rejected" && (
-                        <div className="bg-red-3 rounded-lg px-2 py-1">
-                          <p className="font-semi-normal text-red-1 text-meta leading-normal">
-                            Declined
-                          </p>
-                        </div>
-                      )}
+                      <StatusBadge
+                        status={history?.status}
+                        label={PAYOUT_LABELS[history?.status ?? ""]}
+                        tone={history?.status === "cancelled" ? "neutral" : undefined}
+                      />
                       {history?.can_cancel && (
                         <Button
                           variant="outline"

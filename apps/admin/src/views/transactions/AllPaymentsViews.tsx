@@ -1,4 +1,5 @@
 import { currencyAmount } from "@/views/transactions/transactionFormat";
+import { StatusBadge } from "@lemonade/ui";
 import React, { useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { centerNumericColumns } from "@/utils/tableAlign";
@@ -9,7 +10,7 @@ import PaginationComp from "@/components/global/Pagination";
 import { useAllPaymentsQuery } from "@/features/transaction/queries";
 import type { PaymentStatus, PaymentType } from "@/features/transaction/api";
 import useDebounce from "@/hooks/useDebounce";
-import { capitalizeSpecial, GetStatusClass } from "@/utils/helper";
+import { capitalizeSpecial } from "@/utils/helper";
 
 const HEADERS = ["REFERENCE", "USER", "TYPE", "AMOUNT", "PROVIDER", "DATE", "STATUS"];
 
@@ -134,10 +135,8 @@ function AllPaymentsViews() {
                   <td className={"p-4 font-sans text-sm font-medium"}>
                     {dayjs(row.paid_at ?? row.created_at).format("DD MMM, YYYY hh:mmA")}
                   </td>
-                  <td
-                    className={`p-4 font-sans text-sm font-medium ${GetStatusClass(capitalizeSpecial(row.status))}`}
-                  >
-                    {capitalizeSpecial(row.status)}
+                  <td className="p-4 font-sans text-sm font-medium">
+                    <StatusBadge status={capitalizeSpecial(row.status)} />
                   </td>
                 </tr>
               ))

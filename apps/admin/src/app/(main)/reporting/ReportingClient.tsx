@@ -8,13 +8,19 @@ import dayjs from "dayjs";
 import Image from "next/image";
 import { SearchIcon } from "lucide-react";
 import { ManageCategoriesLink } from "@/components/categories/ManageCategoriesLink";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@lemonade/ui";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  StatusBadge,
+} from "@lemonade/ui";
 import { reportHeaders } from "@/data/tableData";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { useReportsQuery } from "@/features/reporting/queries";
 import type { ReportRow } from "@/features/reporting/api";
-import { GetStatusClass } from "@/utils/helper";
 import PaginationComp from "@/components/global/Pagination";
 import DateRangePicker, { toApiTime, type DateRange } from "@/components/global/DateRangePicker";
 import useDebounce from "@/hooks/useDebounce";
@@ -149,10 +155,8 @@ function ReportingClient() {
                       <td className="p-4 font-sans text-sm font-medium">
                         {dayjs(row.date_submitted_iso).format("DD MMM, YYYY hh:mm A")}
                       </td>
-                      <td
-                        className={`p-4 font-sans text-sm font-medium ${GetStatusClass(reportStatusLabel(row.status))}`}
-                      >
-                        {reportStatusLabel(row.status)}
+                      <td className="p-4 font-sans text-sm font-medium">
+                        <StatusBadge status={reportStatusLabel(row.status)} />
                       </td>
                     </tr>
                   ))

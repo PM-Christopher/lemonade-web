@@ -148,13 +148,14 @@ const AffiliateUserClient = ({ id }: { id: string }) => {
                     </div>
                   </div>
                 </div>
-                <div
-                  className="flex cursor-pointer items-center gap-2 p-3 px-4"
+                <button
+                  type="button"
+                  className="text-light-green hover:bg-light-green-10 m-3 flex cursor-pointer items-center gap-2 rounded-lg border border-current px-3 py-1.5 hover:underline"
                   onClick={toggleHistoryOpen}
                 >
-                  <p className="text-light-green text-body-l font-medium">View history</p>
-                  <ChevronRight className="text-light-green" />
-                </div>
+                  <span className="text-body-l font-semibold">View history</span>
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>

@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import React, { useState } from "react";
@@ -101,9 +102,11 @@ const JobsCard: React.FC<JobCardInterface> = ({ jobs, type, toggleMenu }) => {
                   </div>
                   <div className="flex items-center gap-2">
                     {rowHint(job) && (
-                      <span className="bg-warning text-warning-bold text-meta rounded-full px-2 py-0.5 leading-normal font-medium">
-                        {rowHint(job)}
-                      </span>
+                      <StatusBadge
+                        status="pending"
+                        label={rowHint(job) ?? undefined}
+                        tone={job.status === "IN_DISPUTE" ? "danger" : "warning"}
+                      />
                     )}
                     <ChevronRight className="text-text-grey" />
                   </div>
