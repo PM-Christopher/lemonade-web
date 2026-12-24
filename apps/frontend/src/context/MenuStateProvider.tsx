@@ -15,7 +15,11 @@ export type MenuItem = {
 const STORAGE_KEY = "menu_state_v1";
 
 const DEFAULT_MENU_STATE: MenuItem[] = [
-  { menuTitle: "tribe", menuOption: ["discover", "tln", "mine"], active: "discover" },
+  {
+    menuTitle: "tribe",
+    menuOption: ["feed", "discover", "tln", "created", "joined", "saved"],
+    active: "feed",
+  },
   { menuTitle: "event", menuOption: ["events", "organizer", "agent"], active: "events" },
   { menuTitle: "business", menuOption: ["business", "listings"], active: "business" },
   { menuTitle: "home", menuOption: [], active: "" },

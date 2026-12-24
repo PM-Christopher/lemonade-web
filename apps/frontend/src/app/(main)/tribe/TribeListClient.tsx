@@ -41,7 +41,7 @@ export default function TribeListClient() {
   // The tab is remembered between visits.
   // "mine" was one tab before it split into Created and Joined.
   const saved = getActive("tribe");
-  const persistedTribeType = !saved || saved === "mine" ? "discover" : saved;
+  const persistedTribeType = !saved || saved === "mine" ? "feed" : saved;
   const [tribeType, setTribeType] = useState(persistedTribeType);
   const [seenTribeType, setSeenTribeType] = useState(persistedTribeType);
   if (persistedTribeType !== seenTribeType) {
