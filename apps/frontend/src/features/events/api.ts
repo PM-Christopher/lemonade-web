@@ -110,6 +110,7 @@ export type AffiliateDashboardResponse = [
 // What a shared event link shows to anyone, signed in or not.
 export interface PublicEvent {
   id: string;
+  slug: string;
   event_name: string;
   event_image: string | null;
   event_description: string | null;

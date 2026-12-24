@@ -45,6 +45,7 @@ export interface EventInterface {
   status?: string;
   rejection_reason?: string | null;
   share_link?: string;
+  slug?: string;
 }
 
 export interface TicketInterface {
