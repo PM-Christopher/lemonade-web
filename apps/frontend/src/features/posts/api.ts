@@ -21,6 +21,7 @@ export interface TipResult {
 
 export interface PostPreview {
   id: string;
+  slug: string;
   topic: string;
   excerpt: string;
   image: string | null;

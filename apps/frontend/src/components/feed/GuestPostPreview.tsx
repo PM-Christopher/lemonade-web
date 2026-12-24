@@ -7,7 +7,7 @@ import { routes } from "@/lib/routes";
 
 /** A read-only post for signed-out visitors, with a way to log in or sign up. */
 export function GuestPostPreview({ post }: { post: PostPreview }) {
-  const loginHref = `${routes.LOGIN}?next=${encodeURIComponent(routes.POST(post.id))}`;
+  const loginHref = `${routes.LOGIN}?next=${encodeURIComponent(routes.POST(post.slug))}`;
 
   return (
     <main className="bg-light_grey min-h-screen">

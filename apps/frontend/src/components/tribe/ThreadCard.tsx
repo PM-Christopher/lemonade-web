@@ -195,7 +195,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
 
   // --- Share a link to this post
   const share = async () => {
-    const url = `${window.location.origin}${routes.POST(thread.id)}`;
+    const url = `${window.location.origin}${routes.POST(thread.slug ?? thread.id)}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: thread.topic || "Post on Lemonade", url });

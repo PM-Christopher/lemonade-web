@@ -49,7 +49,7 @@ export function FeedCard({
 
   const author = thread.created_by?.user;
   const tribe = thread.tribe;
-  const postHref = routes.POST(thread.id);
+  const postHref = routes.POST(thread.slug ?? thread.id);
   // A tribe post opens its tribe. A public post opens its own page.
   // It opens the tribe at that very thread, so the reader lands on the post they picked.
   const detailHref = tribe ? `${routes.TRIBE_DETAIL(tribe.slug)}?thread=${thread.id}` : postHref;

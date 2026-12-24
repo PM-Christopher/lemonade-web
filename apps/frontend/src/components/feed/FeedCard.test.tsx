@@ -137,6 +137,20 @@ describe("FeedCard", () => {
     );
   });
 
+  it("shares the slug link when the post has one", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { share: undefined, clipboard: { writeText } });
+    render(<FeedCard thread={{ ...thread(), slug: "just-opened-my-shop-4821" }} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Share" }));
+
+    await vi.waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith(
+        expect.stringContaining("/post/just-opened-my-shop-4821"),
+      ),
+    );
+  });
+
   it("offers a tip on someone else's post, and not on the reader's own", () => {
     const { rerender } = render(<FeedCard thread={thread()} viewerUsername="someone" />);
 

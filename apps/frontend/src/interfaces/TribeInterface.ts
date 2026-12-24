@@ -108,6 +108,7 @@ export interface ThreadComment {
 
 export interface Thread {
   id: string;
+  slug?: string | null;
   owner: boolean;
   user: UserInterface;
   topic: string;
