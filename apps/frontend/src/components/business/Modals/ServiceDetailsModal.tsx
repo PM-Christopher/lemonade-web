@@ -5,17 +5,20 @@ import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
 import CloseIcon from "@/images/icons/close.svg";
-import ClockIconOrange from "@/images/icons/clockIconOrange.svg";
-import { Button, Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import {
+  Button,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  StatusBadge,
+  type StatusTone,
+} from "@lemonade/ui";
 import { formatMinorNaira } from "@/lib/formatNumber";
 import { formatStringUCFirst, getInitials } from "@/lib/helper";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 
 import ConfirmPaymentModal from "@/components/business/Modals/ConfirmPaymentModal";
-import CheckGIcon from "@/images/icons/checkGreenIcon.svg";
-import CheckPIcon from "@/images/icons/checkPurpleIcon.svg";
-import CloseRedIcon from "@/images/icons/closeRedIcon.svg";
 import PayNowModal from "@/components/business/Modals/PayNowModal";
 import DisputeJobModal from "@/components/business/Modals/DisputeJobModal";
 import SubmitDisputeModal from "@/components/business/Modals/SubmitDisputeModal";
@@ -34,35 +37,13 @@ type ServiceDetailsInterface = {
   loading: boolean;
 };
 
-type StatusBadge = { label: string; className: string; icon: React.ReactNode };
-
-const STATUS_BADGES: Record<string, StatusBadge> = {
-  PENDING: {
-    label: "Awaiting",
-    className: "bg-warning text-warning-bold",
-    icon: <ClockIconOrange />,
-  },
-  ACCEPTED: {
-    label: "Accepted",
-    className: "bg-purple-1 text-blue-accent-1",
-    icon: <CheckPIcon />,
-  },
-  REJECTED: { label: "Rejected", className: "bg-red-accent-1 text-red-1", icon: <CloseRedIcon /> },
-  IN_PROGRESS: {
-    label: "In progress",
-    className: "bg-warning text-warning-bold",
-    icon: <ClockIconOrange />,
-  },
-  IN_DISPUTE: {
-    label: "In dispute",
-    className: "bg-red-accent-1 text-red-1",
-    icon: <CloseRedIcon />,
-  },
-  COMPLETED: {
-    label: "Completed",
-    className: "bg-light-green-60 text-light-green-70",
-    icon: <CheckGIcon />,
-  },
+const STATUS_BADGES: Record<string, { label: string; tone: StatusTone }> = {
+  PENDING: { label: "Awaiting", tone: "warning" },
+  ACCEPTED: { label: "Accepted", tone: "info" },
+  REJECTED: { label: "Rejected", tone: "danger" },
+  IN_PROGRESS: { label: "In progress", tone: "warning" },
+  IN_DISPUTE: { label: "In dispute", tone: "danger" },
+  COMPLETED: { label: "Completed", tone: "success" },
 };
 
 const Notice = ({ children }: { children: React.ReactNode }) => (
@@ -215,12 +196,12 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
               {badge && (
                 <div>
                   <p className="text-text-grey text-body-s font-normal">Service status</p>
-                  <div
-                    className={`mt-2 flex w-fit items-center gap-2 rounded-xl p-0.5 px-2 ${badge.className}`}
-                  >
-                    {badge.icon}
-                    <p className="font-semi-normal text-body-s">{badge.label}</p>
-                  </div>
+                  <StatusBadge
+                    status={status}
+                    label={badge.label}
+                    tone={badge.tone}
+                    className="mt-2"
+                  />
                 </div>
               )}
 

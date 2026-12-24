@@ -16,7 +16,14 @@ import GoLive from "@/images/icons/goLive.svg";
 import { Share2 as ShareIcon } from "lucide-react";
 import { useAppDispatch } from "@/redux/hook";
 import { useDeleteEventMutation, usePublishEventMutation } from "@/features/events/mutations";
-import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from "@lemonade/ui";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  StatusBadge,
+} from "@lemonade/ui";
 import { errorMessage } from "@/lib/api-error";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
@@ -34,19 +41,19 @@ function reviewBarFor(event: EventInterface) {
       return {
         label: "Awaiting approval",
         note: "We are reviewing this event. It goes live once approved.",
-        className: "bg-warning text-warning-bold",
+        tone: "warning" as const,
       };
     case "REJECTED":
       return {
         label: "Not approved",
         note: event.rejection_reason ?? undefined,
-        className: "bg-red-50 text-red-600",
+        tone: "danger" as const,
       };
     case "SUSPENDED":
       return {
         label: "Suspended",
         note: event.rejection_reason ?? undefined,
-        className: "bg-red-50 text-red-600",
+        tone: "danger" as const,
       };
     default:
       return null;
@@ -135,21 +142,14 @@ const OrganizerEventCard: React.FC<OrganizerEventInterface> = ({ draft, event })
             width={230}
             height={230}
           />
-          {draft && (
-            <div className="bg-warning absolute top-0 right-0 rounded-tl-none rounded-tr-lg rounded-br-lg rounded-bl-lg p-1 px-2">
-              <p className="text-warning-bold text-label text-center font-sans font-semibold">
-                Draft
-              </p>
-            </div>
-          )}
+          {draft && <StatusBadge status="Draft" className="absolute top-2 right-2" />}
         </div>
         {reviewBar && (
-          <div
-            role="status"
-            className={`mt-2 rounded-lg px-2 py-1.5 text-center ${reviewBar.className}`}
-          >
-            <p className="text-label font-sans font-semibold">{reviewBar.label}</p>
-            {reviewBar.note && <p className="text-meta mt-0.5 font-sans">{reviewBar.note}</p>}
+          <div role="status" className="mt-2 flex flex-col items-center gap-1 text-center">
+            <StatusBadge status={event.status} label={reviewBar.label} tone={reviewBar.tone} />
+            {reviewBar.note && (
+              <p className="text-meta text-text-grey font-sans">{reviewBar.note}</p>
+            )}
           </div>
         )}
         <div className="mt-2 flex justify-between px-2">
