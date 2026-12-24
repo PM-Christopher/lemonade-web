@@ -3141,6 +3141,28 @@
     },
     {
         "method": "POST",
+        "uri": "/v1/user/auth/apple",
+        "name": "v1.user.auth.apple",
+        "guard": null,
+        "formRequest": "App\\Http\\Requests\\Identity\\SocialSignInRequest",
+        "fields": {
+            "token": [
+                "required",
+                "string"
+            ],
+            "password": [
+                "nullable",
+                "string"
+            ],
+            "name": [
+                "nullable",
+                "string",
+                "max:120"
+            ]
+        }
+    },
+    {
+        "method": "POST",
         "uri": "/v1/user/auth/check-otp",
         "name": "v1.user.auth.check-otp",
         "guard": "user",
@@ -3149,6 +3171,28 @@
             "code": [
                 "numeric",
                 "required"
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/user/auth/facebook",
+        "name": "v1.user.auth.facebook",
+        "guard": null,
+        "formRequest": "App\\Http\\Requests\\Identity\\SocialSignInRequest",
+        "fields": {
+            "token": [
+                "required",
+                "string"
+            ],
+            "password": [
+                "nullable",
+                "string"
+            ],
+            "name": [
+                "nullable",
+                "string",
+                "max:120"
             ]
         }
     },
@@ -3171,7 +3215,7 @@
         "uri": "/v1/user/auth/google",
         "name": "v1.user.auth.google",
         "guard": null,
-        "formRequest": "App\\Http\\Requests\\Identity\\SignInWithGoogleRequest",
+        "formRequest": "App\\Http\\Requests\\Identity\\SocialSignInRequest",
         "fields": {
             "token": [
                 "required",
@@ -3180,6 +3224,11 @@
             "password": [
                 "nullable",
                 "string"
+            ],
+            "name": [
+                "nullable",
+                "string",
+                "max:120"
             ]
         }
     },

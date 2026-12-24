@@ -14,6 +14,8 @@ const setCookie = vi.fn();
 vi.mock("@/features/authentication/mutations", () => ({
   useLoginMutation: () => ({ mutateAsync: loginMutateAsync }),
   useGoogleAuthMutation: () => ({ mutateAsync: googleMutateAsync }),
+  useFacebookAuthMutation: () => ({ mutateAsync: vi.fn() }),
+  useAppleAuthMutation: () => ({ mutateAsync: vi.fn() }),
 }));
 vi.mock("@/components/layouts/AuthLayout", () => ({
   default: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,

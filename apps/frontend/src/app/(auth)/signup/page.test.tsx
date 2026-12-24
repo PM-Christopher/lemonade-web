@@ -10,6 +10,8 @@ vi.mock("@/features/authentication/authApi", () => ({
 
 vi.mock("@/features/authentication/mutations", () => ({
   useGoogleAuthMutation: () => ({ mutateAsync: vi.fn() }),
+  useFacebookAuthMutation: () => ({ mutateAsync: vi.fn() }),
+  useAppleAuthMutation: () => ({ mutateAsync: vi.fn() }),
 }));
 
 vi.mock("@/components/layouts/AuthLayout", () => ({

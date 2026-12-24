@@ -739,11 +739,6 @@ export interface SignInRequest {
   password: string;
 }
 
-export interface SignInWithGoogleRequest {
-  token: string;
-  password?: string;
-}
-
 export interface SignUpRequest {
   fullname: string;
   email: string;
@@ -753,6 +748,12 @@ export interface SignUpRequest {
 export interface SkillsAndInterestsRequest {
   skills: {}[];
   interests: {}[];
+}
+
+export interface SocialSignInRequest {
+  token: string;
+  password?: string;
+  name?: string;
 }
 
 export interface SocialsRequest {

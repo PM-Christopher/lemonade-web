@@ -18,10 +18,17 @@ interface GoogleLinkDialogProps {
   /** Resolves when linking worked; throws to show the server's message. */
   onSubmit: (password: string) => Promise<void>;
   onCancel: () => void;
+  /** Which sign-in is being linked. */
+  provider?: string;
 }
 
-// Asks for the account password once, to link Google to an email/password account.
-export function GoogleLinkDialog({ open, onSubmit, onCancel }: GoogleLinkDialogProps) {
+// Asks for the account password once, to link a social sign-in to an email/password account.
+export function GoogleLinkDialog({
+  open,
+  onSubmit,
+  onCancel,
+  provider = "Google",
+}: GoogleLinkDialogProps) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | undefined>();
   const [isBusy, setIsBusy] = useState(false);
@@ -40,7 +47,7 @@ export function GoogleLinkDialog({ open, onSubmit, onCancel }: GoogleLinkDialogP
       await onSubmit(password);
       setPassword("");
     } catch (err) {
-      setError(errorMessage(err, "Could not link Google"));
+      setError(errorMessage(err, `Could not link ${provider}`));
     } finally {
       setIsBusy(false);
     }
@@ -50,10 +57,9 @@ export function GoogleLinkDialog({ open, onSubmit, onCancel }: GoogleLinkDialogP
     <Dialog open={open} onOpenChange={(next) => !next && close()}>
       <DialogContent className="max-w-sm border-0">
         <form onSubmit={submit} className="flex flex-col gap-4">
-          <DialogTitle>Link your Google account</DialogTitle>
+          <DialogTitle>{`Link your ${provider} account`}</DialogTitle>
           <DialogDescription>
-            This email already has a Lemonade account. Enter your password once to link Google, then
-            sign in with Google next time.
+            {`This email already has a Lemonade account. Enter your password once to link ${provider}, then sign in with ${provider} next time.`}
           </DialogDescription>
           <div className="flex flex-col gap-2">
             <Label htmlFor="google-link-password">Password</Label>

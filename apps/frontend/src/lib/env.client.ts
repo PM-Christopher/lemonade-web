@@ -68,6 +68,11 @@ export const clientEnv = {
   // doesn't crash env parsing itself, only that one flow.
   NEXT_PUBLIC_GOOGLE_CLIENT_ID: optionalString(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID),
 
+  // Facebook and Apple sign-in. Each button shows only when its values are set.
+  NEXT_PUBLIC_FACEBOOK_APP_ID: optionalString(process.env.NEXT_PUBLIC_FACEBOOK_APP_ID),
+  NEXT_PUBLIC_APPLE_CLIENT_ID: optionalString(process.env.NEXT_PUBLIC_APPLE_CLIENT_ID),
+  NEXT_PUBLIC_APPLE_REDIRECT_URI: optionalString(process.env.NEXT_PUBLIC_APPLE_REDIRECT_URI),
+
   // ADR-005: self-hosted Reverb, not Pusher Cloud, for chat/notifications
   // realtime. Empty string in .env.local today.
   NEXT_PUBLIC_REVERB_KEY: optionalString(process.env.NEXT_PUBLIC_REVERB_KEY),

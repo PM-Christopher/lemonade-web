@@ -313,7 +313,9 @@ export const sharedUtilitiesRoutes = Object.freeze({
 });
 
 export const userAuthRoutes = Object.freeze({
+  APPLE: "/user/auth/apple", // POST
   CHECK_OTP: "/user/auth/check-otp", // POST
+  FACEBOOK: "/user/auth/facebook", // POST
   FORGOT_PASSWORD: "/user/auth/forgot-password", // POST
   GOOGLE: "/user/auth/google", // POST
   LOGIN: "/user/auth/login", // POST

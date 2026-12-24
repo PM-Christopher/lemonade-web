@@ -37,6 +37,8 @@ function buildCsp(nonce: string) {
     "'strict-dynamic'",
     "https://accounts.google.com",
     "https://maps.googleapis.com",
+    "https://connect.facebook.net",
+    "https://appleid.cdn-apple.com",
     ...(process.env.NODE_ENV === "development" ? ["'unsafe-eval'"] : []),
   ];
 
@@ -53,8 +55,8 @@ function buildCsp(nonce: string) {
     `img-src 'self' blob: data: https://*.digitaloceanspaces.com https://res.cloudinary.com https://lh3.googleusercontent.com https://tile.openstreetmap.org https://maps.googleapis.com https://maps.gstatic.com${localImageOrigin}`,
     `media-src 'self' blob: https://res.cloudinary.com${localImageOrigin}`,
     "font-src 'self' data: https://fonts.gstatic.com",
-    `connect-src 'self' https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://places.googleapis.com ${reverbWsScheme}://${reverbHost}:${reverbPort}`,
-    "frame-src https://accounts.google.com",
+    `connect-src 'self' https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://places.googleapis.com https://www.facebook.com https://graph.facebook.com https://appleid.apple.com ${reverbWsScheme}://${reverbHost}:${reverbPort}`,
+    "frame-src https://accounts.google.com https://www.facebook.com https://staticxx.facebook.com https://appleid.apple.com",
     "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

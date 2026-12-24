@@ -8,6 +8,7 @@ import {
   type ChangePlanPayload,
   type DeleteAccountPayload,
   type GoogleAuthPayload,
+  type SocialAuthPayload,
   type ForgotPasswordPayload,
   type LoginPayload,
   type NotificationSettingsPayload,
@@ -52,6 +53,30 @@ export function useGoogleAuthMutation() {
 
   return useMutation({
     mutationFn: (payload: GoogleAuthPayload) => authApi.googleAuth(payload),
+    onSuccess: (result) => {
+      if (!result.needsOnboarding) startSession(result.user);
+    },
+  });
+}
+
+/** Facebook sign-in, same contract as useLoginMutation. */
+export function useFacebookAuthMutation() {
+  const startSession = useStartSession();
+
+  return useMutation({
+    mutationFn: (payload: SocialAuthPayload) => authApi.facebookAuth(payload),
+    onSuccess: (result) => {
+      if (!result.needsOnboarding) startSession(result.user);
+    },
+  });
+}
+
+/** Apple sign-in, same contract as useLoginMutation. */
+export function useAppleAuthMutation() {
+  const startSession = useStartSession();
+
+  return useMutation({
+    mutationFn: (payload: SocialAuthPayload) => authApi.appleAuth(payload),
     onSuccess: (result) => {
       if (!result.needsOnboarding) startSession(result.user);
     },

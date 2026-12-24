@@ -17,6 +17,7 @@ import { apiMessage } from "@/lib/api-message";
 import { authUser } from "@/features/authentication/authSlice";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { GoogleLinkDialog } from "@/components/auth/GoogleLinkDialog";
+import { AppleFacebookAuth } from "@/components/auth/AppleFacebookAuth";
 import { ApiError } from "@lemonade/api-client";
 import type { LoginResult } from "@/features/authentication/api";
 import { useGoogleAuthMutation } from "@/features/authentication/mutations";
@@ -28,7 +29,7 @@ import { useNavigation } from "@/hooks/useNavigation";
 import { LegalDialog } from "@/components/legal/LegalDialog";
 import { readNext, rememberNext } from "@/lib/post-auth-redirect";
 
-// Placeholder mark when Google is not configured, or for unused Apple/Facebook UI.
+// Placeholder mark when Google is not configured.
 function SocialMark({ src, label }: { src: string; label: string }) {
   return (
     <div className="flex flex-col items-center gap-2">
@@ -85,7 +86,7 @@ export default function SignupPage() {
     );
   };
 
-  // Google sign-up: resume onboarding, or go home when the account is already finished.
+  // Social sign-up: resume onboarding, or go home when the account is already finished.
   const handleGoogleResult = (result: LoginResult) => {
     dispatch(setIsRouting(true));
     dispatch(
@@ -249,13 +250,23 @@ export default function SignupPage() {
                   <div className="bg-border-grey h-px flex-1" />
                 </div>
                 <div className="flex items-start justify-center gap-6">
-                  {/* <SocialMark src={images.APPLE} label="Apple" /> */}
                   {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
                     <GoogleAuthButton onSuccess={handleGoogleSuccess} />
                   ) : (
                     <SocialMark src={images.GOOGLE} label="Google" />
                   )}
-                  {/* <SocialMark src={images.FACEBOOK} label="Facebook" /> */}
+                  <AppleFacebookAuth
+                    onResult={handleGoogleResult}
+                    onError={(error) =>
+                      dispatch(
+                        updateToastifyReducer({
+                          show: true,
+                          message: errorMessage(error, "Sign-up failed"),
+                          type: "error",
+                        }),
+                      )
+                    }
+                  />
                 </div>
               </CardContent>
               <CardFooter className="mt-4 flex justify-center p-0">

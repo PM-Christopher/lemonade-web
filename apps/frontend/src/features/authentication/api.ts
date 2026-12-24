@@ -67,6 +67,14 @@ export interface GoogleAuthPayload {
   password?: string;
 }
 
+export interface SocialAuthPayload {
+  token: string;
+  /** Sent once, to link the provider to an email/password account. */
+  password?: string;
+  /** Apple shares the name only the first time. */
+  name?: string;
+}
+
 export interface LoginPayload {
   email: string;
   password: string;
@@ -244,6 +252,8 @@ export const authApi = {
 
   // The BFF stores the session for finished accounts and only returns a token mid-onboarding.
   googleAuth: (payload: GoogleAuthPayload) => authBff.post<LoginResult>("/google", payload),
+  facebookAuth: (payload: SocialAuthPayload) => authBff.post<LoginResult>("/facebook", payload),
+  appleAuth: (payload: SocialAuthPayload) => authBff.post<LoginResult>("/apple", payload),
 
   // Onboarding steps, authorized by the onboarding cookie the BFF forwards.
   profileSetUp: (data: ProfileSetupRequest) =>

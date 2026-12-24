@@ -19,6 +19,7 @@ import { apiMessage } from "@/lib/api-message";
 import { authUser } from "@/features/authentication/authSlice";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { GoogleLinkDialog } from "@/components/auth/GoogleLinkDialog";
+import { AppleFacebookAuth } from "@/components/auth/AppleFacebookAuth";
 import { ApiError } from "@lemonade/api-client";
 import type { LoginResult } from "@/features/authentication/api";
 import { ONBOARDING_TOKEN_COOKIE } from "@/lib/cookie-names";
@@ -28,7 +29,7 @@ import { images } from "@/lib/images";
 import { localLoginDefaults } from "@/lib/env.client";
 import { useNavigation } from "@/hooks/useNavigation";
 
-// Placeholder mark when Google is not configured, or for unused Apple/Facebook UI.
+// Placeholder mark when Google is not configured.
 function SocialMark({ src, label }: { src: string; label: string }) {
   return (
     <div className="flex flex-col items-center gap-2">
@@ -195,13 +196,12 @@ export default function LoginPage() {
                   <div className="bg-border-grey h-px flex-1" />
                 </div>
                 <div className="flex items-start justify-center gap-6">
-                  {/* <SocialMark src={images.APPLE} label="Apple" /> */}
                   {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
                     <GoogleAuthButton onSuccess={handleGoogleSuccess} />
                   ) : (
                     <SocialMark src={images.GOOGLE} label="Google" />
                   )}
-                  {/* <SocialMark src={images.FACEBOOK} label="Facebook" /> */}
+                  <AppleFacebookAuth onResult={handleAuthResult} onError={showLoginError} />
                 </div>
               </CardContent>
             </Card>
