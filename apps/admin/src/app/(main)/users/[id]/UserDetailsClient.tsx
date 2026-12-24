@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { Avatar } from "@/components/global/Avatar";
@@ -297,22 +298,11 @@ function UserDetailsClient({ id }: { id: string }) {
 
         <div className="flex w-full min-w-0 flex-1 flex-col">
           <div className="min-h-175 rounded-tl-xl rounded-tr-xl bg-white">
-            <div className="border-b-light-grey-50 mt-2.5 flex justify-between border-b">
-              {usersDetailPageViews.map((view) => (
-                <button
-                  type="button"
-                  onClick={() => setMenuOption(view.key)}
-                  className={`h-10 cursor-pointer px-4 py-2 ${
-                    menuOption === view.key && "border-b-step-color border-b-2"
-                  }`}
-                  key={view.key}
-                >
-                  <p className="tracking-custom text-body-s text-center font-sans font-medium">
-                    {view.title}
-                  </p>
-                </button>
-              ))}
-            </div>
+            <PillTabs
+              items={usersDetailPageViews.map((view) => ({ key: view.key, label: view.title }))}
+              active={menuOption}
+              onChange={setMenuOption}
+            />
             {renderViews()}
           </div>
         </div>

@@ -88,13 +88,13 @@ describe("SupportInboxClient", () => {
   it("asks the server for the unread and mine lists", () => {
     render(<SupportInboxClient />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Unread/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Unread/ }));
     expect(inbox).toHaveBeenLastCalledWith(
       expect.objectContaining({ unread: true, status: "open" }),
       expect.anything(),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Mine/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Mine/ }));
     expect(inbox).toHaveBeenLastCalledWith(
       expect.objectContaining({ assignee: "me" }),
       expect.anything(),

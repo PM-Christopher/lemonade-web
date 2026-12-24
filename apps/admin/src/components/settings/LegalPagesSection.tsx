@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
@@ -68,20 +69,13 @@ export function LegalPagesSection({ pages }: { pages: PolicyPage[] }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div role="tablist" className="flex max-w-full gap-2 overflow-x-auto">
-        {pages.map((item) => (
-          <button
-            key={item.category}
-            type="button"
-            role="tab"
-            aria-selected={item.category === page?.category}
-            className={`text-body-s shrink-0 cursor-pointer rounded-lg px-3 py-2 font-medium whitespace-nowrap ${item.category === page?.category ? "bg-mid-grey" : "text-text-grey"}`}
-            onClick={() => setActive(item.category)}
-          >
-            {item.title}
-          </button>
-        ))}
-      </div>
+      <PillTabs
+        bare
+        ariaLabel="Legal pages"
+        items={pages.map((item) => ({ key: item.category, label: item.title }))}
+        active={page?.category ?? ""}
+        onChange={setActive}
+      />
       {page && <PageEditor key={page.category} page={page} />}
     </div>
   );

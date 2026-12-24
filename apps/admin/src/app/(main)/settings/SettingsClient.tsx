@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import React, { useState } from "react";
 import { useCurrentAdminQuery } from "@/features/authentication/queries";
 import { ADMIN_PERMISSIONS } from "@/features/authentication/permissions";
@@ -72,22 +73,14 @@ function SettingsClient() {
 
   return (
     <div className="mt-6 flex flex-col gap-5 px-5 pb-8">
-      <div role="tablist" aria-label="Settings" className="flex max-w-full gap-2 overflow-x-auto">
-        {tabs.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            role="tab"
-            id={`settings-tab-${item.key}`}
-            aria-selected={item.key === active}
-            aria-controls={`settings-panel-${item.key}`}
-            className={`text-body-s shrink-0 cursor-pointer rounded-lg px-4 py-2 font-medium whitespace-nowrap ${item.key === active ? "bg-white shadow-sm" : "text-text-grey"}`}
-            onClick={() => setTab(item.key)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+      <PillTabs
+        bare
+        ariaLabel="Settings"
+        idPrefix="settings"
+        items={tabs}
+        active={active}
+        onChange={setTab}
+      />
 
       <div
         role="tabpanel"

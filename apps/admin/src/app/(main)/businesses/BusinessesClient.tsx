@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import { SearchIcon } from "lucide-react";
@@ -113,24 +114,11 @@ function BusinessesClient() {
         </div>
         <div className="flex flex-col px-5">
           <div className="border-grey-20 flex flex-col rounded-xl border">
-            <div className="w-fit max-w-full overflow-x-auto px-3 pt-2">
-              <div className="bg-mid-grey flex items-center gap-6 rounded-xl p-1">
-                {TABS.map((item) => (
-                  <button
-                    type="button"
-                    key={item.key}
-                    className={`shrink-0 cursor-pointer p-1 px-2 ${tab === item.key ? "rounded-lg bg-white" : ""}`}
-                    onClick={() => switchTab(item.key)}
-                  >
-                    <span
-                      className={`font-sans leading-6 whitespace-nowrap ${tab === item.key ? "text-body-l font-semibold" : "font-semi-normal text-text-grey text-body-l"}`}
-                    >
-                      {item.title}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
+            <PillTabs
+              items={TABS.map((item) => ({ key: item.key, label: item.title }))}
+              active={tab}
+              onChange={switchTab}
+            />
             {tab === "businesses" ? (
               <div className="flex flex-col gap-3 p-3">
                 <div className="flex items-start justify-between rounded-xl bg-white p-5">

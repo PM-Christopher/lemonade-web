@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import React, { useEffect, useState } from "react";
 import { ActionMenu } from "@/components/global/ActionMenu";
@@ -106,21 +107,13 @@ function ForumClient() {
         </div>
 
         <div className={"flex flex-wrap items-center justify-between gap-3 px-5"}>
-          <div className={"flex flex-wrap gap-2"}>
-            {CONTENT_TABS.map((tab) => (
-              <button
-                key={tab.type}
-                onClick={() => switchType(tab.type)}
-                className={`text-body-s h-10 rounded-xl border px-4 font-medium ${
-                  activeType === tab.type
-                    ? "border-light-green-tint bg-light-tint"
-                    : "border-grey-20 bg-white"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <PillTabs
+            bare
+            ariaLabel="Content type"
+            items={CONTENT_TABS.map((tab) => ({ key: tab.type, label: tab.label }))}
+            active={activeType}
+            onChange={switchType}
+          />
           <div className={"flex gap-3"}>
             <div className="bg-light_grey border-grey-20 flex h-10 w-71.25 shrink-0 items-center gap-3 rounded-xl border p-2 px-3">
               <SearchIcon className={"text-grey-40 h-3 w-3"} />

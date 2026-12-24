@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import React, { useState } from "react";
 import { ActionMenu } from "@/components/global/ActionMenu";
@@ -208,18 +209,12 @@ function PaymentsReviewClient() {
       <div className="flex flex-col px-5">
         <div className="border-grey-20 rounded-xl border bg-white">
           <div className="flex items-center justify-between px-3 pt-2">
-            <div className="bg-mid-grey flex items-center gap-2 rounded-xl p-1">
-              {TABS.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  className={`text-body-s cursor-pointer rounded-lg px-3 py-1 whitespace-nowrap ${tab === item.key ? "bg-white font-semibold" : "text-text-grey"}`}
-                  onClick={() => changeFilter(() => setTab(item.key))}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+            <PillTabs
+              bare
+              items={TABS}
+              active={tab}
+              onChange={(key) => changeFilter(() => setTab(key))}
+            />
             {stuckOnPage.length > 1 && (
               <button
                 type="button"

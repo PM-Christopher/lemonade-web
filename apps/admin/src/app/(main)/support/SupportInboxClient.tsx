@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -116,25 +117,18 @@ function SupportInboxClient() {
                 onChange={(event) => setSearchTerm(event.target.value)}
               />
             </div>
-            <div className="bg-mid-grey flex gap-1 rounded-xl p-1">
-              {TABS.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => setTab(item.key)}
-                  className={`text-body-s flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg py-1 whitespace-nowrap ${tab === item.key ? "bg-white font-semibold" : "text-text-grey"}`}
-                >
-                  {item.label}
-                  {typeof countFor[item.key] === "number" && countFor[item.key] ? (
-                    <span
-                      className={`rounded-full px-1.5 text-xs ${item.key === "unread" ? "bg-red-1 text-white" : "bg-white"}`}
-                    >
-                      {countFor[item.key]}
-                    </span>
-                  ) : null}
-                </button>
-              ))}
-            </div>
+            <PillTabs
+              bare
+              ariaLabel="Conversations"
+              items={TABS.map((item) => ({
+                key: item.key,
+                label: item.label,
+                count: countFor[item.key] || undefined,
+                alert: item.key === "unread",
+              }))}
+              active={tab}
+              onChange={setTab}
+            />
           </div>
           <ul className="flex-1 overflow-y-auto">
             {conversations.map((conversation) => (

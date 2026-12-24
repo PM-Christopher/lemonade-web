@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import { StatusBadge } from "@lemonade/ui";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -186,18 +187,15 @@ function BusinessDetailsClient({ id }: { id: string }) {
             <Row label="Bank Name">{summary?.bank?.bank_name ?? "N/A"}</Row>
           </div>
           <div className="border-t">
-            <div className="grid grid-cols-2">
-              {(["in-progress", "completed"] as const).map((key) => (
-                <button
-                  type="button"
-                  key={key}
-                  className={`text-body-s cursor-pointer py-3 text-center ${jobTab === key ? "border-light-green border-b-2 font-semibold" : "text-text-grey"}`}
-                  onClick={() => setJobTab(key)}
-                >
-                  {key === "in-progress" ? "In-progress" : "Completed"}
-                </button>
-              ))}
-            </div>
+            <PillTabs
+              ariaLabel="Jobs"
+              items={[
+                { key: "in-progress", label: "In-progress" },
+                { key: "completed", label: "Completed" },
+              ]}
+              active={jobTab}
+              onChange={setJobTab}
+            />
             {jobs.length > 0 ? (
               jobs.map((job) => (
                 <JobItem

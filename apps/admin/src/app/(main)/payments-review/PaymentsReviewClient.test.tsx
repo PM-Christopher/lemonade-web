@@ -86,7 +86,7 @@ describe("PaymentsReviewClient", () => {
     });
     render(<PaymentsReviewClient />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Successful" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Successful" }));
     expect(query).toHaveBeenLastCalledWith(
       expect.objectContaining({ status: "successful", page: 1 }),
       expect.anything(),

@@ -1,4 +1,5 @@
 "use client";
+import { PillTabs } from "@/components/global/PillTabs";
 import {
   Button,
   Select,
@@ -83,23 +84,11 @@ const TribesClient = () => {
         </div>
         <div className={"flex flex-col gap-2 px-5"}>
           <div className={"border-grey-20 flex flex-col rounded-xl border"}>
-            <div className={"w-fit max-w-full overflow-x-auto px-3 pt-2"}>
-              <div className={"bg-mid-grey flex items-center gap-6 rounded-xl p-1"}>
-                {tribeViews.map((item, index) => (
-                  <div
-                    className={`shrink-0 cursor-pointer p-1 px-2 ${menuOption === item.key && "rounded-lg bg-white"}`}
-                    onClick={() => switchOption(item.key)}
-                    key={index}
-                  >
-                    <p
-                      className={`font-sans leading-6 whitespace-nowrap ${menuOption === item.key ? "text-body-l font-semibold" : "font-semi-normal text-text-grey text-body-l"}`}
-                    >
-                      {item.title}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <PillTabs
+              items={tribeViews.map((item) => ({ key: item.key, label: item.title }))}
+              active={menuOption}
+              onChange={switchOption}
+            />
             {menuOption === "deletions" ? (
               <DeletionRequestsView />
             ) : (
