@@ -21,7 +21,6 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { useMediaQuery } from "react-responsive";
 import { useTribesQuery } from "@/features/tribes/queries";
 import { TribeListSkeleton } from "@/components/Skeletons";
-import { usePersistentMenuState } from "@/context/MenuStateProvider";
 import dynamic from "next/dynamic";
 import { routes } from "@/lib/routes";
 
@@ -36,18 +35,8 @@ const CreateTribeModal = dynamic(() => import("@/components/tribe/CreateTribeMod
 });
 
 export default function TribeListClient() {
-  const { setActive, getActive } = usePersistentMenuState();
-
-  // The tab is remembered between visits.
-  // "mine" was one tab before it split into Created and Joined.
-  const saved = getActive("tribe");
-  const persistedTribeType = !saved || saved === "mine" ? "feed" : saved;
-  const [tribeType, setTribeType] = useState(persistedTribeType);
-  const [seenTribeType, setSeenTribeType] = useState(persistedTribeType);
-  if (persistedTribeType !== seenTribeType) {
-    setSeenTribeType(persistedTribeType);
-    setTribeType(persistedTribeType);
-  }
+  // The page always opens on Feed.
+  const [tribeType, setTribeType] = useState("feed");
 
   const isMobile = useMediaQuery({ query: "(max-width: 640px)" });
 
@@ -117,7 +106,6 @@ export default function TribeListClient() {
                 type="button"
                 onClick={() => {
                   changeTribeType(tab.key);
-                  setActive("tribe", tab.key);
                 }}
                 className="group flex shrink-0 flex-col items-center px-3 py-2 sm:px-4"
               >

@@ -23,7 +23,6 @@ import { usePaymentReturn } from "@/features/transaction/usePaymentReturn";
 import VerifyPaymentModal, {
   type VerifiedEvent,
 } from "@/components/events/Modals/VerifyPaymentModal";
-import { usePersistentMenuState } from "@/context/MenuStateProvider";
 import useDebounce from "@/hooks/useDebounce";
 
 // Off the initial bundle — only needed once the filter button is clicked
@@ -34,15 +33,8 @@ const FilterEventModal = dynamic(() => import("@/components/events/Modals/Filter
 
 const EventListClient: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { setActive, getActive } = usePersistentMenuState();
-  const persistedMenuOption = getActive("event") ?? "events";
-
-  const [menuOption, setMenuOption] = useState(persistedMenuOption);
-  const [seenMenu, setSeenMenu] = useState(persistedMenuOption);
-  if (persistedMenuOption !== seenMenu) {
-    setSeenMenu(persistedMenuOption);
-    setMenuOption(persistedMenuOption);
-  }
+  // The page always opens on its first tab.
+  const [menuOption, setMenuOption] = useState("events");
 
   const [togglePaymentModel, setTogglePaymentModel] = useState(false);
   const [toggleVPaymentModel, setToggleVPaymentModel] = useState(false);
@@ -112,7 +104,6 @@ const EventListClient: React.FC = () => {
 
   const switchOption = (option: string) => {
     setMenuOption(option);
-    setActive("event", option);
   };
 
   const activateFilterEvent = () => {
@@ -204,7 +195,6 @@ const EventListClient: React.FC = () => {
                     type="button"
                     onClick={() => {
                       switchOption(tab.key);
-                      setActive("event", tab.key);
                     }}
                     className="relative z-10 flex w-1/3 items-center justify-center rounded-[0.7em] px-[1em] py-[0.55em]"
                   >

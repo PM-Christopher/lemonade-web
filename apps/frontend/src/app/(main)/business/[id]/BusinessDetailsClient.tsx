@@ -621,7 +621,9 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
         <ImageLightbox
           src={previewImage}
           alt={business?.name ?? "Business image"}
-          images={business?.gallery?.filter((item: string) => !isVideo(item))}
+          images={[business?.image, ...(business?.gallery ?? [])].filter(
+            (item): item is string => Boolean(item) && !isVideo(item as string),
+          )}
           onChange={setPreviewImage}
           onClose={() => setPreviewImage(null)}
         />

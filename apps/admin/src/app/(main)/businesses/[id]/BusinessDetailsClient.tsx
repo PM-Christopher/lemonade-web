@@ -315,7 +315,9 @@ function BusinessDetailsClient({ id }: { id: string }) {
       <ImageLightbox
         src={previewImage}
         alt={business?.name ?? "Business image"}
-        images={business?.gallery}
+        images={[business?.image, ...(business?.gallery ?? [])].filter((item): item is string =>
+          Boolean(item),
+        )}
         onChange={setPreviewImage}
         onClose={() => setPreviewImage(null)}
       />

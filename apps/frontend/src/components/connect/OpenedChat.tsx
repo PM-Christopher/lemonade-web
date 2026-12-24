@@ -467,7 +467,12 @@ const OpenedChat: React.FC<OpenChatProps> = ({
         style={{ display: "none" }}
         onChange={handleFileChange}
       />
-      <ImageLightbox src={previewImage} onClose={() => setPreviewImage(null)} />
+      <ImageLightbox
+        src={previewImage}
+        images={messages.flatMap((message) => message.media ?? [])}
+        onChange={setPreviewImage}
+        onClose={() => setPreviewImage(null)}
+      />
     </div>
   );
 };

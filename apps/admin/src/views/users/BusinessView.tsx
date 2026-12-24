@@ -5,6 +5,7 @@ import { FormattedText } from "@lemonade/ui";
 import RocketGreenIcon from "@/icons/rocketIconGreen.svg";
 import type { UserBusiness } from "@/features/user/api";
 import { images } from "@/lib/images";
+import { useImageSet } from "@/components/global/useImageSet";
 import { routes } from "@/lib/routes";
 import type { BusinessStatus } from "@/features/businesses/api";
 import { businessStatusClass, businessStatusLabel } from "@/views/businesses/businessFormat";
@@ -23,6 +24,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 
 // One listing: its status, details and gallery.
 const BusinessCard = ({ business }: { business: UserBusiness }) => {
+  const gallery = useImageSet(business.gallery, business.name);
   const status = business.status as BusinessStatus;
 
   return (
@@ -90,19 +92,27 @@ const BusinessCard = ({ business }: { business: UserBusiness }) => {
         <Section title="Portfolio Gallery">
           <div className="flex flex-wrap gap-1">
             {business.gallery.map((src) => (
-              <Image
-                unoptimized
+              <button
                 key={src}
-                src={src}
-                alt="Portfolio"
-                className="h-42.5 w-42.5 rounded-sm object-cover"
-                width={170}
-                height={170}
-              />
+                type="button"
+                aria-label="View portfolio image larger"
+                onClick={() => gallery.open(src)}
+                className="cursor-zoom-in"
+              >
+                <Image
+                  unoptimized
+                  src={src}
+                  alt="Portfolio"
+                  className="h-42.5 w-42.5 rounded-sm object-cover"
+                  width={170}
+                  height={170}
+                />
+              </button>
             ))}
           </div>
         </Section>
       )}
+      {gallery.viewer}
     </div>
   );
 };

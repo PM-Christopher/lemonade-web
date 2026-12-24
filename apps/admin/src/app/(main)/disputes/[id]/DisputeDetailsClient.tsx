@@ -11,6 +11,7 @@ import { useCurrentAdminQuery } from "@/features/authentication/queries";
 import { waitingLabel } from "../DisputesClient";
 import type { DisputeParty, DisputeResolution } from "@/features/disputes/api";
 import { capitalizeWords } from "@/utils/helper";
+import { useImageSet } from "@/components/global/useImageSet";
 
 const ResolveDisputeModal = dynamic(() => import("@/modals/disputes/ResolveDisputeModal"), {
   ssr: false,
@@ -35,6 +36,7 @@ function DisputeDetailsClient({ id }: { id: string }) {
   const { isLoggedIn } = useSelector((state: RootState) => state.auth);
   const { data } = useDisputeDetailQuery(id, { enabled: isLoggedIn });
   const dispute = data?.dispute;
+  const attachments = useImageSet(dispute?.attachments ?? [], "Dispute attachment");
   const job = dispute?.job;
   const [resolution, setResolution] = useState<DisputeResolution | null>(null);
 
@@ -176,7 +178,13 @@ function DisputeDetailsClient({ id }: { id: string }) {
                 <p className={"text-text-grey text-meta leading-normal font-medium"}>Attachments</p>
                 <div className={"flex flex-wrap gap-3"}>
                   {dispute.attachments.map((src) => (
-                    <a key={src} href={src} target="_blank" rel="noopener noreferrer">
+                    <button
+                      key={src}
+                      type="button"
+                      aria-label="View attachment larger"
+                      onClick={() => attachments.open(src)}
+                      className="cursor-zoom-in"
+                    >
                       <Image
                         src={src}
                         alt="Dispute attachment"
@@ -184,7 +192,7 @@ function DisputeDetailsClient({ id }: { id: string }) {
                         height={120}
                         className={"h-30 w-30 rounded-xl object-cover"}
                       />
-                    </a>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -192,6 +200,7 @@ function DisputeDetailsClient({ id }: { id: string }) {
           </div>
         </div>
       </section>
+      {attachments.viewer}
       <ResolveDisputeModal
         isOpen={resolution !== null}
         toggle={() => setResolution(null)}

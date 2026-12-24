@@ -6,7 +6,8 @@ import { sharedApi } from "@/features/shared/api";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import Dropzone from "react-dropzone";
 import Image from "next/image";
-import { MediaTile } from "@/components/global/MediaTile";
+import { MediaTile, isVideo } from "@/components/global/MediaTile";
+import { ImageLightbox } from "@/components/connect/ImageLightbox";
 import { ImagesLoadingSkeleton } from "@/components/Skeletons";
 import { errorMessage } from "@/lib/api-error";
 
@@ -28,6 +29,7 @@ const MultipleFileUploader = ({
 }) => {
   const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
   const [portfolioImages, setPortfolioImages] = useState<string[]>(images ?? []);
   const [seenImages, setSeenImages] = useState(images);
   if (images && images.length > 0 && images !== seenImages) {
@@ -119,6 +121,14 @@ const MultipleFileUploader = ({
             className="relative h-42.5 w-42.5 transform overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:scale-105 hover:shadow-md"
           >
             <MediaTile url={image} alt="uploaded_image" />
+            {!isVideo(image) && (
+              <button
+                type="button"
+                aria-label="View image larger"
+                onClick={() => setPreview(image)}
+                className="absolute inset-0 cursor-zoom-in"
+              />
+            )}
             <button
               type="button"
               onClick={() => removeImage(image)}
@@ -129,6 +139,13 @@ const MultipleFileUploader = ({
           </div>
         ))
       )}
+      <ImageLightbox
+        src={preview}
+        alt="Uploaded image"
+        images={portfolioImages.filter((image) => !isVideo(image))}
+        onChange={setPreview}
+        onClose={() => setPreview(null)}
+      />
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import { useImageSet } from "@/components/global/useImageSet";
 import React from "react";
 import { XIcon } from "lucide-react";
 import dayjs from "dayjs";
@@ -16,6 +17,7 @@ interface ViewContentModalProps {
 function ViewContentModal({ isOpen, toggle, type, id }: ViewContentModalProps) {
   const { data, isLoading } = useModerationContentItemQuery(type, isOpen ? id : undefined);
   const item = data?.content;
+  const media = useImageSet(item?.media ?? [], "Uploaded content");
 
   return (
     <Dialog
@@ -48,13 +50,20 @@ function ViewContentModal({ isOpen, toggle, type, id }: ViewContentModalProps) {
                   /\.(mp4|webm|mov)(\?|$)|\/video\/upload\//i.test(url) ? (
                     <video key={url} src={url} controls className="max-h-80 w-full rounded-xl" />
                   ) : (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <button
                       key={url}
-                      src={url}
-                      alt="Uploaded content"
-                      className="max-h-80 w-full rounded-xl object-contain"
-                    />
+                      type="button"
+                      aria-label="View image larger"
+                      onClick={() => media.open(url)}
+                      className="cursor-zoom-in"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={url}
+                        alt="Uploaded content"
+                        className="max-h-80 w-full rounded-xl object-contain"
+                      />
+                    </button>
                   ),
                 )}
                 <div className={"text-text-grey text-meta flex flex-col gap-1"}>
@@ -67,6 +76,7 @@ function ViewContentModal({ isOpen, toggle, type, id }: ViewContentModalProps) {
           </div>
         </div>
       </DialogContentBare>
+      {media.viewer}
     </Dialog>
   );
 }

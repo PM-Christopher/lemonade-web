@@ -1,4 +1,5 @@
 "use client";
+import { useImageSet } from "@/components/global/useImageSet";
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import dynamic from "next/dynamic";
@@ -69,6 +70,8 @@ function Person({ person }: { person: { name: string; image: string | null } | n
 }
 
 function Content({ preview }: { preview: ReportPreview | null }) {
+  const media = useImageSet(preview && "media" in preview ? preview.media : [], "Reported content");
+
   if (!preview) {
     return <p className="text-text-grey text-body-s p-6 text-center">No content available</p>;
   }
@@ -84,15 +87,23 @@ function Content({ preview }: { preview: ReportPreview | null }) {
           /\.(mp4|webm|mov)(\?|$)|\/video\/upload\//i.test(url) ? (
             <video key={url} src={url} controls className="max-h-96 w-full rounded-xl" />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <button
               key={url}
-              src={url}
-              alt="Reported content"
-              className="max-h-96 w-full rounded-xl object-contain"
-            />
+              type="button"
+              aria-label="View image larger"
+              onClick={() => media.open(url)}
+              className="cursor-zoom-in"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={url}
+                alt="Reported content"
+                className="max-h-96 w-full rounded-xl object-contain"
+              />
+            </button>
           ),
         )}
+        {media.viewer}
       </div>
     );
   }
@@ -115,20 +126,28 @@ function Content({ preview }: { preview: ReportPreview | null }) {
         <FormattedText text={preview.thoughts ?? ""} className="text-body-s font-normal" />
         <div className="flex flex-col gap-3">
           {preview.media.map((src) => (
-            <Image
-              unoptimized
+            <button
               key={src}
-              src={src}
-              alt="Thread media"
-              width={640}
-              height={480}
-              className="max-h-96 w-full rounded-xl object-cover"
-            />
+              type="button"
+              aria-label="View image larger"
+              onClick={() => media.open(src)}
+              className="cursor-zoom-in"
+            >
+              <Image
+                unoptimized
+                src={src}
+                alt="Thread media"
+                width={640}
+                height={480}
+                className="max-h-96 w-full rounded-xl object-cover"
+              />
+            </button>
           ))}
           {preview.videos.map((src) => (
             <video key={src} src={src} controls className="max-h-96 w-full rounded-xl" />
           ))}
         </div>
+        {media.viewer}
       </div>
     );
   }

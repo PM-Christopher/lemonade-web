@@ -18,7 +18,6 @@ import {
 } from "@/features/business/queries";
 import useDebounce from "@/hooks/useDebounce";
 import type { BusinessFilterInput } from "@/features/business/schema";
-import { usePersistentMenuState } from "@/context/MenuStateProvider";
 import dynamic from "next/dynamic";
 import { useOpenJobFromLink } from "@/features/business/useOpenJobFromLink";
 
@@ -38,15 +37,8 @@ const EMPTY_FILTERS: BusinessFilterInput = {
 };
 
 const BusinessListClient = () => {
-  const { setActive, getActive } = usePersistentMenuState();
-  const persistedMenuOption = getActive("business") ?? "business";
-
-  const [menuOption, setMenuOption] = useState(persistedMenuOption);
-  const [seenMenu, setSeenMenu] = useState(persistedMenuOption);
-  if (persistedMenuOption !== seenMenu) {
-    setSeenMenu(persistedMenuOption);
-    setMenuOption(persistedMenuOption);
-  }
+  // The page always opens on its first tab.
+  const [menuOption, setMenuOption] = useState("business");
 
   const [isOpen, setIsOpen] = useState(false);
   const [isServiceOpen, setItServiceOpen] = useState(false);
@@ -211,7 +203,6 @@ const BusinessListClient = () => {
                   type="button"
                   onClick={() => {
                     switchOption(tab.key);
-                    setActive("business", tab.key);
                   }}
                   className="relative z-10 flex w-1/2 items-center justify-center rounded-[0.7em] px-[1em] py-[0.55em]"
                 >

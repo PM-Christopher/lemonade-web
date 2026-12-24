@@ -1,4 +1,5 @@
 "use client";
+import { useImageSet } from "@/components/global/useImageSet";
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import dynamic from "next/dynamic";
@@ -47,6 +48,10 @@ function ServiceDetailsClient({ id }: { id: string }) {
   const { data } = useServiceDetailQuery(id, { enabled: isLoggedIn });
   const service = data?.service;
   const disputes = data?.disputes ?? [];
+  const attachments = useImageSet(
+    disputes.flatMap((dispute) => dispute.attachments),
+    "Attachment",
+  );
   const [settle, setSettle] = useState<"release" | "refund" | null>(null);
   const [chatWith, setChatWith] = useState<ServicePerson | null>(null);
 
@@ -142,7 +147,13 @@ function ServiceDetailsClient({ id }: { id: string }) {
                     <p className="text-text-grey text-meta">Attachments</p>
                     <div className="flex flex-wrap gap-2">
                       {dispute.attachments.map((src) => (
-                        <a key={src} href={src} target="_blank" rel="noopener noreferrer">
+                        <button
+                          key={src}
+                          type="button"
+                          aria-label="View attachment larger"
+                          onClick={() => attachments.open(src)}
+                          className="cursor-zoom-in"
+                        >
                           <Image
                             unoptimized
                             src={src}
@@ -151,7 +162,7 @@ function ServiceDetailsClient({ id }: { id: string }) {
                             height={96}
                             className="h-24 w-24 rounded-lg object-cover"
                           />
-                        </a>
+                        </button>
                       ))}
                     </div>
                   </>
@@ -161,6 +172,7 @@ function ServiceDetailsClient({ id }: { id: string }) {
           )}
         </div>
       </section>
+      {attachments.viewer}
       {settle && (
         <SettleServiceModal
           isOpen
