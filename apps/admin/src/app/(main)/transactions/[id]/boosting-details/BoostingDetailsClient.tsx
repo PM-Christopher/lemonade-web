@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import React from "react";
 import Link from "next/link";
 import dayjs from "dayjs";
@@ -68,7 +69,10 @@ function BoostingDetailsClient({ id }: { id: string }) {
         { label: "Start Date", value: date(transaction?.start_date) },
         { label: "End Date", value: date(transaction?.end_date) },
         { label: "Transaction Date", value: date(transaction?.transaction_date) },
-        { label: "Status", value: <span className={status.className}>{status.label}</span> },
+        {
+          label: "Status",
+          value: <StatusBadge status={status.label} label={status.label} tone={status.tone} />,
+        },
       ]}
       historyTitle="Boosting history"
       printName="boosting_history"

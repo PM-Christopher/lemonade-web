@@ -83,21 +83,56 @@ export const transactionStatus = (status: string | null | undefined) => {
     case "successful":
     case "paid":
     case "active":
-      return { label: "Successful", className: "text-light-green-70", chip: "bg-green-50" };
+      return {
+        label: "Successful",
+        className: "text-light-green-70",
+        chip: "bg-green-50",
+        tone: "success" as const,
+      };
     case "pending":
-      return { label: "Pending", className: "text-warning-bold", chip: "bg-orange-50" };
+      return {
+        label: "Pending",
+        className: "text-warning-bold",
+        chip: "bg-orange-50",
+        tone: "warning" as const,
+      };
     case "approved":
     case "processing":
-      return { label: "Processing", className: "text-warning-bold", chip: "bg-orange-50" };
+      return {
+        label: "Processing",
+        className: "text-warning-bold",
+        chip: "bg-orange-50",
+        tone: "warning" as const,
+      };
     case "rejected":
-      return { label: "Rejected", className: "text-red-1", chip: "bg-red-50" };
+      return {
+        label: "Rejected",
+        className: "text-red-1",
+        chip: "bg-red-50",
+        tone: "danger" as const,
+      };
     case "failed":
     case "abandoned":
-      return { label: "Failed", className: "text-red-1", chip: "bg-red-50" };
+      return {
+        label: "Failed",
+        className: "text-red-1",
+        chip: "bg-red-50",
+        tone: "danger" as const,
+      };
     case "reversed":
-      return { label: "Reversed", className: "text-red-1", chip: "bg-red-50" };
+      return {
+        label: "Reversed",
+        className: "text-red-1",
+        chip: "bg-red-50",
+        tone: "danger" as const,
+      };
     default:
-      return { label: capitalizeWords(status), className: "", chip: "bg-gray-100" };
+      return {
+        label: capitalizeWords(status),
+        className: "",
+        chip: "bg-gray-100",
+        tone: "neutral" as const,
+      };
   }
 };
 

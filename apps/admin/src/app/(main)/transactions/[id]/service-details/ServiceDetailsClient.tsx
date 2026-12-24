@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import React from "react";
 import Link from "next/link";
 import dayjs from "dayjs";
@@ -47,7 +48,10 @@ function ServiceDetailsClient({ id }: { id: string }) {
         },
         { label: "Transaction Type", value: transaction?.transaction_type },
         { label: "Date Paid", value: date(transaction?.date_paid) },
-        { label: "Status", value: <span className={status.className}>{status.label}</span> },
+        {
+          label: "Status",
+          value: <StatusBadge status={status.label} label={status.label} tone={status.tone} />,
+        },
       ]}
       historyTitle="Payment history"
       printName="service_payment_history"

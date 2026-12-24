@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { naira } from "@/views/transactions/transactionFormat";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { routes } from "@/lib/routes";
@@ -10,7 +11,6 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { usePlanSubscriptionDetailQuery } from "@/features/transaction/queries";
 import type { TransactionHistoryRow } from "@/features/transaction/api";
-import { capitalizeWords } from "@/utils/helper";
 import PaginationComp from "@/components/global/Pagination";
 
 function SubscriptionDetailsClient({ id }: { id: string }) {
@@ -145,9 +145,7 @@ function SubscriptionDetailsClient({ id }: { id: string }) {
           <div className="min-w-20 sm:w-28">
             <p className="text-text-grey text-xs font-medium">Status:</p>
           </div>
-          <p className="text-light-green-70 text-sm font-medium">
-            {capitalizeWords(subscription?.info?.status)}
-          </p>
+          <StatusBadge status={subscription?.info?.status} />
         </div>
       </div>
 

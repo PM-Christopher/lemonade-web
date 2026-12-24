@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { Avatar } from "@/components/global/Avatar";
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -94,7 +95,11 @@ function WalletManagementDetailsClient({ id }: { id: string }) {
               <Field label="Full Name">{info.fullname}</Field>
               <Field label="Wallet ID">{info.wallet_id ?? "N/A"}</Field>
               <Field label="Withdrawal Status">
-                <span className={statusView.className}>{statusView.label}</span>
+                <StatusBadge
+                  status={statusView.label}
+                  label={statusView.label}
+                  tone={statusView.tone}
+                />
               </Field>
               {status === "failed" && info.failure_reason ? (
                 <Field label="Failure reason">

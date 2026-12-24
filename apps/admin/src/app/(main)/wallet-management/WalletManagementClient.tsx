@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import React, { useState } from "react";
 import { centerNumericColumns } from "@/utils/tableAlign";
@@ -211,10 +212,12 @@ function WalletManagementClient() {
                           <td className={"p-4 font-sans text-sm font-medium"}>
                             {row.status === "pending" ? <RiskBadge risk={row.risk} /> : null}
                           </td>
-                          <td
-                            className={`p-4 font-sans text-sm font-medium ${rowStatus.className}`}
-                          >
-                            {rowStatus.label}
+                          <td className="p-4 font-sans text-sm font-medium">
+                            <StatusBadge
+                              status={rowStatus.label}
+                              label={rowStatus.label}
+                              tone={rowStatus.tone}
+                            />
                           </td>
                         </tr>
                       );

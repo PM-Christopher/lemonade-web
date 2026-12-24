@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import React from "react";
 import { images } from "@/lib/images";
 import Link from "next/link";
@@ -48,7 +49,10 @@ function TransactionEventDetailsClient({ id }: { id: string }) {
         { label: "Amount", value: `₦${Number(amount ?? 0).toLocaleString()}` },
         { label: "Tickets Sold", value: info?.tickets_sold },
         { label: "Date Paid", value: date(info?.created_at) },
-        { label: "Status", value: <span className={status.className}>{status.label}</span> },
+        {
+          label: "Status",
+          value: <StatusBadge status={status.label} label={status.label} tone={status.tone} />,
+        },
       ]}
       historyTitle="Payout history"
       printName="event_payout_history"

@@ -1,4 +1,5 @@
 import React from "react";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { images } from "@/lib/images";
 import DataCard from "@/components/global/DataCard";
@@ -18,7 +19,7 @@ interface ViewProps {
 
 const Status = ({ value }: { value: string | undefined }) => {
   const status = transactionStatus(value);
-  return <span className={status.className}>{status.label}</span>;
+  return <StatusBadge status={status.label} label={status.label} tone={status.tone} />;
 };
 
 const columns: ReadonlyArray<TransactionColumn<TransactionHistoryRow>> = [

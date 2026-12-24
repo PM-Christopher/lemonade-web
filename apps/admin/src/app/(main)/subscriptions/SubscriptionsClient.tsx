@@ -7,7 +7,7 @@ import React, { useState } from "react";
 import { ActionMenu } from "@/components/global/ActionMenu";
 import { centerNumericColumns } from "@/utils/tableAlign";
 import { PlusIcon } from "lucide-react";
-import { Button } from "@lemonade/ui";
+import { Button, StatusBadge } from "@lemonade/ui";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import dynamic from "next/dynamic";
@@ -154,9 +154,7 @@ function SubscriptionsClient() {
                           {naira(plan.yearly_charge)}
                         </td>
                         <td className={"p-4 font-sans text-sm font-medium"}>
-                          <span className={plan.active ? "text-light-green-70" : "text-red-1"}>
-                            {plan.active ? "Active" : "Inactive"}
-                          </span>
+                          <StatusBadge status={plan.active ? "Active" : "Inactive"} />
                         </td>
                         <td className={"p-4 font-sans text-sm font-medium"}>
                           <button

@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
@@ -10,7 +11,7 @@ import PaginationComp from "@/components/global/Pagination";
 import { RootState } from "@/redux/store";
 import { useTransactionTribeDetailQuery } from "@/features/transaction/queries";
 import type { TransactionHistoryRow } from "@/features/transaction/api";
-import { capitalizeWords, manualTransactionsExport } from "@/utils/helper";
+import { manualTransactionsExport } from "@/utils/helper";
 
 const PER_PAGE = DEFAULT_PAGE_SIZE;
 
@@ -65,9 +66,7 @@ function TransactionTribeDetailsClient({ id }: { id: string }) {
           </p>
         </Field>
         <Field label="Status">
-          <p className={"text-light-green-70 text-body-s font-medium"}>
-            {capitalizeWords(info?.status)}
-          </p>
+          <StatusBadge status={info?.status} />
         </Field>
       </div>
 
@@ -103,10 +102,8 @@ function TransactionTribeDetailsClient({ id }: { id: string }) {
                       {item.paid_at ? dayjs(item.paid_at).format("DD MMM, YYYY hh:mmA") : "—"}
                     </p>
                   </div>
-                  <div className={"bg-light-green-60 h-fit gap-1 rounded-lg px-2 py-1"}>
-                    <p className={"text-light-green-70 text-meta leading-normal font-medium"}>
-                      {capitalizeWords(item.status)}
-                    </p>
+                  <div className="h-fit">
+                    <StatusBadge status={item.status} />
                   </div>
                 </div>
               </div>

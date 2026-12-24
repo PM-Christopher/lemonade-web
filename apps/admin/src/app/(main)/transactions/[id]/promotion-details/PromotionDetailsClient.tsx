@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import React from "react";
 import { images } from "@/lib/images";
 import Link from "next/link";
@@ -55,7 +56,10 @@ function PromotionDetailsClient({ id }: { id: string }) {
         },
         { label: "Date Paid", value: date(transaction?.date_paid) },
         { label: "Promotion Date", value: date(transaction?.promotion_date, false) },
-        { label: "Status", value: <span className={status.className}>{status.label}</span> },
+        {
+          label: "Status",
+          value: <StatusBadge status={status.label} label={status.label} tone={status.tone} />,
+        },
       ]}
       historyTitle="Payment history"
       printName="promotion_payment_history"

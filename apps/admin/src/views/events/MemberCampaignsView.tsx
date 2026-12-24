@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { StatusBadge } from "@lemonade/ui";
 import dayjs from "dayjs";
 import { useSelector } from "react-redux";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
@@ -54,7 +55,9 @@ const MemberCampaignsView = ({ status = "" }: { status?: string }) => {
                 <td className="p-4 font-sans text-sm font-medium">
                   {row.ends_at ? dayjs(row.ends_at).format("DD MMM, YYYY") : "N/A"}
                 </td>
-                <td className="p-4 font-sans text-sm font-medium">{capitalizeWords(row.status)}</td>
+                <td className="p-4 font-sans text-sm font-medium">
+                  <StatusBadge status={row.status} />
+                </td>
               </tr>
             ))
           ) : (

@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
@@ -9,7 +10,6 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { useWalletDetailQuery } from "@/features/wallet/queries";
 import type { WalletDetail } from "@/features/wallet/api";
-import { capitalizeWords } from "@/utils/helper";
 import PaginationComp from "@/components/global/Pagination";
 import { naira } from "@/views/transactions/transactionFormat";
 
@@ -133,9 +133,7 @@ function TransactionWalletDetailsClient({ id }: { id: string }) {
           <div className={"w-28.75"}>
             <p className={"text-text-grey text-meta leading-normal font-medium"}>Status:</p>
           </div>
-          <p className={"text-light-green-70 text-body-s font-medium"}>
-            {capitalizeWords(wallet?.info?.status)}
-          </p>
+          <StatusBadge status={wallet?.info?.status} />
         </div>
       </div>
 
@@ -167,10 +165,8 @@ function TransactionWalletDetailsClient({ id }: { id: string }) {
                       23, Mar 2023. 05:00PM
                     </p>
                   </div>
-                  <div className={"bg-light-green-60 h-fit gap-1 rounded-lg px-2 py-1"}>
-                    <p className={"text-light-green-70 text-meta leading-normal font-medium"}>
-                      {capitalizeWords(item?.status)}
-                    </p>
+                  <div className="h-fit">
+                    <StatusBadge status={item?.status} />
                   </div>
                 </div>
               </div>

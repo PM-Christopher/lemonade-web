@@ -2,10 +2,9 @@ import { useImageSet } from "@/components/global/useImageSet";
 import React from "react";
 import { XIcon } from "lucide-react";
 import dayjs from "dayjs";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, StatusBadge } from "@lemonade/ui";
 import { useModerationContentItemQuery } from "@/features/moderation/queries";
 import type { ModerationContentType } from "@/features/moderation/api";
-import { capitalizeWords } from "@/utils/helper";
 
 interface ViewContentModalProps {
   isOpen: boolean;
@@ -69,7 +68,7 @@ function ViewContentModal({ isOpen, toggle, type, id }: ViewContentModalProps) {
                 <div className={"text-text-grey text-meta flex flex-col gap-1"}>
                   <p>By {item.author?.name ?? "—"}</p>
                   <p>{dayjs(item.created_at).format("DD MMM, YYYY hh:mmA")}</p>
-                  <p>{item.deleted_at ? "Removed" : capitalizeWords(item.status ?? "active")}</p>
+                  <StatusBadge status={item.deleted_at ? "Removed" : (item.status ?? "active")} />
                 </div>
               </>
             )}

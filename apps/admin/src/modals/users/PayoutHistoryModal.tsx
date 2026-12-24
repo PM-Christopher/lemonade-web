@@ -2,7 +2,7 @@
 import React from "react";
 import dayjs from "dayjs";
 import { PrinterIcon, XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, StatusBadge } from "@lemonade/ui";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { usePayoutHistoryQuery } from "@/features/user/queries";
@@ -73,11 +73,10 @@ function PayoutHistoryModal({ isOpen, toggle, userId }: PayoutHistoryModalProps)
                       {dayjs(item.date).format("D, MMM YYYY. hh:mmA")}
                     </p>
                   </div>
-                  <p
-                    className={`rounded-lg px-2 py-1 text-xs font-medium ${transactionStatus(item.status).className} ${transactionStatus(item.status).chip}`}
-                  >
-                    {transactionStatus(item.status).label}
-                  </p>
+                  <StatusBadge
+                    status={transactionStatus(item.status).label}
+                    tone={transactionStatus(item.status).tone}
+                  />
                 </div>
               ))
             ) : (

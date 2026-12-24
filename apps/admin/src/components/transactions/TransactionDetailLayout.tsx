@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import React, { useState } from "react";
 import { PrinterIcon } from "lucide-react";
@@ -87,10 +88,8 @@ export function TransactionDetailLayout({
                         {entry.date}
                       </p>
                     </div>
-                    <div className={`h-fit rounded-lg px-2 py-1 ${status.chip}`}>
-                      <p className={`text-meta leading-normal font-medium ${status.className}`}>
-                        {status.label}
-                      </p>
+                    <div className="h-fit">
+                      <StatusBadge status={status.label} tone={status.tone} />
                     </div>
                   </div>
                 );

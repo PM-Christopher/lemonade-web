@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@lemonade/ui";
 import { PillTabs } from "@/components/global/PillTabs";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import React, { useEffect, useState } from "react";
@@ -9,7 +10,6 @@ import { SearchIcon } from "lucide-react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { moderationContentHeaders } from "@/data/tableData";
-import { capitalizeWords } from "@/utils/helper";
 import DataCard from "@/components/global/DataCard";
 import PaginationComp from "@/components/global/Pagination";
 import useSearchParams from "@/hooks/useSearchParams";
@@ -177,30 +177,31 @@ function ForumClient() {
                             {dayjs(row.created_at).format("DD MMM, YYYY hh:mmA")}
                           </td>
                           <td className={"p-4 font-sans text-sm font-medium"}>
-                            {!isDeleted && activeType === "forums" ? (
-                              <select
-                                aria-label="Forum status"
-                                className={"bg-light-grey h-9 rounded-lg px-2"}
-                                value={(row.status ?? "active").toLowerCase()}
-                                disabled={forumStatusMutation.isPending}
-                                onChange={(e) =>
-                                  forumStatusMutation.mutate({
-                                    id: row.id,
-                                    status: e.target.value as ForumStatus,
-                                  })
-                                }
-                              >
-                                {FORUM_STATUSES.map((option) => (
-                                  <option key={option.value} value={option.value}>
-                                    {option.label}
-                                  </option>
-                                ))}
-                              </select>
-                            ) : isDeleted ? (
-                              "Removed"
-                            ) : (
-                              capitalizeWords(row.status ?? "active")
-                            )}
+                            <div className="flex items-center gap-2">
+                              <StatusBadge
+                                status={isDeleted ? "Removed" : (row.status ?? "active")}
+                              />
+                              {!isDeleted && activeType === "forums" && (
+                                <select
+                                  aria-label="Forum status"
+                                  className={"bg-light-grey h-9 rounded-lg px-2"}
+                                  value={(row.status ?? "active").toLowerCase()}
+                                  disabled={forumStatusMutation.isPending}
+                                  onChange={(e) =>
+                                    forumStatusMutation.mutate({
+                                      id: row.id,
+                                      status: e.target.value as ForumStatus,
+                                    })
+                                  }
+                                >
+                                  {FORUM_STATUSES.map((option) => (
+                                    <option key={option.value} value={option.value}>
+                                      {option.label}
+                                    </option>
+                                  ))}
+                                </select>
+                              )}
+                            </div>
                           </td>
                           <td className={"p-4 font-sans text-sm font-medium"}>
                             <ActionMenu
