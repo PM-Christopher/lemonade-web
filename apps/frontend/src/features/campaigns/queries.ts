@@ -35,6 +35,16 @@ export function usePromotedItemsQuery(options?: { enabled?: boolean }) {
   });
 }
 
+// Asks the server how many people a total spend reaches; the rule lives there.
+export function useReachEstimateQuery(amount: number, days: number) {
+  return useQuery({
+    queryKey: [...campaignKeys.all(), "reach", amount, days] as const,
+    queryFn: () => campaignsApi.reach(amount, days),
+    enabled: amount > 0 && days >= 1,
+    staleTime: 10 * 60_000,
+  });
+}
+
 export function useCreateCampaignMutation() {
   return useMutation({ mutationFn: campaignsApi.create });
 }

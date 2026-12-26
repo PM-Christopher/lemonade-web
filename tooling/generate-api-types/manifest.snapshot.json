@@ -3741,6 +3741,28 @@
         "fields": null
     },
     {
+        "method": "GET",
+        "uri": "/v1/user/campaigns/reach",
+        "name": "v1.user.campaigns.reach",
+        "guard": "user",
+        "formRequest": "App\\Http\\Requests\\Campaign\\EstimateReachRequest",
+        "fields": {
+            "amount": [
+                "required",
+                "numeric",
+                "decimal:0,2",
+                "min:0",
+                "max:100000000"
+            ],
+            "days": [
+                "required",
+                "integer",
+                "min:1",
+                "max:30"
+            ]
+        }
+    },
+    {
         "method": "PATCH",
         "uri": "/v1/user/campaigns/{id}/stop",
         "name": "v1.user.campaigns.stop",

@@ -411,6 +411,11 @@ export interface EditThreadCommentRequest {
   body: string;
 }
 
+export interface EstimateReachRequest {
+  amount: number;
+  days: number;
+}
+
 export interface EventActionReasonRequest {
   reason?: string;
 }

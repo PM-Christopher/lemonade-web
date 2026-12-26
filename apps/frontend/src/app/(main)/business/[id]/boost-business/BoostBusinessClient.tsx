@@ -1,4 +1,5 @@
 "use client";
+import { ReachEstimate } from "@/components/campaigns/ReachEstimate";
 import { routes } from "@/lib/routes";
 import { appUrl } from "@/lib/app-url";
 import { images } from "@/lib/images";
@@ -154,6 +155,9 @@ const BoostBusinessClient = ({ id }: { id: number }) => {
         <p className="text-body-s font-sans font-semibold">{total}</p>
       </div>
       <div className="border-t-mid-grey my-4 border-t"></div>
+      {hasPackage && (
+        <ReachEstimate amount={selectedPackage.price / 100} days={selectedPackage.duration} />
+      )}
       <div className="mt-4 flex justify-between">
         <p className="tracking-custom text-text-grey text-body-xl font-sans leading-5.25 font-normal">
           Total

@@ -1,4 +1,5 @@
 "use client";
+import { ReachEstimate } from "@/components/campaigns/ReachEstimate";
 import React, { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
 import { fieldClass, labelClass, selectClass } from "@/lib/ui-classes";
@@ -232,6 +233,7 @@ export default function PromotionsClient({
                 Total: {naira(Number(budget) * Number(days))}
               </p>
             )}
+            {valid && <ReachEstimate amount={Number(budget) * Number(days)} days={Number(days)} />}
             <p className="text-meta text-text-grey">
               If you stop early, days that have not started go back to your wallet.
             </p>

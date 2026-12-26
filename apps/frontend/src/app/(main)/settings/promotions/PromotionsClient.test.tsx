@@ -21,6 +21,7 @@ vi.mock("@/components/global/BackHeader", () => ({ BackHeader: () => null }));
 vi.mock("@/features/campaigns/queries", () => ({
   campaignKeys: { all: () => ["campaigns"] },
   usePromotablePostsQuery: () => ({ data: undefined }),
+  useReachEstimateQuery: () => ({ data: { low: 8000, high: 12000 } }),
   useCampaignsQuery: () => ({
     data: {
       min_daily_budget_minor: 200_000,
@@ -76,6 +77,7 @@ describe("PromotionsClient", () => {
     pick("2500");
 
     expect(screen.getByText("Total: ₦7,500")).toBeInTheDocument();
+    expect(screen.getByText("8,000 to 12,000 people")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Pay and start" }));
 
     expect(create).toHaveBeenCalledWith(

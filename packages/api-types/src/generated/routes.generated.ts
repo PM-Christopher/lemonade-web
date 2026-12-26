@@ -357,6 +357,7 @@ export const userCampaignsRoutes = Object.freeze({
   LIST: "/user/campaigns", // GET
   POSTS: "/user/campaigns/posts", // GET
   PROMOTED: "/user/campaigns/promoted", // GET
+  REACH: "/user/campaigns/reach", // GET
   STOP: "/user/campaigns/{id}/stop", // PATCH
 });
 

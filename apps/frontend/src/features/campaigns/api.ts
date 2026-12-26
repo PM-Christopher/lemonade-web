@@ -34,6 +34,12 @@ export interface PromotedItem {
   slug: string | null;
 }
 
+/** People a budget is likely to reach. */
+export interface ReachEstimate {
+  low: number;
+  high: number;
+}
+
 export interface PromotablePost {
   id: string;
   title: string;
@@ -51,6 +57,8 @@ export const campaignsApi = {
   list: () => browserApi.get<CampaignsResponse>(userCampaignsRoutes.LIST),
   posts: () => browserApi.get<{ posts: PromotablePost[] }>(userCampaignsRoutes.POSTS),
   promoted: () => browserApi.get<{ items: PromotedItem[] }>(userCampaignsRoutes.PROMOTED),
+  reach: (amount: number, days: number) =>
+    browserApi.get<ReachEstimate>(userCampaignsRoutes.REACH, { params: { amount, days } }),
   create: (payload: CreateCampaignPayload) =>
     browserApi.post<{ authorization_url: string; reference: string }>(
       userCampaignsRoutes.CREATE,
