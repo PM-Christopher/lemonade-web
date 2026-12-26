@@ -13,6 +13,7 @@ const offer = {
   id: "o1",
   title: "Bridal makeup",
   description: null,
+  duration: "2 hours",
   price: 5000000,
   discount_price: 4000000,
   discount_ends_at: null,
@@ -38,5 +39,11 @@ describe("OfferPicker", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "request an offer" }));
     expect(onCustom).toHaveBeenCalledOnce();
+  });
+
+  it("shows how long an offer takes and that payment comes after the business accepts", () => {
+    render(<OfferPicker businessId="b1" offers={[offer]} onSent={vi.fn()} onCustom={vi.fn()} />);
+    expect(screen.getByText("Takes 2 hours")).toBeInTheDocument();
+    expect(screen.getByText(/You only pay after they accept/)).toBeInTheDocument();
   });
 });

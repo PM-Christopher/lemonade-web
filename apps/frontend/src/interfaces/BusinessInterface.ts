@@ -39,6 +39,7 @@ export interface BusinessOffer {
   id: string;
   title: string;
   description: string | null;
+  duration: string | null;
   price: number;
   discount_price: number | null;
   discount_ends_at: string | null;

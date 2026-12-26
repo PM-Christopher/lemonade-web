@@ -142,6 +142,7 @@ export interface BusinessFilterRequest {
 export interface BusinessOfferRequest {
   title: string;
   description?: string;
+  duration?: string;
   price: number;
   discount_price?: number;
   discount_ends_at?: string;

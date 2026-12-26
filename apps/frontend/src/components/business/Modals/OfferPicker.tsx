@@ -66,6 +66,9 @@ export default function OfferPicker({
             <span className="min-w-0">
               <span className="text-body-s block font-semibold">{offer.title}</span>
               <OfferPrice offer={offer} />
+              {offer.duration && (
+                <span className="text-text-grey text-meta block">Takes {offer.duration}</span>
+              )}
               {selected === offer.id && offer.description && (
                 <span className="text-text-grey text-meta mt-1 block whitespace-pre-line">
                   {offer.description}
@@ -84,6 +87,10 @@ export default function OfferPicker({
         maxLength={200}
         className="bg-light_grey text-body-s h-20 resize-none rounded-xl border-0 p-4"
       />
+
+      <p className="text-text-grey text-meta">
+        The business confirms it is available first. You only pay after they accept.
+      </p>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-text-grey text-body-s max-w-xs">

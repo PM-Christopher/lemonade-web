@@ -25,6 +25,7 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
   const saveOffer = useSaveOfferMutation(businessId);
   const [title, setTitle] = useState(offer?.title ?? "");
   const [description, setDescription] = useState(offer?.description ?? "");
+  const [duration, setDuration] = useState(offer?.duration ?? "");
   const [price, setPrice] = useState(toNaira(offer?.price));
   // An expired discount starts empty so it is not saved again by accident.
   const live = offer?.discount_percent != null ? offer : null;
@@ -62,6 +63,7 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
         data: {
           title: title.trim(),
           description: description.trim() || null,
+          duration: duration.trim() || null,
           price: toNumber(price),
           discount_price: discount ? toNumber(discount) : null,
           discount_ends_at: discount && endsOn ? `${endsOn} 23:59:59` : null,
@@ -105,6 +107,17 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
               onChange={(event) => setDescription(event.target.value)}
               maxLength={500}
               className={`${fieldClass} h-24 resize-none`}
+            />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="offer-duration">How long it takes (optional)</Label>
+            <input
+              id="offer-duration"
+              value={duration}
+              onChange={(event) => setDuration(event.target.value)}
+              maxLength={60}
+              placeholder="e.g. 2 hours, 3 days"
+              className={fieldClass}
             />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">

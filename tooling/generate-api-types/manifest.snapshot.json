@@ -3508,6 +3508,11 @@
                 "string",
                 "max:500"
             ],
+            "duration": [
+                "nullable",
+                "string",
+                "max:60"
+            ],
             "price": [
                 "required",
                 "numeric",
@@ -3562,6 +3567,11 @@
                 "nullable",
                 "string",
                 "max:500"
+            ],
+            "duration": [
+                "nullable",
+                "string",
+                "max:60"
             ],
             "price": [
                 "required",
