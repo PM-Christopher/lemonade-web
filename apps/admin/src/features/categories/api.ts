@@ -11,6 +11,8 @@ export interface Category {
   name: string;
   slug: string;
   description: string | null;
+  // Member suggestions wait as pending until an admin approves them.
+  status: "approved" | "pending";
 }
 
 export interface CategoryListResponse {
@@ -40,6 +42,9 @@ export const categoriesApi = {
       buildPath(adminCategoriesRoutes.UPDATE, { id }),
       payload,
     ),
+
+  approve: (id: string) =>
+    browserApi.post<{ category: Category }>(buildPath(adminCategoriesRoutes.APPROVE, { id })),
 
   remove: (id: string) =>
     browserApi.delete<{ deleted: boolean }>(buildPath(adminCategoriesRoutes.DELETE, { id })),

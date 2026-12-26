@@ -61,6 +61,7 @@ export const adminBusinessesRoutes = Object.freeze({
 });
 
 export const adminCategoriesRoutes = Object.freeze({
+  APPROVE: "/admin/categories/{id}/approve", // POST
   CREATE: "/admin/categories", // POST
   DELETE: "/admin/categories/{id}", // DELETE
   LIST: "/admin/categories", // GET

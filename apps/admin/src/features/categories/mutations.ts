@@ -20,3 +20,8 @@ export function useDeleteCategoryMutation() {
   const refresh = useRefresh();
   return useMutation({ mutationFn: categoriesApi.remove, onSuccess: refresh });
 }
+
+export function useApproveCategoryMutation() {
+  const refresh = useRefresh();
+  return useMutation({ mutationFn: categoriesApi.approve, onSuccess: refresh });
+}

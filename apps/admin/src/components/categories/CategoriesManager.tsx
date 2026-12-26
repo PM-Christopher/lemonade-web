@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
-import { Button } from "@lemonade/ui";
+import { Button, StatusBadge } from "@lemonade/ui";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
@@ -12,12 +12,16 @@ import { CategoryDialog } from "@/components/categories/CategoryDialog";
 import { useSearchTerm } from "@/hooks/useSearchTerm";
 import type { Category, CategoryType } from "@/features/categories/api";
 import { useCategoryListQuery } from "@/features/categories/queries";
-import { useDeleteCategoryMutation } from "@/features/categories/mutations";
+import {
+  useApproveCategoryMutation,
+  useDeleteCategoryMutation,
+} from "@/features/categories/mutations";
 
 // Where each list is used, so the page can lead back to it.
 const HINTS: Record<CategoryType, string> = {
   tribes: "People pick one of these when they create a tribe.",
-  business: "Business owners pick from these when they list a business.",
+  business:
+    "Business owners pick from these when they list a business. New names members type in wait here for approval.",
   report: "People pick one of these as the reason when they report a thread.",
 };
 
@@ -27,6 +31,7 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
   const { value: searchValue, setValue: setSearchValue, term } = useSearchTerm();
   const { data, isLoading } = useCategoryListQuery(type, { search: term });
   const remove = useDeleteCategoryMutation();
+  const approve = useApproveCategoryMutation();
   // `null` is a new category; `undefined` means the dialog is closed.
   const [editing, setEditing] = useState<Category | null | undefined>(undefined);
 
@@ -43,6 +48,12 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
       onError: (error) => toast(errorMessage(error, "Couldn't remove that category."), "error"),
     });
   };
+
+  const onApprove = (category: Category) =>
+    approve.mutate(category.id, {
+      onSuccess: () => toast(apiMessage("Category approved"), "success"),
+      onError: (error) => toast(errorMessage(error, "Couldn't approve that category."), "error"),
+    });
 
   return (
     <>
@@ -76,12 +87,26 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
               {categories.map((category) => (
                 <li key={category.id} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
-                    <p className="text-body-s font-medium">{category.name}</p>
+                    <p className="text-body-s flex items-center gap-2 font-medium">
+                      {category.name}
+                      {category.status === "pending" && (
+                        <StatusBadge status="pending" label="Waiting for approval" />
+                      )}
+                    </p>
                     {category.description && (
                       <p className="text-text-grey text-meta truncate">{category.description}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-1">
+                    {category.status === "pending" && (
+                      <Button
+                        className="bg-gradient-green mr-2 h-8 rounded-lg px-3"
+                        disabled={approve.isPending}
+                        onClick={() => onApprove(category)}
+                      >
+                        <p className="text-body-s font-medium text-white">Approve</p>
+                      </Button>
+                    )}
                     <button
                       type="button"
                       aria-label={`Edit ${category.name}`}

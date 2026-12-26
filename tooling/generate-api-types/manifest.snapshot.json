@@ -544,6 +544,14 @@
     },
     {
         "method": "POST",
+        "uri": "/v1/admin/categories/{id}/approve",
+        "name": "v1.admin.categories.approve",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "POST",
         "uri": "/v1/admin/categories",
         "name": "v1.admin.categories.create",
         "guard": "admin",
