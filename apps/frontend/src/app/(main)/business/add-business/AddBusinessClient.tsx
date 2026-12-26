@@ -85,13 +85,19 @@ const AddBusinessClient = () => {
       setValue(field as keyof CreateBusinessInput, value as never, { shouldValidate: true }),
   };
 
+  // Adds the typed service to the list (ignores blanks and repeats).
+  const commitService = () => {
+    const value = inputValue.trim().replace(/,$/, "").trim();
+    if (value !== "" && !services.includes(value)) {
+      setValue("services", [...services, value], { shouldValidate: true });
+    }
+    setInputValue("");
+  };
+
   const addService = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && inputValue.trim() !== "") {
+    if (e.key === "Enter" || e.key === ",") {
       e.preventDefault();
-      if (!services.includes(inputValue.trim())) {
-        setValue("services", [...services, inputValue.trim()], { shouldValidate: true });
-      }
-      setInputValue("");
+      commitService();
     }
   };
 
@@ -324,10 +330,11 @@ const AddBusinessClient = () => {
                   className="form-font bg-light_grey h-12 rounded-xl border-0"
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={addService}
+                  onBlur={commitService}
                 />
                 <FieldError message={errors.services?.message} />
                 <p className="text-text-grey text-meta my-1.25 leading-normal">
-                  Click <i>enter</i> to add service
+                  Press <i>enter</i> or <i>comma</i> to add a service
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {services.map((service, index) => (
