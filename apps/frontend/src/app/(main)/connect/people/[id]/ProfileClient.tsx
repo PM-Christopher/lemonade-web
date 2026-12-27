@@ -201,7 +201,7 @@ export default function ProfileClient({ userId }: { userId: string }) {
                 <div className="flex items-center gap-1">
                   <h1 className="text-body-s truncate font-semibold">{profile.username}</h1>
                   <ShareLinkButton
-                    path={routes.CONNECT_PROFILE(profile.id)}
+                    path={routes.CONNECT_PROFILE(profile.username || profile.id)}
                     title={profile.username ?? "Lemonade profile"}
                     label="Share profile"
                     className="p-1"

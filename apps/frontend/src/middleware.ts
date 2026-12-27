@@ -94,9 +94,9 @@ const GUEST_POST_PATH = /^\/post\/([^/]+)\/?$/;
 // /event/{id}, one segment only. The other single-segment pages are screens, not events.
 const GUEST_EVENT_PATH = /^\/event\/(?!create-event$|add-ticket$)([^/]+)\/?$/;
 
-// /business/{id} and /connect/people/{id}, one segment only. Both are plain ids.
-const GUEST_BUSINESS_PATH = /^\/business\/([0-9a-f-]{36})\/?$/i;
-const GUEST_PROFILE_PATH = /^\/connect\/people\/([0-9a-f-]{36})\/?$/i;
+// /business/{slug or id} and /connect/people/{username or id}, one segment only.
+const GUEST_BUSINESS_PATH = /^\/business\/(?!add-business$)([^/]+)\/?$/;
+const GUEST_PROFILE_PATH = /^\/connect\/people\/([^/]+)\/?$/;
 
 // Pages a signed-in user has no use for.
 const GUEST_ONLY_PATHS = ["/login", "/signup"];

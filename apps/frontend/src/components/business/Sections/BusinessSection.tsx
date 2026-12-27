@@ -163,7 +163,7 @@ const BusinessSection: React.FC<BusinessSectionProps> = ({
               <AllBusinessSkeleton count={4} />
             ) : businesses?.length > 0 ? (
               businesses.map((business: BusinessInterface, index: number) => (
-                <Link href={routes.BUSINESS_DETAIL(business.id)} key={index}>
+                <Link href={routes.BUSINESS_LINK(business)} key={index}>
                   <AllBusinessCard business={business} />
                 </Link>
               ))

@@ -1,5 +1,6 @@
 export interface BusinessInterface {
   id: number;
+  slug?: string | null;
   name: string;
   image: string;
   service_rate: number;

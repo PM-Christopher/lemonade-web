@@ -7,7 +7,7 @@ import { routes } from "@/lib/routes";
 
 /** A read-only profile for signed-out visitors, with a way to log in or sign up. */
 export function GuestProfilePreview({ profile }: { profile: ProfilePreview }) {
-  const loginHref = `${routes.LOGIN}?next=${encodeURIComponent(routes.CONNECT_PROFILE(profile.id))}`;
+  const loginHref = `${routes.LOGIN}?next=${encodeURIComponent(routes.CONNECT_PROFILE(profile.username || profile.id))}`;
 
   return (
     <main className="bg-light_grey min-h-screen">

@@ -31,6 +31,15 @@ describe("middleware guest tribe links", () => {
     ).toContain(`/share/profile/${id}`);
   });
 
+  it("rewrites a business slug and a username to guest previews when signed out", async () => {
+    expect(
+      (await middleware(request("/business/ada-bakes-4821"))).headers.get("x-middleware-rewrite"),
+    ).toContain("/share/business/ada-bakes-4821");
+    expect(
+      (await middleware(request("/connect/people/ada_bakes"))).headers.get("x-middleware-rewrite"),
+    ).toContain("/share/profile/ada_bakes");
+  });
+
   it("does not treat other business screens as a shared business", async () => {
     const res = await middleware(request("/business/add-business"));
 

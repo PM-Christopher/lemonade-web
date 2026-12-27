@@ -302,6 +302,7 @@ export const businessApi = {
 /** What a signed-out visitor sees of a live business. */
 export interface BusinessPreview {
   id: string;
+  slug?: string | null;
   name: string;
   image: string | null;
   excerpt: string;

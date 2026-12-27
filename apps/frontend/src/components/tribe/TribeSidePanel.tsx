@@ -87,7 +87,7 @@ export function TribeSidePanel() {
           id: `n-b-${business.id}`,
           title: business.name,
           note: [business.city, business.categories?.[0]].filter(Boolean).join(", "),
-          href: routes.BUSINESS_DETAIL(business.id),
+          href: routes.BUSINESS_LINK(business),
           image: business.image,
           fallback: images.BUSINESS_1,
         }))}
@@ -111,7 +111,7 @@ export function TribeSidePanel() {
           id: `b-${business.id}`,
           title: business.name,
           note: [business.city, business.categories?.[0]].filter(Boolean).join(", "),
-          href: routes.BUSINESS_DETAIL(business.id),
+          href: routes.BUSINESS_LINK(business),
           image: business.image,
           fallback: images.BUSINESS_1,
         }))}

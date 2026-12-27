@@ -258,7 +258,7 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
                       <p className="text-body-l text-center font-semibold">{business?.name}</p>
                       {business?.id && (
                         <ShareLinkButton
-                          path={routes.BUSINESS_DETAIL(business.id)}
+                          path={routes.BUSINESS_LINK(business)}
                           title={business.name}
                           label="Share business"
                           className="p-1"

@@ -124,7 +124,7 @@ const HomeClient = () => {
           <SponsoredCard
             key={item.campaign_id}
             item={item}
-            href={routes.BUSINESS_DETAIL(item.id)}
+            href={routes.BUSINESS_LINK(item)}
             index={index}
           />
         ))}
@@ -210,7 +210,7 @@ const HomeClient = () => {
             items={businesses.slice(0, 5).map((business) => ({
               id: business.id,
               label: business.name,
-              href: routes.BUSINESS_DETAIL(business.id),
+              href: routes.BUSINESS_LINK(business),
               image: business.image,
             }))}
           />

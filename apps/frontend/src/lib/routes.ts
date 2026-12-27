@@ -31,6 +31,9 @@ export const routes = {
   BUSINESS: "/business",
   BUSINESS_ADD: "/business/add-business",
   BUSINESS_DETAIL: (id: string | number) => `/business/${id}` as const,
+  // Uses the readable slug when the business has one.
+  BUSINESS_LINK: (business: { id: string | number; slug?: string | null }) =>
+    `/business/${business.slug || business.id}` as const,
   BUSINESS_EDIT: (id: string | number) => `/business/${id}/edit-business` as const,
   BUSINESS_BOOST: (id: string | number) => `/business/${id}/boost-business` as const,
   BUSINESS_JOBS: (id: string | number) => `/business/${id}/jobs` as const,

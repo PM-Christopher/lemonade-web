@@ -63,7 +63,7 @@ export function BusinessFlier({ business, index }: { business: BusinessInterface
   return (
     <Flier
       index={index}
-      href={routes.BUSINESS_DETAIL(business.id)}
+      href={routes.BUSINESS_LINK(business)}
       image={business.image}
       fallbackImage={images.BUSINESS_1}
       badge={discount > 0 ? `${discount}% off` : (business.categories?.[0] ?? "Business")}

@@ -7,7 +7,7 @@ import { routes } from "@/lib/routes";
 
 /** A read-only business for signed-out visitors, with a way to log in or sign up. */
 export function GuestBusinessPreview({ business }: { business: BusinessPreview }) {
-  const loginHref = `${routes.LOGIN}?next=${encodeURIComponent(routes.BUSINESS_DETAIL(business.id))}`;
+  const loginHref = `${routes.LOGIN}?next=${encodeURIComponent(routes.BUSINESS_LINK(business))}`;
   const place = [business.city, business.country].filter(Boolean).join(", ");
 
   return (

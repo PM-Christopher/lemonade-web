@@ -73,7 +73,7 @@ const ListingSection: React.FC<ListingInterface> = ({ businesses, loading, canLi
           <div className="laptop:grid-cols-4 grid grid-cols-1 gap-2">
             {businesses.map((business: BusinessInterface) => (
               <Link
-                href={routes.BUSINESS_DETAIL(business.id)}
+                href={routes.BUSINESS_LINK(business)}
                 key={business.id}
                 className="transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
