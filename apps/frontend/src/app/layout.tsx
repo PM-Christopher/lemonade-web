@@ -12,7 +12,7 @@ import { WebVitalsReporter } from "@/components/global/WebVitalsReporter";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Lemonade", template: "%s - Lemonade" },
+  title: { default: "The Lemonade Network", template: "%s - The Lemonade Network" },
   description: "Lemonade",
 };
 
