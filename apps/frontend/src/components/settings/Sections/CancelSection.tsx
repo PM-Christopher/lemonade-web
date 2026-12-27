@@ -156,7 +156,7 @@ const CancelSection = ({}) => {
           )}
         </Button>
         <Button className="h-12 w-full rounded-xl border bg-white shadow-none hover:bg-white">
-          <p className="font-semi-normal text-black-light text-body-l">Keep my current plan</p>
+          Keep my current plan
         </Button>
       </div>
     </div>

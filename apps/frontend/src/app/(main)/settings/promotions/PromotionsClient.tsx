@@ -239,10 +239,11 @@ export default function PromotionsClient({
             </p>
             <FieldError message={error} />
             <Button
+              variant="brand"
               type="submit"
               disabled={!valid}
               loading={create.isPending}
-              className="bg-gradient-green h-12 rounded-xl"
+              className="h-12 rounded-xl"
             >
               Pay and start
             </Button>

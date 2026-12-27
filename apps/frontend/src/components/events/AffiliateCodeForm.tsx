@@ -1,10 +1,11 @@
 "use client";
-import { Button } from "@lemonade/ui";
+import { Button, Label, Input } from "@lemonade/ui";
 import React, { useState } from "react";
 import { useSetAffiliateCodeMutation } from "@/features/events/mutations";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { errorMessage } from "@/lib/api-error";
+import { labelClass } from "@/lib/ui-classes";
 
 /** Lets a promotion agent choose the code at the end of their event link. */
 export function AffiliateCodeForm({
@@ -37,11 +38,11 @@ export function AffiliateCodeForm({
 
   return (
     <form onSubmit={submit} className="mt-4">
-      <label htmlFor="affiliate-code" className="text-text-grey text-body-s font-semibold">
+      <Label htmlFor="affiliate-code" className={labelClass}>
         Your own code
-      </label>
+      </Label>
       <div className="mt-2 flex gap-2">
-        <input
+        <Input
           id="affiliate-code"
           value={value}
           onChange={(event) => setCode(event.target.value)}
@@ -49,7 +50,7 @@ export function AffiliateCodeForm({
           maxLength={20}
           pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
           placeholder="e.g. ada-deals"
-          className="text-body-s min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2"
+          className="form-font"
         />
         <Button
           variant="brand"

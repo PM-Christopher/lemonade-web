@@ -64,9 +64,7 @@ const PaymentSettingsModal: React.FC<PaymentSettingsInterface> = ({ toggle, opti
                   onClick={handleUpdate}
                   loading={updatePaymentSettingMutation.isPending}
                 >
-                  <p className="font-semi-normal text-meta font-sans leading-normal">
-                    Save changes
-                  </p>
+                  Save changes
                 </Button>
               </div>
               <div className="cursor-pointer" onClick={toggle}>

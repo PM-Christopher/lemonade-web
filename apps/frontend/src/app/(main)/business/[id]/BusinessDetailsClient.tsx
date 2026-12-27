@@ -292,7 +292,8 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
                   {!business?.owner && !business?.hasActiveServiceRequest && (
                     <div className="mt-4 flex justify-center">
                       <Button
-                        className="bg-gradient-green w-fit p-3.5 px-6"
+                        variant="brand"
+                        className="w-fit p-3.5 px-6"
                         onClick={() => startRequest()}
                       >
                         <p className="font-normal text-white">Request service</p>

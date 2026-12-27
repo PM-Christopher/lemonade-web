@@ -29,7 +29,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 import { SingleFileUploader } from "@/components/global/FileUploader";
-import { Label, Input } from "@lemonade/ui";
+import { Label, Input, Textarea } from "@lemonade/ui";
 import { SubmitButton } from "@/components/global/SubmitButton";
 
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -43,6 +43,7 @@ import type { EventInterface } from "@/interfaces/EventInterface";
 import { errorMessage } from "@/lib/api-error";
 import { CategoryField } from "@/components/global/CategoryField";
 import { useEventCategoriesQuery } from "@/features/shared";
+import { labelClass, selectClass, textareaClass } from "@/lib/ui-classes";
 
 type SocialMediaHandles = {
   instagram: string;
@@ -336,10 +337,7 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {/* Event name */}
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="event-name"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="event-name" className={labelClass}>
                     Event name
                   </Label>
                   <Input
@@ -355,15 +353,12 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {/* Description */}
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="event-description"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="event-description" className={labelClass}>
                     Event description
                   </Label>
-                  <textarea
+                  <Textarea
                     id="event-description"
-                    className="form-font bg-light_grey h-32.75 resize-none rounded-xl border-0 p-4"
+                    className={`${textareaClass} resize-none`}
                     value={values.event_description}
                     onChange={(e) =>
                       setValue("event_description", e.target.value, { shouldValidate: true })
@@ -373,10 +368,7 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {/* Category */}
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="event-category"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="event-category" className={labelClass}>
                     Event category
                   </Label>
                   <CategoryField
@@ -421,10 +413,7 @@ const EditEventClient = ({ id }: { id: string }) => {
                 {/* Physical */}
                 {isPhysical && (
                   <div className="mt-6 grid gap-2">
-                    <Label
-                      htmlFor="event-location"
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor="event-location" className={labelClass}>
                       Event location
                     </Label>
                     <div className="bg-light_grey flex items-center gap-3 rounded-xl p-2 px-3">
@@ -459,16 +448,13 @@ const EditEventClient = ({ id }: { id: string }) => {
                 {isOnline && (
                   <>
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="hosting_platform"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="hosting_platform" className={labelClass}>
                         Meeting Platform
                       </Label>
                       <select
                         id="hosting_platform"
                         name="hosting_platform"
-                        className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
+                        className={selectClass}
                         value={values.hosting_platform}
                         onChange={(e) =>
                           setValue("hosting_platform", e.target.value, { shouldValidate: true })
@@ -480,10 +466,7 @@ const EditEventClient = ({ id }: { id: string }) => {
                     </div>
 
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="meeting_link"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="meeting_link" className={labelClass}>
                         Meeting link
                       </Label>
                       <Input
@@ -498,10 +481,7 @@ const EditEventClient = ({ id }: { id: string }) => {
                     </div>
 
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="meeting_passcode"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="meeting_passcode" className={labelClass}>
                         Meeting passcode
                       </Label>
                       <Input
@@ -519,16 +499,13 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {/* Time zone */}
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="time_zone"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="time_zone" className={labelClass}>
                     Event time zone
                   </Label>
                   <select
                     id="time_zone"
                     name="time_zone"
-                    className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
+                    className={selectClass}
                     value={values.time_zone}
                     onChange={(e) =>
                       setValue("time_zone", e.target.value, { shouldValidate: true })
@@ -545,9 +522,7 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {/* Start */}
                 <div className="mt-6 grid gap-2">
-                  <Label className="text-text-grey text-label font-sans font-normal">
-                    Start date
-                  </Label>
+                  <Label className={labelClass}>Start date</Label>
 
                   <div className="flex justify-between gap-3">
                     <div className="flex w-full flex-col gap-1">
@@ -605,9 +580,7 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {/* End */}
                 <div className="mt-6 grid gap-2">
-                  <Label className="text-text-grey text-label font-sans font-normal">
-                    End date
-                  </Label>
+                  <Label className={labelClass}>End date</Label>
 
                   <div className="flex justify-between gap-3">
                     <div className="flex w-full flex-col gap-1">
@@ -694,10 +667,7 @@ const EditEventClient = ({ id }: { id: string }) => {
 
                 {affiliateEnabled && (
                   <div className="mt-6 grid gap-2">
-                    <Label
-                      htmlFor="commission"
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor="commission" className={labelClass}>
                       Set commission (%)
                     </Label>
                     <Input

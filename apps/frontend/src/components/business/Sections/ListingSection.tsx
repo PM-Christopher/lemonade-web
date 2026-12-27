@@ -49,7 +49,8 @@ const ListingSection: React.FC<ListingInterface> = ({ businesses, loading, canLi
               Get started by adding your business, and get discovered by potential clients.
             </p>
             <Button
-              className="bg-gradient-green h-12 rounded-xl px-8 transition-opacity hover:opacity-90 sm:px-12"
+              variant="brand"
+              className="h-12 rounded-xl px-8 transition-opacity hover:opacity-90 sm:px-12"
               onClick={() => push(routes.BUSINESS_ADD)}
             >
               <span className="font-semi-normal text-base">Add business</span>
@@ -63,7 +64,8 @@ const ListingSection: React.FC<ListingInterface> = ({ businesses, loading, canLi
             <h2 className="mb-4 font-sans text-lg font-semibold sm:text-xl">All Listings</h2>
             {canList && (
               <Button
-                className="bg-gradient-green h-12 rounded-xl px-8 transition-opacity hover:opacity-90 sm:px-12"
+                variant="brand"
+                className="h-12 rounded-xl px-8 transition-opacity hover:opacity-90 sm:px-12"
                 onClick={() => push(routes.BUSINESS_ADD)}
               >
                 <span className="font-semi-normal text-base">Add business</span>

@@ -46,7 +46,8 @@ const DeleteBusinessModal: React.FC<DeleteBusinessInterface> = ({
             {loading ? "Deleting..." : "Yes, delete"}
           </Button>
           <Button
-            className="bg-gradient-green h-12 w-full rounded-xl font-semibold"
+            variant="brand"
+            className="h-12 w-full rounded-xl font-semibold"
             onClick={onClose}
             disabled={loading}
           >

@@ -153,7 +153,10 @@ const EventClient = ({ id }: { id: number }) => {
                   {/* CTA */}
                   <div className="laptop:flex hidden pt-6">
                     <Link href={buyTicketHref} passHref>
-                      <Button className="bg-gradient-green flex h-14 w-57.75 items-center justify-center rounded-xl border-b-2 border-transparent transition-all duration-300 hover:opacity-90">
+                      <Button
+                        variant="brand"
+                        className="flex h-14 w-57.75 items-center justify-center rounded-xl border-b-2 border-transparent transition-all duration-300 hover:opacity-90"
+                      >
                         <span className="text-field font-sans font-medium text-white">
                           {ticketLabel}
                         </span>
@@ -200,8 +203,11 @@ const EventClient = ({ id }: { id: number }) => {
 
                 <div className="mt-10">
                   <Link href={buyTicketHref}>
-                    <Button className="bg-gradient-green h-14 w-57.75 gap-2 rounded-xl border-b-2 border-transparent px-6 py-3.5 transition-all duration-300 hover:opacity-90">
-                      <p className="text-field font-sans font-medium text-white">{ticketLabel}</p>
+                    <Button
+                      variant="brand"
+                      className="h-14 w-57.75 gap-2 rounded-xl border-b-2 border-transparent px-6 py-3.5 transition-all duration-300 hover:opacity-90"
+                    >
+                      {ticketLabel}
                     </Button>
                   </Link>
                 </div>

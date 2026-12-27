@@ -61,7 +61,7 @@ const ReasonSection = ({ toggle }: ReasonSectionProps) => {
           className="h-12 rounded-xl border-1 bg-white px-6 shadow-none hover:bg-white"
           onClick={handleContinue}
         >
-          <p className="text-black-light text-body-l font-medium">Continue</p>
+          Continue
         </Button>
       </div>
     </div>

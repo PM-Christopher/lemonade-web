@@ -105,8 +105,9 @@ export default function OfferPicker({
           .
         </p>
         <Button
+          variant="brand"
           type="button"
-          className="bg-gradient-green"
+
           onClick={send}
           disabled={!selected || requestOffer.isPending}
         >

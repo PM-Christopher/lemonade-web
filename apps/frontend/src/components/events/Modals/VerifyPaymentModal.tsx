@@ -100,7 +100,7 @@ const VerifyPaymentModal: React.FC<VPInterface> = ({ toggle, isOpen, event, togg
           ))}
           <div className="mt-10 flex gap-1">
             <Button variant="outline" className="w-full p-2.5 px-3.5" onClick={toggle}>
-              <p className="font-semi-normal text-black-light text-body-l font-sans">More events</p>
+              More events
             </Button>
             <button className="auth-button rounded-xl p-2.5 px-3.5" onClick={toggleMore}>
               <p className="font-semi-normal text-body-l font-sans text-white">My tickets</p>

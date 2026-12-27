@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Textarea } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Textarea, Button } from "@lemonade/ui";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useRejectBusinessMutation } from "@/features/businesses/mutations";
@@ -96,21 +96,18 @@ function RejectModal({ isOpen, toggle, id }: RejectModalProps) {
               A reason is required. Say what to fix or what extra information you need.
             </p>
             <div className={"flex justify-between gap-2.5"}>
-              <button
-                className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}
-                onClick={toggle}
-              >
-                <p className={"text-body-l font-medium text-black"}>Cancel</p>
-              </button>
-              <button
-                className={
-                  "border-red-2 bg-red-1 h-12 w-39 rounded-xl border text-center disabled:opacity-50"
-                }
+              <Button variant="outline" size="xl" className="w-39" onClick={toggle}>
+                Cancel
+              </Button>
+              <Button
+                variant="danger"
+                size="xl"
+                className="w-39"
                 onClick={submitAction}
                 disabled={!isReasonValid}
               >
-                <p className={"text-body-l font-medium text-white"}>Reject</p>
-              </button>
+                Reject
+              </Button>
             </div>
           </div>
         </div>

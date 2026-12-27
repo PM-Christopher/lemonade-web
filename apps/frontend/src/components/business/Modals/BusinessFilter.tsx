@@ -194,13 +194,12 @@ const BusinessFilter = ({ toggle, isOpen, values, onApply, onReset }: FilterBusi
 
               onClick={handleReset}
             >
-              <p className="font-semi-normal text-black-light text-body-l font-sans">
-                Reset filter
-              </p>
+              Reset filter
             </Button>
             <Button
+              variant="brand"
               type="submit"
-              className="bg-gradient-green h-auto w-full rounded-xl p-2.5 px-3.5 font-sans font-semibold text-white"
+              className="h-auto w-full rounded-xl p-2.5 px-3.5 font-sans font-semibold"
             >
               Apply filter
             </Button>

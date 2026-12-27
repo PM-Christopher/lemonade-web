@@ -1,12 +1,13 @@
 "use client";
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button, Label } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { useDeactivateUserMutation, useSuspendUserMutation } from "@/features/user/mutations";
+import { labelClass, selectClass } from "@/lib/ui-classes";
 
 export type UserStatusAction = "suspend" | "deactivate";
 
@@ -86,12 +87,12 @@ function UserStatusActionModal({ isOpen, toggle, id, action }: UserStatusActionM
           </div>
           <div className="flex flex-col gap-4 px-4 py-4">
             <p className="text-light-black text-body-s font-normal">{copy.body}</p>
-            <label htmlFor="status-reason" className="text-text-grey text-body-s font-normal">
+            <Label htmlFor="status-reason" className={labelClass}>
               Reason
-            </label>
+            </Label>
             <select
               id="status-reason"
-              className="bg-light-grey rounded-xl p-3"
+              className={selectClass}
               value={reason}
               onChange={(event) => setReason(event.target.value)}
             >

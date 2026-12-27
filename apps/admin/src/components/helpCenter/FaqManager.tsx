@@ -71,7 +71,8 @@ export function FaqManager() {
               placeholder="Search questions and answers..."
             />
             <Button
-              className="bg-gradient-green flex h-10 rounded-xl"
+              variant="brand"
+              className="flex h-10 rounded-xl"
               onClick={() => setEditing(null)}
             >
               <PlusIcon className="h-3.75 w-3.75 text-white" />

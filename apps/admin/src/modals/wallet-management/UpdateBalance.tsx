@@ -1,6 +1,13 @@
 import React from "react";
 import { XIcon } from "lucide-react";
-import { MoneyInput, Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import {
+  MoneyInput,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Button,
+} from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { Controller, useForm } from "react-hook-form";
@@ -145,18 +152,16 @@ const UpdateBalance: React.FC<UpdateBalanceInterface> = ({
             </p>
 
             <div className={"flex justify-between gap-4"}>
-              <button
-                className={"border-light-grey-50 w-full rounded-xl border bg-white px-12 py-2.75"}
-                onClick={toggle}
-              >
-                <p className={"text-body-l font-medium text-black"}>Cancel</p>
-              </button>
-              <button
-                className={"bg-gradient-green w-full rounded-xl px-12 py-2.75"}
+              <Button variant="outline" className="w-full px-12 py-2.75" onClick={toggle}>
+                Cancel
+              </Button>
+              <Button
+                variant="brand"
+                className="w-full px-12 py-2.75"
                 onClick={handleSubmit(onSubmit)}
               >
-                <p className={"text-body-l font-medium text-white"}>Confirm</p>
-              </button>
+                Confirm
+              </Button>
             </div>
           </div>
         </div>

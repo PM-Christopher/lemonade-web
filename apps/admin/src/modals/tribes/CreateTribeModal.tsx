@@ -122,9 +122,7 @@ const CreateTribeModal = ({ isOpen, toggle }: CreateTribeModalProps) => {
               <p className="font-semiBold text-body-xl">Create Tribe</p>
               <div className="flex items-center gap-3">
                 <Button type="submit" disabled={isSubmitting || isUploading}>
-                  <p className="text-body-l font-medium text-white">
-                    {isSubmitting ? "Creating..." : "Create tribe"}
-                  </p>
+                  {isSubmitting ? "Creating..." : "Create tribe"}
                 </Button>
                 <XIcon onClick={closeAndReset} className="cursor-pointer" />
               </div>

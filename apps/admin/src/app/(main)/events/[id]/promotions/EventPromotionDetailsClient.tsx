@@ -1,5 +1,5 @@
 "use client";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
@@ -67,7 +67,7 @@ const EventPromotionDetailsClient = ({ id }: { id: string }) => {
                 {summary?.owner_id && (
                   <button
                     type="button"
-                    className={"text-light-green-70 cursor-pointer font-medium"}
+                    className="text-light-green-70 cursor-pointer font-medium"
                     onClick={() => setChatOpen(true)}
                   >
                     Open chat
@@ -94,24 +94,22 @@ const EventPromotionDetailsClient = ({ id }: { id: string }) => {
             {isCompleted ? null : (
               <div className={"mt-10 flex justify-between gap-6"}>
                 <button
-                  className={
-                    "border-light-grey-50 h-12 flex-1 rounded-xl border-2 px-6 disabled:opacity-70"
-                  }
+                  className="border-light-grey-50 h-12 flex-1 rounded-xl border-2 px-6 disabled:opacity-70"
                   type={"button"}
                   onClick={markCompleted}
                   disabled={completeMutation.isPending}
                 >
                   Mark as completed
                 </button>
-                <button
-                  className={
-                    "bg-gradient-green text-body-l h-12 flex-1 rounded-xl px-6 font-medium text-white"
-                  }
+                <Button
+                  variant="brand"
+                  size="xl"
+                  className="text-body-l flex-1 px-6"
                   type={"button"}
                   onClick={() => setIsScheduleOpen(true)}
                 >
                   {summary?.promotion_date ? "Reschedule" : "Schedule"}
-                </button>
+                </Button>
               </div>
             )}
           </div>

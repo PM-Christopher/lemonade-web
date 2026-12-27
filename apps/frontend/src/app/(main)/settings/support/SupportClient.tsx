@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@lemonade/ui";
+import { Button, Input } from "@lemonade/ui";
 import React, { useEffect, useRef, useState } from "react";
 import { PaperclipIcon } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -26,6 +26,7 @@ import { settingsApi } from "@/features/settings/api";
 import { useIsTyping, useTypingSignal } from "@/lib/typing";
 import { MessageEditor } from "@/components/messages/MessageEditor";
 import { ACCEPTED_TYPES, MAX_ATTACHMENTS, addAttachments } from "@/components/support/attachments";
+import { fieldClass } from "@/lib/ui-classes";
 
 // The conversation between the user and the Lemonade support team.
 const SupportClient = () => {
@@ -200,9 +201,9 @@ const SupportClient = () => {
                   e.target.value = "";
                 }}
               />
-              <input
+              <Input
                 aria-label="Message"
-                className="bg-light-grey text-body-s h-11 flex-1 rounded-xl px-3"
+                className={fieldClass}
                 placeholder="Write a message"
                 value={text}
                 maxLength={2000}

@@ -1,6 +1,13 @@
 import React from "react";
 import { XIcon } from "lucide-react";
-import { MoneyInput, Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import {
+  MoneyInput,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Button,
+} from "@lemonade/ui";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useDispatch } from "react-redux";
@@ -112,22 +119,22 @@ const PointsRateModal: React.FC<PointsRateModalInterface> = ({
               />
               <FieldError message={errors.rate?.message} />
               <div className={"flex justify-between gap-4"}>
-                <button
+                <Button
+                  variant="outline"
+                  size="xl"
+                  className="w-full px-12 py-3.5"
                   onClick={toggle}
-                  className={
-                    "border-light-grey-50 h-12 w-full rounded-xl border bg-white px-12 py-3.5"
-                  }
                 >
-                  <p className={"text-body-l font-medium text-black"}>Cancel</p>
-                </button>
-                <button
+                  Cancel
+                </Button>
+                <Button
+                  variant="brand"
+                  size="xl"
+                  className="w-full px-12 py-3.5"
                   onClick={handleSubmit(onSubmit)}
-                  className={"bg-gradient-green h-12 w-full rounded-xl px-12 py-3.5"}
                 >
-                  <p className={"text-body-l font-medium text-white"}>
-                    {updateRate.isPending ? "Loading..." : "Submit"}
-                  </p>
-                </button>
+                  {updateRate.isPending ? "Loading..." : "Submit"}
+                </Button>
               </div>
             </div>
           </div>

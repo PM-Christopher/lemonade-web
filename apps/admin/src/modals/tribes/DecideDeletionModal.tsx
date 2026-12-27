@@ -85,16 +85,16 @@ function DecideDeletionModal({ request, decision, toggle }: DecideDeletionModalP
             >
               Cancel
             </Button>
-            <button
+            <Button
               type="button"
+              variant={isApprove ? "danger" : "brand"}
+              size="xl"
+              className="min-w-0 flex-1 sm:w-39 sm:flex-none"
               disabled={mutation.isPending}
-              className={`h-12 w-39 rounded-xl text-center disabled:opacity-60 ${isApprove ? "border-red-2 bg-red-1 border" : "bg-gradient-green"}`}
               onClick={confirm}
             >
-              <p className="text-body-l font-medium text-white">
-                {isApprove ? "Delete" : "Keep tribe"}
-              </p>
-            </button>
+              {isApprove ? "Delete" : "Keep tribe"}
+            </Button>
           </div>
         </div>
       </DialogContentBare>

@@ -325,7 +325,7 @@ const TopNav = () => {
                       selectedNotification.meta?.created_at ?? selectedNotification.created_at,
                     )}
                   </p>
-                  <Button asChild className="bg-gradient-green mt-2 w-full">
+                  <Button variant="brand" asChild className="mt-2 w-full">
                     <Link
                       href={routes.CONNECT_REQUESTS}
                       onClick={() => {
@@ -343,7 +343,7 @@ const TopNav = () => {
                 selectedNotification?.type === "story" ||
                 selectedNotification?.type === "broadcast") &&
                 selectedNotification.meta?.from_user_id && (
-                  <Button asChild className="bg-gradient-green mt-2 w-full">
+                  <Button variant="brand" asChild className="mt-2 w-full">
                     <Link
                       href={routes.CONNECT_PROFILE(String(selectedNotification.meta.from_user_id))}
                       onClick={() => {
@@ -383,7 +383,7 @@ const TopNav = () => {
                     )}
                   </p>
                   {selectedNotification.meta?.status === "accepted" && (
-                    <Button asChild className="bg-gradient-green mt-2 w-full">
+                    <Button variant="brand" asChild className="mt-2 w-full">
                       <Link
                         href={routes.CONNECT}
                         onClick={() => {
@@ -400,7 +400,7 @@ const TopNav = () => {
 
               {selectedNotification?.type === "service" &&
                 selectedNotification.meta?.business_id && (
-                  <Button asChild className="bg-gradient-green w-full">
+                  <Button variant="brand" asChild className="w-full">
                     <Link
                       href={routes.BUSINESS_SENT_OFFERS(selectedNotification.meta.business_id)}
                       onClick={() => {
@@ -414,7 +414,7 @@ const TopNav = () => {
                 )}
 
               {selectedNotification?.type === "job" && selectedNotification.meta?.job_id && (
-                <Button asChild className="bg-gradient-green w-full">
+                <Button variant="brand" asChild className="w-full">
                   <Link
                     href={
                       selectedNotification.meta.role === "owner" &&
@@ -440,7 +440,7 @@ const TopNav = () => {
 
               {selectedNotification?.type === "business" &&
                 selectedNotification.meta?.business_id && (
-                  <Button asChild className="bg-gradient-green w-full">
+                  <Button variant="brand" asChild className="w-full">
                     <Link
                       href={routes.BUSINESS_DETAIL(selectedNotification.meta.business_id)}
                       onClick={() => {
@@ -454,7 +454,7 @@ const TopNav = () => {
                 )}
 
               {selectedNotification?.type === "event" && selectedNotification.meta?.event_id && (
-                <Button asChild className="bg-gradient-green w-full">
+                <Button variant="brand" asChild className="w-full">
                   <Link
                     href={routes.EVENT_DETAIL(selectedNotification.meta.event_id)}
                     onClick={() => {

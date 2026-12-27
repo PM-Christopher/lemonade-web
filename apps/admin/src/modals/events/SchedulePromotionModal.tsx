@@ -1,6 +1,14 @@
 import React from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Input, FieldError } from "@lemonade/ui";
+import {
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  Input,
+  FieldError,
+  Label,
+  Button,
+} from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +18,7 @@ import { apiMessage } from "@/lib/api-message";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useScheduleEventPromotionMutation } from "@/features/events/mutations";
 import { schedulePromotionSchema, type SchedulePromotionInput } from "@/features/events/schema";
+import { labelClass } from "@/lib/ui-classes";
 
 interface SchedulePromotionModalProps {
   isOpen: boolean;
@@ -70,9 +79,9 @@ function SchedulePromotionModal({ isOpen, toggle, id, currentDate }: SchedulePro
               <p className={"text-light-black text-body-s font-normal"}>
                 Pick the day this promotion goes live.
               </p>
-              <label htmlFor="promotion_date" className={"text-text-grey text-body-s font-normal"}>
+              <Label htmlFor="promotion_date" className={labelClass}>
                 Promotion date
-              </label>
+              </Label>
               <Input
                 id="promotion_date"
                 className={"bg-light-grey h-12 rounded-xl border-none px-3 py-3"}
@@ -81,13 +90,16 @@ function SchedulePromotionModal({ isOpen, toggle, id, currentDate }: SchedulePro
               />
               <FieldError message={errors.promotion_date?.message} />
               <div className={"flex justify-between gap-2.5"}>
-                <button
+                <Button
+                  variant="outline"
+                  size="xl"
+                  className="w-39"
                   type="button"
-                  className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}
+
                   onClick={toggle}
                 >
-                  <p className={"text-body-l font-medium text-black"}>Cancel</p>
-                </button>
+                  Cancel
+                </Button>
                 <SubmitButton
                   loading={scheduleMutation.isPending}
                   title={"Schedule"}

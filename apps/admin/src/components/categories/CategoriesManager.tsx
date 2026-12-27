@@ -73,7 +73,8 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
               placeholder="Search categories..."
             />
             <Button
-              className="bg-gradient-green flex h-10 rounded-xl"
+              variant="brand"
+              className="flex h-10 rounded-xl"
               onClick={() => setEditing(null)}
             >
               <PlusIcon className="h-3.75 w-3.75 text-white" />
@@ -100,7 +101,8 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
                   <div className="flex shrink-0 items-center gap-1">
                     {category.status === "pending" && (
                       <Button
-                        className="bg-gradient-green mr-2 h-8 rounded-lg px-3"
+                        variant="brand"
+                        className="mr-2 h-8 rounded-lg px-3"
                         disabled={approve.isPending}
                         onClick={() => onApprove(category)}
                       >

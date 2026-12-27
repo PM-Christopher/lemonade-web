@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { logger } from "@/lib/logger";
+import { Button } from "@lemonade/ui";
 
 // Catches a render failure anywhere under (main) — the nav/sidebar (from
 // the layout) stays usable, only the failed segment's content is replaced.
@@ -28,9 +29,9 @@ export default function MainError({
       <p className="text-text-grey text-body-s font-normal">
         {error.digest ? `Reference: ${error.digest}` : "Please try again."}
       </p>
-      <button onClick={() => reset()} className="bg-gradient-green mt-2 rounded-xl px-6 py-2.75">
-        <p className="text-body-l font-medium text-white">Try again</p>
-      </button>
+      <Button variant="brand" className="mt-2" onClick={() => reset()}>
+        Try again
+      </Button>
     </div>
   );
 }

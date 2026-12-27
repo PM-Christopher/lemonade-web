@@ -166,7 +166,7 @@ const TribeDetailsCard: React.FC<TribeDetailsInterface> = ({
           </div>
           <div className="my-2 flex justify-center">
             {tribe?.has_joined || tribe?.owner ? (
-              <Button className="bg-gradient-green h-15 rounded-full p-3.5 px-6" onClick={toggle}>
+              <Button variant="brand" className="h-15 rounded-full p-3.5 px-6" onClick={toggle}>
                 <div className="flex items-center justify-center gap-1">
                   <EditIcon />
                   <p className="font-semi-normal text-field font-sans">Create thread</p>
@@ -174,7 +174,8 @@ const TribeDetailsCard: React.FC<TribeDetailsInterface> = ({
               </Button>
             ) : (
               <Button
-                className="bg-gradient-green h-15 rounded-full p-3.5 px-6"
+                variant="brand"
+                className="h-15 rounded-full p-3.5 px-6"
                 onClick={toggleJoin}
                 disabled={tribe?.join_requested}
               >

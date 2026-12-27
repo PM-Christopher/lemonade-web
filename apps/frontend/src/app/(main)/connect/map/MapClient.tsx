@@ -78,7 +78,8 @@ export default function MapClient() {
                 area, about a kilometre wide, never your exact spot. You can leave at any time.
               </p>
               <Button
-                className="bg-gradient-green"
+                variant="brand"
+
                 onClick={joinMap}
                 disabled={locating || updateMap.isPending}
               >
@@ -132,7 +133,8 @@ export default function MapClient() {
                   </Button>
                 ) : (
                   <Button
-                    className="bg-gradient-green"
+                    variant="brand"
+
                     disabled={selected.connection === "pending"}
                     onClick={() => setConnecting(true)}
                   >

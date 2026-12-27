@@ -22,7 +22,8 @@ const OrganizerSubMenu: React.FC<OrganizerSubMenuInterface> = ({ toggle }) => {
         <p className="font-semi-normal text-black-light text-body-l font-sans">Payment setting</p>
       </div>
       <Button
-        className="bg-gradient-green h-10 w-39 rounded-xl"
+        variant="brand"
+        className="h-10 w-39 rounded-xl"
         onClick={() => push(routes.EVENT_CREATE)}
       >
         <div className="flex items-center gap-2">

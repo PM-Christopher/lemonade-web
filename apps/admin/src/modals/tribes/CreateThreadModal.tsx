@@ -145,9 +145,7 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
               type="submit"
               disabled={isSubmitting || isUploading}
             >
-              <p className="text-body-s font-medium text-white">
-                {isSubmitting ? "Posting..." : "Post"}
-              </p>
+              {isSubmitting ? "Posting..." : "Post"}
             </Button>
             <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
               <XIcon />

@@ -74,7 +74,7 @@ const ReportThreadModal: React.FC<ReportThreadIF> = ({ toggle, isOpen, threadId 
                   loading={reportThreadMutation.isPending}
                   disabled={selectedReport === ""}
                 >
-                  <p className="font-semi-normal text-meta font-sans leading-normal">Submit</p>
+                  Submit
                 </Button>
               </div>
               <div className="cursor-pointer" onClick={toggle}>

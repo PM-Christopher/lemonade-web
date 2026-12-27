@@ -144,21 +144,27 @@ function ConfirmPlanActionModal({
                   </Button>
                 )}
                 {onViewMembers && (
-                  <button
+                  <Button
+                    variant="outline"
+                    size="xl"
+                    className="w-full"
                     type="button"
-                    className={"border-light-grey-50 h-12 w-full rounded-xl border bg-white"}
+
                     onClick={() => onViewMembers(plan)}
                   >
                     <p className={"text-body-l font-medium text-black"}>View members</p>
-                  </button>
+                  </Button>
                 )}
-                <button
+                <Button
+                  variant="outline"
+                  size="xl"
+                  className="w-full"
                   type="button"
-                  className={"border-light-grey-50 h-12 w-full rounded-xl border bg-white"}
+
                   onClick={toggle}
                 >
-                  <p className={"text-body-l font-medium text-black"}>Close</p>
-                </button>
+                  Close
+                </Button>
               </div>
             </div>
           ) : (
@@ -167,23 +173,18 @@ function ConfirmPlanActionModal({
                 {plan ? copy.body(plan.title) : ""}
               </p>
               <div className={"flex justify-between gap-2.5"}>
-                <button
-                  className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}
-                  onClick={toggle}
-                >
-                  <p className={"text-body-l font-medium text-black"}>Cancel</p>
-                </button>
-                <button
-                  className={
-                    copy.danger
-                      ? "border-red-2 bg-red-1 h-12 w-39 rounded-xl border text-center"
-                      : "bg-gradient-green h-12 w-39 rounded-xl text-center"
-                  }
+                <Button variant="outline" size="xl" className="w-39" onClick={toggle}>
+                  Cancel
+                </Button>
+                <Button
+                  variant={copy.danger ? "danger" : "brand"}
+                  size="xl"
+                  className="min-w-0 flex-1 sm:w-39 sm:flex-none"
                   onClick={handleConfirm}
                   disabled={mutation.isPending}
                 >
-                  <p className={"text-body-l font-medium text-white"}>{copy.confirmLabel}</p>
-                </button>
+                  {copy.confirmLabel}
+                </Button>
               </div>
             </div>
           )}

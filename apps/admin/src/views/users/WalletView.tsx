@@ -101,9 +101,7 @@ const WalletView = ({ userDetail }: { userDetail: AccountInfoResponse | undefine
           <button
             type="button"
             aria-label="View payout history"
-            className={
-              "border-b-grey-20 flex cursor-pointer justify-between border-b p-4 text-left"
-            }
+            className="border-b-grey-20 flex cursor-pointer justify-between border-b p-4 text-left"
             onClick={() => setPayoutOpen(true)}
           >
             <div className={"flex flex-col gap-2"}>
@@ -117,9 +115,7 @@ const WalletView = ({ userDetail }: { userDetail: AccountInfoResponse | undefine
           <button
             type="button"
             aria-label="View referral history"
-            className={
-              "border-b-grey-20 flex cursor-pointer justify-between border-b p-4 text-left"
-            }
+            className="border-b-grey-20 flex cursor-pointer justify-between border-b p-4 text-left"
             onClick={() => setReferralOpen(true)}
           >
             <div className={"flex flex-col gap-2"}>
@@ -133,9 +129,7 @@ const WalletView = ({ userDetail }: { userDetail: AccountInfoResponse | undefine
           <button
             type="button"
             aria-label="View affiliate history"
-            className={
-              "border-b-grey-20 flex cursor-pointer justify-between border-b p-4 text-left"
-            }
+            className="border-b-grey-20 flex cursor-pointer justify-between border-b p-4 text-left"
             onClick={() => setAffiliateOpen(true)}
           >
             <div className={"flex flex-col gap-2"}>
@@ -148,7 +142,7 @@ const WalletView = ({ userDetail }: { userDetail: AccountInfoResponse | undefine
           </button>
           <button
             type="button"
-            className={"flex cursor-pointer justify-between p-4 text-left"}
+            className="flex cursor-pointer justify-between p-4 text-left"
             onClick={() => setTribeHistoryOpen(true)}
             aria-label="View tribe history"
           >

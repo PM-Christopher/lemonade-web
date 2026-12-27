@@ -2,7 +2,7 @@
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
-import { Button, Label, FieldError } from "@lemonade/ui";
+import { Button, Label, FieldError, Input } from "@lemonade/ui";
 import EyeIcon from "@/images/icons/eyeIcon.svg";
 
 import { useAppDispatch } from "@/redux/hook";
@@ -14,6 +14,7 @@ import { useDeleteAccountMutation } from "@/features/authentication/mutations";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { SubmitButton } from "@/components/global/SubmitButton";
+import { labelClass, fieldClass } from "@/lib/ui-classes";
 
 // Password confirmation form that deletes the account.
 const ConfirmDeleteClient = () => {
@@ -70,15 +71,15 @@ const ConfirmDeleteClient = () => {
           </p>
 
           <div className="mt-6 grid gap-1">
-            <Label htmlFor="username" className="text-text-grey text-label font-sans font-normal">
+            <Label htmlFor="username" className={labelClass}>
               Password
             </Label>
             <div className="bg-light_grey flex h-12 w-full items-center justify-between gap-3 rounded-xl p-2 px-3">
               <div className="w-full">
-                <input
+                <Input
                   id="password"
                   type={showCurrentPassword ? "text" : "password"}
-                  className="bg-light_grey text-body-s h-12 w-full rounded-xl border-0 focus:border-transparent focus:ring-0 focus:outline-none"
+                  className={fieldClass}
                   placeholder=""
                   {...register("password")}
                 />

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import { PrinterIcon, XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button, Label } from "@lemonade/ui";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -11,6 +11,7 @@ import { useAccountPlanQuery } from "@/features/user/queries";
 import { useCancelPlanMutation, useChangePlanMutation } from "@/features/user/mutations";
 import { useSubscriptionPlanListQuery } from "@/features/subscriptions/queries";
 import { manualTransactionsExport } from "@/utils/helper";
+import { selectClass } from "@/lib/ui-classes";
 
 interface AccountPlanModalProps {
   isOpen: boolean;
@@ -227,12 +228,15 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
                 <XIcon />
               </button>
             </div>
-            <label htmlFor="plan-select" className="text-text-grey text-meta mt-4 block">
+            <Label
+              htmlFor="plan-select"
+              className="text-text-grey text-label mt-4 block font-sans font-normal"
+            >
               Select plan
-            </label>
+            </Label>
             <select
               id="plan-select"
-              className="bg-light-grey mt-1 w-full rounded-xl p-3"
+              className={`${selectClass} mt-1`}
               value={selectedPlan}
               onChange={(event) => setPlanId(event.target.value)}
             >

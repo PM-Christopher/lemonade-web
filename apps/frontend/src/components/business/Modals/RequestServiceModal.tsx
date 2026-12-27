@@ -10,6 +10,7 @@ import {
   DialogTitle,
   FieldError,
   MoneyInput,
+  Textarea,
 } from "@lemonade/ui";
 import { formatStringUCFirst } from "@/lib/helper";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -21,6 +22,7 @@ import { useAppDispatch } from "@/redux/hook";
 import { useRequestServiceMutation } from "@/features/business/mutations";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
+import { labelClass, textareaClass } from "@/lib/ui-classes";
 
 type RequestServiceInterface = {
   isOpen: boolean;
@@ -154,29 +156,23 @@ const RequestServiceModal: React.FC<RequestServiceInterface> = ({
                   <div className="mt-10">
                     <div className="mt-6 grid gap-2">
                       <div className="flex justify-between">
-                        <Label
-                          htmlFor="additional-information"
-                          className="text-text-grey text-label font-sans font-normal"
-                        >
+                        <Label htmlFor="additional-information" className={labelClass}>
                           I want to book you for
                         </Label>
                         <p className="text-text-grey text-meta leading-normal font-normal">
                           200 characters
                         </p>
                       </div>
-                      <textarea
+                      <Textarea
                         id="additional-information"
                         placeholder="Describe what you need"
-                        className="bg-light_grey text-body-s h-32 resize-none rounded-xl border-0 p-4 font-normal"
+                        className={`${textareaClass} resize-none`}
                         {...register("additional_information")}
                       />
                       <FieldError message={errors.additional_information?.message} />
                     </div>
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="amount"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="amount" className={labelClass}>
                         Budget
                       </Label>
                       <div className="bg-light_grey flex h-12 w-full items-center gap-3 rounded-xl p-2 px-3">
@@ -204,10 +200,7 @@ const RequestServiceModal: React.FC<RequestServiceInterface> = ({
                       <FieldError message={errors.amount?.message} />
                     </div>
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="fullname"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="fullname" className={labelClass}>
                         Required services
                       </Label>
                       <div className="mt-2">

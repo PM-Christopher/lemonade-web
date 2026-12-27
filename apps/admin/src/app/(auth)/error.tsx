@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { logger } from "@/lib/logger";
 import { images } from "@/lib/images";
+import { Button } from "@lemonade/ui";
 
 // Deliberately not wrapped in AuthLayout — that component redirects based
 // on pathname/cookie checks (see components/layouts/AuthLayout.tsx), which
@@ -36,9 +37,9 @@ export default function AuthError({
         <p className="text-text-grey text-body-s font-normal">
           {error.digest ? `Reference: ${error.digest}` : "Please try again."}
         </p>
-        <button onClick={() => reset()} className="bg-gradient-green mt-2 rounded-xl px-6 py-2.75">
-          <p className="text-body-l font-medium text-white">Try again</p>
-        </button>
+        <Button variant="brand" className="mt-2" onClick={() => reset()}>
+          Try again
+        </Button>
       </div>
     </section>
   );

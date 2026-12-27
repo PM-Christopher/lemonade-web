@@ -122,7 +122,8 @@ export default function OfferList({
                       />
                       {onBook && (
                         <Button
-                          className="bg-gradient-green h-auto px-5 py-2"
+                          variant="brand"
+                          className="h-auto px-5 py-2"
                           onClick={() => onBook(offer.id)}
                         >
                           <span className="text-body-s text-white">Order</span>

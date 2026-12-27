@@ -79,13 +79,14 @@ const DeleteThreadModal: React.FC<DeleteThreadIF> = ({
                 onClick={handleDeleteThread}
                 loading={deleteThreadMutation.isPending}
               >
-                <p className="font-semi-normal text-red-1 text-body-l">Yes, delete</p>
+                Yes, delete
               </Button>
               <Button
-                className="bg-gradient-green hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
+                variant="brand"
+                className="hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
                 onClick={toggle}
               >
-                <p className="font-semi-normal text-body-l">No, don&apos;t delete</p>
+                No, don&apos;t delete
               </Button>
             </div>
           </div>

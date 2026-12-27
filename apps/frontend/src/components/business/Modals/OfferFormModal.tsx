@@ -12,14 +12,13 @@ import {
 } from "@lemonade/ui";
 import MultipleFileUploader from "@/components/global/MultipleFileUploader";
 import { useSaveOfferMutation } from "@/features/business/mutations";
+import { fieldClass, labelClass, textareaClass } from "@/lib/ui-classes";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { errorMessage } from "@/lib/api-error";
 import type { BusinessOffer } from "@/interfaces/BusinessInterface";
 
 const MAX_MEDIA = 6;
-const fieldClass = "form-font bg-light_grey h-12 rounded-xl border-0";
-const labelClass = "text-text-grey text-label font-sans font-normal";
 const toNaira = (kobo: number | null | undefined) => (kobo ? String(kobo / 100) : "");
 const toNumber = (value: string) => Number(value.replace(/,/g, ""));
 
@@ -100,7 +99,7 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               maxLength={500}
-              className="form-font bg-light_grey h-24 resize-none rounded-xl border-0"
+              className={`${textareaClass} resize-none`}
             />
           </div>
           <div className="grid gap-2">
@@ -171,8 +170,9 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
               Cancel
             </Button>
             <Button
+              variant="brand"
               type="submit"
-              className="bg-gradient-green"
+
               disabled={!title.trim() || !price || saveOffer.isPending}
             >
               <span className="text-white">Save offer</span>

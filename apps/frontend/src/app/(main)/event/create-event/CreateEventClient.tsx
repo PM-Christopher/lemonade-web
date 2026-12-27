@@ -5,7 +5,7 @@ import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
 import { SingleFileUploader } from "@/components/global/FileUploader";
-import { Label, Input } from "@lemonade/ui";
+import { Label, Input, Textarea } from "@lemonade/ui";
 import LocationIcon from "@/images/icons/location-large.svg";
 import WebIcon from "@/images/icons/world.svg";
 import CalendarIcon from "@/images/icons/calendarIcon.svg";
@@ -35,6 +35,7 @@ import BankAccountModal from "@/components/global/BankAccountModal";
 import { useBankAccountQuery } from "@/features/settings/queries";
 import { CategoryField } from "@/components/global/CategoryField";
 import { useEventCategoriesQuery } from "@/features/shared";
+import { labelClass, selectClass, textareaClass } from "@/lib/ui-classes";
 
 interface SocialMediaHandles {
   instagram: string;
@@ -222,10 +223,7 @@ const CreateEventClient = () => {
                   </p>
                 ) : null}
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="event-name"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="event-name" className={labelClass}>
                     Event name
                   </Label>
                   <Input
@@ -245,19 +243,16 @@ const CreateEventClient = () => {
                   ) : null}
                 </div>
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="fullname"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="fullname" className={labelClass}>
                     Event description
                   </Label>
-                  <textarea
-                    className="form-font bg-light_grey h-32.75 resize-none rounded-xl border-0 p-4"
+                  <Textarea
+                    className={`${textareaClass} resize-none`}
                     value={values.event_description}
                     onChange={(e) => {
                       setValue("event_description", e.target.value, { shouldValidate: true });
                     }}
-                  ></textarea>
+                  ></Textarea>
                   {errors.event_description?.message ? (
                     <p className="text-meta text-left leading-normal text-[#FF8D8D]">
                       {errors.event_description?.message}
@@ -265,10 +260,7 @@ const CreateEventClient = () => {
                   ) : null}
                 </div>
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="event-category"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="event-category" className={labelClass}>
                     Event category
                   </Label>
                   <CategoryField
@@ -316,10 +308,7 @@ const CreateEventClient = () => {
                 </div>
                 {eventType === "physical" && (
                   <div className="mt-6 grid gap-2">
-                    <Label
-                      htmlFor="fullname"
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor="fullname" className={labelClass}>
                       Event location
                     </Label>
                     <div className="bg-light_grey flex items-center gap-3 rounded-xl p-2 px-3">
@@ -361,15 +350,12 @@ const CreateEventClient = () => {
                 {eventType === "online" && (
                   <>
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="meeting-platform"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="meeting-platform" className={labelClass}>
                         Meeting Platform
                       </Label>
                       <select
                         id="meeting-platform"
-                        className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
+                        className={selectClass}
                         value={values.hosting_platform}
                         onChange={(e) =>
                           setValue("hosting_platform", e.target.value, { shouldValidate: true })
@@ -386,10 +372,7 @@ const CreateEventClient = () => {
                     </div>
 
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="meeting-link"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="meeting-link" className={labelClass}>
                         Meeting link
                       </Label>
                       <Input
@@ -410,10 +393,7 @@ const CreateEventClient = () => {
                     </div>
 
                     <div className="mt-6 grid gap-2">
-                      <Label
-                        htmlFor="meeting-passcode"
-                        className="text-text-grey text-label font-sans font-normal"
-                      >
+                      <Label htmlFor="meeting-passcode" className={labelClass}>
                         Meeting passcode
                       </Label>
                       <Input
@@ -435,15 +415,12 @@ const CreateEventClient = () => {
                   </>
                 )}
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="event-time-zone"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="event-time-zone" className={labelClass}>
                     Event time zone
                   </Label>
                   <select
                     id="event-time-zone"
-                    className="form-font bg-light_grey h-12 w-full rounded-xl border-0 px-2"
+                    className={selectClass}
                     value={values.time_zone}
                     onChange={(e) => {
                       setValue("time_zone", e.target.value, { shouldValidate: true });
@@ -463,10 +440,7 @@ const CreateEventClient = () => {
                   ) : null}
                 </div>
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="fullname"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="fullname" className={labelClass}>
                     Start date
                   </Label>
                   <div className="flex justify-between gap-3">
@@ -549,10 +523,7 @@ const CreateEventClient = () => {
                   </div>
                 </div>
                 <div className="mt-6 grid gap-2">
-                  <Label
-                    htmlFor="fullname"
-                    className="text-text-grey text-label font-sans font-normal"
-                  >
+                  <Label htmlFor="fullname" className={labelClass}>
                     End date
                   </Label>
                   <div className="flex justify-between gap-3">
@@ -661,10 +632,7 @@ const CreateEventClient = () => {
                 </div>
                 {checked && (
                   <div className="mt-6 grid gap-2">
-                    <Label
-                      htmlFor="fullname"
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor="fullname" className={labelClass}>
                       Set commission (%)
                     </Label>
                     <Input

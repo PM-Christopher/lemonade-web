@@ -57,8 +57,9 @@ export default function BroadcastModal({
               Cancel
             </Button>
             <Button
+              variant="brand"
               type="submit"
-              className="bg-gradient-green"
+
               disabled={!message.trim() || broadcast.isPending}
             >
               <span className="text-white">Send</span>

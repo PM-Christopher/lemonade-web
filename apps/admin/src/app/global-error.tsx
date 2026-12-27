@@ -5,6 +5,7 @@ import Image from "next/image";
 import { logger } from "@/lib/logger";
 import { images } from "@/lib/images";
 import "./globals.css";
+import { Button } from "@lemonade/ui";
 
 // Only fires if the ROOT layout itself throws — everywhere else, the
 // nearest segment's error.tsx catches it first (see (main)/error.tsx,
@@ -37,12 +38,9 @@ export default function GlobalError({
           <p className="text-text-grey text-body-s font-normal">
             {error.digest ? `Reference: ${error.digest}` : "Please try reloading the page."}
           </p>
-          <button
-            onClick={() => reset()}
-            className="bg-gradient-green mt-2 rounded-xl px-6 py-2.75"
-          >
-            <p className="text-body-l font-medium text-white">Try again</p>
-          </button>
+          <Button variant="brand" className="mt-2" onClick={() => reset()}>
+            Try again
+          </Button>
         </section>
       </body>
     </html>

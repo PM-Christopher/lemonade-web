@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useEffect, useState } from "react";
 import RequestIcon from "@/images/icons/requestIcon.svg";
 import SettingsIcon from "@/images/icons/gear.svg";
@@ -193,9 +194,9 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
                       <p className={"font-ruso text-center"}>
                         Connect with someone new today to start chatting
                       </p>
-                      <button type={"button"} className={"bg-gradient-green"}>
+                      <Button variant="brand" type={"button"}>
                         <p>Send request</p>
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>
@@ -243,9 +244,9 @@ const ConnectClient = ({ initialChatUserId }: { initialChatUserId?: string }) =>
                       <p className={"font-ruso text-center"}>
                         Connect with someone new today to start chatting
                       </p>
-                      <button type={"button"} className={"bg-gradient-green h-12 rounded-xl px-3"}>
-                        <p className={"font-ruso text-white"}>Send request</p>
-                      </button>
+                      <Button variant="brand" size="xl" className="px-3" type={"button"}>
+                        Send request
+                      </Button>
                     </div>
                   </Link>
                 )}

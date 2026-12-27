@@ -1,6 +1,6 @@
 import React from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { useRemoveTribeMemberMutation } from "@/features/tribes/mutations";
@@ -66,21 +66,18 @@ function RemoveMemberModal({
               Tribe?
             </p>
             <div className={"flex justify-between gap-2.5"}>
-              <button
-                className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}
-                onClick={toggle}
-              >
-                <p className={"text-body-l font-medium text-black"}>Cancel</p>
-              </button>
-              <button
-                className={"border-red-2 bg-red-1 h-12 w-39 rounded-xl border text-center"}
+              <Button variant="outline" size="xl" className="w-39" onClick={toggle}>
+                Cancel
+              </Button>
+              <Button
+                variant="danger"
+                size="xl"
+                className="w-39"
                 onClick={submitAction}
                 disabled={removeMemberMutation.isPending}
               >
-                <p className={"text-body-l font-medium text-white"}>
-                  {removeMemberMutation.isPending ? "Removing..." : "Remove"}
-                </p>
-              </button>
+                {removeMemberMutation.isPending ? "Removing..." : "Remove"}
+              </Button>
             </div>
           </div>
         </div>

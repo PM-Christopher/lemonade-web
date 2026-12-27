@@ -22,7 +22,8 @@ const UpgradePlanCard = () => {
           valuable exposure.
         </p>
         <Button
-          className="bg-gradient-green mt-5 h-12 rounded-xl px-8"
+          variant="brand"
+          className="mt-5 h-12 rounded-xl px-8"
           onClick={() => push(routes.SETTINGS_PLAN)}
         >
           See all plans

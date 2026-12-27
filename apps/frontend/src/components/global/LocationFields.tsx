@@ -1,8 +1,7 @@
 "use client";
 import React from "react";
 import { useLocationsQuery } from "@/features/shared";
-
-const SELECT_CLASS = "form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2";
+import { selectClass } from "@/lib/ui-classes";
 
 /** State and local government dropdowns, for places in Nigeria. */
 export function LocationFields({
@@ -27,7 +26,7 @@ export function LocationFields({
         State
         <select
           id={`${idPrefix}-state`}
-          className={SELECT_CLASS}
+          className={selectClass}
           value={state}
           onChange={(event) => onChange({ state: event.target.value, lga: "" })}
         >
@@ -44,7 +43,7 @@ export function LocationFields({
         Local government
         <select
           id={`${idPrefix}-lga`}
-          className={SELECT_CLASS}
+          className={selectClass}
           value={lga}
           disabled={lgas.length === 0}
           onChange={(event) => onChange({ state, lga: event.target.value })}

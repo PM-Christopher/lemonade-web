@@ -1,5 +1,5 @@
 "use client";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
@@ -74,11 +74,11 @@ function TransactionTribeDetailsClient({ id }: { id: string }) {
         <div className={"min-h-175 rounded-tl-xl rounded-tr-xl bg-white"}>
           <div className={"border-b-grey-20 flex items-center justify-between border-b p-6"}>
             <p className={"font-semiBold text-body-l"}>Payment history</p>
-            <button
+            <Button
+              variant="outline"
+              className="gap-2.5 px-3 py-2.5"
               type="button"
-              className={
-                "border-light-grey-50 flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5"
-              }
+
               onClick={() =>
                 manualTransactionsExport(
                   history as unknown as Array<Record<string, unknown>>,
@@ -88,7 +88,7 @@ function TransactionTribeDetailsClient({ id }: { id: string }) {
             >
               <PrinterIcon className={"w-5"} />
               <p className={"text-black-light text-body-l font-medium"}>Print</p>
-            </button>
+            </Button>
           </div>
           <div className={"flex flex-col px-6"}>
             {pageRows.map((item: TransactionHistoryRow) => (

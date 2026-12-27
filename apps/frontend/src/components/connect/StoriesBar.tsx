@@ -309,9 +309,10 @@ function StoryComposer({ room, onClose }: { room: number; onClose: () => void })
           disabled={posting}
         />
         <Button
+          variant="brand"
           onClick={post}
           disabled={posting || files.length === 0}
-          className="bg-gradient-green h-12 rounded-xl font-semibold text-white"
+          className="h-12 rounded-xl font-semibold"
         >
           {posting ? "Posting..." : "Post story"}
         </Button>

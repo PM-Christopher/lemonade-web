@@ -102,9 +102,7 @@ function GenerateLinkCTA({
       onClick={onClick}
       disabled={loading}
     >
-      <p className="font-semi-normal text-field text-white">
-        {loading ? "Generating link..." : "Generate affiliate link"}
-      </p>
+      {loading ? "Generating link..." : "Generate affiliate link"}
     </Button>
   );
 }

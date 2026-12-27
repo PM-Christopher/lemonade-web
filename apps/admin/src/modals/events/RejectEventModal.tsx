@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Textarea, Button } from "@lemonade/ui";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { useRejectEventMutation } from "@/features/events/mutations";
+import { textareaClass } from "@/lib/ui-classes";
 
 interface RejectEventModalProps {
   isOpen: boolean;
@@ -64,8 +65,8 @@ function RejectEventModal({ isOpen, toggle, id }: RejectEventModalProps) {
               The organiser will see this reason and can resubmit the event for review.
             </p>
             <p className={"text-text-grey text-body-s font-normal"}>Reason</p>
-            <textarea
-              className="bg-light-grey text-body-s min-h-24 resize-none rounded-xl p-3"
+            <Textarea
+              className={`${textareaClass} resize-none`}
               placeholder="e.g. Missing venue details"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
@@ -77,21 +78,18 @@ function RejectEventModal({ isOpen, toggle, id }: RejectEventModalProps) {
               </p>
             ) : null}
             <div className={"flex justify-between gap-2.5"}>
-              <button
-                className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}
-                onClick={handleClose}
-              >
-                <p className={"text-body-l font-medium text-black"}>Cancel</p>
-              </button>
-              <button
-                className={`border-red-2 bg-red-1 h-12 w-39 rounded-xl border text-center ${
-                  !isValid || rejectEventMutation.isPending ? "cursor-not-allowed opacity-70" : ""
-                }`}
+              <Button variant="outline" size="xl" className="w-39" onClick={handleClose}>
+                Cancel
+              </Button>
+              <Button
+                variant="danger"
+                size="xl"
+                className="min-w-0 flex-1 sm:w-39 sm:flex-none"
                 onClick={submitAction}
                 disabled={!isValid || rejectEventMutation.isPending}
               >
-                <p className={"text-body-l font-medium text-white"}>Reject</p>
-              </button>
+                Reject
+              </Button>
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import dayjs, { type Dayjs } from "dayjs";
 import { ChevronLeft, ChevronRight, ClockIcon, XIcon } from "lucide-react";
 import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
+import { selectClass } from "@/lib/ui-classes";
 
 interface ScheduleModalProps {
   isOpen: boolean;
@@ -123,7 +124,7 @@ function ScheduleModal({ isOpen, toggle, initial, onSave }: ScheduleModalProps) 
                   aria-label="Hour"
                   value={hour}
                   onChange={(event) => setHour(event.target.value)}
-                  className="w-full bg-transparent text-sm outline-none"
+                  className={selectClass}
                 >
                   {HOURS.map((option) => (
                     <option key={option} value={option}>
@@ -136,7 +137,7 @@ function ScheduleModal({ isOpen, toggle, initial, onSave }: ScheduleModalProps) 
                   aria-label="Minute"
                   value={minute}
                   onChange={(event) => setMinute(event.target.value)}
-                  className="w-full bg-transparent text-sm outline-none"
+                  className={selectClass}
                 >
                   {MINUTES.map((option) => (
                     <option key={option} value={option}>

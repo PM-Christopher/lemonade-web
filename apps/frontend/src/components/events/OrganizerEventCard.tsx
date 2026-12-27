@@ -270,7 +270,8 @@ const OrganizerEventCard: React.FC<OrganizerEventInterface> = ({ draft, event })
               Yes, delete
             </Button>
             <Button
-              className="bg-gradient-green h-12 flex-1 rounded-xl"
+              variant="brand"
+              className="h-12 flex-1 rounded-xl"
               onClick={() => setIsDeleting(false)}
             >
               No, don&apos;t delete

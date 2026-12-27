@@ -6,7 +6,15 @@ import Link from "next/link";
 import SafetyNotice from "@/components/connect/SafetyNotice";
 import { routes } from "@/lib/routes";
 import LocationIcon from "@/images/icons/locationPinGreenIcon.svg";
-import { Button, Label, Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import {
+  Button,
+  Label,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Textarea,
+} from "@lemonade/ui";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sendConnectInviteSchema, type SendConnectInviteInput } from "@/features/connect/schema";
@@ -18,6 +26,7 @@ import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { formatDistanceAway } from "@/lib/helper";
 import type { FoundUser } from "@/features/connect/api";
+import { textareaClass } from "@/lib/ui-classes";
 
 type ConnectInterface = {
   toggle: () => void;
@@ -159,10 +168,10 @@ const ConnectModal: React.FC<ConnectInterface> = ({ toggle, isOpen, users }) => 
                     <Label htmlFor="message">Invite message</Label>
                     <span>100 characters</span>
                   </div>
-                  <textarea
+                  <Textarea
                     id="message"
                     placeholder="Write a short friendly invite..."
-                    className="bg-light_grey h-30 w-full resize-none rounded-xl border-0 p-3 px-4 text-sm text-gray-700 transition-all outline-none focus:ring-2 focus:ring-green-400"
+                    className={`${textareaClass} resize-none`}
                     {...register("message")}
                   />
                   <FieldError message={errors.message?.message} />

@@ -24,6 +24,7 @@ import {
   changeSocialsSchema,
   changeUsernameSchema,
 } from "@/features/settings/schema";
+import { selectClass } from "@/lib/ui-classes";
 
 interface UpdateModalUser {
   username?: string | null;
@@ -363,11 +364,7 @@ const UpdateForm: React.FC<UpdateFormProps> = ({ toggle, type, user }) => {
                     <Label htmlFor="email" className="font-label">
                       Country
                     </Label>
-                    <select
-                      id="country"
-                      className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
-                      {...register("country")}
-                    >
+                    <select id="country" className={selectClass} {...register("country")}>
                       <option value="">Select country</option>
                       {CountryList.getAll().map((country, index) => (
                         <option value={country.name} key={index}>

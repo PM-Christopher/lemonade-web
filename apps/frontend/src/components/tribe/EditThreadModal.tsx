@@ -99,11 +99,12 @@ const EditThreadModal: React.FC<EditThreadModalProps> = ({
               <p className="text-red-1 text-meta leading-normal">{errors.thoughts.message}</p>
             )}
             <Button
+              variant="brand"
               type="submit"
               loading={editMutation.isPending}
-              className="bg-gradient-green hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
+              className="hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
             >
-              <p className="font-semi-normal text-body-l">Save changes</p>
+              Save changes
             </Button>
           </div>
         </form>

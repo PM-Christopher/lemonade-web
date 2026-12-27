@@ -2,7 +2,15 @@
 import React, { useEffect } from "react";
 import { images } from "@/lib/images";
 import CloseIcon from "@/images/icons/close.svg";
-import { Label, Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import {
+  Label,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Input,
+  Textarea,
+} from "@lemonade/ui";
 import Image from "next/image";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,6 +20,7 @@ import { errorMessage } from "@/lib/api-error";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
+import { labelClass, fieldClass, textareaClass } from "@/lib/ui-classes";
 
 type ReviewInterface = {
   isOpen: boolean;
@@ -92,9 +101,7 @@ const ReviewModal: React.FC<ReviewInterface> = ({ isOpen, toggleMenu, submit }) 
           </div>
           <div className="mt-10 flex flex-1 flex-col">
             <div className="grid gap-2">
-              <Label className="text-text-grey text-label font-sans font-normal">
-                Business rating
-              </Label>
+              <Label className={labelClass}>Business rating</Label>
               <div className="flex gap-2" role="radiogroup" aria-label="Business rating">
                 {[1, 2, 3, 4, 5].map((value) => (
                   <button
@@ -126,11 +133,11 @@ const ReviewModal: React.FC<ReviewInterface> = ({ isOpen, toggleMenu, submit }) 
               <Label htmlFor="review-title" className="text-text-grey text-label font-sans">
                 Title
               </Label>
-              <input
+              <Input
                 id="review-title"
                 type="text"
                 maxLength={100}
-                className="form-font bg-light_grey text-body-s h-12 rounded-xl border-0 px-4"
+                className={fieldClass}
                 {...register("title")}
               />
               <FieldError message={errors.title?.message} />
@@ -144,11 +151,11 @@ const ReviewModal: React.FC<ReviewInterface> = ({ isOpen, toggleMenu, submit }) 
                   100 characters
                 </p>
               </div>
-              <textarea
+              <Textarea
                 id="review-description"
                 placeholder="What was your experience like..."
                 maxLength={100}
-                className="bg-light_grey text-body-s h-22.75 resize-none rounded-xl border-0 p-3 font-normal"
+                className={`${textareaClass} resize-none`}
                 {...register("description")}
               />
               <FieldError message={errors.description?.message} />

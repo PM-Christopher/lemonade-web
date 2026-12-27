@@ -152,9 +152,10 @@ export default function IdentityClient() {
                 Your numbers are stored encrypted and only used to confirm who you are.
               </p>
               <Button
+                variant="brand"
                 type="submit"
                 loading={submit.isPending}
-                className="bg-gradient-green h-12 rounded-xl"
+                className="h-12 rounded-xl"
               >
                 Save my details
               </Button>

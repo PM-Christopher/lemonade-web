@@ -1,6 +1,13 @@
 import React from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, MoneyInput, FieldError } from "@lemonade/ui";
+import {
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  MoneyInput,
+  FieldError,
+  Button,
+} from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { Controller, useForm } from "react-hook-form";
@@ -87,22 +94,25 @@ function EditCommissionModal({ isOpen, toggle, commissionCharge }: EditCommissio
               />
               <FieldError message={errors.percentage?.message} />
               <div className={"flex justify-between gap-2.5"}>
-                <button
+                <Button
+                  variant="outline"
+                  size="xl"
+                  className="w-39"
                   type="button"
-                  className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}
+
                   onClick={toggle}
                 >
-                  <p className={"text-body-l font-medium text-black"}>Cancel</p>
-                </button>
+                  Cancel
+                </Button>
                 <SubmitButton
                   loading={updateCommissionChargeMutation.isPending}
                   title={"Save"}
                   isValid={isValid}
                   classes="border px-3.5 py-2.75 rounded-xl w-39"
                 />
-                {/*<button className={"h-12 bg-gradient-green rounded-xl w-39 text-center"}>*/}
-                {/*    <p className={"text-body-l font-medium text-white"}>Save</p>*/}
-                {/*</button>*/}
+                {/*<Button variant="brand" size="xl" className="w-39" >*/}
+                {/*  <p className={"text-body-l font-medium text-white"}>Save</p>*/}
+                {/*</Button>*/}
               </div>
             </div>
           </div>

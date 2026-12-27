@@ -358,7 +358,8 @@ const AssignTicketClient = ({ id }: { id: number }) => {
               Release
             </Button>
             <Button
-              className="bg-gradient-green h-12 flex-1 rounded-xl"
+              variant="brand"
+              className="h-12 flex-1 rounded-xl"
               onClick={() => setIsReleasing(false)}
             >
               Continue

@@ -80,7 +80,8 @@ const PayNowModal = ({
             </p>
             <div className="mt-4 flex w-full justify-center gap-3">
               <Button
-                className="bg-gradient-green h-12 w-full rounded-xl p-3.5 px-12"
+                variant="brand"
+                className="h-12 w-full rounded-xl p-3.5 px-12"
                 onClick={handlePayNow}
                 disabled={payLoading}
               >

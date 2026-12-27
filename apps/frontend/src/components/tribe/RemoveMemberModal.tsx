@@ -67,13 +67,14 @@ const RemoveMemberModal: React.FC<RemoveMemberModalProps> = ({ tribeSlug, member
                 onClick={handleRemove}
                 loading={removeMemberMutation.isPending}
               >
-                <p className="font-semi-normal text-red-1 text-body-l">Yes, remove</p>
+                Yes, remove
               </Button>
               <Button
-                className="bg-gradient-green hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
+                variant="brand"
+                className="hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
                 onClick={onClose}
               >
-                <p className="font-semi-normal text-body-l">No, keep</p>
+                No, keep
               </Button>
             </div>
           </div>

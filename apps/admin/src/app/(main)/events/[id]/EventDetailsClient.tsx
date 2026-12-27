@@ -1,5 +1,5 @@
 "use client";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import React, { useEffect, useRef, useState } from "react";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
@@ -100,30 +100,25 @@ const EventDetailsClient = ({ id }: { id: string }) => {
             {isPending || isRejected ? (
               <div className={"flex gap-3"}>
                 {isPending && (
-                  <button
-                    className={"border-red-2 bg-red-1 h-11 w-31 rounded-xl border text-center"}
-                    onClick={toggleRejectModalOpen}
-                  >
-                    <p className={"text-body-l font-medium text-white"}>Reject</p>
-                  </button>
+                  <Button variant="danger" className="h-11 w-31" onClick={toggleRejectModalOpen}>
+                    Reject
+                  </Button>
                 )}
-                <button
-                  className={"bg-gradient-green h-11 w-31 rounded-xl text-center"}
+                <Button
+                  variant="brand"
+                  className="h-11 w-31"
                   onClick={approveEvent}
                   disabled={approveEventMutation.isPending}
                 >
-                  <p className={"text-body-l font-medium text-white"}>Approve</p>
-                </button>
+                  Approve
+                </Button>
               </div>
             ) : event?.event?.status !== "ACTIVE" ? (
-              <button
-                className={"bg-gradient-green h-11 w-39 rounded-xl text-center"}
-                onClick={() => setUnsuspendOpen(true)}
-              >
+              <Button variant="brand" className="h-11 w-39" onClick={() => setUnsuspendOpen(true)}>
                 <p className={"text-body-l font-medium text-white"}>
                   {status === "SUSPENDED" ? "Unsuspend event" : "Reactivate event"}
                 </p>
-              </button>
+              </Button>
             ) : (
               <div className="relative inline-block">
                 <div

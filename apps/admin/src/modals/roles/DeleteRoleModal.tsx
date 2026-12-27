@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button, Label } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { useDeleteRoleMutation, type AdminRole } from "@/features/roles";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { useRoleChangeRefresh } from "@/hooks/useRoleChangeRefresh";
 import { apiMessage } from "@/lib/api-message";
+import { labelClass, selectClass } from "@/lib/ui-classes";
 
 interface DeleteRoleModalProps {
   isOpen: boolean;
@@ -78,12 +79,12 @@ function DeleteRoleModal({ isOpen, toggle, role, roles }: DeleteRoleModalProps) 
                   role. Choose a role to move them to, then it is deleted.
                 </p>
                 <div className="grid gap-2">
-                  <label htmlFor="move-to" className="text-text-grey text-body-s font-normal">
+                  <Label htmlFor="move-to" className={labelClass}>
                     Move admins to
-                  </label>
+                  </Label>
                   <select
                     id="move-to"
-                    className="bg-light-grey h-12 rounded-xl px-3"
+                    className={selectClass}
                     value={target}
                     onChange={(event) => setTarget(event.target.value)}
                   >

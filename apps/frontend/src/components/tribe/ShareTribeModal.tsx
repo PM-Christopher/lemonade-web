@@ -124,10 +124,7 @@ const ShareTribeModal: React.FC<ShareTribeInterface> = ({ toggle, isOpen, tribe 
               <div className="w-[full]">
                 <p>{tribeUrl}</p>
               </div>
-              <Button
-                className="bg-gradient-green h-8.75 w-20"
-                onClick={() => handleCopy(tribeUrl)}
-              >
+              <Button variant="brand" className="h-8.75 w-20" onClick={() => handleCopy(tribeUrl)}>
                 <p>{copied ? "Copied!" : "Copy"}</p>
               </Button>
             </div>

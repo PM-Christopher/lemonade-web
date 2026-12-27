@@ -127,7 +127,8 @@ const InviteModal: React.FC<InviteInterface> = ({ toggle, isOpen, invite }) => {
               <p className="text-body-l font-medium text-gray-900">Reject Invite</p>
             </Button>
             <Button
-              className="bg-gradient-green h-12 flex-1 rounded-lg shadow-lg transition-all hover:brightness-105"
+              variant="brand"
+              className="h-12 flex-1 rounded-lg shadow-lg transition-all hover:brightness-105"
               onClick={() => requestAction("accepted")}
               loading={
                 inviteResponseMutation.isPending &&

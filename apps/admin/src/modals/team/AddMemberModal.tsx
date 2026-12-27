@@ -2,7 +2,15 @@ import React, { useState } from "react";
 import { CopyIcon, EyeIcon, EyeOffIcon, XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Label, Input, Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import {
+  Label,
+  Input,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Button,
+} from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { useAssignableRolesQuery } from "@/features/roles";
@@ -12,6 +20,7 @@ import { apiMessage } from "@/lib/api-message";
 import { addTeamMemberSchema, type AddTeamMemberInput } from "@/features/team/schema";
 import { applyServerErrors } from "@/lib/form-errors";
 import { generateStrongPassword } from "@/utils/generatePassword";
+import { selectClass } from "@/lib/ui-classes";
 
 interface BalanceModalProps {
   isOpen: boolean;
@@ -211,11 +220,7 @@ const AddMember: React.FC<BalanceModalProps> = ({ isOpen, toggle }) => {
               <Label htmlFor="role" className="text-text-grey text-body-s font-sans font-normal">
                 Role
               </Label>
-              <select
-                id="role"
-                className="form-font bg-light-grey h-12 rounded-xl border-0 px-3"
-                {...register("role")}
-              >
+              <select id="role" className={selectClass} {...register("role")}>
                 <option value="">Choose a role</option>
                 {(rolesData?.roles ?? []).map((item) => (
                   <option key={item.id} value={item.name}>
@@ -227,18 +232,16 @@ const AddMember: React.FC<BalanceModalProps> = ({ isOpen, toggle }) => {
             </div>
           </div>
           <div className={"flex justify-between gap-4 px-4 pb-2.5"}>
-            <button
-              onClick={toggle}
-              className={"border-light-grey-50 w-full rounded-xl border bg-white px-12 py-2.75"}
-            >
-              <p className={"text-body-l font-medium text-black"}>Cancel</p>
-            </button>
-            <button
+            <Button variant="outline" className="w-full px-12 py-2.75" onClick={toggle}>
+              Cancel
+            </Button>
+            <Button
+              variant="brand"
+              className="w-full px-12 py-2.75"
               onClick={handleSubmit(onSubmit)}
-              className={"bg-gradient-green w-full rounded-xl px-12 py-2.75"}
             >
-              <p className={"text-body-l font-medium text-white"}>Confirm</p>
-            </button>
+              Confirm
+            </Button>
           </div>
         </div>
       </DialogContentBare>

@@ -12,6 +12,8 @@ import {
   DialogTitle,
   StatusBadge,
   type StatusTone,
+  Label,
+  Textarea,
 } from "@lemonade/ui";
 import { formatMinorNaira } from "@/lib/formatNumber";
 import { formatStringUCFirst, getInitials } from "@/lib/helper";
@@ -29,6 +31,7 @@ import { useBusinessQuery } from "@/features/business/queries";
 import { formatCountry } from "@lemonade/domain";
 import ConfirmCompletionModal from "@/components/business/Modals/ConfirmCompletionModal";
 import type { ServiceRequestJob } from "@/features/business/api";
+import { labelClass, textareaClass } from "@/lib/ui-classes";
 
 type ServiceDetailsInterface = {
   isOpen: boolean;
@@ -236,7 +239,8 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
               <div className="laptop:flex-row flex w-full flex-col gap-3">
                 {!isOwner && status === "REJECTED" && (
                   <Button
-                    className="bg-gradient-green h-12 w-full rounded-xl font-semibold"
+                    variant="brand"
+                    className="h-12 w-full rounded-xl font-semibold"
                     onClick={() => setIsRequestOpen(true)}
                   >
                     Send another quote
@@ -245,7 +249,8 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
 
                 {!isOwner && status === "ACCEPTED" && (
                   <Button
-                    className="bg-gradient-green text-light-white h-12 w-full rounded-xl font-semibold"
+                    variant="brand"
+                    className="text-light-white h-12 w-full rounded-xl font-semibold"
                     onClick={() => setIsPayNowOpen(true)}
                   >
                     Make payment
@@ -255,7 +260,8 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
                 {!isOwner && status === "IN_PROGRESS" && (
                   <>
                     <Button
-                      className="bg-gradient-green h-12 w-full rounded-xl"
+                      variant="brand"
+                      className="h-12 w-full rounded-xl"
                       onClick={() => setIsCompletionOpen(true)}
                     >
                       <p className="text-light-white text-body-l font-medium">Mark as completed</p>
@@ -272,7 +278,8 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
 
                 {!isOwner && status === "COMPLETED" && (
                   <Button
-                    className="bg-gradient-green h-12 w-full rounded-xl font-semibold"
+                    variant="brand"
+                    className="h-12 w-full rounded-xl font-semibold"
                     onClick={() => setIsReviewOpen(true)}
                   >
                     Rate business
@@ -281,7 +288,8 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
 
                 {isOwner && status === "IN_PROGRESS" && !paymentRequested && (
                   <Button
-                    className="bg-gradient-green h-12 w-full rounded-xl p-3.5 px-12"
+                    variant="brand"
+                    className="h-12 w-full rounded-xl p-3.5 px-12"
                     onClick={() => setIsConfirmOpen(true)}
                   >
                     <p className="font-semi-normal text-body-l">Request payment</p>
@@ -305,22 +313,23 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
                         Include a message with your offer response.
                       </p>
                       <div className="flex justify-between">
-                        <label htmlFor="job-remark" className="text-text-grey text-meta">
+                        <Label htmlFor="job-remark" className={labelClass}>
                           Remark
-                        </label>
+                        </Label>
                         <span className="text-text-grey text-meta">100 characters</span>
                       </div>
-                      <textarea
+                      <Textarea
                         id="job-remark"
                         maxLength={100}
-                        className="text-body-s h-20 w-full resize-none rounded-xl bg-gray-50 p-3"
+                        className={`${textareaClass} resize-none`}
                         value={remark}
                         onChange={(e) => setRemark(e.target.value)}
                       />
                     </div>
                     <div className="mt-4 flex gap-3">
                       <Button
-                        className="bg-gradient-green h-12 w-full rounded-2xl font-semibold"
+                        variant="brand"
+                        className="h-12 w-full rounded-2xl font-semibold"
                         onClick={() => markJob("accepted")}
                         disabled={markLoading}
                       >

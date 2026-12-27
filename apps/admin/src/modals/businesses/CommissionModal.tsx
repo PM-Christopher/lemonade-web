@@ -4,7 +4,7 @@ import { XIcon } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Dialog, DialogContentBare, DialogTitle, MoneyInput, Button } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, MoneyInput, Button, Label } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -74,9 +74,12 @@ function CommissionModal({ isOpen, toggle, current }: CommissionModalProps) {
             Set the commission earned on a completed service when the business owner has no plan.
             Owners on a plan keep the rate set on that plan.
           </p>
-          <label htmlFor="commission" className="text-text-grey text-meta mt-4 block">
+          <Label
+            htmlFor="commission"
+            className="text-text-grey text-label mt-4 block font-sans font-normal"
+          >
             Commission percentage
-          </label>
+          </Label>
           <Controller
             name="percentage"
             control={control}

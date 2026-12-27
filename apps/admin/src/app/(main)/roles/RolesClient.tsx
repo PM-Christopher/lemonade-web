@@ -54,7 +54,7 @@ function RolesClient() {
             </p>
           </div>
           {canCreate && (
-            <Button className="bg-gradient-green flex h-10 rounded-xl" onClick={() => openForm()}>
+            <Button variant="brand" className="flex h-10 rounded-xl" onClick={() => openForm()}>
               <PlusIcon className="h-3.75 w-3.75 text-white" />
               <p className="text-body-l font-medium text-white">Create role</p>
             </Button>

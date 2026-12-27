@@ -79,11 +79,12 @@ const VerifyBoost = ({
           </div>
 
           <Button
-            className="bg-gradient-green mt-6 h-12 w-full"
+            variant="brand"
+            className="mt-6 h-12 w-full"
             onClick={backToBusiness}
             type="button"
           >
-            <p className="text-white">Go to business</p>
+            Go to business
           </Button>
         </div>
       </div>

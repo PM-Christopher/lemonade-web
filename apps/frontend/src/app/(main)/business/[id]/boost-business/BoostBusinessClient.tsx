@@ -26,6 +26,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { BoostPackagesSkeleton } from "@/components/Skeletons";
 import { errorMessage } from "@/lib/api-error";
+import { labelClass, selectClass } from "@/lib/ui-classes";
 
 interface BoostPackages {
   duration: number;
@@ -211,15 +212,12 @@ const BoostBusinessClient = ({ id }: { id: number }) => {
                   {pkgIndex !== null ? (
                     <>
                       <div className="mt-8 grid gap-2">
-                        <Label
-                          htmlFor="duration"
-                          className="text-text-grey text-label font-sans font-normal"
-                        >
+                        <Label htmlFor="duration" className={labelClass}>
                           Duration
                         </Label>
                         <select
                           id="duration"
-                          className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
+                          className={selectClass}
                           onChange={(e) => {
                             if (e.target.value === "") return;
                             handleSelectedPackage(parseInt(e.target.value, 10));
@@ -245,10 +243,7 @@ const BoostBusinessClient = ({ id }: { id: number }) => {
                       </div>
                       <div className="mt-8 flex flex-col">
                         <div className="flex flex-col">
-                          <Label
-                            htmlFor="start_date"
-                            className="text-text-grey text-label font-sans font-normal"
-                          >
+                          <Label htmlFor="start_date" className={labelClass}>
                             Start date
                           </Label>
                           <div className="flex justify-between gap-3">

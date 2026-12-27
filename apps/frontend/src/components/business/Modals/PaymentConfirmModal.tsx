@@ -88,11 +88,12 @@ const PaymentConfirmModal = ({
 
           {/* Button */}
           <Button
-            className="bg-gradient-green mt-8 h-12 w-full rounded-xl shadow-md transition hover:shadow-lg"
+            variant="brand"
+            className="mt-8 h-12 w-full rounded-xl shadow-md transition hover:shadow-lg"
             onClick={backToBusiness}
             type="button"
           >
-            <p className="text-body-l font-medium text-white">View service</p>
+            View service
           </Button>
         </div>
       </DialogContentBare>

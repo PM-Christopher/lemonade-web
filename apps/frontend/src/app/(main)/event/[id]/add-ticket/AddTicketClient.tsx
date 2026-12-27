@@ -3,7 +3,7 @@ import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useEffect } from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
-import { Label, Input, Button, FieldError, MoneyInput } from "@lemonade/ui";
+import { Label, Input, Button, FieldError, MoneyInput, Textarea } from "@lemonade/ui";
 import { PlusIcon } from "lucide-react";
 import CloseIcon from "@/images/icons/close.svg";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
@@ -20,6 +20,7 @@ import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { apiMessage } from "@/lib/api-message";
 import { errorMessage } from "@/lib/api-error";
 import { minorToNaira } from "@/lib/formatNumber";
+import { labelClass, selectClass, textareaClass } from "@/lib/ui-classes";
 
 const PURCHASE_LIMITS = Array.from({ length: 10 }, (_, index) => index + 1);
 
@@ -162,7 +163,7 @@ const AddTicketClient = ({ id }: { id: number }) => {
                       />
                     </div>
                   )}
-                  <p className="text-text-grey text-label font-sans font-normal">Ticket type</p>
+                  <p className={labelClass}>Ticket type</p>
                   <div className="mt-4 flex gap-2">
                     <div
                       className={`flex cursor-pointer items-center gap-2 rounded-xl p-3 px-6 ${
@@ -192,10 +193,7 @@ const AddTicketClient = ({ id }: { id: number }) => {
                   {ticketFieldError(index, "ticket_type")}
 
                   <div className="mt-6 grid gap-2">
-                    <Label
-                      htmlFor={`ticket-name-${index}`}
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor={`ticket-name-${index}`} className={labelClass}>
                       Ticket name
                     </Label>
                     <Input
@@ -211,10 +209,7 @@ const AddTicketClient = ({ id }: { id: number }) => {
                   {tickets[index]?.ticket_type === "paid" && (
                     <>
                       <div className="mt-6 grid gap-2">
-                        <Label
-                          htmlFor={`ticket-price-${index}`}
-                          className="text-text-grey text-label font-sans font-normal"
-                        >
+                        <Label htmlFor={`ticket-price-${index}`} className={labelClass}>
                           Ticket price
                         </Label>
                         <MoneyInput
@@ -252,17 +247,11 @@ const AddTicketClient = ({ id }: { id: number }) => {
                   )}
 
                   <div className="mt-6 grid w-full gap-2">
-                    <Label
-                      htmlFor={`ticket-stock-${index}`}
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor={`ticket-stock-${index}`} className={labelClass}>
                       Ticket stock
                     </Label>
                     <div className="flex w-full justify-between gap-3">
-                      <select
-                        {...register(`tickets.${index}.stock_type`)}
-                        className="form-font bg-light_grey h-12 w-full rounded-xl border-0 p-2"
-                      >
+                      <select {...register(`tickets.${index}.stock_type`)} className={selectClass}>
                         <option value="">Select stock</option>
                         <option value="limited">Limited stock</option>
                         <option value="unlimited">Unlimited stock</option>
@@ -282,15 +271,12 @@ const AddTicketClient = ({ id }: { id: number }) => {
                   </div>
 
                   <div className="mt-6 grid gap-2">
-                    <Label
-                      htmlFor={`ticket-limit-${index}`}
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor={`ticket-limit-${index}`} className={labelClass}>
                       Purchase limit
                     </Label>
                     <select
                       id={`ticket-limit-${index}`}
-                      className="form-font bg-light_grey h-12 w-full rounded-xl border-0 p-2"
+                      className={selectClass}
                       {...register(`tickets.${index}.purchase_limit`)}
                     >
                       <option value="">Select limit</option>
@@ -304,15 +290,12 @@ const AddTicketClient = ({ id }: { id: number }) => {
                   </div>
 
                   <div className="mt-6 grid gap-2">
-                    <Label
-                      htmlFor={`ticket-description-${index}`}
-                      className="text-text-grey text-label font-sans font-normal"
-                    >
+                    <Label htmlFor={`ticket-description-${index}`} className={labelClass}>
                       Ticket description
                     </Label>
-                    <textarea
+                    <Textarea
                       {...register(`tickets.${index}.description`)}
-                      className="form-font bg-light_grey h-32.75 resize-none rounded-xl border-0 p-4"
+                      className={`${textareaClass} resize-none`}
                     />
                     {ticketFieldError(index, "description")}
                   </div>

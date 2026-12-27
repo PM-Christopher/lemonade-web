@@ -210,9 +210,7 @@ const CreatePromotionModal: React.FC<CreatePromotionModalProps> = ({
             </div>
             <div className={"flex justify-between gap-4 px-4 pb-2.5"}>
               <button
-                className={
-                  "bg-light-green-10 flex w-full items-center justify-center rounded-xl border px-12 py-2.75"
-                }
+                className="bg-light-green-10 flex w-full items-center justify-center rounded-xl border px-12 py-2.75"
                 onClick={handleAddField}
                 type={"button"}
               >

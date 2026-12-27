@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
@@ -116,9 +117,7 @@ const AffiliateProgramDetailsClient = ({ id }: { id: string }) => {
           )}
           <button
             type="button"
-            className={
-              "text-light-green-70 text-body-s flex w-fit cursor-pointer items-center gap-1 font-medium"
-            }
+            className="text-light-green-70 text-body-s flex w-fit cursor-pointer items-center gap-1 font-medium"
             onClick={() => setHistoryOpen(true)}
           >
             View transaction history <ExternalLinkIcon className={"h-3.5 w-3.5"} />
@@ -180,17 +179,17 @@ const AffiliateProgramDetailsClient = ({ id }: { id: string }) => {
                         {program.affiliate_url}
                       </span>
                     </p>
-                    <button
+                    <Button
+                      variant="outline"
+                      className="text-body-s shrink-0 px-3 py-1"
                       type={"button"}
                       aria-label={"Copy affiliate link"}
-                      className={
-                        "border-light-grey-50 text-body-s flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border bg-white px-3 py-1 font-medium"
-                      }
+
                       onClick={() => handleCopyLink(program.affiliate_url)}
                     >
                       <CopyIcon className={"h-3.5 w-3.5"} />
                       {copiedLink === program.affiliate_url ? "Copied" : "Copy"}
-                    </button>
+                    </Button>
                   </div>
                   <div className={"items-center-center flex gap-6"}>
                     <div className={"w-28.75"}>

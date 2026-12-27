@@ -4,7 +4,7 @@ import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import CloseIcon from "@/images/icons/close.svg";
 import { PlaceFilter, type Place } from "@/components/global/PlaceFilter";
 import { useTribeCategoriesQuery } from "@/features/tribes/queries";
-import { primaryButtonClass } from "@/lib/ui-classes";
+import { primaryButtonClass, selectClass } from "@/lib/ui-classes";
 
 export interface TribeFilters {
   category: string;
@@ -16,8 +16,6 @@ export const NO_TRIBE_FILTERS: TribeFilters = { category: "", pricing: "", place
 
 export const hasTribeFilters = (filters: TribeFilters) =>
   Boolean(filters.category || filters.pricing || filters.place.state || filters.place.area);
-
-const SELECT_CLASS = "bg-light_grey text-body-s h-10 w-full min-w-0 rounded-xl border-0 px-2";
 
 function Chip({
   label,
@@ -88,7 +86,7 @@ export default function TribeFilterModal({
             <p className="text-body-s font-semibold">Interest</p>
             <select
               aria-label="Filter by interest"
-              className={SELECT_CLASS}
+              className={selectClass}
               value={draft.category}
               onChange={(event) => setDraft({ ...draft, category: event.target.value })}
             >
@@ -126,7 +124,7 @@ export default function TribeFilterModal({
             <PlaceFilter
               value={draft.place}
               onChange={(place) => setDraft({ ...draft, place })}
-              className={SELECT_CLASS}
+              className={selectClass}
             />
           </div>
 

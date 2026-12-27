@@ -15,6 +15,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Button,
 } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
@@ -440,13 +441,14 @@ const PlanFormModal: React.FC<PlanFormModalProps> = ({ isOpen, toggle, plan }) =
               </div>
             </div>
             <div className={"flex justify-between gap-4 px-4 pb-2.5"}>
-              <button
+              <Button
+                variant="outline"
+                className="w-full px-12 py-2.75"
                 type="button"
                 onClick={toggle}
-                className={"border-light-grey-50 w-full rounded-xl border bg-white px-12 py-2.75"}
               >
-                <p className={"text-body-l font-medium text-black"}>Cancel</p>
-              </button>
+                Cancel
+              </Button>
               <SubmitButton
                 loading={createPlanMutation.isPending || updatePlanMutation.isPending}
                 title="Confirm"

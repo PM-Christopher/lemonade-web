@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import Image from "next/image";
@@ -53,18 +54,20 @@ function DisputeDetailsClient({ id }: { id: string }) {
             <p className={"font-semiBold text-body-l"}>Dispute summary</p>
             {isOpen && (
               <div className={"flex gap-2"}>
-                <button
-                  className={"border-red-2 bg-red-1 h-11 rounded-xl border px-5 text-center"}
+                <Button
+                  variant="danger"
+                  className="h-11 px-5"
                   onClick={() => setResolution("refund")}
                 >
                   <p className={"text-body-l font-medium text-white"}>Refund client</p>
-                </button>
-                <button
-                  className={"bg-gradient-green h-11 rounded-xl px-5 text-center"}
+                </Button>
+                <Button
+                  variant="brand"
+                  className="h-11 px-5"
                   onClick={() => setResolution("release")}
                 >
                   <p className={"text-body-l font-medium text-white"}>Pay business owner</p>
-                </button>
+                </Button>
               </div>
             )}
           </div>
@@ -97,22 +100,22 @@ function DisputeDetailsClient({ id }: { id: string }) {
                     {dispute.assignee ? dispute.assignee.name : "Nobody yet"}
                   </p>
                   {!assignedToMe && (
-                    <button
+                    <Button
+                      variant="outline"
+                      className="px-3 py-1 text-xs"
                       type="button"
                       disabled={assignMutation.isPending}
-                      className={
-                        "border-light-grey-50 cursor-pointer rounded-lg border px-3 py-1 text-xs"
-                      }
+
                       onClick={() => assignMutation.mutate({ id })}
                     >
                       {dispute.assignee ? "Take over" : "Take it"}
-                    </button>
+                    </Button>
                   )}
                   {assignedToMe && (
                     <button
                       type="button"
                       disabled={assignMutation.isPending}
-                      className={"text-text-grey cursor-pointer text-xs underline"}
+                      className="text-text-grey cursor-pointer text-xs underline"
                       onClick={() => assignMutation.mutate({ id, adminId: null })}
                     >
                       Release

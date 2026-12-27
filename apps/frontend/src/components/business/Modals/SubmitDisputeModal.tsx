@@ -1,5 +1,5 @@
 import React from "react";
-import { Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, FieldError, Label, Textarea } from "@lemonade/ui";
 import CloseIcon from "@/images/icons/close.svg";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +10,7 @@ import MultipleFileUploader from "@/components/global/MultipleFileUploader";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useAppDispatch } from "@/redux/hook";
 import { useDisputeJobMutation } from "@/features/business/mutations";
+import { labelClass, textareaClass } from "@/lib/ui-classes";
 
 interface SubmitDisputeModalProps {
   isOpen: boolean;
@@ -110,18 +111,17 @@ const SubmitDisputeModal: React.FC<SubmitDisputeModalProps> = ({
             {/* Dispute Textarea */}
             <div className="flex w-full flex-col gap-2">
               <div className="flex justify-between">
-                <label htmlFor="dispute" className="text-text-grey text-body-s font-normal">
+                <Label htmlFor="dispute" className={labelClass}>
                   Dispute
-                </label>
+                </Label>
                 <span className="text-text-grey text-meta leading-normal font-normal">
                   200 characters
                 </span>
               </div>
-              <textarea
+              <Textarea
                 id="dispute"
-                className={`bg-light_grey h-32.5 w-full rounded-xl border p-4 ${
-                  errors.dispute ? "border-red-500" : "border-gray-200"
-                } placeholder:text-grey-40 focus:ring-step-color text-body-s placeholder:text-body-s transition placeholder:font-normal focus:border-transparent focus:ring-2 focus:outline-none`}
+                className={textareaClass}
+                aria-invalid={Boolean(errors.dispute)}
                 placeholder="Dispute details"
                 maxLength={200}
                 {...register("dispute")}
@@ -131,7 +131,7 @@ const SubmitDisputeModal: React.FC<SubmitDisputeModalProps> = ({
 
             {/* Attachments */}
             <div className="flex w-full flex-col gap-2">
-              <label className="text-text-grey text-body-s font-normal">Attachments</label>
+              <Label className={labelClass}>Attachments</Label>
               <MultipleFileUploader
                 length="multiple"
                 type="dispute"

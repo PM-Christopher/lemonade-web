@@ -49,15 +49,15 @@ function ConfirmReportActionModal({
               <Button variant="outline" size="xl" className="w-39" onClick={toggle}>
                 Cancel
               </Button>
-              <button
-                className={`h-12 w-39 rounded-xl text-center disabled:opacity-60 ${
-                  tone === "red" ? "border-red-2 bg-red-1 border" : "bg-gradient-green"
-                }`}
+              <Button
+                variant={tone === "red" ? "danger" : "brand"}
+                size="xl"
+                className="min-w-0 flex-1 sm:w-39 sm:flex-none"
                 onClick={onConfirm}
                 disabled={pending}
               >
-                <p className="text-body-l font-medium text-white">{confirmLabel}</p>
-              </button>
+                {confirmLabel}
+              </Button>
             </div>
           </div>
         </div>

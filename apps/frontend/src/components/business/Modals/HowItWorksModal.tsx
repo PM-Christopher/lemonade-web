@@ -80,7 +80,8 @@ const HowItWorksModal: React.FC<HowItWorksInterface> = ({
           <p className="text-body-s mt-4 font-normal">{feeText(serviceFeePercent)}</p>
         )}
         <Button
-          className="bg-gradient-green mt-6 h-12 w-full rounded-xl p-3.5 px-12"
+          variant="brand"
+          className="mt-6 h-12 w-full rounded-xl p-3.5 px-12"
           onClick={onClose}
         >
           I understand

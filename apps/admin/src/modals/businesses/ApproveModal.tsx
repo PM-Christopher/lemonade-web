@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useApproveBusinessMutation } from "@/features/businesses/mutations";
@@ -67,18 +67,12 @@ function ApproveModal({ isOpen, toggle, id }: ApproveModalProps) {
               Are you sure you want to approve this listing? It will go live on the platform.
             </p>
             <div className={"flex justify-between gap-2.5"}>
-              <button
-                className={"border-light-grey-50 h-12 w-39 rounded-xl border bg-white"}
-                onClick={toggle}
-              >
-                <p className={"text-body-l font-medium text-black"}>Cancel</p>
-              </button>
-              <button
-                className={"bg-gradient-green h-12 w-39 rounded-xl text-center"}
-                onClick={submitAction}
-              >
-                <p className={"text-body-l font-medium text-white"}>Approve</p>
-              </button>
+              <Button variant="outline" size="xl" className="w-39" onClick={toggle}>
+                Cancel
+              </Button>
+              <Button variant="brand" size="xl" className="w-39" onClick={submitAction}>
+                Approve
+              </Button>
             </div>
           </div>
         </div>

@@ -28,6 +28,7 @@ import { SubmitButton } from "@/components/global/SubmitButton";
 import { minorToNaira } from "@/lib/formatNumber";
 import MainLayout from "@/components/layouts/MainLayout";
 import { errorMessage } from "@/lib/api-error";
+import { labelClass, selectClass } from "@/lib/ui-classes";
 
 interface businessCategories {
   value: string;
@@ -190,10 +191,7 @@ const EditBusinessClient = ({ id }: { id: number }) => {
               />
               <FieldError message={errors.image?.message} />
               <div className="mt-6 grid gap-2">
-                <Label
-                  htmlFor="business_name"
-                  className="text-text-grey text-label font-sans font-normal"
-                >
+                <Label htmlFor="business_name" className={labelClass}>
                   Business name
                 </Label>
                 <Input
@@ -206,10 +204,7 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                 <FieldError message={errors.name?.message} />
               </div>
               <div className="mt-6 grid gap-2">
-                <Label
-                  htmlFor="categories"
-                  className="text-text-grey text-label font-sans font-normal"
-                >
+                <Label htmlFor="categories" className={labelClass}>
                   Business category
                 </Label>
                 <Controller
@@ -226,10 +221,7 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                 <FieldError message={errors.categories?.message} />
               </div>
               <div className="mt-6 grid gap-2">
-                <Label
-                  htmlFor="description"
-                  className="text-text-grey text-label font-sans font-normal"
-                >
+                <Label htmlFor="description" className={labelClass}>
                   Business description
                 </Label>
                 <Controller
@@ -251,7 +243,7 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                 BUSINESS ADDRESS
               </p>
               <div className="mt-6 grid gap-2">
-                <Label htmlFor="city" className="text-text-grey text-label font-sans font-normal">
+                <Label htmlFor="city" className={labelClass}>
                   City
                 </Label>
                 <Input
@@ -264,17 +256,10 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                 <FieldError message={errors.city?.message} />
               </div>
               <div className="mt-6 grid gap-2">
-                <Label
-                  htmlFor="country"
-                  className="text-text-grey text-label font-sans font-normal"
-                >
+                <Label htmlFor="country" className={labelClass}>
                   Country
                 </Label>
-                <select
-                  id="country"
-                  className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
-                  {...register("country")}
-                >
+                <select id="country" className={selectClass} {...register("country")}>
                   <option value="">Select country</option>
                   {CountryList.getAll().map((country, index) => (
                     <option value={country.name} key={index}>
@@ -288,10 +273,7 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                 SERVICE DETAILS
               </p>
               <div className="mt-6 grid gap-2">
-                <Label
-                  htmlFor="services"
-                  className="text-text-grey text-label font-sans font-normal"
-                >
+                <Label htmlFor="services" className={labelClass}>
                   Services
                 </Label>
                 <Input
@@ -323,10 +305,7 @@ const EditBusinessClient = ({ id }: { id: number }) => {
                 </div>
               </div>
               <div className="mt-6 grid gap-2">
-                <Label
-                  htmlFor="service_rate"
-                  className="text-text-grey text-label font-sans font-normal"
-                >
+                <Label htmlFor="service_rate" className={labelClass}>
                   Service Rate (Optional)
                 </Label>
                 <Controller

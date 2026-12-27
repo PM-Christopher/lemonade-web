@@ -244,10 +244,11 @@ const BuyTicketClient = ({ id }: { id: number }) => {
                   </button>
                 </div>
                 <Button
-                  className="bg-gradient-green h-12 w-45 rounded-xl border-b-2 px-12 py-3.5 shadow-none"
+                  variant="brand"
+                  className="h-12 w-45 rounded-xl border-b-2 px-12 py-3.5 shadow-none"
                   onClick={proceed}
                 >
-                  <p className="font-semi-normal text-body-l">Assign ticket</p>
+                  Assign ticket
                 </Button>
               </div>
             </div>
@@ -268,7 +269,7 @@ const BuyTicketClient = ({ id }: { id: number }) => {
                       }
                       onClick={proceed}
                     >
-                      <p className="font-semi-normal text-field font-sans">Assign ticket</p>
+                      Assign ticket
                     </Button>
                   </div>
                 </div>

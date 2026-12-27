@@ -14,6 +14,7 @@ import { SubmitButton } from "@/components/global/SubmitButton";
 import { authFailure, authStart, loadStop } from "@/features/authentication/authSlice";
 import CountryList from "country-list-with-dial-code-and-flag";
 import { errorMessage } from "@/lib/api-error";
+import { selectClass } from "@/lib/ui-classes";
 
 interface AddressInterface {
   loading: boolean;
@@ -108,11 +109,7 @@ const AddressStep: React.FC<AddressInterface> = ({ next_step, skip_step }) => {
             <Label htmlFor="email" className="font-label">
               Country
             </Label>
-            <select
-              id="country"
-              className="form-font bg-light_grey h-12 w-full min-w-0 rounded-xl border-0 px-2"
-              {...register("country")}
-            >
+            <select id="country" className={selectClass} {...register("country")}>
               <option value="">Select country</option>
               {CountryList.getAll().map((country, index) => (
                 <option value={country.name} key={index}>

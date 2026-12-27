@@ -1,5 +1,5 @@
 "use client";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import { Avatar } from "@/components/global/Avatar";
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -119,28 +119,31 @@ function WalletManagementDetailsClient({ id }: { id: string }) {
 
           {status === "pending" && (
             <div className={"flex justify-between gap-4"}>
-              <button
-                className={"border-light-grey-50 w-full rounded-xl border bg-white px-6 py-2.75"}
+              <Button
+                variant="outline"
+                className="w-full px-6 py-2.75"
                 onClick={() => setDecision("reject")}
               >
                 <p className={"text-body-l font-medium text-black"}>Reject withdrawal</p>
-              </button>
-              <button
-                className={"bg-gradient-green w-full rounded-xl px-6 py-2.75"}
+              </Button>
+              <Button
+                variant="brand"
+                className="w-full px-6 py-2.75"
                 onClick={() => setDecision("approve")}
               >
                 <p className={"text-body-l font-medium text-white"}>Approve withdrawal</p>
-              </button>
+              </Button>
             </div>
           )}
           {status === "failed" && (
-            <button
-              className={"bg-gradient-green w-full rounded-xl px-6 py-2.75 disabled:opacity-70"}
+            <Button
+              variant="brand"
+              className="w-full px-6 py-2.75"
               onClick={retryPayout}
               disabled={retryMutation.isPending}
             >
-              <p className={"text-body-l font-medium text-white"}>Retry payout</p>
-            </button>
+              Retry payout
+            </Button>
           )}
         </div>
 
@@ -149,19 +152,19 @@ function WalletManagementDetailsClient({ id }: { id: string }) {
             <p className={"font-semiBold text-body-l"}>Wallet summary</p>
           </div>
           <div className={"relative px-6 pt-6 pb-3"} ref={menu}>
-            <button
+            <Button
+              variant="outline"
+              className="h-11 w-fit px-3.5 py-3"
               type="button"
               aria-haspopup="menu"
               aria-expanded={menuOpen}
-              className={
-                "border-light-grey-50 flex h-11 w-fit cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-3"
-              }
+
               onClick={() => setMenuOpen((open) => !open)}
               disabled={!userId}
             >
               <p className={"text-body-s font-medium"}>Update balance</p>
               <ChevronDown className={"w-5"} />
-            </button>
+            </Button>
             {menuOpen && (
               <ul
                 role="menu"

@@ -78,15 +78,14 @@ const DeleteTribeModal: React.FC<DeleteTribeModalProps> = ({
                 onClick={confirm}
                 loading={deleteMutation.isPending}
               >
-                <p className="font-semi-normal text-red-1 text-body-l">
-                  {isPaid ? "Send request" : "Yes, delete"}
-                </p>
+                {isPaid ? "Send request" : "Yes, delete"}
               </Button>
               <Button
-                className="bg-gradient-green hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
+                variant="brand"
+                className="hover:bg-gradient-green h-11 w-full rounded-xl border-none shadow-none"
                 onClick={toggle}
               >
-                <p className="font-semi-normal text-body-l">Cancel</p>
+                Cancel
               </Button>
             </div>
           </div>

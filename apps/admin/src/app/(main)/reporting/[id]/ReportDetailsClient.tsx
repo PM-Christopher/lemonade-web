@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { CalendarIcon, ClockIcon, MapPinIcon } from "lucide-react";
-import { FormattedText, StatusBadge } from "@lemonade/ui";
+import { FormattedText, StatusBadge, Button } from "@lemonade/ui";
 import { AppDispatch, RootState } from "@/redux/store";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
@@ -342,13 +342,15 @@ function ReportDetailsClient({ id }: { id: string }) {
           </div>
           {isPending && (
             <div className="p-6">
-              <button
+              <Button
+                variant="brand"
+                size="xl"
+                className="w-full"
                 onClick={() => setConfirm("resolve")}
-                className="bg-gradient-green text-body-l w-full cursor-pointer rounded-xl px-12 py-2.75 font-sans font-medium text-white"
                 type="button"
               >
                 Make as resolved
-              </button>
+              </Button>
             </div>
           )}
         </div>

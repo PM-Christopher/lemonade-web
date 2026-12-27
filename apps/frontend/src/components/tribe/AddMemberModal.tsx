@@ -80,7 +80,7 @@ const AddMemberModal: React.FC<AddMemberIF> = ({ isOpen, toggle, id }) => {
                   onClick={handleAddTribeMember}
                   loading={addTribeMemberMutation.isPending}
                 >
-                  <p className="font-semi-normal text-meta font-sans leading-normal">Add member</p>
+                  Add member
                 </Button>
               </div>
               <div className="cursor-pointer" onClick={toggle}>
