@@ -344,3 +344,13 @@ export const connectApi = {
   // this domain doesn't own the upload endpoint, it just needs it too.
   uploadMultiple: (formData: FormData) => sharedApi.uploadMultipleFiles(formData),
 };
+
+/** What a signed-out visitor sees of a profile. */
+export interface ProfilePreview {
+  id: string;
+  username: string | null;
+  fullname: string | null;
+  avatar: string | null;
+  bio: string;
+  followers_count: number;
+}

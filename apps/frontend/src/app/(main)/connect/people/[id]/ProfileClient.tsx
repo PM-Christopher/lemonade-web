@@ -1,4 +1,5 @@
 "use client";
+import { ShareLinkButton } from "@/components/global/ShareLinkButton";
 import React, { useState } from "react";
 import Link from "next/link";
 import { Button } from "@lemonade/ui";
@@ -197,7 +198,15 @@ export default function ProfileClient({ userId }: { userId: string }) {
                 </ul>
               </header>
               <div className="mt-3 min-w-0">
-                <h1 className="text-body-s truncate font-semibold">{profile.username}</h1>
+                <div className="flex items-center gap-1">
+                  <h1 className="text-body-s truncate font-semibold">{profile.username}</h1>
+                  <ShareLinkButton
+                    path={routes.CONNECT_PROFILE(profile.id)}
+                    title={profile.username ?? "Lemonade profile"}
+                    label="Share profile"
+                    className="p-1"
+                  />
+                </div>
                 <p className="text-text-grey text-meta">
                   {[profile.fullname, profile.industry].filter(Boolean).join(" · ")}
                 </p>

@@ -20,6 +20,23 @@ describe("middleware guest tribe links", () => {
     expect(res.headers.get("x-middleware-rewrite")).toContain("/share/post/abc-123");
   });
 
+  it("rewrites a business link and a profile link to guest previews when signed out", async () => {
+    const id = "01a08854-ad23-707b-8380-cdc6f0d01329";
+
+    expect(
+      (await middleware(request(`/business/${id}`))).headers.get("x-middleware-rewrite"),
+    ).toContain(`/share/business/${id}`);
+    expect(
+      (await middleware(request(`/connect/people/${id}`))).headers.get("x-middleware-rewrite"),
+    ).toContain(`/share/profile/${id}`);
+  });
+
+  it("does not treat other business screens as a shared business", async () => {
+    const res = await middleware(request("/business/add-business"));
+
+    expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
   it("leaves a post link alone for a signed-in visitor", async () => {
     const res = await middleware(request("/post/abc-123", "lemonade_user_token=abc"));
 

@@ -345,6 +345,7 @@ export const userBusinessRoutes = Object.freeze({
   OFFERS_CREATE: "/user/business/{id}/offers", // POST
   OFFERS_DELETE: "/user/business/{id}/offers/{offerId}", // DELETE
   OFFERS_UPDATE: "/user/business/{id}/offers/{offerId}", // PUT
+  PREVIEW: "/user/business/{id}/preview", // GET
   REQUEST_SERVICE: "/user/business/{id}/request-service", // POST
   REVIEWS: "/user/business/{id}/business-reviews", // GET
   SHOW: "/user/business/{id}", // GET
@@ -379,6 +380,7 @@ export const userConnectRoutes = Object.freeze({
   MAP_SHOW: "/user/connect/map", // GET
   MAP_UPDATE: "/user/connect/map", // PATCH
   PROFILE: "/user/connect/profile/{userId}", // GET
+  PROFILE_PREVIEW: "/user/connect/profile/{userId}/preview", // GET
   REPORT: "/user/connect/report", // POST
   STORIES_CREATE: "/user/connect/stories", // POST
   STORIES_DELETE: "/user/connect/stories/{id}", // DELETE

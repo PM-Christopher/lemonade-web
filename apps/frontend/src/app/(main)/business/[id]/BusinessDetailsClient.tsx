@@ -1,4 +1,5 @@
 "use client";
+import { ShareLinkButton } from "@/components/global/ShareLinkButton";
 import { images } from "@/lib/images";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useEffect, useState } from "react";
@@ -253,7 +254,17 @@ const BusinessDetailsClient = ({ id }: { id: number }) => {
                     </button>
                   </div>
                   <div className="mt-2 flex flex-col justify-center">
-                    <p className="text-body-l text-center font-semibold">{business?.name}</p>
+                    <div className="flex items-center justify-center gap-1">
+                      <p className="text-body-l text-center font-semibold">{business?.name}</p>
+                      {business?.id && (
+                        <ShareLinkButton
+                          path={routes.BUSINESS_DETAIL(business.id)}
+                          title={business.name}
+                          label="Share business"
+                          className="p-1"
+                        />
+                      )}
+                    </div>
                     <p className="font-semi-normal text-text-grey text-body-s text-center">
                       {business?.city}, {business?.country}
                     </p>

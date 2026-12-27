@@ -6,6 +6,7 @@ import { backendApi } from "@/lib/server-api";
 import { userBusinessRoutes, userListingRoutes, buildPath } from "@lemonade/api-types/generated";
 import type {
   BusinessDetailResponse,
+  BusinessPreview,
   BusinessListResponse,
   BoostPackagesResponse,
   JobsDataResponse,
@@ -14,6 +15,9 @@ import type {
 export const businessServerApi = {
   getBusiness: (id: number | string) =>
     backendApi.get<BusinessDetailResponse>(buildPath(userBusinessRoutes.SHOW, { id })),
+
+  preview: (id: string) =>
+    backendApi.get<{ business: BusinessPreview }>(buildPath(userBusinessRoutes.PREVIEW, { id })),
 
   getBusinesses: () => backendApi.get<BusinessListResponse>(userBusinessRoutes.LIST),
 

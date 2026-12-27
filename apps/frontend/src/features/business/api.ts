@@ -298,3 +298,15 @@ export const businessApi = {
   disputeJob: (id: string, data: unknown) =>
     browserApi.post<DisputeJobResponse>(buildPath(userBusinessRoutes.JOBS_DISPUTE, { id }), data),
 };
+
+/** What a signed-out visitor sees of a live business. */
+export interface BusinessPreview {
+  id: string;
+  name: string;
+  image: string | null;
+  excerpt: string;
+  categories: string[];
+  services: string[];
+  city: string | null;
+  country: string | null;
+}

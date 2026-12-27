@@ -86,13 +86,17 @@ const PUBLIC_PATHS = [
 // /tribe/{slug}, one segment only.
 const GUEST_TRIBE_PATH = /^\/tribe\/([^/]+)\/?$/;
 
-const PROTECTED_PREFIXES = ["/event", "/tribe", "/business", "/post", "/", "/settings"];
+const PROTECTED_PREFIXES = ["/event", "/tribe", "/business", "/post", "/connect", "/", "/settings"];
 
 // /post/{id}, one segment only.
 const GUEST_POST_PATH = /^\/post\/([^/]+)\/?$/;
 
 // /event/{id}, one segment only. The other single-segment pages are screens, not events.
 const GUEST_EVENT_PATH = /^\/event\/(?!create-event$|add-ticket$)([^/]+)\/?$/;
+
+// /business/{id} and /connect/people/{id}, one segment only. Both are plain ids.
+const GUEST_BUSINESS_PATH = /^\/business\/([0-9a-f-]{36})\/?$/i;
+const GUEST_PROFILE_PATH = /^\/connect\/people\/([0-9a-f-]{36})\/?$/i;
 
 // Pages a signed-in user has no use for.
 const GUEST_ONLY_PATHS = ["/login", "/signup"];
@@ -156,17 +160,23 @@ export async function middleware(req: NextRequest) {
     Boolean(req.cookies.get(USER_TOKEN_COOKIE)?.value);
   if (signedIn) return next();
 
-  // A shared tribe, post or event link shows a read-only preview to visitors who are not signed in.
+  // A shared tribe, post, event, business or profile link shows a read-only preview to visitors who are not signed in.
   const tribeSlug = GUEST_TRIBE_PATH.exec(pathname)?.[1];
   const postId = GUEST_POST_PATH.exec(pathname)?.[1];
   const eventId = GUEST_EVENT_PATH.exec(pathname)?.[1];
+  const businessId = GUEST_BUSINESS_PATH.exec(pathname)?.[1];
+  const profileId = GUEST_PROFILE_PATH.exec(pathname)?.[1];
   const previewPath = tribeSlug
     ? `/share/tribe/${tribeSlug}`
     : postId
       ? `/share/post/${postId}`
       : eventId
         ? `/share/event/${eventId}`
-        : null;
+        : businessId
+          ? `/share/business/${businessId}`
+          : profileId
+            ? `/share/profile/${profileId}`
+            : null;
   if (previewPath) {
     const previewUrl = req.nextUrl.clone();
     previewUrl.pathname = previewPath;

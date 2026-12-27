@@ -3604,6 +3604,14 @@
         }
     },
     {
+        "method": "GET",
+        "uri": "/v1/user/business/{id}/preview",
+        "name": "v1.user.business.preview",
+        "guard": null,
+        "formRequest": null,
+        "fields": null
+    },
+    {
         "method": "POST",
         "uri": "/v1/user/business/{id}/request-service",
         "name": "v1.user.business.request-service",
@@ -3981,6 +3989,14 @@
         "uri": "/v1/user/connect/profile/{userId}",
         "name": "v1.user.connect.profile",
         "guard": "user",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/user/connect/profile/{userId}/preview",
+        "name": "v1.user.connect.profile.preview",
+        "guard": null,
         "formRequest": null,
         "fields": null
     },
