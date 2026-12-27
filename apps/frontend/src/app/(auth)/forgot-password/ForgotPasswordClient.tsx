@@ -103,7 +103,6 @@ export default function ForgotPasswordPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="e.g. Janedoe@example.com"
                 className="form-font bg-light_grey h-12 rounded-xl border-0"
                 {...register("email")}
               />

@@ -77,10 +77,10 @@ describe("SignupPage referral capture", () => {
     render(<SignupPage />);
 
     await act(async () => {
-      fireEvent.change(screen.getByPlaceholderText(/jane doe/i), {
+      fireEvent.change(document.getElementById("fullname") as HTMLElement, {
         target: { value: "Test User" },
       });
-      fireEvent.change(screen.getByPlaceholderText(/janedoe@example.com/i), {
+      fireEvent.change(document.getElementById("email") as HTMLElement, {
         target: { value: "test@example.com" },
       });
       fireEvent.change(screen.getByLabelText(/^password$/i), {

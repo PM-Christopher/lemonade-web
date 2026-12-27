@@ -179,7 +179,6 @@ export default function SignupPage() {
                   <Input
                     id="fullname"
                     type="text"
-                    placeholder="e.g. Jane Doe"
                     {...register("fullname")}
                     className="form-font bg-light_grey h-12 rounded-xl border-0"
                   />
@@ -195,7 +194,6 @@ export default function SignupPage() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="e.g. Janedoe@example.com"
                     {...register("email")}
                     className="form-font bg-light_grey h-12 rounded-xl border-0"
                   />
@@ -233,7 +231,6 @@ export default function SignupPage() {
                   <Input
                     id="referral_code"
                     type="text"
-                    placeholder="e.g. ABC123XYZ"
                     {...register("referral_code")}
                     className="form-font bg-light_grey h-12 rounded-xl border-0"
                   />
