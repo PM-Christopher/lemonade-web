@@ -87,7 +87,7 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
               {categories.map((category) => (
                 <li key={category.id} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
-                    <p className="text-body-s flex items-center gap-2 font-medium">
+                    <p className="text-body-s flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
                       {category.name}
                       {category.status === "pending" && (
                         <StatusBadge status="pending" label="Waiting for approval" />
@@ -97,7 +97,7 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
                       <p className="text-text-grey text-meta truncate">{category.description}</p>
                     )}
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="flex shrink-0 items-center gap-1">
                     {category.status === "pending" && (
                       <Button
                         className="bg-gradient-green mr-2 h-8 rounded-lg px-3"

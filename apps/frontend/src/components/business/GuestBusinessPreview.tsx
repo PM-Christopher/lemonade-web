@@ -12,14 +12,14 @@ export function GuestBusinessPreview({ business }: { business: BusinessPreview }
 
   return (
     <main className="bg-light_grey min-h-screen">
-      <header className="flex items-center justify-between bg-white p-2 px-6">
+      <header className="flex items-center justify-between bg-white p-2 px-4 sm:px-6">
         <BrandLogo width={96} height={42} className="h-10 w-auto object-contain" />
         <Link href={loginHref} className="text-body-s text-light-green font-semibold">
           Log in
         </Link>
       </header>
 
-      <article className="mx-auto mt-6 flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-white p-6">
+      <article className="mx-auto my-6 flex w-[calc(100%-2rem)] max-w-xl flex-col gap-3 rounded-2xl bg-white p-4 sm:p-6">
         <div className="flex items-center gap-3">
           <FallbackImage
             src={business.image}
@@ -30,7 +30,7 @@ export function GuestBusinessPreview({ business }: { business: BusinessPreview }
             className="h-16 w-16 rounded-2xl object-cover"
           />
           <div className="min-w-0">
-            <h1 className="text-title-r font-sans font-semibold">{business.name}</h1>
+            <h1 className="text-title-r font-sans font-semibold break-words">{business.name}</h1>
             {place && <p className="text-text-grey text-body-s">{place}</p>}
           </div>
         </div>
@@ -48,7 +48,9 @@ export function GuestBusinessPreview({ business }: { business: BusinessPreview }
           </div>
         )}
 
-        {business.excerpt && <p className="text-body-l whitespace-pre-line">{business.excerpt}</p>}
+        {business.excerpt && (
+          <p className="text-body-l break-words whitespace-pre-line">{business.excerpt}</p>
+        )}
 
         {business.services.length > 0 && (
           <p className="text-text-grey text-body-s">Services: {business.services.join(", ")}</p>

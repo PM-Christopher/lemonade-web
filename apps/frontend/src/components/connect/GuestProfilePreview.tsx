@@ -11,14 +11,14 @@ export function GuestProfilePreview({ profile }: { profile: ProfilePreview }) {
 
   return (
     <main className="bg-light_grey min-h-screen">
-      <header className="flex items-center justify-between bg-white p-2 px-6">
+      <header className="flex items-center justify-between bg-white p-2 px-4 sm:px-6">
         <BrandLogo width={96} height={42} className="h-10 w-auto object-contain" />
         <Link href={loginHref} className="text-body-s text-light-green font-semibold">
           Log in
         </Link>
       </header>
 
-      <article className="mx-auto mt-6 flex w-full max-w-xl flex-col items-center gap-3 rounded-2xl bg-white p-6 text-center">
+      <article className="mx-auto my-6 flex w-[calc(100%-2rem)] max-w-xl flex-col items-center gap-3 rounded-2xl bg-white p-4 text-center sm:p-6">
         <FallbackImage
           src={profile.avatar}
           fallbackSrc={images.AVATAR_4}
@@ -28,12 +28,14 @@ export function GuestProfilePreview({ profile }: { profile: ProfilePreview }) {
           className="h-24 w-24 rounded-full object-cover"
         />
         <div>
-          <h1 className="text-title-r font-sans font-semibold">
+          <h1 className="text-title-r font-sans font-semibold break-words">
             {profile.fullname || profile.username || "Lemonade member"}
           </h1>
           {profile.username && <p className="text-text-grey text-body-s">@{profile.username}</p>}
         </div>
-        {profile.bio && <p className="text-body-l whitespace-pre-line">{profile.bio}</p>}
+        {profile.bio && (
+          <p className="text-body-l break-words whitespace-pre-line">{profile.bio}</p>
+        )}
         <p className="text-text-grey text-body-s">
           {profile.followers_count} {profile.followers_count === 1 ? "follower" : "followers"}
         </p>
