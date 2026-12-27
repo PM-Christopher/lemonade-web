@@ -20,12 +20,15 @@ const MultipleFileUploader = ({
   images,
   title,
   type,
+  max,
 }: {
   setField: FieldValueSetter;
   images: string[];
   title: string;
   type: string;
   length?: string | null;
+  // Most files the field can hold.
+  max?: number;
 }) => {
   const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(false);
@@ -41,8 +44,9 @@ const MultipleFileUploader = ({
 
   // The form field always matches what is shown.
   const update = async (next: string[]) => {
-    setPortfolioImages(next);
-    await setField.setFieldValue(field, next);
+    const kept = max ? next.slice(0, max) : next;
+    setPortfolioImages(kept);
+    await setField.setFieldValue(field, kept);
   };
 
   const removeImage = (imageToRemove: string) => {
@@ -92,23 +96,25 @@ const MultipleFileUploader = ({
   return (
     <div className="mt-4 flex flex-wrap items-center gap-4">
       {/* Dropzone */}
-      <Dropzone onDrop={(acceptedFiles) => handleFileChange(acceptedFiles)}>
-        {({ getRootProps, getInputProps }) => (
-          <section
-            {...getRootProps()}
-            className="bg-light_grey flex h-42.5 w-42.5 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 p-4 transition hover:bg-gray-100"
-          >
-            <input {...getInputProps()} />
-            <Image src={imageAssets.UPLOAD_IMAGE} alt="upload" width={48} height={48} />
-            <p className="text-body-s mt-3 text-center font-sans font-semibold text-black">
-              {title}
-            </p>
-            <p className="text-meta mt-1 text-center leading-normal font-normal text-gray-400">
-              {type === "business" ? "Photos or videos" : "PNG, JPG or JPEG photos"}
-            </p>
-          </section>
-        )}
-      </Dropzone>
+      {(!max || portfolioImages.length < max) && (
+        <Dropzone onDrop={(acceptedFiles) => handleFileChange(acceptedFiles)}>
+          {({ getRootProps, getInputProps }) => (
+            <section
+              {...getRootProps()}
+              className="bg-light_grey flex h-42.5 w-42.5 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 p-4 transition hover:bg-gray-100"
+            >
+              <input {...getInputProps()} />
+              <Image src={imageAssets.UPLOAD_IMAGE} alt="upload" width={48} height={48} />
+              <p className="text-body-s mt-3 text-center font-sans font-semibold text-black">
+                {title}
+              </p>
+              <p className="text-meta mt-1 text-center leading-normal font-normal text-gray-400">
+                {type === "business" ? "Photos or videos" : "PNG, JPG or JPEG photos"}
+              </p>
+            </section>
+          )}
+        </Dropzone>
+      )}
 
       {/* Loading Skeleton */}
       {loading ? (

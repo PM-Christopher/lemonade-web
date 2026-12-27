@@ -1,16 +1,25 @@
 "use client";
 import React, { useState } from "react";
-import { Button, Dialog, DialogContentBare, DialogTitle, Label, MoneyInput } from "@lemonade/ui";
-import { MediaTile } from "@/components/global/MediaTile";
+import {
+  Button,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  Input,
+  Label,
+  MoneyInput,
+  Textarea,
+} from "@lemonade/ui";
+import MultipleFileUploader from "@/components/global/MultipleFileUploader";
 import { useSaveOfferMutation } from "@/features/business/mutations";
-import { sharedApi } from "@/features/shared";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { errorMessage } from "@/lib/api-error";
 import type { BusinessOffer } from "@/interfaces/BusinessInterface";
 
 const MAX_MEDIA = 6;
-const fieldClass = "bg-light_grey text-body-s w-full rounded-xl border-0 p-3 font-normal";
+const fieldClass = "form-font bg-light_grey h-12 rounded-xl border-0";
+const labelClass = "text-text-grey text-label font-sans font-normal";
 const toNaira = (kobo: number | null | undefined) => (kobo ? String(kobo / 100) : "");
 const toNumber = (value: string) => Number(value.replace(/,/g, ""));
 
@@ -32,28 +41,9 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
   const [discount, setDiscount] = useState(toNaira(live?.discount_price));
   const [endsOn, setEndsOn] = useState(live?.discount_ends_at?.slice(0, 10) ?? "");
   const [media, setMedia] = useState<string[]>(offer?.media ?? []);
-  const [uploading, setUploading] = useState(false);
 
   const toast = (message: string, type: "success" | "error") =>
     dispatch(updateToastifyReducer({ show: true, message, type }));
-
-  const upload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []).slice(0, MAX_MEDIA - media.length);
-    event.target.value = "";
-    if (files.length === 0) return;
-
-    const formData = new FormData();
-    files.forEach((file) => formData.append("files[]", file));
-    setUploading(true);
-    try {
-      const result = await sharedApi.uploadMultipleFiles(formData);
-      setMedia((current) => [...current, ...result.images].slice(0, MAX_MEDIA));
-    } catch (error) {
-      toast(errorMessage(error, "We couldn't upload that file."), "error");
-    } finally {
-      setUploading(false);
-    }
-  };
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -89,8 +79,10 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
           </DialogTitle>
 
           <div className="grid gap-2">
-            <Label htmlFor="offer-title">Name</Label>
-            <input
+            <Label className={labelClass} htmlFor="offer-title">
+              Name
+            </Label>
+            <Input
               id="offer-title"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
@@ -100,18 +92,22 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="offer-description">What the customer gets</Label>
-            <textarea
+            <Label className={labelClass} htmlFor="offer-description">
+              What the customer gets
+            </Label>
+            <Textarea
               id="offer-description"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               maxLength={500}
-              className={`${fieldClass} h-24 resize-none`}
+              className="form-font bg-light_grey h-24 resize-none rounded-xl border-0"
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="offer-duration">How long it takes (optional)</Label>
-            <input
+            <Label className={labelClass} htmlFor="offer-duration">
+              How long it takes (optional)
+            </Label>
+            <Input
               id="offer-duration"
               value={duration}
               onChange={(event) => setDuration(event.target.value)}
@@ -122,7 +118,9 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-2">
-              <Label htmlFor="offer-price">Price (₦)</Label>
+              <Label className={labelClass} htmlFor="offer-price">
+                Price (₦)
+              </Label>
               <MoneyInput
                 id="offer-price"
                 value={price}
@@ -131,7 +129,9 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="offer-discount">Discount price (optional)</Label>
+              <Label className={labelClass} htmlFor="offer-discount">
+                Discount price (optional)
+              </Label>
               <MoneyInput
                 id="offer-discount"
                 value={discount}
@@ -142,8 +142,10 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
           </div>
           {discount && (
             <div className="grid gap-2">
-              <Label htmlFor="offer-ends">Discount ends (optional)</Label>
-              <input
+              <Label className={labelClass} htmlFor="offer-ends">
+                Discount ends (optional)
+              </Label>
+              <Input
                 id="offer-ends"
                 type="date"
                 value={endsOn}
@@ -154,34 +156,14 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
           )}
 
           <div className="grid gap-2">
-            <Label htmlFor="offer-media">Photos and videos (up to {MAX_MEDIA})</Label>
-            <input
-              id="offer-media"
-              type="file"
-              multiple
-              accept="image/jpeg,image/png,video/mp4,video/webm,video/quicktime"
-              onChange={upload}
-              disabled={uploading || media.length >= MAX_MEDIA}
-              className="text-body-s"
+            <Label className={labelClass}>Photos and videos (up to {MAX_MEDIA})</Label>
+            <MultipleFileUploader
+              type="business"
+              title="Upload photos or videos"
+              images={media}
+              max={MAX_MEDIA}
+              setField={{ setFieldValue: (_field, value) => setMedia(value as string[]) }}
             />
-            {uploading && <p className="text-text-grey text-meta">Uploading...</p>}
-            {media.length > 0 && (
-              <ul className="flex flex-wrap gap-2">
-                {media.map((url, index) => (
-                  <li key={url} className="relative h-24 w-24 overflow-hidden rounded-lg">
-                    <MediaTile url={url} alt={`Upload ${index + 1}`} />
-                    <button
-                      type="button"
-                      aria-label={`Remove upload ${index + 1}`}
-                      onClick={() => setMedia((current) => current.filter((item) => item !== url))}
-                      className="absolute top-1 right-1 flex h-6 w-6 items-center justify-center rounded-full bg-white font-bold text-red-500 shadow"
-                    >
-                      ×
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
 
           <div className="flex justify-end gap-3">
@@ -191,7 +173,7 @@ export default function OfferFormModal({ businessId, offer, onClose }: OfferForm
             <Button
               type="submit"
               className="bg-gradient-green"
-              disabled={!title.trim() || !price || uploading || saveOffer.isPending}
+              disabled={!title.trim() || !price || saveOffer.isPending}
             >
               <span className="text-white">Save offer</span>
             </Button>
