@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import dayjs from "dayjs";
 import dynamic from "next/dynamic";
 import { useSelector } from "react-redux";
-import { FormattedText, StatusBadge } from "@lemonade/ui";
+import { FormattedText, StatusBadge, Button } from "@lemonade/ui";
 import { RootState } from "@/redux/store";
 import { useAnnouncementDetailQuery } from "@/features/announcements/queries";
 
@@ -82,13 +82,15 @@ function AnnouncementDetailsClient({ id }: { id: string }) {
           <div className="flex items-center justify-between border-b p-6">
             <p className="font-semiBold text-body-l">Announcement</p>
             {canEdit && (
-              <button
+              <Button
+                variant="outline"
+                className="p-2.5 px-3.5"
                 type="button"
-                className="border-light-grey-50 cursor-pointer rounded-xl border p-2.5 px-3.5"
+
                 onClick={() => setEditOpen(true)}
               >
                 <p className="text-body-s font-medium">{isDraft ? "Edit draft" : "Edit"}</p>
-              </button>
+              </Button>
             )}
           </div>
           <div className="flex flex-col gap-3 px-6 pb-8">

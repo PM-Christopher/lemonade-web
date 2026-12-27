@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import { Heart } from "lucide-react";
 import { useCommentOnPostMutation, useLikeCommentMutation } from "@/features/posts/mutations";
@@ -96,13 +97,14 @@ export function CommentActions({
             >
               Cancel
             </button>
-            <button
+            <Button
+              variant="brand"
+              className="px-3 py-1 text-xs"
               type="submit"
               disabled={replyMutation.isPending || !draft.trim()}
-              className="bg-light-green rounded-md px-3 py-1 text-xs text-white disabled:opacity-60"
             >
               {replyMutation.isPending ? "Posting..." : "Reply"}
-            </button>
+            </Button>
           </div>
         </form>
       )}

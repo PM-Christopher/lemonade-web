@@ -77,13 +77,16 @@ export function InactivityGuard() {
             <span className="font-semibold">{Math.max(secondsLeft ?? 0, 0)}</span> seconds.
           </p>
           <div className="mt-5 flex justify-between gap-2.5">
-            <button
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-full"
               type="button"
-              className="border-light-grey-50 h-12 w-full cursor-pointer rounded-xl border bg-white"
+
               onClick={() => logoutRef.current()}
             >
               <p className="text-body-l font-medium text-black">Log out</p>
-            </button>
+            </Button>
             <Button
               variant="brand"
               size="xl"

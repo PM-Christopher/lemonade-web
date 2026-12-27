@@ -95,15 +95,17 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
             <div className="flex items-center justify-between">
               <p className="text-body-l font-sans font-semibold">Account plan</p>
               <div className="flex items-center gap-3">
-                <button
+                <Button
+                  variant="outline"
+                  className="px-3 py-2"
                   type="button"
-                  className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2"
+
                   onClick={print}
                   disabled={history.length === 0}
                 >
                   <PrinterIcon className="w-4" />
                   <span className="text-body-s font-medium">Print</span>
-                </button>
+                </Button>
                 <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
                   <XIcon />
                 </button>
@@ -128,21 +130,25 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
                 </div>
                 <div className="flex gap-2">
                   {current.auto_renew && current.amount_minor > 0 && (
-                    <button
+                    <Button
+                      variant="outline"
+                      className="text-red-1 px-3 py-2 text-sm"
                       type="button"
-                      className="border-light-grey-50 text-red-1 cursor-pointer rounded-xl border bg-white px-3 py-2 text-sm font-medium"
+
                       onClick={() => setStep("cancel")}
                     >
                       Cancel renewal
-                    </button>
+                    </Button>
                   )}
-                  <button
+                  <Button
+                    variant="outline"
+                    className="px-3 py-2 text-sm"
                     type="button"
-                    className="border-light-grey-50 cursor-pointer rounded-xl border bg-white px-3 py-2 text-sm font-medium"
+
                     onClick={() => setStep("change")}
                   >
                     Change plan
-                  </button>
+                  </Button>
                 </div>
               </div>
             ) : (
@@ -192,12 +198,14 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
               end of the current billing cycle.
             </p>
             <div className="mt-4 flex gap-2.5">
-              <button
-                className="border-light-grey-50 h-12 w-full rounded-xl border bg-white"
+              <Button
+                variant="outline"
+                size="xl"
+                className="w-full"
                 onClick={() => setStep("plan")}
               >
                 <p className="text-body-l font-medium text-black">Cancel</p>
-              </button>
+              </Button>
               <Button
                 variant="brand"
                 size="xl"
@@ -235,12 +243,14 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
               ))}
             </select>
             <div className="mt-4 flex gap-2.5">
-              <button
-                className="border-light-grey-50 h-12 w-full rounded-xl border bg-white"
+              <Button
+                variant="outline"
+                size="xl"
+                className="w-full"
                 onClick={() => setStep("plan")}
               >
                 <p className="text-body-l font-medium text-black">Cancel</p>
-              </button>
+              </Button>
               <Button
                 variant="brand"
                 size="xl"

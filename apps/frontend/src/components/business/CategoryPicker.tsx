@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useMemo, useState } from "react";
 import { MultiSelect } from "@/components/ui/multi-select";
 
@@ -63,14 +64,15 @@ export function CategoryPicker({
           }}
           className="bg-light_grey text-body-s h-10 min-w-0 flex-1 rounded-xl border-0 px-3"
         />
-        <button
+        <Button
+          variant="outline"
+          className="text-body-s h-10 shrink-0 px-4"
           type="button"
           onClick={add}
           disabled={!draft.trim()}
-          className="border-light-grey-50 text-body-s h-10 shrink-0 cursor-pointer rounded-xl border px-4 font-semibold disabled:opacity-50"
         >
           Add
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
   StatusBadge,
+  Button,
 } from "@lemonade/ui";
 import { useDisputeListQuery } from "@/features/disputes/queries";
 import { useAssignDisputeMutation } from "@/features/disputes/mutations";
@@ -321,17 +322,19 @@ function DisputesClient() {
                               )}
                             </span>
                           ) : isOpen ? (
-                            <button
+                            <Button
+                              variant="outline"
+                              className="px-2 py-1 text-xs"
                               type="button"
                               disabled={busyId === dispute.id}
-                              className="border-light-grey-50 cursor-pointer rounded-lg border px-2 py-1 text-xs disabled:opacity-60"
+
                               onClick={(event) => {
                                 event.stopPropagation();
                                 assign(dispute);
                               }}
                             >
                               {busyId === dispute.id ? "Taking…" : "Take it"}
-                            </button>
+                            </Button>
                           ) : (
                             <span className="text-text-grey">N/A</span>
                           )}

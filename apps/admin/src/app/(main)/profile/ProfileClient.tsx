@@ -1,5 +1,5 @@
 "use client";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import { Avatar } from "@/components/global/Avatar";
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
@@ -100,13 +100,14 @@ function ProfileClient() {
                   : ""}
               </p>
             </Field>
-            <button
-              className="border-light-grey-50 text-body-s w-fit rounded-xl border px-12 py-2.75 font-sans font-medium"
+            <Button
+              variant="outline"
+              className="text-body-s w-fit px-12 py-2.75"
               type="button"
               onClick={() => setPasswordOpen(true)}
             >
               Update password
-            </button>
+            </Button>
           </div>
         </div>
       </section>

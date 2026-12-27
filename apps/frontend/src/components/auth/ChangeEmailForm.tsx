@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { Input, FieldError } from "@lemonade/ui";
+import { Input, FieldError, Button } from "@lemonade/ui";
 import { useChangeSignupEmailMutation } from "@/features/authentication/mutations";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -67,13 +67,14 @@ export function ChangeEmailForm({ onChanged }: { onChanged: (email: string) => v
         >
           Cancel
         </button>
-        <button
+        <Button
+          variant="brand"
+          className="text-body-s px-4 py-2"
           type="submit"
           disabled={mutation.isPending || !email.trim()}
-          className="bg-light-green text-body-s rounded-xl px-4 py-2 font-semibold text-white disabled:opacity-60"
         >
           {mutation.isPending ? "Saving..." : "Update email"}
-        </button>
+        </Button>
       </div>
     </form>
   );

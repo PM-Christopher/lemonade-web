@@ -1,5 +1,5 @@
 "use client";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import { useImageSet } from "@/components/global/useImageSet";
 import React, { useState } from "react";
 import dayjs from "dayjs";
@@ -111,20 +111,24 @@ function ServiceDetailsClient({ id }: { id: string }) {
           )}
           {service?.can_settle && (
             <div className="mt-2 flex gap-3">
-              <button
+              <Button
+                variant="outline"
+                className="h-11 flex-1"
                 type="button"
-                className="border-light-grey-50 h-11 flex-1 cursor-pointer rounded-xl border bg-white"
+
                 onClick={() => setSettle("refund")}
               >
                 <p className="text-body-s font-medium">Refund client</p>
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="brand"
+                className="h-11 flex-1"
                 type="button"
-                className="bg-gradient-green h-11 flex-1 cursor-pointer rounded-xl"
+
                 onClick={() => setSettle("release")}
               >
                 <p className="text-body-s font-medium text-white">Release funds</p>
-              </button>
+              </Button>
             </div>
           )}
         </div>

@@ -20,7 +20,7 @@ import { apiMessage } from "@/lib/api-message";
 import "react-datepicker/dist/react-datepicker.css";
 import Image from "next/image";
 import DatePicker from "react-datepicker";
-import { Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, FieldError, Button } from "@lemonade/ui";
 import { errorMessage } from "@/lib/api-error";
 import { Paperclip } from "lucide-react";
 import { sharedApi } from "@/features/shared";
@@ -431,13 +431,15 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                         ))}
                       </div>
 
-                      <button
+                      <Button
+                        variant="brand"
+                        className="w-25 py-2 hover:bg-indigo-600"
                         type="button"
-                        className="bg-gradient-green w-25 rounded-md py-2 font-sans font-semibold text-white shadow-sm hover:bg-indigo-600"
+
                         onClick={addPollOption}
                       >
                         Add Option
-                      </button>
+                      </Button>
 
                       <div className="mt-2 flex gap-2">
                         <DatePicker
@@ -482,14 +484,16 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                           Add a title, two or more options, and an end time after the start.
                         </p>
                       )}
-                      <button
+                      <Button
+                        variant="brand"
+                        className="w-25 py-2"
                         type="button"
-                        className="bg-gradient-green w-25 rounded-md py-2 font-sans font-semibold text-white disabled:opacity-50"
+
                         disabled={!isPollReady}
                         onClick={() => setPollDone(true)}
                       >
                         Done
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>

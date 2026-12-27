@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import { images } from "@/lib/images";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -428,13 +429,14 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
             >
               Cancel
             </button>
-            <button
+            <Button
+              variant="brand"
+              className="px-4 py-1.5 text-sm"
               type="submit"
               disabled={submitting || !comment.trim()}
-              className="bg-light-green rounded-md px-4 py-1.5 text-sm text-white disabled:opacity-60"
             >
               {submitting ? "Posting..." : "Post"}
-            </button>
+            </Button>
           </div>
         </form>
       )}

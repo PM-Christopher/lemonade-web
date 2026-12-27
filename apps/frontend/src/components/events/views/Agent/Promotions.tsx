@@ -1,3 +1,4 @@
+import { Button } from "@lemonade/ui";
 import React from "react";
 import Image from "next/image";
 import { EventInterface } from "@/interfaces/EventInterface";
@@ -31,13 +32,14 @@ const PromotionsSubMenu = ({ events, loading, onFindEvents }: PromotionsProps) =
           <p className="text-text-grey text-meta mt-1 max-w-72 font-sans">
             Start earning by getting commissions from ticket sales through your affiliate link.
           </p>
-          <button
+          <Button
+            variant="brand"
+            className="text-body-s mt-4 h-10 px-8"
             type="button"
             onClick={onFindEvents}
-            className="bg-gradient-green text-body-s mt-4 h-10 cursor-pointer rounded-xl px-8 font-sans font-medium text-white"
           >
             Find events
-          </button>
+          </Button>
         </div>
       )}
     </div>

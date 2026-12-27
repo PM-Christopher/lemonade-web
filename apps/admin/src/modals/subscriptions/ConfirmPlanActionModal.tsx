@@ -1,6 +1,6 @@
 import React from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import type { AdminSubscriptionPlan } from "@/features/subscriptions/api";
@@ -132,13 +132,16 @@ function ConfirmPlanActionModal({
               </p>
               <div className={"flex flex-col gap-2.5"}>
                 {plan.active && onDeactivate && (
-                  <button
+                  <Button
+                    variant="danger"
+                    size="xl"
+                    className="w-full"
                     type="button"
-                    className="border-red-2 bg-red-1 h-12 w-full rounded-xl border text-center"
+
                     onClick={() => onDeactivate(plan)}
                   >
                     <p className={"text-body-l font-medium text-white"}>Deactivate instead</p>
-                  </button>
+                  </Button>
                 )}
                 {onViewMembers && (
                   <button

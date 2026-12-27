@@ -4,7 +4,7 @@ import { PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Dialog, DialogContentBare, DialogTitle, Input, Textarea } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Input, Textarea, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -83,13 +83,15 @@ function SavedRepliesModal({ isOpen, toggle }: SavedRepliesModalProps) {
             <p className="text-body-l font-semibold">Saved replies</p>
             <div className="flex items-center gap-3">
               {editing === null && (
-                <button
+                <Button
+                  variant="brand"
+                  className="px-3 py-1.5 text-sm"
                   type="button"
-                  className="bg-gradient-green flex cursor-pointer items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-white"
+
                   onClick={() => start()}
                 >
                   <PlusIcon className="h-4 w-4" /> New reply
-                </button>
+                </Button>
               )}
               <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
                 <XIcon />
@@ -123,13 +125,14 @@ function SavedRepliesModal({ isOpen, toggle }: SavedRepliesModalProps) {
                   >
                     Cancel
                   </button>
-                  <button
+                  <Button
+                    variant="brand"
+                    className="px-4 py-1.5 text-sm"
                     type="submit"
                     disabled={saveMutation.isPending}
-                    className="bg-gradient-green cursor-pointer rounded-lg px-4 py-1.5 text-sm font-medium text-white disabled:opacity-60"
                   >
                     {saveMutation.isPending ? "Saving…" : "Save"}
-                  </button>
+                  </Button>
                 </div>
               </form>
             )}

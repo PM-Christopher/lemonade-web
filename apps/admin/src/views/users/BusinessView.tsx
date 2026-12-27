@@ -5,7 +5,14 @@ import { userKeys } from "@/features/user/queries";
 import { ChevronRightIcon, XIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Dialog, DialogContentBare, DialogTitle, FormattedText, StatusBadge } from "@lemonade/ui";
+import {
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FormattedText,
+  StatusBadge,
+  Button,
+} from "@lemonade/ui";
 import RocketGreenIcon from "@/icons/rocketIconGreen.svg";
 import type { UserBusiness } from "@/features/user/api";
 import { images } from "@/lib/images";
@@ -193,20 +200,24 @@ const BusinessDetailsModal = ({
             </div>
             {pending && (
               <div className="flex justify-end gap-2 border-t p-4">
-                <button
+                <Button
+                  variant="danger"
+                  className="h-11 px-5"
                   type="button"
-                  className="border-red-2 bg-red-1 h-11 rounded-xl border px-5 text-white"
+
                   onClick={() => setRejectOpen(true)}
                 >
                   <span className="text-body-l font-medium">Reject</span>
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="brand"
+                  className="h-11 px-5"
                   type="button"
-                  className="bg-gradient-green h-11 rounded-xl px-5 text-white"
+
                   onClick={() => setApproveOpen(true)}
                 >
                   <span className="text-body-l font-medium">Approve</span>
-                </button>
+                </Button>
               </div>
             )}
           </div>

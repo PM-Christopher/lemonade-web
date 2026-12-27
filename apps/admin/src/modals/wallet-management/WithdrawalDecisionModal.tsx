@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { useWithdrawalRequestDecisionMutation } from "@/features/wallet/mutations";
@@ -134,13 +134,15 @@ const WithdrawalDecisionModal: React.FC<WithdrawalDecisionModalProps> = ({
               </label>
             )}
             <div className="flex justify-between gap-4">
-              <button
+              <Button
+                variant="outline"
+                className="w-full px-12 py-3 text-base"
                 type="button"
-                className="border-light-grey-50 w-full rounded-xl border bg-white px-12 py-3 text-base font-medium text-black"
+
                 onClick={toggle}
               >
                 Cancel
-              </button>
+              </Button>
               <button
                 type="button"
                 disabled={decide.isPending || (needsReview && !reviewed)}

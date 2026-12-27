@@ -6,7 +6,14 @@ import { useTribeDetailQuery } from "@/features/tribes/queries";
 import { usePinTribeThreadMutation } from "@/features/tribes/mutations";
 import type { TribeThread, TribeThreadAuthor } from "@/features/tribes/api";
 import { useSelector } from "react-redux";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@lemonade/ui";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Button,
+} from "@lemonade/ui";
 import { RootState } from "@/redux/store";
 import { ChevronDown, Clock, Flame, History, PinIcon, SearchIcon } from "lucide-react";
 import { useDispatch } from "react-redux";
@@ -180,12 +187,13 @@ const TribeDetailClient = ({ id }: { id: string }) => {
           <div className="flex items-center justify-between">
             <p className="text-body-l font-semibold">Tribe details</p>
             {isRestricted ? (
-              <button
-                className="bg-gradient-green h-11 w-39 rounded-xl text-center"
+              <Button
+                variant="brand"
+                className="h-11 w-39"
                 onClick={() => setReactivateModalOpen(true)}
               >
                 <p className="text-body-l font-medium text-white">Reactivate Tribe</p>
-              </button>
+              </Button>
             ) : (
               <div className="relative inline-block" ref={containerRef}>
                 <div

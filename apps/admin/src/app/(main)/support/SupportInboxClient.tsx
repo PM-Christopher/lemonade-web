@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import { PillTabs } from "@/components/global/PillTabs";
 import React, { useState } from "react";
 import dayjs from "dayjs";
@@ -218,14 +219,16 @@ function SupportInboxClient() {
                     </button>
                   )}
                   {selected.status === "open" ? (
-                    <button
+                    <Button
+                      variant="brand"
+                      className="px-4 py-2 text-sm"
                       type="button"
                       disabled={updateMutation.isPending}
-                      className="bg-gradient-green flex cursor-pointer items-center gap-1 rounded-xl px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+
                       onClick={() => act(selected.user.id, "resolve", "Marked as resolved")}
                     >
                       <CheckIcon className="h-4 w-4" /> Resolve
-                    </button>
+                    </Button>
                   ) : (
                     <button
                       type="button"

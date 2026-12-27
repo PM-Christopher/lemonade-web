@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import moment from "moment";
 import { FallbackImage } from "@/components/global/FallbackImage";
@@ -128,13 +129,14 @@ export function InlineComments({
             className="focus:ring-light-green h-16 w-full resize-none rounded-md border border-gray-300 bg-white p-2 focus:ring-1"
           />
           <div className="flex justify-end">
-            <button
+            <Button
+              variant="brand"
+              className="px-4 py-1.5 text-sm"
               type="submit"
               disabled={commentMutation.isPending || !draft.trim()}
-              className="bg-light-green rounded-md px-4 py-1.5 text-sm text-white disabled:opacity-60"
             >
               {commentMutation.isPending ? "Posting..." : "Post"}
-            </button>
+            </Button>
           </div>
         </form>
       ) : (

@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import CloseIcon from "@/images/icons/close.svg";
@@ -97,13 +97,14 @@ const VerifiedSubscriptionModal: React.FC<VerifiedSuccessProps> = ({ isOpen, tog
         <div className="hide-scrollbar animate-scaleIn flex max-h-[90vh] w-160 max-w-[92%] flex-col overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
           {/* Header */}
           <div className="sticky top-0 z-10 flex items-center justify-end gap-3 border-b border-gray-100 bg-white pb-3">
-            <button
+            <Button
+              variant="brand"
+              className="text-body-l px-4 py-2 transition-all duration-300"
               type="button"
               onClick={toggle}
-              className="bg-gradient-green text-body-l flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-sans font-medium text-white transition-all duration-300"
             >
               <span>Done</span>
-            </button>
+            </Button>
             <button
               aria-label="Close"
               className="cursor-pointer transition hover:opacity-80"

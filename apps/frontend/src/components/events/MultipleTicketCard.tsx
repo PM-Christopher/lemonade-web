@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Label, Input, FieldError } from "@lemonade/ui";
+import { Label, Input, FieldError, Button } from "@lemonade/ui";
 import { TicketDetails } from "@/interfaces/EventInterface";
 import type { Control, FieldErrors, UseFormSetValue, UseFormRegister } from "react-hook-form";
 import type { AssignEventTicketsInput } from "@/features/events/schema";
@@ -124,14 +124,15 @@ const MultipleTicketCard = ({
               }}
               onBlur={lookUp}
             />
-            <button
+            <Button
+              variant="brand"
+              className="text-body-s h-10 shrink-0 px-4"
               type="button"
               onClick={lookUp}
               disabled={looking || !handle.trim()}
-              className="bg-gradient-green text-body-s h-10 shrink-0 cursor-pointer rounded-xl px-4 font-semibold text-white disabled:opacity-60"
             >
               {looking ? "Finding..." : "Find"}
-            </button>
+            </Button>
           </div>
           {found && (
             <p className="text-body-s text-light-green font-semibold">

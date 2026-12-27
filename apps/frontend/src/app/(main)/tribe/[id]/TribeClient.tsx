@@ -5,7 +5,14 @@ import React, { useEffect, useMemo, useState } from "react";
 import ChevronLeft from "@/images/icons/chevron-left.svg";
 import SearchIcon from "@/images/icons/search.svg";
 import PinnedIcon from "@/images/icons/pinnedIcon.svg";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@lemonade/ui";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Button,
+} from "@lemonade/ui";
 import ThreadCard from "@/components/tribe/ThreadCard";
 import TribeDetailsCard from "@/components/tribe/TribeDetailsCard";
 import TribeDetailsSheet from "@/components/tribe/TribeDetailsSheet";
@@ -310,14 +317,16 @@ const TribeClient = ({ id }: { id: string }) => {
                 <InfoCircle className="h-5 w-5" />
               </button>
               {tribe && !tribe.has_joined && !tribe.owner && (
-                <button
+                <Button
+                  variant="brand"
+                  className="h-9 px-5 text-sm"
                   type="button"
-                  className="bg-gradient-green h-9 rounded-xl px-5 text-sm font-semibold text-white"
+
                   onClick={activateJoinTribeModal}
                   disabled={tribe.join_requested}
                 >
                   {tribe.join_requested ? "Requested" : "Join"}
-                </button>
+                </Button>
               )}
             </div>
           )}

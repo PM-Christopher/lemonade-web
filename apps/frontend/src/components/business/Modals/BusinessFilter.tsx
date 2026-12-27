@@ -187,15 +187,17 @@ const BusinessFilter = ({ toggle, isOpen, values, onApply, onReset }: FilterBusi
           </div>
 
           <div className="mt-7.5 flex gap-2">
-            <button
+            <Button
+              variant="outline"
+              className="w-full p-2.5 px-3.5"
               type="button"
-              className="border-light-grey-50 w-full cursor-pointer rounded-xl border p-2.5 px-3.5"
+
               onClick={handleReset}
             >
               <p className="font-semi-normal text-black-light text-body-l font-sans">
                 Reset filter
               </p>
-            </button>
+            </Button>
             <Button
               type="submit"
               className="bg-gradient-green h-auto w-full rounded-xl p-2.5 px-3.5 font-sans font-semibold text-white"

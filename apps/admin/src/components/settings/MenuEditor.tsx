@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import { ArrowDown, ArrowUp, Eye, EyeOff, GripVertical } from "lucide-react";
 import { useDispatch } from "react-redux";
@@ -163,14 +164,17 @@ export function MenuEditor({ allowed, saved }: MenuEditorProps) {
         })}
       </ul>
       <div className="flex items-center gap-4">
-        <button
+        <Button
+          variant="brand"
+          size="xl"
+          className="px-6"
           type="button"
           disabled={!hasChanges || save.isPending}
-          className="bg-gradient-green h-12 rounded-xl px-6 font-sans font-semibold text-white disabled:opacity-50"
+
           onClick={onSave}
         >
           {save.isPending ? "Saving…" : "Save menu"}
-        </button>
+        </Button>
         <button
           type="button"
           className="text-text-grey text-body-s cursor-pointer font-medium"

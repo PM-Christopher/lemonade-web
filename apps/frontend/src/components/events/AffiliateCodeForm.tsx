@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import { useSetAffiliateCodeMutation } from "@/features/events/mutations";
 import { useAppDispatch } from "@/redux/hook";
@@ -50,13 +51,14 @@ export function AffiliateCodeForm({
           placeholder="e.g. ada-deals"
           className="text-body-s min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2"
         />
-        <button
+        <Button
+          variant="brand"
+          className="text-body-s px-4 py-2"
           type="submit"
           disabled={save.isPending || value.trim().length < 4}
-          className="bg-light-green text-body-s rounded-xl px-4 py-2 font-semibold text-white disabled:opacity-60"
         >
           {save.isPending ? "Saving..." : "Save"}
-        </button>
+        </Button>
       </div>
       <p className="text-meta text-text-grey mt-1">
         4 to 20 letters, numbers or dashes. If you change it, the old custom link stops working.

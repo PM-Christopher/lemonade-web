@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import CloseIcon from "@/images/icons/close.svg";
 import { PlaceFilter, type Place } from "@/components/global/PlaceFilter";
 import { useTribeCategoriesQuery } from "@/features/tribes/queries";
@@ -131,13 +131,14 @@ export default function TribeFilterModal({
           </div>
 
           <div className="mt-auto flex gap-3 pt-2">
-            <button
+            <Button
+              variant="outline"
+              className="text-body-s h-10 flex-1"
               type="button"
               onClick={reset}
-              className="text-body-s border-light-grey-50 h-10 flex-1 cursor-pointer rounded-xl border font-semibold"
             >
               Clear
-            </button>
+            </Button>
             <button type="button" onClick={apply} className={`${primaryButtonClass} flex-1`}>
               Show tribes
             </button>

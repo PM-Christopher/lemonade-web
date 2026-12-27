@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import React, { useEffect, useRef, useState } from "react";
 import { PaperclipIcon } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -216,14 +217,16 @@ const SupportClient = () => {
                   }
                 }}
               />
-              <button
+              <Button
+                variant="brand"
+                className="h-11 px-5"
                 type="button"
-                className="bg-gradient-green h-11 rounded-xl px-5 font-medium text-white disabled:opacity-50"
+
                 disabled={!canSend}
                 onClick={send}
               >
                 Send
-              </button>
+              </Button>
             </div>
           </div>
         </div>

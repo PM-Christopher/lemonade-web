@@ -21,6 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
   StatusBadge,
+  Button,
 } from "@lemonade/ui";
 
 const UpdatePasswordModal = dynamic(() => import("@/modals/team/UpdatePasswordModal"), {
@@ -115,20 +116,22 @@ function TeamDetailsClient({ id }: { id: string }) {
           </div>
           {!isSelf && (
             <div className="border-t-grey-20 mt-5 flex items-center justify-between gap-6 border-t p-6">
-              <button
-                className="border-light-grey-50 text-body-s w-full rounded-xl border px-12 py-2.75 font-sans font-medium"
+              <Button
+                variant="outline"
+                className="text-body-s w-full px-12 py-2.75"
                 type="button"
                 onClick={() => setPasswordOpen(true)}
               >
                 Update password
-              </button>
-              <button
-                className="border-light-grey-50 text-red-1 text-body-s w-full rounded-xl border px-12 py-2.75 font-sans font-medium"
+              </Button>
+              <Button
+                variant="outline"
+                className="text-red-1 text-body-s w-full px-12 py-2.75"
                 type="button"
                 onClick={() => setRemoveOpen(true)}
               >
                 Remove member
-              </button>
+              </Button>
             </div>
           )}
         </div>

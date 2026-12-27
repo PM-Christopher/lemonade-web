@@ -1,5 +1,5 @@
 "use client";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import React, { useState } from "react";
 import { PrinterIcon } from "lucide-react";
@@ -64,15 +64,17 @@ export function TransactionDetailLayout({
         <div className="min-h-100 rounded-tl-xl rounded-tr-xl bg-white">
           <div className="border-b-grey-20 flex items-center justify-between border-b p-6">
             <p className="font-semiBold text-body-l">{historyTitle}</p>
-            <button
+            <Button
+              variant="outline"
+              className="gap-2.5 px-3 py-2.5"
               type="button"
-              className="border-light-grey-50 flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5"
+
               onClick={print}
               disabled={entries.length === 0}
             >
               <PrinterIcon className="w-5" />
               <span className="text-black-light text-body-l font-medium">Print</span>
-            </button>
+            </Button>
           </div>
           <div className="flex flex-col px-6">
             {pageEntries.length === 0 ? (

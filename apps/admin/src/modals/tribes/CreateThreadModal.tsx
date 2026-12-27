@@ -5,7 +5,7 @@ import dayjs from "dayjs";
 import { ImageIcon, ListChecksIcon, PlusIcon, VideoIcon, XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Dialog, DialogContentBare, DialogTitle, Input, Textarea } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Input, Textarea, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -139,15 +139,16 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
           className="flex max-h-[90vh] w-170 max-w-[94vw] flex-col overflow-hidden rounded-xl bg-white"
         >
           <div className="flex items-center justify-end gap-3 p-4">
-            <button
+            <Button
+              variant="brand"
+              className="h-9 px-4"
               type="submit"
               disabled={isSubmitting || isUploading}
-              className="bg-gradient-green h-9 rounded-lg px-4 disabled:opacity-60"
             >
               <p className="text-body-s font-medium text-white">
                 {isSubmitting ? "Posting..." : "Post"}
               </p>
-            </button>
+            </Button>
             <button type="button" aria-label="Close" className="cursor-pointer" onClick={close}>
               <XIcon />
             </button>

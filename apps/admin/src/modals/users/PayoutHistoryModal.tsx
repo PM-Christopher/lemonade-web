@@ -2,7 +2,7 @@
 import React from "react";
 import dayjs from "dayjs";
 import { PrinterIcon, XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, StatusBadge } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, StatusBadge, Button } from "@lemonade/ui";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { usePayoutHistoryQuery } from "@/features/user/queries";
@@ -43,15 +43,17 @@ function PayoutHistoryModal({ isOpen, toggle, userId }: PayoutHistoryModalProps)
           <div className="flex items-center justify-between">
             <p className="text-body-l font-semibold">Payout history</p>
             <div className="flex items-center gap-3">
-              <button
+              <Button
+                variant="outline"
+                className="px-3 py-2"
                 type="button"
-                className="border-light-grey-50 flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2"
+
                 onClick={print}
                 disabled={history.length === 0}
               >
                 <PrinterIcon className="w-4" />
                 <span className="text-body-s font-medium">Print</span>
-              </button>
+              </Button>
               <button type="button" aria-label="Close" className="cursor-pointer" onClick={toggle}>
                 <XIcon />
               </button>

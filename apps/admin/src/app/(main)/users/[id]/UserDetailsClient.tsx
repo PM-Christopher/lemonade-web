@@ -1,6 +1,6 @@
 "use client";
 import { PillTabs } from "@/components/global/PillTabs";
-import { StatusBadge } from "@lemonade/ui";
+import { StatusBadge, Button } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { Avatar } from "@/components/global/Avatar";
 import React, { useEffect, useRef, useState } from "react";
@@ -149,9 +149,11 @@ function UserDetailsClient({ id }: { id: string }) {
             <Avatar name={user?.fullname} image={user?.profile_image} size="lg" />
 
             <div className="flex gap-3">
-              <button
+              <Button
+                variant="outline"
+                className="h-11 px-4"
                 type="button"
-                className="border-light-grey-50 flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-4"
+
                 onClick={() => setChatOpen(true)}
               >
                 <MessageCircleIcon className="text-text-grey w-4" />
@@ -164,27 +166,30 @@ function UserDetailsClient({ id }: { id: string }) {
                     {user.unread_support_messages}
                   </span>
                 )}
-              </button>
+              </Button>
 
               {user && !isActive ? (
-                <button
-                  className="bg-gradient-green h-11 w-39 cursor-pointer rounded-xl text-center"
+                <Button
+                  variant="brand"
+                  className="h-11 w-39"
                   onClick={() => setReactivateOpen(true)}
                 >
                   <p className="text-body-l font-medium text-white">Reactivate user</p>
-                </button>
+                </Button>
               ) : (
                 <div className="relative inline-block" ref={actionsRef}>
-                  <button
+                  <Button
+                    variant="outline"
+                    className="h-11 w-37.25 justify-between px-4 py-2.5"
                     type="button"
                     aria-haspopup="menu"
                     aria-expanded={actionsOpen}
-                    className="border-light-grey-50 flex h-11 w-37.25 cursor-pointer items-center justify-between rounded-xl border bg-none px-4 py-2.5"
+
                     onClick={() => setActionsOpen((open) => !open)}
                   >
                     <p className="text-black-light text-body-s font-medium">Actions</p>
                     <ChevronDown className="text-text-grey w-5" />
-                  </button>
+                  </Button>
                   {actionsOpen && (
                     <ul
                       role="menu"

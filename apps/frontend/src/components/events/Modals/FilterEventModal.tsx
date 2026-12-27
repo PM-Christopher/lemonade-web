@@ -14,6 +14,7 @@ import {
   Dialog,
   DialogContentBare,
   DialogTitle,
+  Button,
 } from "@lemonade/ui";
 import { formatStringUCFirst } from "@/lib/helper";
 import { useEventCategoriesQuery } from "@/features/shared";
@@ -210,21 +211,27 @@ const FilterEventModal = ({ toggle, isOpen, filterEventsMutation }: FilterEventI
           </div>
 
           <div className="mt-auto flex flex-row-reverse gap-3 pt-10 sm:flex-row">
-            <button
+            <Button
+              variant="outline"
+              size="xl"
+              className="text-black-light text-body-l w-full"
               type="button"
-              className="border-light-grey-50 text-black-light text-body-l h-12 w-full cursor-pointer rounded-xl border bg-white font-sans font-medium"
+
               onClick={reset}
             >
               Reset filter
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="brand"
+              size="xl"
+              className="text-body-l w-full"
               type="button"
-              className="bg-gradient-green text-body-l h-12 w-full cursor-pointer rounded-xl font-sans font-medium text-white disabled:opacity-70"
+
               disabled={filterEventsMutation.isPending}
               onClick={apply}
             >
               Apply filter
-            </button>
+            </Button>
           </div>
         </div>
       </DialogContentBare>

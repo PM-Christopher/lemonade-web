@@ -1,3 +1,4 @@
+import { Button } from "@lemonade/ui";
 import React, { useRef, useEffect } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { formatCount } from "@/lib/formatNumber";
@@ -57,15 +58,16 @@ const WalletView = ({ userDetail }: { userDetail: AccountInfoResponse | undefine
     <div className="flex flex-col">
       <div className="px-6 pt-6" ref={containerRef}>
         <div className="relative inline-block">
-          <button
+          <Button
+            variant="outline"
+            className="h-11 w-fit justify-between px-3.5 py-3"
             onClick={handleToggleDropdown}
-            className="border-light-grey-50 flex h-11 w-fit items-center justify-between gap-2 rounded-xl border bg-transparent px-3.5 py-3"
           >
             <p className="font-semiBold text-black-light text-meta leading-normal">
               Update balance
             </p>
             <ChevronDown className="text-black-light w-5" />
-          </button>
+          </Button>
 
           {dropdownOpen && (
             <div className="absolute top-full left-0 z-50 mt-1 w-51.75 rounded-xl bg-white shadow">

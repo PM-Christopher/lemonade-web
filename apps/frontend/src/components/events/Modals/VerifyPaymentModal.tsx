@@ -3,7 +3,7 @@ import React from "react";
 import CloseIcon from "@/images/icons/close.svg";
 import Image from "next/image";
 import moment from "moment";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 
 export interface VerifiedEvent {
   data?: {
@@ -99,12 +99,9 @@ const VerifyPaymentModal: React.FC<VPInterface> = ({ toggle, isOpen, event, togg
             </div>
           ))}
           <div className="mt-10 flex gap-1">
-            <button
-              className="border-light-grey-50 w-full rounded-xl border p-2.5 px-3.5"
-              onClick={toggle}
-            >
+            <Button variant="outline" className="w-full p-2.5 px-3.5" onClick={toggle}>
               <p className="font-semi-normal text-black-light text-body-l font-sans">More events</p>
-            </button>
+            </Button>
             <button className="auth-button rounded-xl p-2.5 px-3.5" onClick={toggleMore}>
               <p className="font-semi-normal text-body-l font-sans text-white">My tickets</p>
             </button>
