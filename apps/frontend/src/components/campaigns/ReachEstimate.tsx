@@ -23,7 +23,7 @@ export function ReachEstimate({ amount, days }: { amount: number; days: number }
         <span className="font-semibold">
           {people.format(data.low)} to {people.format(data.high)} people
         </span>
-        . It is a guide, not a promise.
+        .
       </p>
     </div>
   );
