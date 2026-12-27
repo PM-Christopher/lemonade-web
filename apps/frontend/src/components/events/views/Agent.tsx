@@ -1,4 +1,5 @@
 "use client";
+import { UnderlineTabs } from "@/components/global/UnderlineTabs";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useMemo, useState } from "react";
@@ -103,24 +104,18 @@ function AgentSectionView({}) {
               <main className="w-full min-w-0">
                 <div className="rounded-2xl bg-white p-5 sm:p-6">
                   {/* Tabs */}
-                  <div className="border-mid-grey mb-4 flex w-full border-b">
-                    {[
-                      { key: "promotions", label: "Promotions" },
-                      { key: "find_event", label: "Find events" },
-                    ].map((tab) => (
-                      <button
-                        key={tab.key}
-                        type="button"
-                        onClick={() => setView(tab.key)}
-                        className={`tracking-custom text-meta sm:text-body-s -mb-px flex-1 border-b-2 px-4 py-3 text-center font-sans leading-normal whitespace-nowrap transition ${
-                          view === tab.key
-                            ? "border-step-color text-black-light font-semibold"
-                            : "text-text-grey border-transparent"
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
+                  <div className="border-mid-grey mb-4 border-b">
+                    <UnderlineTabs
+                      bare
+                      fill
+                      ariaLabel="Agent views"
+                      items={[
+                        { key: "promotions", label: "Promotions" },
+                        { key: "find_event", label: "Find events" },
+                      ]}
+                      active={view}
+                      onChange={setView}
+                    />
                   </div>
 
                   <div className="min-w-0">{renderView()}</div>

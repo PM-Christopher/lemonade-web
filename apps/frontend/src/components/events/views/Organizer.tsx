@@ -1,4 +1,5 @@
 "use client";
+import { UnderlineTabs } from "@/components/global/UnderlineTabs";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
@@ -56,44 +57,18 @@ const OrganizerSectionView: React.FC<OrganizerSectionInterface> = ({
     <>
       <div className="laptop:justify-between flex items-center justify-center border-b bg-white px-4 pt-2 pb-px">
         <div className="flex gap-10">
-          <div className="hide-scrollbar flex max-w-full gap-2 overflow-x-auto sm:gap-6">
-            {[
+          <UnderlineTabs
+            bare
+            ariaLabel="Organizer events"
+            items={[
               { label: "Upcoming", key: "upcoming" },
               { label: "Past events", key: "past" },
               { label: "Pending", key: "pending" },
               { label: "Draft", key: "draft" },
-            ].map((tab) => {
-              const isActive = orOption === tab.key;
-
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => switchOption(tab.key)}
-                  className="group flex flex-col items-center px-4 py-2"
-                >
-                  <span
-                    className={[
-                      "font-sans text-sm leading-5.25 transition-colors duration-200",
-                      isActive ? "text-black-light font-semibold" : "text-text-grey font-normal",
-                    ].join(" ")}
-                  >
-                    {tab.label}
-                  </span>
-
-                  {/* centered underline */}
-                  <span
-                    className={[
-                      "bg-step-color h-0.5 rounded-full transition-all duration-300 ease-out",
-                      isActive
-                        ? "w-full opacity-100"
-                        : "w-0 opacity-0 group-hover:w-full group-hover:opacity-60",
-                    ].join(" ")}
-                  />
-                </button>
-              );
-            })}
-          </div>
+            ]}
+            active={orOption}
+            onChange={switchOption}
+          />
         </div>
       </div>
 

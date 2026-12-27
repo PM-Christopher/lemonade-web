@@ -1,4 +1,5 @@
 "use client";
+import { UnderlineTabs } from "@/components/global/UnderlineTabs";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { Button } from "@lemonade/ui";
@@ -89,48 +90,20 @@ export default function TribeListClient() {
   return (
     <MainLayout>
       <div className="tablet:flex-row flex flex-col items-center justify-between gap-4 border-y border-gray-200 bg-white px-6 py-3">
-        <div className="hide-scrollbar flex max-w-full gap-2 overflow-x-auto sm:gap-6">
-          {[
+        <UnderlineTabs
+          bare
+          ariaLabel="Tribe lists"
+          items={[
             { key: "feed", label: "Feed" },
             { key: "discover", label: "Discover" },
             { key: "tln", label: "TLN Tribes" },
             { key: "created", label: "Created" },
             { key: "joined", label: "Joined" },
             { key: "saved", label: "Saved" },
-          ].map((tab) => {
-            const isActive = tribeType === tab.key;
-
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => {
-                  changeTribeType(tab.key);
-                }}
-                className="group flex shrink-0 flex-col items-center px-3 py-2 sm:px-4"
-              >
-                <span
-                  className={[
-                    "font-sans text-sm leading-5.25 transition-colors duration-200",
-                    isActive ? "text-black-light font-semibold" : "text-text-grey font-normal",
-                  ].join(" ")}
-                >
-                  {tab.label}
-                </span>
-
-                {/* centered underline */}
-                <span
-                  className={[
-                    "bg-step-color h-0.5 rounded-full transition-all duration-300 ease-out",
-                    isActive
-                      ? "w-full opacity-100"
-                      : "w-0 opacity-0 group-hover:w-full group-hover:opacity-60",
-                  ].join(" ")}
-                />
-              </button>
-            );
-          })}
-        </div>
+          ]}
+          active={tribeType}
+          onChange={changeTribeType}
+        />
 
         {/* Search, filter and create */}
         <div className="flex w-full items-center gap-3 sm:w-auto">

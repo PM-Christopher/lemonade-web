@@ -1,4 +1,5 @@
 "use client";
+import { SegmentedTabs } from "@/components/global/SegmentedTabs";
 import React, { useEffect, useState } from "react";
 import SideMenu from "@/components/events/SideMenu";
 import EventsSectionView from "@/components/events/views/Events";
@@ -168,48 +169,16 @@ const EventListClient: React.FC = () => {
         <SideMenu toggleMenu={toggleMenu} isOpen={isOpen} />
         <div className="laptop:flex-row laptop:items-center laptop:px-16 flex flex-col justify-between gap-3 border-t border-b bg-white px-4 py-3">
           <div className="flex items-center justify-between gap-3">
-            <div className="bg-mid-grey relative inline-flex rounded-xl p-[0.35em] text-sm sm:text-base">
-              {/* Sliding pill */}
-              <span
-                className={[
-                  "absolute inset-[0.35em] w-[calc(33.333%-0.233em)] rounded-[0.7em] bg-white",
-                  "transition-transform duration-300 ease-out",
-                  menuOption === "organizer"
-                    ? "translate-x-full"
-                    : menuOption === "agent"
-                      ? "translate-x-[200%]"
-                      : "translate-x-0",
-                ].join(" ")}
-              />
-
-              {[
+            <SegmentedTabs
+              ariaLabel="Event views"
+              items={[
                 { key: "events", label: "Events" },
                 { key: "organizer", label: "Organizer" },
                 { key: "agent", label: "Agent" },
-              ].map((tab) => {
-                const isActive = menuOption === tab.key;
-
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => {
-                      switchOption(tab.key);
-                    }}
-                    className="relative z-10 flex w-1/3 items-center justify-center rounded-[0.7em] px-[1em] py-[0.55em]"
-                  >
-                    <span
-                      className={[
-                        "font-sans leading-none transition-colors duration-200",
-                        isActive ? "font-semibold text-gray-900" : "text-text-grey font-normal",
-                      ].join(" ")}
-                    >
-                      {tab.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+              ]}
+              active={menuOption}
+              onChange={switchOption}
+            />
 
             {menuOption === "events" ? (
               <button

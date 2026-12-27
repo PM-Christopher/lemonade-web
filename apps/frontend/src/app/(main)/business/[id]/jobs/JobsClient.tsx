@@ -1,4 +1,5 @@
 "use client";
+import { UnderlineTabs } from "@/components/global/UnderlineTabs";
 import { useNavigation } from "@/hooks/useNavigation";
 import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -106,40 +107,18 @@ const JobsClient = ({ id }: { id: number }) => {
             <div className="laptop:w-171 flex w-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
               {/* Tabs */}
               <div className="border-grey-20 relative flex-shrink-0 border-b px-6 pt-5">
-                <div className="relative flex justify-between">
-                  {/* Animated Underline */}
-                  <div
-                    className="bg-step-color absolute bottom-0 h-0.75 rounded-full transition-all duration-300"
-                    style={{
-                      width: "33.33%",
-                      transform: `translateX(${
-                        ["in-progress", "completed", "sent-offers"].indexOf(jobType) * 100
-                      }%)`,
-                    }}
-                  />
-
-                  {[
+                <UnderlineTabs
+                  bare
+                  fill
+                  ariaLabel="Jobs"
+                  items={[
                     { key: "in-progress", label: "In-progress" },
                     { key: "completed", label: "Completed" },
                     { key: "sent-offers", label: "Sent offers" },
-                  ].map((tab) => {
-                    const isActive = jobType === tab.key;
-
-                    return (
-                      <button
-                        key={tab.key}
-                        onClick={() => setJobType(tab.key)}
-                        className={`laptop:w-[33%] flex h-10 w-full cursor-pointer items-center justify-center bg-transparent transition-all duration-200`}
-                      >
-                        <p
-                          className={`tracking-custom text-body-s font-sans transition-all duration-200 ${isActive ? "font-semibold text-black" : "text-text-grey hover:text-black"}`}
-                        >
-                          {tab.label}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
+                  ]}
+                  active={jobType}
+                  onChange={setJobType}
+                />
               </div>
 
               {/* Content */}

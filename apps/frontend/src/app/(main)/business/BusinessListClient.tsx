@@ -1,4 +1,5 @@
 "use client";
+import { SegmentedTabs } from "@/components/global/SegmentedTabs";
 import React, { useState } from "react";
 import BusinessSection from "@/components/business/Sections/BusinessSection";
 import { useCanListBusiness } from "@/hooks/useCanListBusiness";
@@ -181,43 +182,15 @@ const BusinessListClient = () => {
           detailsToggle={toggleServiceDetailsMenu}
         />
         <div className="laptop:flex-row laptop:items-center flex flex-col justify-between gap-2 bg-white p-5 px-10">
-          <div className="bg-mid-grey relative inline-flex rounded-xl p-[0.35em] text-sm sm:text-base">
-            {/* Sliding pill */}
-            <span
-              className={[
-                "absolute inset-[0.35em] w-[calc(50%-0.35em)] rounded-[0.7em] bg-white",
-                "transition-transform duration-300 ease-out",
-                menuOption === "listings" ? "translate-x-full" : "translate-x-0",
-              ].join(" ")}
-            />
-
-            {[
+          <SegmentedTabs
+            ariaLabel="Business views"
+            items={[
               { key: "business", label: "Business" },
               { key: "listings", label: "Listing" },
-            ].map((tab) => {
-              const isActive = menuOption === tab.key;
-
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => {
-                    switchOption(tab.key);
-                  }}
-                  className="relative z-10 flex w-1/2 items-center justify-center rounded-[0.7em] px-[1em] py-[0.55em]"
-                >
-                  <span
-                    className={[
-                      "font-sans leading-none transition-colors duration-200",
-                      isActive ? "font-semibold text-gray-900" : "text-text-grey font-normal",
-                    ].join(" ")}
-                  >
-                    {tab.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+            ]}
+            active={menuOption}
+            onChange={switchOption}
+          />
 
           {renderSubMenu()}
         </div>

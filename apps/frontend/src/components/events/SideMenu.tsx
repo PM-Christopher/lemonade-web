@@ -1,4 +1,5 @@
 "use client";
+import { UnderlineTabs } from "@/components/global/UnderlineTabs";
 import React, { useState } from "react";
 import CloseIcon from "@/images/icons/close.svg";
 import SideMenuEventCard from "@/components/events/SideMenuEventCard";
@@ -52,27 +53,18 @@ const SideMenu: React.FC<SideMenuInterface> = ({ toggleMenu, isOpen }) => {
               <CloseIcon className="cursor-pointer" onClick={toggleMenu} />
             </div>
           </div>
-          <div className="border-b-light-grey-50 mt-2.5 flex justify-between border-b">
-            <div
-              className={`laptop:w-69.25 h-10 w-full px-4 py-2 ${option === "upcoming" && "border-b-step-color border-b-2"}`}
-            >
-              <p
-                className="font-semi-normal tracking-custom text-body-s cursor-pointer text-center font-sans"
-                onClick={() => toggleOption("upcoming")}
-              >
-                Upcoming events
-              </p>
-            </div>
-            <div
-              className={`laptop:w-69.25 h-10 w-full px-4 py-2 ${option === "past" && "border-b-step-color border-b-2"}`}
-            >
-              <p
-                className="font-semi-normal tracking-custom text-body-s cursor-pointer text-center font-sans"
-                onClick={() => toggleOption("past")}
-              >
-                Past events
-              </p>
-            </div>
+          <div className="border-b-light-grey-50 mt-2.5 border-b">
+            <UnderlineTabs
+              bare
+              fill
+              ariaLabel="My tickets"
+              items={[
+                { key: "upcoming", label: "Upcoming events" },
+                { key: "past", label: "Past events" },
+              ]}
+              active={option}
+              onChange={toggleOption}
+            />
           </div>
 
           <div className="hide-scrollbar flex max-h-screen w-full flex-col gap-3 overflow-y-auto">
