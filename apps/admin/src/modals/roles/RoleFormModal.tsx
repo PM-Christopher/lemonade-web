@@ -2,7 +2,15 @@ import React from "react";
 import { XIcon } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Label, Input, Dialog, DialogContentBare, DialogTitle, FieldError } from "@lemonade/ui";
+import {
+  Label,
+  Input,
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Button,
+} from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import {
@@ -196,13 +204,14 @@ function RoleFormModal({ isOpen, toggle, role }: RoleFormModalProps) {
               </div>
             </div>
             <div className="flex justify-between gap-4 px-4 pb-2.5">
-              <button
+              <Button
+                variant="outline"
+                className="w-full px-12 py-2.75"
                 type="button"
                 onClick={toggle}
-                className="border-light-grey-50 w-full rounded-xl border bg-white px-12 py-2.75"
               >
-                <p className="text-body-l font-medium text-black">Cancel</p>
-              </button>
+                Cancel
+              </Button>
               <SubmitButton
                 loading={createRole.isPending || updateRole.isPending}
                 title={role ? "Save changes" : "Create role"}

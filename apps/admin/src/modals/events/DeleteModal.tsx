@@ -9,6 +9,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Button,
 } from "@lemonade/ui";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigation } from "@/hooks/useNavigation";
@@ -88,21 +89,27 @@ function DeleteModal({ isOpen, toggle, id }: DeleteModalProps) {
               </SelectContent>
             </Select>
             <div className="flex justify-between gap-2.5">
-              <button
+              <Button
+                variant="outline"
+                size="xl"
+                className="w-39"
                 type="button"
-                className="border-light-grey-50 h-12 w-39 rounded-xl border bg-white"
+
                 onClick={toggle}
               >
-                <p className="text-body-l font-medium text-black">Cancel</p>
-              </button>
-              <button
+                Cancel
+              </Button>
+              <Button
+                variant="danger"
+                size="xl"
+                className="w-39"
                 type="button"
-                className="border-red-2 bg-red-1 h-12 w-39 rounded-xl border text-center disabled:opacity-60"
+
                 onClick={submit}
                 disabled={deleteEventMutation.isPending}
               >
-                <p className="text-body-l font-medium text-white">Delete</p>
-              </button>
+                Delete
+              </Button>
             </div>
           </div>
         </div>

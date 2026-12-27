@@ -12,16 +12,22 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        outline:
+          "border border-light-grey-50 bg-white text-black hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        // The app's green call-to-action and its red confirm button.
+        brand: "bg-gradient-green text-white hover:opacity-90",
+        danger: "border border-red-2 bg-red-1 text-white hover:opacity-90",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-button-sm",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
+        // The 48px button used in forms and dialogs.
+        xl: "h-12 rounded-xl px-4 text-body-l",
       },
     },
     defaultVariants: {

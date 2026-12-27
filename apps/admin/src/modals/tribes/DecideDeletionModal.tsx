@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Textarea } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Textarea, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -75,13 +75,16 @@ function DecideDeletionModal({ request, decision, toggle }: DecideDeletionModalP
             onChange={(event) => setReason(event.target.value)}
           />
           <div className="mt-4 flex justify-between gap-2.5">
-            <button
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-39"
               type="button"
-              className="border-light-grey-50 h-12 w-39 rounded-xl border bg-white"
+
               onClick={toggle}
             >
-              <p className="text-body-l font-medium text-black">Cancel</p>
-            </button>
+              Cancel
+            </Button>
             <button
               type="button"
               disabled={mutation.isPending}

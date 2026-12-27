@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@lemonade/ui";
 import { PillTabs } from "@/components/global/PillTabs";
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -48,16 +49,15 @@ function PageEditor({ page }: { page: PolicyPage }) {
         value={content}
         onChange={setDraft}
       />
-      <button
+      <Button
+        variant="brand"
+        className="h-10 w-fit px-6"
         type="button"
         disabled={save.isPending || (draft === null && !page.is_default)}
         onClick={onSave}
-        className="bg-gradient-green h-10 w-fit rounded-xl px-6 disabled:opacity-60"
       >
-        <p className="text-body-s font-medium text-white">
-          {save.isPending ? "Saving…" : "Save page"}
-        </p>
-      </button>
+        {save.isPending ? "Saving…" : "Save page"}
+      </Button>
     </div>
   );
 }

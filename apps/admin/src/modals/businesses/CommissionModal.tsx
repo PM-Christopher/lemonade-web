@@ -4,7 +4,7 @@ import { XIcon } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Dialog, DialogContentBare, DialogTitle, MoneyInput } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, MoneyInput, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -96,22 +96,25 @@ function CommissionModal({ isOpen, toggle, current }: CommissionModalProps) {
             <p className="text-red-1 text-meta mt-1 leading-normal">{errors.percentage.message}</p>
           )}
           <div className="mt-4 flex justify-between gap-2.5">
-            <button
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-39"
               type="button"
-              className="border-light-grey-50 h-12 w-39 rounded-xl border bg-white"
+
               onClick={toggle}
             >
-              <p className="text-body-l font-medium text-black">Cancel</p>
-            </button>
-            <button
+              Cancel
+            </Button>
+            <Button
+              variant="brand"
+              size="xl"
+              className="w-39"
               type="submit"
               disabled={mutation.isPending}
-              className="bg-gradient-green h-12 w-39 rounded-xl text-center disabled:opacity-60"
             >
-              <p className="text-body-l font-medium text-white">
-                {mutation.isPending ? "Saving..." : "Save"}
-              </p>
-            </button>
+              {mutation.isPending ? "Saving..." : "Save"}
+            </Button>
           </div>
         </form>
       </DialogContentBare>

@@ -9,6 +9,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Button,
 } from "@lemonade/ui";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -82,21 +83,27 @@ function SuspendModal({ isOpen, toggle, id }: SuspendModalProps) {
               </SelectContent>
             </Select>
             <div className="flex justify-between gap-2.5">
-              <button
+              <Button
+                variant="outline"
+                size="xl"
+                className="w-39"
                 type="button"
-                className="border-light-grey-50 h-12 w-39 rounded-xl border bg-white"
+
                 onClick={toggle}
               >
-                <p className="text-body-l font-medium text-black">Cancel</p>
-              </button>
-              <button
+                Cancel
+              </Button>
+              <Button
+                variant="danger"
+                size="xl"
+                className="w-39"
                 type="button"
-                className="border-red-2 bg-red-1 h-12 w-39 rounded-xl border text-center disabled:opacity-60"
+
                 onClick={submit}
                 disabled={suspendEventMutation.isPending}
               >
-                <p className="text-body-l font-medium text-white">Suspend</p>
-              </button>
+                Suspend
+              </Button>
             </div>
           </div>
         </div>

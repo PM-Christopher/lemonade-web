@@ -15,6 +15,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Button,
 } from "@lemonade/ui";
 import { HtmlEditor } from "@/components/global/HtmlEditor";
 import { applyServerErrors } from "@/lib/form-errors";
@@ -142,22 +143,18 @@ export function FaqDialog({ faq, categories, isOpen, onClose, onSaved, onError }
             </label>
           </div>
           <div className="border-t-grey-20 flex gap-3 border-t p-5">
-            <button
+            <Button
+              variant="outline"
+              className="h-10 px-6"
               type="button"
-              className="border-light-grey-50 h-10 rounded-xl border bg-white px-6"
+
               onClick={onClose}
             >
-              <p className="text-body-s font-medium text-black">Cancel</p>
-            </button>
-            <button
-              type="submit"
-              disabled={save.isPending}
-              className="bg-gradient-green h-10 rounded-xl px-6 disabled:opacity-60"
-            >
-              <p className="text-body-s font-medium text-white">
-                {save.isPending ? "Saving…" : "Save article"}
-              </p>
-            </button>
+              Cancel
+            </Button>
+            <Button variant="brand" className="h-10 px-6" type="submit" disabled={save.isPending}>
+              {save.isPending ? "Saving…" : "Save article"}
+            </Button>
           </div>
         </form>
       </DialogContentBare>

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import dayjs, { type Dayjs } from "dayjs";
 import { ChevronLeft, ChevronRight, ClockIcon, XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 
 interface ScheduleModalProps {
   isOpen: boolean;
@@ -162,20 +162,26 @@ function ScheduleModal({ isOpen, toggle, initial, onSave }: ScheduleModalProps) 
             {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
           </div>
           <div className="mt-6 flex gap-2.5">
-            <button
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-full"
               type="button"
-              className="border-light-grey-50 h-12 w-full rounded-xl border bg-white"
+
               onClick={toggle}
             >
-              <p className="text-body-l font-medium text-black">Cancel</p>
-            </button>
-            <button
+              Cancel
+            </Button>
+            <Button
+              variant="brand"
+              size="xl"
+              className="w-full"
               type="button"
-              className="bg-gradient-green h-12 w-full rounded-xl text-center"
+
               onClick={save}
             >
-              <p className="text-body-l font-medium text-white">Save</p>
-            </button>
+              Save
+            </Button>
           </div>
         </div>
       </DialogContentBare>

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import dayjs from "dayjs";
 import { PrinterIcon, XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -198,13 +198,15 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
               >
                 <p className="text-body-l font-medium text-black">Cancel</p>
               </button>
-              <button
-                className="bg-gradient-green h-12 w-full rounded-xl disabled:opacity-60"
+              <Button
+                variant="brand"
+                size="xl"
+                className="w-full"
                 onClick={cancelRenewal}
                 disabled={cancelMutation.isPending}
               >
-                <p className="text-body-l font-medium text-white">Confirm</p>
-              </button>
+                Confirm
+              </Button>
             </div>
           </div>
         )}
@@ -239,13 +241,15 @@ function AccountPlanModal({ isOpen, toggle, id }: AccountPlanModalProps) {
               >
                 <p className="text-body-l font-medium text-black">Cancel</p>
               </button>
-              <button
-                className="bg-gradient-green h-12 w-full rounded-xl disabled:opacity-60"
+              <Button
+                variant="brand"
+                size="xl"
+                className="w-full"
                 onClick={changePlan}
                 disabled={changeMutation.isPending || !selectedPlan}
               >
-                <p className="text-body-l font-medium text-white">Confirm</p>
-              </button>
+                Confirm
+              </Button>
             </div>
           </div>
         )}

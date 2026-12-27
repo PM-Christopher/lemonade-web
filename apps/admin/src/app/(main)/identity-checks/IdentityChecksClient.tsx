@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, Label, StatusBadge } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Label, StatusBadge, Button } from "@lemonade/ui";
 import {
   useDecideIdentityMutation,
   useIdentityDetailQuery,
@@ -311,13 +311,15 @@ export default function IdentityChecksClient() {
               )}
             </div>
             <div className="border-t-grey-20 flex justify-end gap-3 border-t p-5">
-              <button
+              <Button
+                variant="outline"
+                className="h-10 px-6"
                 type="button"
-                className="border-light-grey-50 h-10 rounded-xl border bg-white px-6"
+
                 onClick={close}
               >
-                <p className="text-body-s font-medium text-black">Close</p>
-              </button>
+                Close
+              </Button>
               {record && record.status !== "rejected" && (
                 <>
                   <button

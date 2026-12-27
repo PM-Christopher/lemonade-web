@@ -3,7 +3,15 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle, FieldError, Input, Label } from "@lemonade/ui";
+import {
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Input,
+  Label,
+  Button,
+} from "@lemonade/ui";
 import { applyServerErrors } from "@/lib/form-errors";
 import type { Category, CategoryType } from "@/features/categories/api";
 import { useSaveCategoryMutation } from "@/features/categories/mutations";
@@ -92,22 +100,18 @@ export function CategoryDialog({ type, category, onClose, onSaved, onError }: Ca
             </div>
           </div>
           <div className="border-t-grey-20 flex gap-3 border-t p-5">
-            <button
+            <Button
+              variant="outline"
+              className="h-10 px-6"
               type="button"
-              className="border-light-grey-50 h-10 rounded-xl border bg-white px-6"
+
               onClick={onClose}
             >
-              <p className="text-body-s font-medium text-black">Cancel</p>
-            </button>
-            <button
-              type="submit"
-              disabled={save.isPending}
-              className="bg-gradient-green h-10 rounded-xl px-6 disabled:opacity-60"
-            >
-              <p className="text-body-s font-medium text-white">
-                {save.isPending ? "Saving…" : "Save category"}
-              </p>
-            </button>
+              Cancel
+            </Button>
+            <Button variant="brand" className="h-10 px-6" type="submit" disabled={save.isPending}>
+              {save.isPending ? "Saving…" : "Save category"}
+            </Button>
           </div>
         </form>
       </DialogContentBare>

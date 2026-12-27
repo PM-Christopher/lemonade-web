@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -92,23 +92,27 @@ function SettleServiceModal({
               : "Confirm you want to refund the funds in escrow to the client. Contact the client for their account information to issue a refund."}
           </p>
           <div className="mt-4 flex justify-between gap-2.5">
-            <button
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-39"
               type="button"
-              className="border-light-grey-50 h-12 w-39 rounded-xl border bg-white"
+
               onClick={toggle}
             >
-              <p className="text-body-l font-medium text-black">Cancel</p>
-            </button>
-            <button
+              Cancel
+            </Button>
+            <Button
+              variant="brand"
+              size="xl"
+              className="w-39"
               type="button"
               disabled={mutation.isPending}
-              className="bg-gradient-green h-12 w-39 rounded-xl text-center disabled:opacity-60"
+
               onClick={confirm}
             >
-              <p className="text-body-l font-medium text-white">
-                {mutation.isPending ? "Working..." : "Confirm"}
-              </p>
-            </button>
+              {mutation.isPending ? "Working..." : "Confirm"}
+            </Button>
           </div>
         </div>
       </DialogContentBare>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { useDeleteRoleMutation, type AdminRole } from "@/features/roles";
@@ -103,23 +103,27 @@ function DeleteRoleModal({ isOpen, toggle, role, roles }: DeleteRoleModalProps) 
               </p>
             )}
             <div className="flex justify-between gap-2.5">
-              <button
+              <Button
+                variant="outline"
+                size="xl"
+                className="w-full"
                 type="button"
-                className="border-light-grey-50 h-12 w-full rounded-xl border bg-white"
+
                 onClick={toggle}
               >
-                <p className="text-body-l font-medium text-black">Cancel</p>
-              </button>
-              <button
+                Cancel
+              </Button>
+              <Button
+                variant="danger"
+                size="xl"
+                className="w-full"
                 type="button"
-                className="border-red-2 bg-red-1 h-12 w-full rounded-xl border text-center disabled:opacity-50"
+
                 onClick={confirm}
                 disabled={!canDelete || deleteRole.isPending}
               >
-                <p className="text-body-l font-medium text-white">
-                  {needsTarget ? "Move and delete" : "Delete"}
-                </p>
-              </button>
+                {needsTarget ? "Move and delete" : "Delete"}
+              </Button>
             </div>
           </div>
         </div>

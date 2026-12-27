@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
+import { Dialog, DialogContentBare, DialogTitle, Button } from "@lemonade/ui";
 import { useAdminLogout } from "@/hooks/useAdminLogout";
 import { authKeys } from "@/features/authentication/queries";
 import { useAdminSettingsQuery } from "@/features/settings/queries";
@@ -84,13 +84,16 @@ export function InactivityGuard() {
             >
               <p className="text-body-l font-medium text-black">Log out</p>
             </button>
-            <button
+            <Button
+              variant="brand"
+              size="xl"
+              className="w-full"
               type="button"
-              className="bg-gradient-green h-12 w-full cursor-pointer rounded-xl"
+
               onClick={stay}
             >
-              <p className="text-body-l font-medium text-white">Stay signed in</p>
-            </button>
+              Stay signed in
+            </Button>
           </div>
         </div>
       </DialogContentBare>

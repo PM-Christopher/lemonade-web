@@ -3,7 +3,15 @@ import React from "react";
 import { XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Dialog, DialogContentBare, DialogTitle, FieldError, Input, Label } from "@lemonade/ui";
+import {
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Input,
+  Label,
+  Button,
+} from "@lemonade/ui";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -113,20 +121,25 @@ function UpdatePasswordModal({
             ))}
           </div>
           <div className="mt-6 flex gap-2.5">
-            <button
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-full"
               type="button"
-              className="border-light-grey-50 h-12 w-full rounded-xl border bg-white"
+
               onClick={close}
             >
-              <p className="text-body-l font-medium text-black">Cancel</p>
-            </button>
-            <button
+              Cancel
+            </Button>
+            <Button
+              variant="brand"
+              size="xl"
+              className="w-full"
               type="submit"
               disabled={isSubmitting}
-              className="bg-gradient-green h-12 w-full rounded-xl text-center disabled:opacity-60"
             >
-              <p className="text-body-l font-medium text-white">Save password</p>
-            </button>
+              Save password
+            </Button>
           </div>
         </form>
       </DialogContentBare>
