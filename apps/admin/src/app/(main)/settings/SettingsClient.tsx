@@ -73,14 +73,15 @@ function SettingsClient() {
 
   return (
     <div className="mt-6 flex flex-col gap-5 px-5 pb-8">
-      <PillTabs
-        bare
-        ariaLabel="Settings"
-        idPrefix="settings"
-        items={tabs}
-        active={active}
-        onChange={setTab}
-      />
+      <div className="border-grey-20 overflow-hidden rounded-xl border">
+        <PillTabs
+          ariaLabel="Settings"
+          idPrefix="settings"
+          items={tabs}
+          active={active}
+          onChange={setTab}
+        />
+      </div>
 
       <div
         role="tabpanel"

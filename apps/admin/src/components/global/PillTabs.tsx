@@ -14,7 +14,7 @@ type PillTabsProps<T extends string> = {
   items: readonly PillTabItem<T>[];
   active: T;
   onChange: (key: T) => void;
-  // Leaves out the padding around the bar, for pages that place it themselves.
+  // Leaves out the white strip around the bar, for pages that place it themselves.
   bare?: boolean;
   ariaLabel?: string;
   // Gives each tab an id, and points it at a matching `${idPrefix}-panel-${key}` panel.
@@ -62,5 +62,5 @@ export function PillTabs<T extends string>({
     </div>
   );
 
-  return bare ? bar : <div className="max-w-full px-3 pt-2">{bar}</div>;
+  return bare ? bar : <div className="max-w-full rounded-t-xl bg-white px-3 py-2">{bar}</div>;
 }

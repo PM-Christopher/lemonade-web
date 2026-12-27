@@ -69,13 +69,14 @@ export function LegalPagesSection({ pages }: { pages: PolicyPage[] }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <PillTabs
-        bare
-        ariaLabel="Legal pages"
-        items={pages.map((item) => ({ key: item.category, label: item.title }))}
-        active={page?.category ?? ""}
-        onChange={setActive}
-      />
+      <div className="border-grey-20 overflow-hidden rounded-xl border">
+        <PillTabs
+          ariaLabel="Legal pages"
+          items={pages.map((item) => ({ key: item.category, label: item.title }))}
+          active={page?.category ?? ""}
+          onChange={setActive}
+        />
+      </div>
       {page && <PageEditor key={page.category} page={page} />}
     </div>
   );
