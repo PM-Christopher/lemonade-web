@@ -282,6 +282,9 @@ export const businessApi = {
   markJobRequest: (id: string, data: unknown) =>
     browserApi.post<MarkJobRequestResponse>(buildPath(userListingRoutes.JOBS_MARK, { id }), data),
 
+  cancelJobRequest: (id: string) =>
+    browserApi.post<MarkJobRequestResponse>(buildPath(userBusinessRoutes.JOBS_CANCEL, { id })),
+
   requestJobPayment: (id: string) =>
     browserApi.patch<RequestJobPaymentResponse>(
       buildPath(userListingRoutes.JOBS_REQUEST_PAYMENT, { id }),

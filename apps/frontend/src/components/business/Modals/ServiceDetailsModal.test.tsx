@@ -14,6 +14,7 @@ vi.mock("@/redux/hook", () => ({ useAppDispatch: () => vi.fn() }));
 vi.mock("@/features/business/mutations", () => ({
   useMarkJobRequestMutation: () => ({ mutate: vi.fn(), isPending: false }),
   useReviewJobMutation: () => ({ mutateAsync: vi.fn() }),
+  useCancelJobRequestMutation: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 vi.mock("@/features/business/queries", () => ({
   useBusinessQuery: () => ({ data: undefined }),
@@ -72,6 +73,22 @@ describe("ServiceDetailsModal", () => {
     renderJob({ is_owner: false, status: "PENDING" });
 
     noButton(/accept/i);
+  });
+
+  it("lets the requester cancel a request the business has not answered", () => {
+    renderJob({ is_owner: false, status: "PENDING" });
+
+    expect(button(/cancel request/i)).toBeInTheDocument();
+  });
+
+  it("doesn't offer cancel to the business owner or once the request is answered", () => {
+    renderJob({ is_owner: true, status: "PENDING" });
+    noButton(/cancel request/i);
+  });
+
+  it("doesn't offer cancel once the business has accepted", () => {
+    renderJob({ is_owner: false, status: "ACCEPTED" });
+    noButton(/cancel request/i);
   });
 
   it("lets the requester pay as soon as the owner accepts", () => {

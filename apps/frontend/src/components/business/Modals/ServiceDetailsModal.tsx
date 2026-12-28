@@ -26,7 +26,11 @@ import DisputeJobModal from "@/components/business/Modals/DisputeJobModal";
 import SubmitDisputeModal from "@/components/business/Modals/SubmitDisputeModal";
 import ReviewModal from "@/components/business/Modals/ReviewModal";
 import RequestServiceModal from "@/components/business/Modals/RequestServiceModal";
-import { useReviewJobMutation, useMarkJobRequestMutation } from "@/features/business/mutations";
+import {
+  useReviewJobMutation,
+  useMarkJobRequestMutation,
+  useCancelJobRequestMutation,
+} from "@/features/business/mutations";
 import { useBusinessQuery } from "@/features/business/queries";
 import { formatCountry } from "@lemonade/domain";
 import ConfirmCompletionModal from "@/components/business/Modals/ConfirmCompletionModal";
@@ -47,6 +51,7 @@ const STATUS_BADGES: Record<string, { label: string; tone: StatusTone }> = {
   IN_PROGRESS: { label: "In progress", tone: "warning" },
   IN_DISPUTE: { label: "In dispute", tone: "danger" },
   COMPLETED: { label: "Completed", tone: "success" },
+  CANCELLED: { label: "Cancelled", tone: "neutral" },
 };
 
 const Notice = ({ children }: { children: React.ReactNode }) => (
@@ -67,6 +72,7 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
   const { push } = useNavigation();
   const dispatch = useAppDispatch();
   const markJobRequestMutation = useMarkJobRequestMutation(job.id);
+  const cancelJobMutation = useCancelJobRequestMutation(job.id);
   const reviewJobMutation = useReviewJobMutation(job.id);
   const markLoading = markJobRequestMutation.isPending;
 
@@ -106,6 +112,24 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
         },
       },
     );
+  };
+
+  const cancelRequest = () => {
+    cancelJobMutation.mutate(undefined, {
+      onSuccess: (result) => {
+        dispatch(updateToastifyReducer({ show: true, message: result?.message, type: "success" }));
+        toggleMenu();
+      },
+      onError: () => {
+        dispatch(
+          updateToastifyReducer({
+            show: true,
+            message: "Something went wrong. Please try again",
+            type: "error",
+          }),
+        );
+      },
+    });
   };
 
   const badge = STATUS_BADGES[status];
@@ -244,6 +268,17 @@ const ServiceDetailsModal: React.FC<ServiceDetailsInterface> = ({ isOpen, toggle
                     onClick={() => setIsRequestOpen(true)}
                   >
                     Send another quote
+                  </Button>
+                )}
+
+                {!isOwner && status === "PENDING" && (
+                  <Button
+                    variant="outline"
+                    className="h-12 w-full rounded-xl font-semibold"
+                    onClick={cancelRequest}
+                    disabled={cancelJobMutation.isPending}
+                  >
+                    {cancelJobMutation.isPending ? "Cancelling..." : "Cancel request"}
                   </Button>
                 )}
 

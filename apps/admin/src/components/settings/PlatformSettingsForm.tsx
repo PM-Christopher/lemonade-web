@@ -28,6 +28,7 @@ const FORM_FIELDS = [
   "account_deletion_grace_days",
   "referral_subscribe_percent",
   "referral_renewal_percent",
+  "campaign_cost_per_person_naira",
 ] as const;
 
 const REFERRAL_FIELDS = [
@@ -98,6 +99,7 @@ export function PlatformSettingsForm({ settings, section, canManage }: PlatformS
       account_deletion_grace_days: settings.account_deletion_grace_days,
       referral_subscribe_percent: settings.referral_subscribe_percent,
       referral_renewal_percent: settings.referral_renewal_percent,
+      campaign_cost_per_person_naira: settings.campaign_cost_per_person_minor / 100,
     },
     mode: "onTouched",
   });
@@ -119,9 +121,11 @@ export function PlatformSettingsForm({ settings, section, canManage }: PlatformS
   };
 
   const onSubmit = (values: PlatformSettingsInput) => {
+    const { campaign_cost_per_person_naira, ...rest } = values;
     update.mutate(
       {
-        ...values,
+        ...rest,
+        campaign_cost_per_person_minor: Math.round(campaign_cost_per_person_naira * 100),
         logo_url: logoUrl,
         // An empty box means "none".
         support_email: values.support_email || null,
@@ -258,6 +262,30 @@ export function PlatformSettingsForm({ settings, section, canManage }: PlatformS
                 <p className="text-text-grey text-meta">{field.hint}</p>
               </div>
             ))}
+          </div>
+
+          <div className="flex max-w-md flex-col gap-5">
+            <p className="text-body-l font-semibold">Promotions</p>
+            <div className="grid gap-2">
+              <Label htmlFor="campaign-cost" className="text-text-grey text-body-s font-normal">
+                Cost of reaching one person (₦)
+              </Label>
+              <Input
+                id="campaign-cost"
+                type="number"
+                min={0.01}
+                max={10000}
+                step="0.01"
+                disabled={!canManage}
+                aria-invalid={errors.campaign_cost_per_person_naira ? true : undefined}
+                {...register("campaign_cost_per_person_naira", { valueAsNumber: true })}
+              />
+              <FieldError message={errors.campaign_cost_per_person_naira?.message} />
+              <p className="text-text-grey text-meta">
+                Sets the reach estimate people see before they pay for a promotion. Lower it to run
+                a special offer, so the same budget shows a bigger reach.
+              </p>
+            </div>
           </div>
         </>
       )}

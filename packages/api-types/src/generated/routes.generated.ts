@@ -330,6 +330,7 @@ export const userAuthRoutes = Object.freeze({
 export const userBusinessRoutes = Object.freeze({
   BOOST: "/user/business/{id}/boost-business", // POST
   FILTER: "/user/business/filter-business", // GET
+  JOBS_CANCEL: "/user/business/jobs/{id}/cancel", // POST
   JOBS_COMPLETED: "/user/business/jobs/completed", // GET
   JOBS_DISPUTE: "/user/business/jobs/{id}/dispute", // POST
   JOBS_IN_PROGRESS: "/user/business/jobs/in-progress", // GET

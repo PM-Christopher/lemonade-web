@@ -52,6 +52,11 @@ export const platformSettingsSchema = z.object({
     .max(365, "At most 365 days"),
   referral_subscribe_percent: percent("Enter a percent"),
   referral_renewal_percent: percent("Enter a percent"),
+  // In naira. Saved as kobo.
+  campaign_cost_per_person_naira: z
+    .number({ message: "Enter an amount" })
+    .min(0.01, "At least ₦0.01")
+    .max(10000, "At most ₦10,000"),
 });
 
 export type PlatformSettingsInput = z.infer<typeof platformSettingsSchema>;

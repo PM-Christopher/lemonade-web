@@ -20,6 +20,8 @@ export interface PlatformSettings extends Branding {
   // Percent of the subscription fee a referrer earns: first time, and on each renewal.
   referral_subscribe_percent: number;
   referral_renewal_percent: number;
+  // What one person reached costs an advertiser, in kobo.
+  campaign_cost_per_person_minor: number;
 }
 
 // Menu paths, like "/tribes". An empty order means the default A to Z menu.
@@ -46,6 +48,8 @@ export interface PlatformSettingsPayload {
   account_deletion_grace_days: number;
   referral_subscribe_percent: number;
   referral_renewal_percent: number;
+  // What one person reached costs an advertiser, in kobo.
+  campaign_cost_per_person_minor: number;
 }
 
 export const settingsApi = {

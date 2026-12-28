@@ -131,6 +131,17 @@ export function useMarkJobRequestMutation(id: string) {
   });
 }
 
+export function useCancelJobRequestMutation(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: () => businessApi.cancelJobRequest(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: businessKeys.all() });
+    },
+  });
+}
+
 export function useRequestJobPaymentMutation(id: string) {
   const queryClient = useQueryClient();
 

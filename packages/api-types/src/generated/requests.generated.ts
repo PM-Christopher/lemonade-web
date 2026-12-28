@@ -538,6 +538,7 @@ export interface PlatformSettingsRequest {
   account_deletion_grace_days: number;
   referral_subscribe_percent?: number;
   referral_renewal_percent?: number;
+  campaign_cost_per_person_minor?: number;
 }
 
 export interface ProcessWithdrawalRequestRequest {

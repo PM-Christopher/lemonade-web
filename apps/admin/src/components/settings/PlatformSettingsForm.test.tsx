@@ -22,6 +22,7 @@ const settings: PlatformSettings = {
   account_deletion_grace_days: 30,
   referral_subscribe_percent: 5,
   referral_renewal_percent: 5,
+  campaign_cost_per_person_minor: 200,
 };
 
 describe("PlatformSettingsForm referral rewards", () => {
@@ -44,6 +45,19 @@ describe("PlatformSettingsForm referral rewards", () => {
       referral_subscribe_percent: 7.5,
       referral_renewal_percent: 0,
     });
+  });
+
+  it("shows the reach cost in naira and saves it in kobo", async () => {
+    render(<PlatformSettingsForm settings={settings} section="branding" canManage />);
+
+    const field = screen.getByLabelText(/Cost of reaching one person/);
+    expect(field).toHaveValue(2);
+    fireEvent.change(field, { target: { value: "1.5" } });
+    fireEvent.submit(field.closest("form")!);
+
+    await waitFor(() => expect(mutate).toHaveBeenCalled());
+    expect(mutate.mock.calls[0][0]).toMatchObject({ campaign_cost_per_person_minor: 150 });
+    expect(mutate.mock.calls[0][0]).not.toHaveProperty("campaign_cost_per_person_naira");
   });
 
   it("refuses a rate over 100", async () => {
