@@ -12,6 +12,8 @@ import { applyServerErrors } from "@/lib/form-errors";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useCreateThreadMutation } from "@/features/tribes/mutations";
 import { useCreatePublicPostMutation } from "@/features/posts/mutations";
+import { useCreatePostInPlaces, type PostPlaces } from "./useCreatePostInPlaces";
+import { EmojiPicker } from "@/components/global/EmojiPicker";
 import { useAppDispatch } from "@/redux/hook";
 import { useMediaQuery } from "react-responsive";
 import { tribesApi } from "@/features/tribes/api";
@@ -34,6 +36,8 @@ type CreateThreadInterface = {
   tribe_slug: string;
   // Posts to everyone instead of one tribe, so there are no polls.
   isPublic?: boolean;
+  // Posts the same thing to several places at once (everyone and/or tribes), so there are no polls.
+  places?: PostPlaces;
 };
 
 const CreateThreadModal: React.FC<CreateThreadInterface> = ({
@@ -42,11 +46,19 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
   tribe_id,
   tribe_slug,
   isPublic = false,
+  places,
 }) => {
   const isMobile = useMediaQuery({ query: "(max-width: 1023px)" });
   const dispatch = useAppDispatch();
   const createThreadMutation = useCreateThreadMutation(tribe_slug);
   const publicPostMutation = useCreatePublicPostMutation();
+  const placesMutation = useCreatePostInPlaces();
+  const topicRef = useRef<HTMLInputElement | null>(null);
+  const thoughtsRef = useRef<HTMLTextAreaElement | null>(null);
+  const lastField = useRef<"topic" | "thoughts">("thoughts");
+  // One post in several places, or a single place.
+  const isMulti = Boolean(places);
+  const noPolls = isPublic || isMulti;
   const [mediaFiles, setMediaFiles] = useState<string[]>([]);
   const [videoFiles, setVideoFiles] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -64,6 +76,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
     register,
     handleSubmit,
     setValue,
+    getValues,
     setError,
     reset,
     formState: { errors, isValid, isSubmitting },
@@ -79,6 +92,27 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
     },
     mode: "onTouched",
   });
+
+  const topicField = register("topic");
+  const thoughtsField = register("thoughts");
+
+  // Puts the emoji where the cursor was, in the topic or the post text.
+  const insertEmoji = (emoji: string) => {
+    const name = lastField.current;
+    const el = name === "topic" ? topicRef.current : thoughtsRef.current;
+    const current = getValues(name) ?? "";
+    const start = el?.selectionStart ?? current.length;
+    const end = el?.selectionEnd ?? start;
+    setValue(name, current.slice(0, start) + emoji + current.slice(end), {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: true,
+    });
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(start + emoji.length, start + emoji.length);
+    });
+  };
 
   const handleImageInput = () => {
     if (fileInputRef.current) {
@@ -101,8 +135,9 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
       if (formData.has("files[]")) {
         try {
           const result = await tribesApi.uploadMultiple(formData);
-          setMediaFiles((prev) => [...prev, ...result.images]);
-          setValue("media", result.images);
+          const next = [...mediaFiles, ...result.images];
+          setMediaFiles(next);
+          setValue("media", next);
           dispatch(
             updateToastifyReducer({
               show: true,
@@ -128,7 +163,9 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
   };
 
   const removeImage = (imageToRemove: string) => {
-    setMediaFiles((prevImages) => prevImages.filter((image) => image !== imageToRemove));
+    const next = mediaFiles.filter((image) => image !== imageToRemove);
+    setMediaFiles(next);
+    setValue("media", next);
   };
 
   const handleVideoChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -140,8 +177,9 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
       });
       try {
         const result = await tribesApi.uploadMultiple(formData);
-        setVideoFiles((prev) => [...prev, ...result.images]);
-        setValue("videos", result.images);
+        const next = [...videoFiles, ...result.images];
+        setVideoFiles(next);
+        setValue("videos", next);
         dispatch(
           updateToastifyReducer({
             show: true,
@@ -187,7 +225,9 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
   };
 
   const removeVideo = (videoToRemove: string) => {
-    setVideoFiles((prevVideos) => prevVideos.filter((video) => video !== videoToRemove));
+    const next = videoFiles.filter((video) => video !== videoToRemove);
+    setVideoFiles(next);
+    setValue("videos", next);
   };
 
   const onSubmit = (values: CreateThreadInput) => {
@@ -209,7 +249,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
         dispatch(
           updateToastifyReducer({
             show: true,
-            message: apiMessage(isPublic ? "Post shared" : "Thread created"),
+            message: apiMessage(isPublic || isMulti ? "Post shared" : "Thread created"),
             type: "success",
           }),
         );
@@ -222,12 +262,34 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
         dispatch(
           updateToastifyReducer({
             show: true,
-            message: isPublic ? "Error sharing post" : "Error creating thread",
+            message: isPublic || isMulti ? "Error sharing post" : "Error creating thread",
             type: "error",
           }),
         );
       },
     };
+
+    if (places) {
+      placesMutation.mutate(
+        { places, data },
+        {
+          ...callbacks,
+          onSuccess: (result) => {
+            callbacks.onSuccess();
+            if (result.failed > 0) {
+              dispatch(
+                updateToastifyReducer({
+                  show: true,
+                  message: `Posted in ${result.posted}, but ${result.failed} did not go through.`,
+                  type: "error",
+                }),
+              );
+            }
+          },
+        },
+      );
+      return;
+    }
 
     if (isPublic) {
       publicPostMutation.mutate(
@@ -287,7 +349,9 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
       }}
     >
       <DialogContentBare className="w-fit max-w-none gap-0 border-0 bg-transparent p-0 shadow-none">
-        <DialogTitle className="sr-only">{isPublic ? "Create post" : "Create thread"}</DialogTitle>
+        <DialogTitle className="sr-only">
+          {isPublic || isMulti ? "Create post" : "Create thread"}
+        </DialogTitle>
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="laptop:h-full laptop:w-200 flex h-screen w-screen flex-col rounded-xl bg-white">
             <div className={`p-6`}>
@@ -306,7 +370,14 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                     type="text"
                     className="text-body-xl border-0 font-sans font-semibold shadow-none focus:border-0 focus:border-transparent focus:ring-0 focus:outline-none"
                     placeholder="Topic (optional)"
-                    {...register("topic")}
+                    {...topicField}
+                    ref={(el) => {
+                      topicField.ref(el);
+                      topicRef.current = el;
+                    }}
+                    onFocus={() => {
+                      lastField.current = "topic";
+                    }}
                   />
                   <FieldError message={errors.topic?.message} />
                 </div>
@@ -315,7 +386,14 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                     id="tribe-name"
                     className="text-body-l h-40 resize-none border-0 font-sans font-normal shadow-none focus:border-transparent focus:ring-0 focus:outline-none"
                     placeholder="Share your thoughts..."
-                    {...register("thoughts")}
+                    {...thoughtsField}
+                    ref={(el) => {
+                      thoughtsField.ref(el);
+                      thoughtsRef.current = el;
+                    }}
+                    onFocus={() => {
+                      lastField.current = "thoughts";
+                    }}
                   />
                   <FieldError message={errors.thoughts?.message} />
                 </div>
@@ -503,7 +581,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
               <div className="bg-mid-grey fixed bottom-0 flex w-full items-center gap-6 rounded-br-xl rounded-bl-xl p-4">
                 <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
                 <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
-                {!isPublic && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
+                {!noPolls && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
                 <button
                   type="button"
                   aria-label="Attach a file"
@@ -512,6 +590,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                 >
                   <Paperclip className="h-5 w-5" />
                 </button>
+                <EmojiPicker onPick={insertEmoji} />
                 <div className="ml-4 flex cursor-pointer">
                   <p>+ Add tags</p>
                 </div>
@@ -520,7 +599,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
               <div className="bg-mid-grey flex items-center gap-6 rounded-br-xl rounded-bl-xl p-4">
                 <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
                 <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
-                {!isPublic && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
+                {!noPolls && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
                 <button
                   type="button"
                   aria-label="Attach a file"
@@ -529,6 +608,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                 >
                   <Paperclip className="h-5 w-5" />
                 </button>
+                <EmojiPicker onPick={insertEmoji} />
                 <div className="ml-4 flex cursor-pointer">
                   <p>+ Add tags</p>
                 </div>
