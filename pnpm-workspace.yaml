@@ -45,3 +45,7 @@ overrides:
   "basic-ftp@<6.2.1": "^6.2.1"
   # Lighthouse CI only. uuid 11 still ships CommonJS and v4().
   "uuid@<11.1.1": "^11.1.1"
+  # Critical advisories. spawn helper used by most dev tooling.
+  "cross-spawn@<7.1.2": "^7.1.2"
+  # Critical advisories. Reached only through Firebase's realtime database client.
+  "websocket-driver@<0.8.3": "^0.8.3"
