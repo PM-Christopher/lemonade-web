@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { Button, Input } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { FallbackImage } from "@/components/global/FallbackImage";
@@ -13,6 +13,7 @@ import { routes } from "@/lib/routes";
 import { formatDate } from "@/lib/dateTimeFormatter";
 import { fieldClass, selectClass } from "@/lib/ui-classes";
 import {
+  type Collection,
   allEvents,
   buildCollections,
   categoriesFrom,
@@ -22,6 +23,40 @@ import {
   priceLabel,
   searchEvents,
 } from "@/lib/event-discovery";
+
+/** A "made for you" tile with a random picture from the events inside it. */
+function MixTile({ collection }: { collection: Collection }) {
+  const [image] = useState(() => {
+    const pictures = collection.events.map((event) => event.event_image).filter(Boolean);
+    return pictures[Math.floor(Math.random() * pictures.length)];
+  });
+
+  return (
+    <Link
+      href={routes.EVENT_COLLECTION(collection.slug)}
+      className="group relative flex min-h-40 flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-4 text-white shadow-sm"
+    >
+      <FallbackImage
+        src={image}
+        fallbackSrc={images.DEFAULT_EVENT}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 25vw, 50vw"
+        className="object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+      <span className="relative">
+        <span className="text-body-l block font-sans leading-tight font-semibold">
+          {collection.title}
+        </span>
+        <span className="text-meta mt-1 line-clamp-2 block opacity-90">{collection.blurb}</span>
+        <span className="text-meta mt-2 flex items-center gap-1 font-semibold">
+          Open mix <ArrowRight className="h-3 w-3" />
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 const initials = (name: string) =>
   name
@@ -145,7 +180,11 @@ export default function DiscoverClient() {
                   value={term}
                   onChange={(e) => setTerm(e.target.value)}
                   className={`${fieldClass} w-full bg-white`}
-                  style={{ paddingLeft: "2.75rem" }}
+                  style={{
+                    paddingLeft: "2.75rem",
+                    backgroundColor: "#ffffff",
+                    boxShadow: "0 1px 4px rgba(0,0,0,0.12)",
+                  }}
                 />
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -298,16 +337,7 @@ export default function DiscoverClient() {
                       .filter((c) => !c.slug.startsWith("category-"))
                       .slice(0, 4)
                       .map((collection) => (
-                        <Link
-                          key={collection.slug}
-                          href={routes.EVENT_COLLECTION(collection.slug)}
-                          className="flex min-h-36 flex-col justify-end rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
-                        >
-                          <p className="text-body-l font-sans leading-tight font-semibold">
-                            {collection.title}
-                          </p>
-                          <p className="text-text-grey text-meta mt-1">{collection.blurb}</p>
-                        </Link>
+                        <MixTile key={collection.slug} collection={collection} />
                       ))}
                   </div>
                 </Block>
