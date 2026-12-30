@@ -9,6 +9,7 @@ import {
   MessageCircle as CommentIcon,
   Share2 as ShareIcon,
 } from "lucide-react";
+import { Button } from "@lemonade/ui";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { useBookmarkPostMutation, useLikePostMutation } from "@/features/posts/mutations";
 import { InlineComments } from "@/components/feed/InlineComments";
@@ -150,12 +151,9 @@ export function FeedCard({
               {tribe.name}
             </Link>
             {!thread.from_joined_tribe && (
-              <Link
-                href={tribeHref}
-                className="text-light-green text-body-s font-sans font-semibold transition-opacity hover:opacity-80"
-              >
-                Join tribe
-              </Link>
+              <Button asChild variant="brand" size="sm" className="h-7 px-3">
+                <Link href={tribeHref}>Join tribe</Link>
+              </Button>
             )}
           </div>
         ) : (

@@ -22,7 +22,17 @@ import { apiMessage } from "@/lib/api-message";
 import "react-datepicker/dist/react-datepicker.css";
 import Image from "next/image";
 import DatePicker from "react-datepicker";
-import { Dialog, DialogContentBare, DialogTitle, FieldError, Button } from "@lemonade/ui";
+import {
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  FieldError,
+  Button,
+  Input,
+  Label,
+  Textarea,
+} from "@lemonade/ui";
+import { fieldClass, labelClass, textareaClass } from "@/lib/ui-classes";
 import { errorMessage } from "@/lib/api-error";
 import { Paperclip } from "lucide-react";
 import { sharedApi } from "@/features/shared";
@@ -362,11 +372,13 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
               </div>
               <div className="mt-2">
                 <div className="grid gap-2">
-                  <input
-                    id="tribe-name"
+                  <Label htmlFor="post-topic" className={labelClass}>
+                    Topic (optional)
+                  </Label>
+                  <Input
+                    id="post-topic"
                     type="text"
-                    className="text-body-xl border-0 font-sans font-semibold shadow-none focus:border-0 focus:border-transparent focus:ring-0 focus:outline-none"
-                    placeholder="Topic (optional)"
+                    className={fieldClass}
                     {...topicField}
                     ref={(el) => {
                       topicField.ref(el);
@@ -379,10 +391,12 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                   <FieldError message={errors.topic?.message} />
                 </div>
                 <div className="mt-4 grid gap-2">
-                  <textarea
-                    id="tribe-name"
-                    className="text-body-l h-40 resize-none border-0 font-sans font-normal shadow-none focus:border-transparent focus:ring-0 focus:outline-none"
-                    placeholder="Share your thoughts..."
+                  <Label htmlFor="post-thoughts" className={labelClass}>
+                    Share your thoughts
+                  </Label>
+                  <Textarea
+                    id="post-thoughts"
+                    className={`${textareaClass} h-40 resize-none`}
                     {...thoughtsField}
                     ref={(el) => {
                       thoughtsField.ref(el);
@@ -576,16 +590,18 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
             </div>
             {isMobile ? (
               <div className="bg-mid-grey fixed bottom-0 flex w-full items-center gap-6 rounded-br-xl rounded-bl-xl p-4">
-                <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
-                <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
-                {!noPolls && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
+                <ImageIcon className="h-5 w-5 shrink-0 cursor-pointer" onClick={handleImageInput} />
+                <VideoIcon className="h-5 w-5 shrink-0 cursor-pointer" onClick={handleVideoInput} />
+                {!noPolls && (
+                  <PollIcon className="h-5 w-5 shrink-0 cursor-pointer" onClick={handlePolls} />
+                )}
                 <button
                   type="button"
                   aria-label="Attach a file"
                   disabled={attachments.length >= 5}
                   onClick={() => attachmentInputRef.current?.click()}
                 >
-                  <Paperclip size={22} strokeWidth={1.5} color="#121419" />
+                  <Paperclip size={20} strokeWidth={1.5} color="#121419" />
                 </button>
                 <EmojiPicker onPick={insertEmoji} />
                 <div className="ml-4 flex cursor-pointer">
@@ -597,16 +613,18 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
               </div>
             ) : (
               <div className="bg-mid-grey flex items-center gap-6 rounded-br-xl rounded-bl-xl p-4">
-                <ImageIcon className="cursor-pointer" onClick={handleImageInput} />
-                <VideoIcon className="cursor-pointer" onClick={handleVideoInput} />
-                {!noPolls && <PollIcon className="cursor-pointer" onClick={handlePolls} />}
+                <ImageIcon className="h-5 w-5 shrink-0 cursor-pointer" onClick={handleImageInput} />
+                <VideoIcon className="h-5 w-5 shrink-0 cursor-pointer" onClick={handleVideoInput} />
+                {!noPolls && (
+                  <PollIcon className="h-5 w-5 shrink-0 cursor-pointer" onClick={handlePolls} />
+                )}
                 <button
                   type="button"
                   aria-label="Attach a file"
                   disabled={attachments.length >= 5}
                   onClick={() => attachmentInputRef.current?.click()}
                 >
-                  <Paperclip size={22} strokeWidth={1.5} color="#121419" />
+                  <Paperclip size={20} strokeWidth={1.5} color="#121419" />
                 </button>
                 <EmojiPicker onPick={insertEmoji} />
                 <div className="ml-4 flex cursor-pointer">

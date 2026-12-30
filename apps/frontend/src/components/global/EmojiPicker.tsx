@@ -38,7 +38,7 @@ export function EmojiPicker({ onPick }: { onPick: (emoji: string) => void }) {
         onClick={() => setOpen((value) => !value)}
         className="flex cursor-pointer items-center"
       >
-        <Smile size={22} strokeWidth={1.5} color="#121419" />
+        <Smile size={20} strokeWidth={1.5} color="#121419" />
       </button>
       {open && (
         <div
