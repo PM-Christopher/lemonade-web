@@ -111,9 +111,9 @@ export default function CollectionClient({ slug }: { slug: string }) {
                 <li key={event.id}>
                   <Link
                     href={routes.EVENT_DETAIL(event.id)}
-                    className="flex items-center gap-4 rounded-2xl bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
+                    className="laptop:gap-4 flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
                   >
-                    <span className="text-text-grey w-6 shrink-0 text-center font-sans text-lg font-semibold">
+                    <span className="text-text-grey laptop:w-6 w-4 shrink-0 text-center font-sans text-lg font-semibold">
                       {index + 1}
                     </span>
                     <FallbackImage
@@ -125,7 +125,7 @@ export default function CollectionClient({ slug }: { slug: string }) {
                       className="h-24 w-20 shrink-0 rounded-xl object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-body-l truncate font-sans font-semibold">
+                      <p className="text-body-l laptop:truncate line-clamp-2 font-sans font-semibold">
                         {event.event_name}
                       </p>
                       <p className="text-text-grey text-body-s mt-1 truncate">
@@ -135,8 +135,11 @@ export default function CollectionClient({ slug }: { slug: string }) {
                         <MapPin className="h-3 w-3 shrink-0" />
                         {event.location}
                       </p>
+                      <p className="text-light-green text-body-s laptop:hidden mt-1 font-semibold">
+                        {priceLabel(event)}
+                      </p>
                     </div>
-                    <p className="text-light-green text-body-s shrink-0 font-semibold">
+                    <p className="text-light-green text-body-s laptop:block hidden shrink-0 font-semibold">
                       {priceLabel(event)}
                     </p>
                   </Link>
