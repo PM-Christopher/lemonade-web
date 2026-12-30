@@ -5,7 +5,16 @@ import dayjs from "dayjs";
 import { ImageIcon, ListChecksIcon, PlusIcon, VideoIcon, XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Dialog, DialogContentBare, DialogTitle, Input, Textarea, Button } from "@lemonade/ui";
+import {
+  Dialog,
+  DialogContentBare,
+  DialogTitle,
+  Input,
+  Label,
+  Textarea,
+  Button,
+} from "@lemonade/ui";
+import { fieldClass, textareaClass } from "@/lib/ui-classes";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -152,17 +161,19 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
             </button>
           </div>
           <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4">
-            <Input
-              placeholder="Topic"
-              className="text-body-s border-0 px-0 font-semibold shadow-none focus-visible:ring-0"
-              {...register("topic")}
-            />
+            <Label htmlFor="thread-topic" className="text-text-grey text-body-s font-normal">
+              Topic
+            </Label>
+            <Input id="thread-topic" className={fieldClass} {...register("topic")} />
             {errors.topic && (
               <p className="text-red-1 text-meta leading-normal">{errors.topic.message}</p>
             )}
+            <Label htmlFor="thread-thoughts" className="text-text-grey text-body-s font-normal">
+              Share your thoughts
+            </Label>
             <Textarea
-              placeholder="Share your thoughts..."
-              className="min-h-48 resize-none border-0 px-0 shadow-none focus-visible:ring-0"
+              id="thread-thoughts"
+              className={`${textareaClass} min-h-48 resize-none`}
               {...register("thoughts")}
             />
             {errors.thoughts && (
@@ -214,6 +225,7 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
                   </button>
                 </div>
                 <Input
+                  className={fieldClass}
                   aria-label="Poll question"
                   placeholder="Poll question"
                   value={pollTitle}
@@ -222,6 +234,7 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
                 {pollOptions.map((option, index) => (
                   <Input
                     key={index}
+                    className={fieldClass}
                     aria-label={`Option ${index + 1}`}
                     placeholder={`Option ${index + 1}`}
                     maxLength={100}
@@ -247,7 +260,7 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
                     Starts
                     <input
                       type="datetime-local"
-                      className="text-body-s rounded-lg border px-2 py-1 text-black"
+                      className={`${fieldClass} px-3`}
                       value={pollStart}
                       onChange={(event) => setPollStart(event.target.value)}
                     />
@@ -256,7 +269,7 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
                     Ends
                     <input
                       type="datetime-local"
-                      className="text-body-s rounded-lg border px-2 py-1 text-black"
+                      className={`${fieldClass} px-3`}
                       value={pollEnd}
                       onChange={(event) => setPollEnd(event.target.value)}
                     />
@@ -315,7 +328,7 @@ function CreateThreadModal({ isOpen, toggle, tribeId }: CreateThreadModalProps) 
                 autoFocus
                 value={tagText}
                 placeholder="Tag name"
-                className="text-body-s rounded-lg border px-2 py-1 outline-none"
+                className={`${fieldClass} h-10 px-3`}
                 onChange={(event) => setTagText(event.target.value)}
                 onBlur={addTag}
                 onKeyDown={(event) => {

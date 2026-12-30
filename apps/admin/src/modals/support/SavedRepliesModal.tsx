@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass, textareaClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 import { PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -105,6 +106,7 @@ function SavedRepliesModal({ isOpen, toggle }: SavedRepliesModalProps) {
                 className="bg-light-grey flex flex-col gap-2 rounded-xl p-3"
               >
                 <Input
+                  className={fieldClass}
                   aria-label="Title"
                   placeholder="Title, e.g. Payout times"
                   {...register("title")}
@@ -113,7 +115,7 @@ function SavedRepliesModal({ isOpen, toggle }: SavedRepliesModalProps) {
                 <Textarea
                   aria-label="Reply text"
                   placeholder="What should the reply say?"
-                  className="min-h-24 resize-none"
+                  className={`${textareaClass} resize-none`}
                   {...register("body")}
                 />
                 {errors.body && <p className="text-red-1 text-meta">{errors.body.message}</p>}

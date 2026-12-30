@@ -1,3 +1,4 @@
+import { fieldClass } from "@/lib/ui-classes";
 import React from "react";
 import { XIcon } from "lucide-react";
 import {
@@ -91,7 +92,7 @@ const WalletThresholdModal: React.FC<WalletMgtInterface> = ({ isOpen, toggle, cu
                 control={control}
                 render={({ field }) => (
                   <MoneyInput
-                    className={"bg-light-grey h-12 rounded-xl border-none px-3 py-3"}
+                    className={`${fieldClass} px-3`}
                     placeholder={"Amount"}
                     aria-label="threshold"
                     value={field.value}

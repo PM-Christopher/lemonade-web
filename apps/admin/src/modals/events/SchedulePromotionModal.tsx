@@ -18,7 +18,7 @@ import { apiMessage } from "@/lib/api-message";
 import { SubmitButton } from "@/components/global/SubmitButton";
 import { useScheduleEventPromotionMutation } from "@/features/events/mutations";
 import { schedulePromotionSchema, type SchedulePromotionInput } from "@/features/events/schema";
-import { labelClass } from "@/lib/ui-classes";
+import { labelClass, fieldClass } from "@/lib/ui-classes";
 
 interface SchedulePromotionModalProps {
   isOpen: boolean;
@@ -84,7 +84,7 @@ function SchedulePromotionModal({ isOpen, toggle, id, currentDate }: SchedulePro
               </Label>
               <Input
                 id="promotion_date"
-                className={"bg-light-grey h-12 rounded-xl border-none px-3 py-3"}
+                className={`${fieldClass} px-3`}
                 type={"date"}
                 {...register("promotion_date")}
               />

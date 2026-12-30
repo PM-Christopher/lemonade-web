@@ -10,8 +10,8 @@ vi.mock("@/features/tribes/mutations", () => ({
 }));
 
 const fill = () => {
-  fireEvent.change(screen.getByPlaceholderText("Topic"), { target: { value: "Vote" } });
-  fireEvent.change(screen.getByPlaceholderText("Share your thoughts..."), {
+  fireEvent.change(screen.getByLabelText("Topic"), { target: { value: "Vote" } });
+  fireEvent.change(screen.getByLabelText("Share your thoughts"), {
     target: { value: "Pick one" },
   });
 };

@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass, textareaClass } from "@/lib/ui-classes";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
 import { useNavigation } from "@/hooks/useNavigation";
@@ -172,7 +173,7 @@ const CreateTribeModal = ({ isOpen, toggle }: CreateTribeModalProps) => {
                 <Input
                   id="tribe-name"
                   type="text"
-                  className="bg-light_grey form-font h-12 rounded-xl border-0"
+                  className={fieldClass}
                   {...register("tribe_name")}
                 />
                 {errors.tribe_name && (
@@ -213,7 +214,7 @@ const CreateTribeModal = ({ isOpen, toggle }: CreateTribeModalProps) => {
                 </div>
                 <Textarea
                   id="description"
-                  className="bg-light_grey form-font h-22.75 resize-none rounded-xl border-0"
+                  className={`${textareaClass} h-22.75 resize-none`}
                   placeholder="A short bio for this tribe..."
                   {...register("description")}
                 />

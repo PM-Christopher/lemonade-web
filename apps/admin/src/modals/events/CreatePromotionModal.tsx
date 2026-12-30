@@ -1,3 +1,4 @@
+import { fieldClass } from "@/lib/ui-classes";
 import React, { useMemo } from "react";
 import { PlusIcon, XIcon } from "lucide-react";
 import { Dialog, DialogContentBare, DialogTitle, FieldError, MoneyInput } from "@lemonade/ui";
@@ -133,12 +134,7 @@ const CreatePromotionModal: React.FC<CreatePromotionModalProps> = ({
             <div className={"flex flex-col gap-6 px-4 py-4"}>
               <div className={"flex flex-col gap-0.5"}>
                 <p className={"text-text-grey text-body-s font-normal"}>Promotion name</p>
-                <input
-                  id="name"
-                  className={"bg-light-grey text-body-s h-12 gap-3 rounded-xl p-3"}
-                  placeholder={""}
-                  {...register("name")}
-                />
+                <input id="name" className={fieldClass} placeholder={""} {...register("name")} />
                 <FieldError message={errors.name?.message} />
               </div>
               <div className={"flex flex-col gap-1"}>
@@ -166,7 +162,7 @@ const CreatePromotionModal: React.FC<CreatePromotionModalProps> = ({
                   render={({ field }) => (
                     <MoneyInput
                       id="price"
-                      className={"bg-light-grey text-body-s h-12 gap-3 rounded-xl border-0 p-3"}
+                      className={fieldClass}
                       placeholder={"₦0.00"}
                       value={field.value}
                       onValueChange={field.onChange}
@@ -183,7 +179,7 @@ const CreatePromotionModal: React.FC<CreatePromotionModalProps> = ({
                   <div key={index} className="flex flex-col gap-0.5">
                     <div className="relative">
                       <input
-                        className="bg-light-grey text-body-s h-12 w-full gap-3 rounded-xl p-3 pr-10"
+                        className={`${fieldClass} w-full pr-10`}
                         placeholder="Enter breakdown of promotion"
                         value={breakdown}
                         onChange={(e) => handleInputChange(index, e.target.value)}

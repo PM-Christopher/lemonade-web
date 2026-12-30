@@ -1,3 +1,4 @@
+import { fieldClass } from "@/lib/ui-classes";
 import React from "react";
 import { XIcon } from "lucide-react";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -355,7 +356,7 @@ const PlanFormModal: React.FC<PlanFormModalProps> = ({ isOpen, toggle, plan }) =
                           render={({ field }) => (
                             <MoneyInput
                               id={item.name}
-                              className="form-font h-12 rounded-xl border-0 bg-white"
+                              className={fieldClass}
                               value={field.value as string}
                               onValueChange={field.onChange}
                               onBlur={field.onBlur}

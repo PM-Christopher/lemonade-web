@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
 import { Dialog, DialogContentBare, DialogTitle, Textarea, Button } from "@lemonade/ui";
@@ -85,7 +86,7 @@ function RejectModal({ isOpen, toggle, id }: RejectModalProps) {
               Reason <span className="text-red-1">*</span>
             </p>
             <Textarea
-              className="bg-light-grey min-h-24 rounded-xl"
+              className={textareaClass}
               placeholder="Explain why this listing is being rejected..."
               aria-required="true"
               value={reason}

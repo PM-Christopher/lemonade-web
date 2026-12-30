@@ -1,3 +1,4 @@
+import { fieldClass } from "@/lib/ui-classes";
 import React from "react";
 import { XIcon } from "lucide-react";
 import {
@@ -107,7 +108,7 @@ const PointsRateModal: React.FC<PointsRateModalInterface> = ({
                 control={control}
                 render={({ field }) => (
                   <MoneyInput
-                    className={"bg-light-grey h-12 rounded-xl border-none px-3 py-3"}
+                    className={`${fieldClass} px-3`}
                     placeholder={"e.g. 1"}
                     aria-label="rate"
                     value={field.value}

@@ -129,7 +129,7 @@ export function MenuEditor({ allowed, saved }: MenuEditorProps) {
                 onChange={(event) =>
                   setLabels((current) => ({ ...current, [path]: event.target.value }))
                 }
-                className={`text-body-s focus:bg-light_grey min-w-0 flex-1 rounded-lg bg-transparent px-2 py-1 focus:outline-none ${isHidden ? "text-grey-40 line-through" : ""}`}
+                className={`text-body-s focus:bg-light-grey min-w-0 flex-1 rounded-lg bg-transparent px-2 py-1 focus:outline-none ${isHidden ? "text-grey-40 line-through" : ""}`}
               />
               <button
                 type="button"

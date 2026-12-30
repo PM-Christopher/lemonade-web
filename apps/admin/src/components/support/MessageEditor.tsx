@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 
 type MessageEditorProps = {
@@ -40,7 +41,7 @@ export function MessageEditor({
         maxLength={maxLength}
         value={text}
         disabled={saving}
-        className="text-body-s w-full resize-none rounded-lg border bg-white p-2 text-left"
+        className={`${textareaClass} min-h-20 resize-none`}
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "Escape") onCancel();

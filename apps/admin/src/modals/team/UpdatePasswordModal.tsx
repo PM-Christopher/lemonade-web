@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass } from "@/lib/ui-classes";
 import React from "react";
 import { XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -110,7 +111,7 @@ function UpdatePasswordModal({
                   id={`pw-${name}`}
                   type="password"
                   autoComplete={name === "password" ? "current-password" : "new-password"}
-                  className="form-font bg-light_grey h-12 rounded-xl border-0"
+                  className={fieldClass}
                   {...register(name)}
                 />
                 {name === "password" && currentPasswordHint && (

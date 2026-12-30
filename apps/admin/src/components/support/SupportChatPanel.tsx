@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass } from "@/lib/ui-classes";
 import React, { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
 import { MessageSquareTextIcon, PaperclipIcon, SendIcon } from "lucide-react";
@@ -246,7 +247,7 @@ export function SupportChatPanel({
         )}
         <input
           aria-label="Message"
-          className="bg-light-grey text-body-s h-11 flex-1 rounded-xl px-3"
+          className={`${fieldClass} h-11 flex-1 px-3`}
           placeholder="Write a message"
           value={text}
           maxLength={MAX_LENGTH}

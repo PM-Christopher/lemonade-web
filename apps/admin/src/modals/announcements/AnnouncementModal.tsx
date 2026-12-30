@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass } from "@/lib/ui-classes";
 import React, { useEffect, useState } from "react";
 import { XIcon } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
@@ -126,11 +127,7 @@ function AnnouncementModal({ isOpen, toggle, announcement }: AnnouncementModalPr
                 >
                   Title
                 </Label>
-                <Input
-                  id="announcement-title"
-                  className="form-font bg-light_grey h-12 rounded-xl border-0"
-                  {...register("title")}
-                />
+                <Input id="announcement-title" className={fieldClass} {...register("title")} />
                 <FieldError message={errors.title?.message} />
               </div>
               <div className="grid gap-1.5">

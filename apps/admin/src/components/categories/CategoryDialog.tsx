@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass } from "@/lib/ui-classes";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -79,6 +80,7 @@ export function CategoryDialog({ type, category, onClose, onSaved, onError }: Ca
               </Label>
               <Input
                 id="category-name"
+                className={fieldClass}
                 aria-invalid={errors.name ? true : undefined}
                 {...register("name")}
               />

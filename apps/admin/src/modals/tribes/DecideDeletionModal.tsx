@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 import { XIcon } from "lucide-react";
 import { Dialog, DialogContentBare, DialogTitle, Textarea, Button } from "@lemonade/ui";
@@ -68,7 +69,7 @@ function DecideDeletionModal({ request, decision, toggle }: DecideDeletionModalP
           </p>
           <Textarea
             aria-label="Reason"
-            className="bg-light-grey mt-3 min-h-20 rounded-xl"
+            className={`${textareaClass} mt-3`}
             placeholder={isApprove ? "Note (optional)" : "Tell the owner why (optional)"}
             value={reason}
             maxLength={1000}

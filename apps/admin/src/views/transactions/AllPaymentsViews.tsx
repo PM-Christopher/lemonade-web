@@ -1,5 +1,5 @@
 import { currencyAmount } from "@/views/transactions/transactionFormat";
-import { selectClass } from "@/lib/ui-classes";
+import { selectClass, fieldClass } from "@/lib/ui-classes";
 import { StatusBadge } from "@lemonade/ui";
 import React, { useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
@@ -67,7 +67,7 @@ function AllPaymentsViews() {
       <div className={"flex gap-3 px-3 pb-3"}>
         <input
           aria-label="Search by reference"
-          className={"bg-light-grey h-10 w-71.25 rounded-xl px-3"}
+          className={`${fieldClass} h-10 w-71.25 px-3`}
           placeholder="Search by reference"
           value={search}
           onChange={(e) => onFilter(setSearch)(e.target.value)}

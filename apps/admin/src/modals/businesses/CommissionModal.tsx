@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass } from "@/lib/ui-classes";
 import React from "react";
 import { XIcon } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
@@ -86,7 +87,7 @@ function CommissionModal({ isOpen, toggle, current }: CommissionModalProps) {
             render={({ field }) => (
               <MoneyInput
                 id="commission"
-                className="bg-light-grey mt-1 h-12 rounded-xl border-0"
+                className={`${fieldClass} mt-1`}
                 value={String(field.value ?? "")}
                 onValueChange={field.onChange}
                 onBlur={field.onBlur}
