@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
 import { formatDate, formatLongTime } from "@/lib/dateTimeFormatter";
-import { priceLabel } from "@/lib/event-discovery";
+import { type Collection, priceLabel } from "@/lib/event-discovery";
 import type { EventInterface } from "@/interfaces/EventInterface";
 
 /** A section with a bold title, a grey line under it and room for an action on the right. */
@@ -121,4 +122,38 @@ export function dayBadge(event: EventInterface, now = new Date()): string {
   if (diff === 0) return "Tonight";
   if (diff === 1) return "Tomorrow";
   return start.toLocaleDateString("en-NG", { weekday: "long" });
+}
+
+/** A "made for you" tile with a random picture from the events inside it. */
+export function MixTile({ collection }: { collection: Collection }) {
+  const [image] = useState(() => {
+    const pictures = collection.events.map((event) => event.event_image).filter(Boolean);
+    return pictures[Math.floor(Math.random() * pictures.length)];
+  });
+
+  return (
+    <Link
+      href={routes.EVENT_COLLECTION(collection.slug)}
+      className="group relative flex min-h-40 flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-4 text-white shadow-sm"
+    >
+      <FallbackImage
+        src={image}
+        fallbackSrc={images.DEFAULT_EVENT}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 25vw, 50vw"
+        className="object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+      <span className="relative">
+        <span className="text-body-l block font-sans leading-tight font-semibold">
+          {collection.title}
+        </span>
+        <span className="text-meta mt-1 line-clamp-2 block opacity-90">{collection.blurb}</span>
+        <span className="text-meta mt-2 flex items-center gap-1 font-semibold">
+          Open mix <ArrowRight className="h-3 w-3" />
+        </span>
+      </span>
+    </Link>
+  );
 }

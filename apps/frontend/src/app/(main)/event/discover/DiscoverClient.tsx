@@ -6,14 +6,20 @@ import { Button, Input } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import { NotifyMeButton } from "@/components/events/discover/NotifyMeButton";
-import { Block, PosterCard, Row, WideCard, dayBadge } from "@/components/events/discover/parts";
+import {
+  Block,
+  MixTile,
+  PosterCard,
+  Row,
+  WideCard,
+  dayBadge,
+} from "@/components/events/discover/parts";
 import { useEventsQuery } from "@/features/events/queries";
 import { images } from "@/lib/images";
 import { routes } from "@/lib/routes";
 import { formatDate } from "@/lib/dateTimeFormatter";
 import { fieldClass, selectClass } from "@/lib/ui-classes";
 import {
-  type Collection,
   allEvents,
   buildCollections,
   categoriesFrom,
@@ -23,40 +29,6 @@ import {
   priceLabel,
   searchEvents,
 } from "@/lib/event-discovery";
-
-/** A "made for you" tile with a random picture from the events inside it. */
-function MixTile({ collection }: { collection: Collection }) {
-  const [image] = useState(() => {
-    const pictures = collection.events.map((event) => event.event_image).filter(Boolean);
-    return pictures[Math.floor(Math.random() * pictures.length)];
-  });
-
-  return (
-    <Link
-      href={routes.EVENT_COLLECTION(collection.slug)}
-      className="group relative flex min-h-40 flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-4 text-white shadow-sm"
-    >
-      <FallbackImage
-        src={image}
-        fallbackSrc={images.DEFAULT_EVENT}
-        alt=""
-        fill
-        sizes="(min-width: 1024px) 25vw, 50vw"
-        className="object-cover transition-transform duration-300 group-hover:scale-105"
-      />
-      <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
-      <span className="relative">
-        <span className="text-body-l block font-sans leading-tight font-semibold">
-          {collection.title}
-        </span>
-        <span className="text-meta mt-1 line-clamp-2 block opacity-90">{collection.blurb}</span>
-        <span className="text-meta mt-2 flex items-center gap-1 font-semibold">
-          Open mix <ArrowRight className="h-3 w-3" />
-        </span>
-      </span>
-    </Link>
-  );
-}
 
 const initials = (name: string) =>
   name
@@ -279,7 +251,18 @@ export default function DiscoverClient() {
                 </Block>
 
                 {collections.length > 0 && (
-                  <Block title="Curated collections" hint="Handpicked events for every vibe.">
+                  <Block
+                    title="Curated collections"
+                    hint="Handpicked events for every vibe."
+                    action={
+                      <Link
+                        href={routes.EVENT_COLLECTIONS}
+                        className="text-light-green text-body-s flex items-center gap-1 font-semibold"
+                      >
+                        See all <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    }
+                  >
                     <div className="hide-scrollbar laptop:grid laptop:grid-cols-3 laptop:overflow-visible flex snap-x gap-4 overflow-x-auto">
                       {collections.slice(0, 3).map((collection) => (
                         <Link
@@ -331,7 +314,18 @@ export default function DiscoverClient() {
                   </Block>
                 )}
 
-                <Block title="Made for you" hint="Mixes to match your mood.">
+                <Block
+                  title="Made for you"
+                  hint="Mixes to match your mood."
+                  action={
+                    <Link
+                      href={routes.EVENT_COLLECTIONS}
+                      className="text-light-green text-body-s flex items-center gap-1 font-semibold"
+                    >
+                      See all <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  }
+                >
                   <div className="laptop:grid-cols-4 grid grid-cols-2 gap-3">
                     {collections
                       .filter((c) => !c.slug.startsWith("category-"))

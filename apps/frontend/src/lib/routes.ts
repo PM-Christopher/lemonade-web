@@ -15,6 +15,7 @@ export const routes = {
 
   EVENT: "/event",
   EVENT_DISCOVER: "/event/discover",
+  EVENT_COLLECTIONS: "/event/collections",
   EVENT_COLLECTION: (slug: string) => `/event/collections/${slug}` as const,
   EVENT_CREATE: "/event/create-event",
   EVENT_ADD_TICKET: "/event/add-ticket",
