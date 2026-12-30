@@ -17,7 +17,7 @@ const BusinessCarousel: React.FC<FeaturedBusinessesProps> = ({ businesses }) => 
           <Link
             href={routes.BUSINESS_LINK(business)}
             key={business.id}
-            className="tablet:w-[45%] laptop:w-auto w-[88%] min-w-0 shrink-0 snap-start"
+            className="tablet:w-[45%] laptop:w-auto block w-[88%] min-w-0 shrink-0 snap-start"
           >
             <FeaturedBusiness business={business} />
           </Link>

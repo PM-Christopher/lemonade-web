@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { EmojiPicker } from "@/components/global/EmojiPicker";
 import { images } from "@/lib/images";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import Image from "next/image";
@@ -82,6 +83,18 @@ const OpenedChat: React.FC<OpenChatProps> = ({
       el.style.overflowY = el.scrollHeight > MAX_INPUT_HEIGHT ? "auto" : "hidden";
     });
   }, [text, isMobile]);
+
+  // Put the emoji at the cursor in whichever box is showing.
+  const insertEmoji = (emoji: string) => {
+    const el = isMobile ? mobileTextareaRef.current : desktopTextareaRef.current;
+    const start = el?.selectionStart ?? text.length;
+    const end = el?.selectionEnd ?? text.length;
+    setText(text.slice(0, start) + emoji + text.slice(end));
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(start + emoji.length, start + emoji.length);
+    });
+  };
 
   const sendMessage = () => {
     if (!text.trim() && mediaFiles.length < 1) return; // Don't send empty messages
@@ -370,6 +383,7 @@ const OpenedChat: React.FC<OpenChatProps> = ({
                 </div>
               )}
             </div>
+            <EmojiPicker onPick={insertEmoji} />
             <ImageIcon className="w-5 flex-shrink-0 cursor-pointer" onClick={handleMediaInput} />
           </div>
         </div>
@@ -456,6 +470,7 @@ const OpenedChat: React.FC<OpenChatProps> = ({
                 </div>
               )}
             </div>
+            <EmojiPicker onPick={insertEmoji} />
             <ImageIcon className="w-5 flex-shrink-0 cursor-pointer" onClick={handleMediaInput} />
           </div>
         </div>

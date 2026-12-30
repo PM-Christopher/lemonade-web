@@ -30,15 +30,15 @@ export function EmojiPicker({ onPick }: { onPick: (emoji: string) => void }) {
   }, [open]);
 
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative flex items-center">
       <button
         type="button"
         aria-label="Add an emoji"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="cursor-pointer"
+        className="flex cursor-pointer items-center"
       >
-        <Smile className="h-5 w-5" />
+        <Smile size={22} strokeWidth={1.5} color="#121419" />
       </button>
       {open && (
         <div

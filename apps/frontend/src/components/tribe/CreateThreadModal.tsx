@@ -356,9 +356,6 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
           <div className="laptop:h-full laptop:w-200 flex h-screen w-screen flex-col rounded-xl bg-white">
             <div className={`p-6`}>
               <div className="flex items-center justify-end gap-3">
-                <div>
-                  <SubmitButton loading={isSubmitting} title="Post" isValid={isValid} />
-                </div>
                 <div className="cursor-pointer" onClick={toggle}>
                   <CloseIcon />
                 </div>
@@ -588,11 +585,14 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                   disabled={attachments.length >= 5}
                   onClick={() => attachmentInputRef.current?.click()}
                 >
-                  <Paperclip className="h-5 w-5" />
+                  <Paperclip size={22} strokeWidth={1.5} color="#121419" />
                 </button>
                 <EmojiPicker onPick={insertEmoji} />
                 <div className="ml-4 flex cursor-pointer">
                   <p>+ Add tags</p>
+                </div>
+                <div className="ml-auto">
+                  <SubmitButton loading={isSubmitting} title="Post" isValid={isValid} />
                 </div>
               </div>
             ) : (
@@ -606,11 +606,14 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                   disabled={attachments.length >= 5}
                   onClick={() => attachmentInputRef.current?.click()}
                 >
-                  <Paperclip className="h-5 w-5" />
+                  <Paperclip size={22} strokeWidth={1.5} color="#121419" />
                 </button>
                 <EmojiPicker onPick={insertEmoji} />
                 <div className="ml-4 flex cursor-pointer">
                   <p>+ Add tags</p>
+                </div>
+                <div className="ml-auto">
+                  <SubmitButton loading={isSubmitting} title="Post" isValid={isValid} />
                 </div>
               </div>
             )}

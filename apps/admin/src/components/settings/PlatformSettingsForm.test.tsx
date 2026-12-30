@@ -29,7 +29,7 @@ describe("PlatformSettingsForm referral rewards", () => {
   beforeEach(() => mutate.mockReset());
 
   it("shows both rates and saves a change to each", async () => {
-    render(<PlatformSettingsForm settings={settings} section="branding" canManage />);
+    render(<PlatformSettingsForm settings={settings} section="rewards" canManage />);
 
     expect(screen.getByLabelText(/When a referred person subscribes/)).toHaveValue(5);
     fireEvent.change(screen.getByLabelText(/When a referred person subscribes/), {
@@ -48,7 +48,7 @@ describe("PlatformSettingsForm referral rewards", () => {
   });
 
   it("shows the reach cost in naira and saves it in kobo", async () => {
-    render(<PlatformSettingsForm settings={settings} section="branding" canManage />);
+    render(<PlatformSettingsForm settings={settings} section="rewards" canManage />);
 
     const field = screen.getByLabelText(/Cost of reaching one person/);
     expect(field).toHaveValue(2);
@@ -61,7 +61,7 @@ describe("PlatformSettingsForm referral rewards", () => {
   });
 
   it("refuses a rate over 100", async () => {
-    render(<PlatformSettingsForm settings={settings} section="branding" canManage />);
+    render(<PlatformSettingsForm settings={settings} section="rewards" canManage />);
 
     fireEvent.change(screen.getByLabelText(/When a referred person renews/), {
       target: { value: "120" },

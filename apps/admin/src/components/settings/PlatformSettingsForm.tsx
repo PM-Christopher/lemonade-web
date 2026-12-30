@@ -69,8 +69,8 @@ const DAY_FIELDS = [
 
 interface PlatformSettingsFormProps {
   settings: PlatformSettings;
-  // Branding shows the logo, name, timeout and retention. Contact shows the support details.
-  section: "branding" | "contact";
+  // Branding shows the logo, name, timeout and retention. Rewards shows referrals and promotions. Contact shows the support details.
+  section: "branding" | "rewards" | "contact";
   // Without the settings permission the form is read only.
   canManage: boolean;
 }
@@ -240,7 +240,10 @@ export function PlatformSettingsForm({ settings, section, canManage }: PlatformS
               </div>
             ))}
           </div>
-
+        </>
+      )}
+      {section === "rewards" && (
+        <>
           <div className="flex max-w-md flex-col gap-5">
             <p className="text-body-l font-semibold">Referral rewards</p>
             {REFERRAL_FIELDS.map((field) => (

@@ -11,6 +11,10 @@ const nextConfig = {
   env: { NEXT_PUBLIC_LOCAL_IMAGE_HOST: localBackend?.hostname ?? "" },
   // `pnpm lint` runs ESLint 10 itself; Next 15's built-in lint step can't load it.
   eslint: { ignoreDuringBuilds: true },
+  // The dashboard lives at the root. Anyone who types /home lands there.
+  async redirects() {
+    return [{ source: "/home", destination: "/", permanent: true }];
+  },
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,

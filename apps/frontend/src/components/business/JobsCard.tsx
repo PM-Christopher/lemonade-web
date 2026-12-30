@@ -79,7 +79,7 @@ const JobsCard: React.FC<JobCardInterface> = ({ jobs, type, toggleMenu }) => {
             {jobs?.map((job, index) => (
               <div
                 key={index}
-                className="cursor-pointer rounded-2xl bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md"
+                className="cursor-pointer rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md"
                 onClick={() => fetchJob(job)}
               >
                 {/* Top Row: Logo + Name */}
@@ -142,11 +142,6 @@ const JobsCard: React.FC<JobCardInterface> = ({ jobs, type, toggleMenu }) => {
                     {formatMinorNaira(job?.amount)}
                   </p>
                 </div>
-
-                {/* Divider */}
-                {index !== jobs?.length - 1 && (
-                  <div className="my-4 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
-                )}
               </div>
             ))}
           </div>

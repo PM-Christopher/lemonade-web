@@ -142,12 +142,22 @@ export function FeedCard({
           </div>
         </div>
         {tribe ? (
-          <Link
-            href={tribeHref}
-            className="bg-light-tint text-light-green text-meta max-w-[45%] shrink-0 truncate rounded-full px-2.5 py-1 font-semibold"
-          >
-            {tribe.name}
-          </Link>
+          <div className="flex max-w-[45%] shrink-0 flex-col items-end gap-1">
+            <Link
+              href={tribeHref}
+              className="bg-light-tint text-light-green text-meta max-w-full truncate rounded-full px-2.5 py-1 font-semibold"
+            >
+              {tribe.name}
+            </Link>
+            {!thread.from_joined_tribe && (
+              <Link
+                href={tribeHref}
+                className="text-light-green text-body-s font-sans font-semibold transition-opacity hover:opacity-80"
+              >
+                Join tribe
+              </Link>
+            )}
+          </div>
         ) : (
           <span className="bg-light_grey text-text-grey text-meta shrink-0 rounded-full px-2.5 py-1 font-semibold">
             Public
@@ -245,17 +255,6 @@ export function FeedCard({
               className={`h-4 w-4 ${bookmarked ? "fill-green-400 text-green-400" : ""}`}
             />
           </button>
-          {!isMine && (
-            <button
-              type="button"
-              onClick={() => setTipping(true)}
-              aria-label="Tip"
-              className="text-light-black text-body-s flex items-center gap-1 font-sans"
-            >
-              <TipIcon className="h-4 w-4" />
-              Tip
-            </button>
-          )}
         </div>
 
         {isMine && thread.tips && thread.tips.count > 0 && (
@@ -274,13 +273,16 @@ export function FeedCard({
           </Link>
         )}
 
-        {tribe && !thread.from_joined_tribe && (
-          <Link
-            href={tribeHref}
-            className="text-light-green text-body-s font-sans font-semibold transition-opacity hover:opacity-80"
+        {!isMine && (
+          <button
+            type="button"
+            onClick={() => setTipping(true)}
+            aria-label="Tip"
+            className="text-light-black text-body-s flex items-center gap-1 font-sans"
           >
-            Join tribe
-          </Link>
+            <TipIcon className="h-4 w-4" />
+            Tip
+          </button>
         )}
       </div>
 

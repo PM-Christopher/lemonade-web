@@ -31,7 +31,7 @@ function Section({
   );
 }
 
-type TabKey = "branding" | "legal" | "faq" | "help" | "menu";
+type TabKey = "branding" | "rewards" | "legal" | "faq" | "help" | "menu";
 
 function SettingsClient() {
   const { data: admin } = useCurrentAdminQuery();
@@ -49,6 +49,7 @@ function SettingsClient() {
   // Branding, Help Center and Menu Management are open to every admin. The others need their own permission.
   const tabs: { key: TabKey; label: string }[] = [
     { key: "branding", label: "Branding" },
+    { key: "rewards", label: "Referrals & Promotions" },
     ...(canEditPages ? [{ key: "legal" as const, label: "Legal Pages" }] : []),
     ...(canManageFaqs ? [{ key: "faq" as const, label: "FAQ" }] : []),
     { key: "help", label: "Help Center" },
@@ -66,6 +67,9 @@ function SettingsClient() {
     platform.inactivity_timeout_minutes,
     platform.support_email,
     platform.support_phone,
+    platform.referral_subscribe_percent,
+    platform.referral_renewal_percent,
+    platform.campaign_cost_per_person_minor,
     platform.audit_retention_days,
     platform.user_activity_retention_days,
     platform.account_deletion_grace_days,
@@ -98,6 +102,20 @@ function SettingsClient() {
               key={`branding|${formKey}`}
               settings={platform}
               section="branding"
+              canManage={canManage}
+            />
+          </Section>
+        )}
+
+        {active === "rewards" && (
+          <Section
+            title="Referrals and promotions"
+            description="What referrers earn, and what it costs to reach people with a promotion."
+          >
+            <PlatformSettingsForm
+              key={`rewards|${formKey}`}
+              settings={platform}
+              section="rewards"
               canManage={canManage}
             />
           </Section>
