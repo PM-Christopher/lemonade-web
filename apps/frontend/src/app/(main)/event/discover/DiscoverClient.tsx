@@ -377,7 +377,11 @@ export default function DiscoverClient() {
                   <Block title="Creators & hosts" hint="Follow the minds behind the magic.">
                     <div className="hide-scrollbar flex gap-6 overflow-x-auto pb-1">
                       {hosts.map((host) => (
-                        <div key={host.name} className="w-24 shrink-0 text-center">
+                        <Link
+                          key={host.name}
+                          href={routes.EVENT_COLLECTION(`host-${host.slug}`)}
+                          className="w-24 shrink-0 text-center transition-opacity hover:opacity-80"
+                        >
                           <div className="bg-gradient-green mx-auto flex h-16 w-16 items-center justify-center rounded-full text-lg font-semibold text-white">
                             {initials(host.name)}
                           </div>
@@ -385,7 +389,7 @@ export default function DiscoverClient() {
                           <p className="text-text-grey text-meta">
                             {host.events} {host.events === 1 ? "event" : "events"}
                           </p>
-                        </div>
+                        </Link>
                       ))}
                     </div>
                   </Block>

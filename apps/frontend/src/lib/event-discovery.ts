@@ -79,6 +79,7 @@ export function hostName(event: EventInterface): string {
 
 export interface Host {
   name: string;
+  slug: string;
   events: number;
 }
 
@@ -90,7 +91,7 @@ export function hostsFrom(events: EventInterface[]): Host[] {
     if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
   }
   return [...counts.entries()]
-    .map(([name, count]) => ({ name, events: count }))
+    .map(([name, count]) => ({ name, slug: slugify(name), events: count }))
     .sort((a, b) => b.events - a.events);
 }
 
@@ -132,8 +133,15 @@ export function buildCollections(data: EventsData): Collection[] {
   return [...mixes, ...byCategory].filter((collection) => collection.events.length > 0);
 }
 
-export const collectionBySlug = (data: EventsData, slug: string): Collection | undefined =>
-  buildCollections(data).find((collection) => collection.slug === slug);
+/** A mix by slug, including one page per host (`host-<slug>`). */
+export function collectionBySlug(data: EventsData, slug: string): Collection | undefined {
+  const mix = buildCollections(data).find((collection) => collection.slug === slug);
+  if (mix || !slug.startsWith("host-")) return mix;
+  const events = allEvents(data).filter((event) => `host-${slugify(hostName(event))}` === slug);
+  if (events.length === 0) return undefined;
+  const name = hostName(events[0]);
+  return { slug, title: `Events by ${name}`, blurb: `Everything ${name} is hosting.`, events };
+}
 
 /** Events matching a search across name, category, place and host. */
 export function searchEvents(events: EventInterface[], term: string): EventInterface[] {

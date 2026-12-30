@@ -44,7 +44,8 @@ describe("event discovery", () => {
       ["music", 3],
       ["tech", 1],
     ]);
-    expect(hostsFrom(allEvents(data))[0]).toEqual({ name: "Host A", events: 3 });
+    expect(hostsFrom(allEvents(data))[0]).toEqual({ name: "Host A", slug: "host-a", events: 3 });
+    expect(collectionBySlug(data, "host-host-a")?.events).toHaveLength(3);
   });
 
   it("builds mixes and per-category collections, leaving out empty ones", () => {
