@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { Button, Input } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { FallbackImage } from "@/components/global/FallbackImage";
+import { NotifyMeButton } from "@/components/events/discover/NotifyMeButton";
 import { Block, PosterCard, Row, WideCard, dayBadge } from "@/components/events/discover/parts";
 import { useEventsQuery } from "@/features/events/queries";
 import { images } from "@/lib/images";
@@ -387,10 +388,11 @@ export default function DiscoverClient() {
                           {formatDate(comingUp.start_date)}
                         </p>
                         <p className="text-text-grey text-body-s">{comingUp.location}</p>
-                        <div className="mt-4">
+                        <div className="mt-4 flex flex-wrap gap-3">
                           <Button asChild variant="brand" size="xl" className="px-8">
                             <Link href={routes.EVENT_DETAIL(comingUp.id)}>View event</Link>
                           </Button>
+                          <NotifyMeButton eventId={comingUp.id} />
                         </div>
                       </div>
                     </div>

@@ -16,6 +16,7 @@ import TwitterIcon from "@/images/icons/twitter-color.svg";
 import { Button } from "@lemonade/ui";
 import { formatLongDate, formatLongTime } from "@/lib/dateTimeFormatter";
 import Link from "next/link";
+import { NotifyMeButton } from "@/components/events/discover/NotifyMeButton";
 import MainLayout from "@/components/layouts/MainLayout";
 import { useAppDispatch } from "@/redux/hook";
 import { setEventReferral } from "@/features/events/event.slice";
@@ -151,7 +152,7 @@ const EventClient = ({ id }: { id: number }) => {
                   </div>
 
                   {/* CTA */}
-                  <div className="laptop:flex hidden pt-6">
+                  <div className="laptop:flex hidden items-center gap-3 pt-6">
                     <Link href={buyTicketHref} passHref>
                       <Button
                         variant="brand"
@@ -162,6 +163,7 @@ const EventClient = ({ id }: { id: number }) => {
                         </span>
                       </Button>
                     </Link>
+                    {event && !event.owns && <NotifyMeButton eventId={event.id} />}
                   </div>
                 </article>
               </section>
@@ -201,7 +203,7 @@ const EventClient = ({ id }: { id: number }) => {
                   })}
                 </div>
 
-                <div className="mt-10">
+                <div className="mt-10 flex flex-wrap items-center gap-3">
                   <Link href={buyTicketHref}>
                     <Button
                       variant="brand"
@@ -210,6 +212,7 @@ const EventClient = ({ id }: { id: number }) => {
                       {ticketLabel}
                     </Button>
                   </Link>
+                  {event && !event.owns && <NotifyMeButton eventId={event.id} />}
                 </div>
               </div>
             </div>

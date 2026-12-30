@@ -21,6 +21,12 @@ export interface PromotionPaymentMeta {
   promotion?: { promotion_date?: string };
 }
 
+// How many people saved a collection, and whether the viewer did.
+export interface CollectionSaves {
+  saved: boolean;
+  saves: number;
+}
+
 export interface EventsListResponse {
   this_week: EventInterface[];
   upcoming: EventInterface[];
@@ -341,6 +347,17 @@ export const eventsApi = {
     browserApi.get<FilterEventsResponse>(userEventsRoutes.FILTER, {
       params: data,
     }),
+
+  getReminders: () => browserApi.get<{ event_ids: string[] }>(userEventsRoutes.REMINDERS),
+
+  toggleReminder: (id: number | string) =>
+    browserApi.post<{ reminding: boolean }>(buildPath(userEventsRoutes.REMINDER, { id }), {}),
+
+  getCollection: (slug: string) =>
+    browserApi.get<CollectionSaves>(buildPath(userEventsRoutes.COLLECTION, { slug })),
+
+  toggleCollectionSave: (slug: string) =>
+    browserApi.post<CollectionSaves>(buildPath(userEventsRoutes.COLLECTION_SAVE, { slug }), {}),
 
   searchEvents: (data: { search: string }) =>
     browserApi.post<SearchEventsResponse>(userEventsRoutes.SEARCH, data),

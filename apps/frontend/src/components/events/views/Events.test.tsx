@@ -19,7 +19,7 @@ vi.mock("@/components/global/FallbackImage", () => ({
   FallbackImage: ({ alt }: { alt: string }) => <span>{alt}</span>,
 }));
 vi.mock("@/images/icons/dot.svg", () => ({ default: () => <svg /> }));
-vi.mock("lucide-react", () => ({ CalendarIcon: () => <svg /> }));
+vi.mock("lucide-react", () => ({ CalendarIcon: () => <svg />, ArrowRight: () => <svg /> }));
 
 const { default: EventsSectionView } = await import("./Events");
 

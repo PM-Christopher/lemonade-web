@@ -2,11 +2,11 @@
 import React, { useMemo } from "react";
 import Link from "next/link";
 import { Heart, MapPin, Share2 } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@lemonade/ui";
 import MainLayout from "@/components/layouts/MainLayout";
 import { FallbackImage } from "@/components/global/FallbackImage";
-import { useEventsQuery } from "@/features/events/queries";
+import { useCollectionQuery, useEventsQuery } from "@/features/events/queries";
+import { useToggleCollectionSaveMutation } from "@/features/events/mutations";
 import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { images } from "@/lib/images";
@@ -18,7 +18,9 @@ export default function CollectionClient({ slug }: { slug: string }) {
   const dispatch = useAppDispatch();
   const { data, isLoading } = useEventsQuery();
   const collection = useMemo(() => collectionBySlug(data, slug), [data, slug]);
-  const [saved, setSaved] = useState(false);
+  const { data: saves } = useCollectionQuery(slug);
+  const toggleSave = useToggleCollectionSaveMutation(slug);
+  const saved = Boolean(saves?.saved);
 
   const share = async () => {
     const url = window.location.href;
@@ -76,18 +78,18 @@ export default function CollectionClient({ slug }: { slug: string }) {
                 <p className="text-text-grey text-body-s mt-3">
                   <span className="font-semibold text-black">By The Lemonade Network</span> ·{" "}
                   {collection.events.length} {collection.events.length === 1 ? "event" : "events"}
+                  {saves ? ` · ${saves.saves} ${saves.saves === 1 ? "save" : "saves"}` : ""}
                 </p>
                 <div className="mt-5 flex items-center gap-3">
                   <Button asChild variant="brand" size="xl" className="px-6">
-                    <Link href={routes.EVENT_DETAIL(collection.events[0].id)}>
-                      See the first event
-                    </Link>
+                    <a href="#collection-events">Get tickets</a>
                   </Button>
                   <button
                     type="button"
                     aria-label={saved ? "Remove from saved" : "Save this collection"}
                     aria-pressed={saved}
-                    onClick={() => setSaved((value) => !value)}
+                    disabled={toggleSave.isPending}
+                    onClick={() => toggleSave.mutate()}
                     className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl bg-white shadow-sm"
                   >
                     <Heart className={`h-5 w-5 ${saved ? "fill-green-400 text-green-400" : ""}`} />
@@ -104,7 +106,7 @@ export default function CollectionClient({ slug }: { slug: string }) {
               </div>
             </section>
 
-            <ol className="mt-8 flex flex-col gap-3">
+            <ol id="collection-events" className="mt-8 flex scroll-mt-24 flex-col gap-3">
               {collection.events.map((event, index) => (
                 <li key={event.id}>
                   <Link

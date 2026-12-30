@@ -4,6 +4,7 @@ import Carousel from "@/components/global/ImageSlider";
 import EventCard from "@/components/events/EventCard";
 import { EventInterface } from "@/interfaces/EventInterface";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { EventsSkeleton, TrendingEventsSkeleton } from "@/components/Skeletons";
 import { useEventsQuery } from "@/features/events/queries";
 import { routes } from "@/lib/routes";
@@ -83,9 +84,19 @@ const EventsSectionView: React.FC<EventsInterface> = ({
         {isBrowsing && (
           <Link
             href={routes.EVENT_DISCOVER}
-            className="text-light-green text-body-s mt-2 self-end px-4 font-semibold"
+            className="bg-gradient-green laptop:w-252 laptop:flex-row laptop:items-center mx-4 mt-2 mb-4 flex w-[calc(100%-2rem)] flex-col justify-between gap-3 rounded-2xl p-5 text-white shadow-sm transition-opacity hover:opacity-95"
           >
-            Discover collections and categories
+            <span>
+              <span className="text-body-l block font-sans font-semibold">
+                Discover collections and categories
+              </span>
+              <span className="text-body-s block">
+                Top 10, weekend mixes, events near you and more, all in one place.
+              </span>
+            </span>
+            <span className="text-body-s inline-flex w-fit shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-2.5 font-semibold text-black">
+              Start exploring <ArrowRight className="h-4 w-4" />
+            </span>
           </Link>
         )}
         {isBrowsing &&

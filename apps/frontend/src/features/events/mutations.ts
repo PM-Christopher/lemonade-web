@@ -190,3 +190,21 @@ export function useUpdatePaymentSettingMutation() {
     },
   });
 }
+
+export function useToggleReminderMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: number | string) => eventsApi.toggleReminder(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: eventKeys.reminders() }),
+  });
+}
+
+export function useToggleCollectionSaveMutation(slug: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: () => eventsApi.toggleCollectionSave(slug),
+    onSuccess: (data) => queryClient.setQueryData(eventKeys.collection(slug), data),
+  });
+}

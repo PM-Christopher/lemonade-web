@@ -23,6 +23,8 @@ export const eventKeys = {
   promotions: () => [...eventKeys.all(), "promotions"] as const,
   paymentSetting: () => [...eventKeys.all(), "paymentSetting"] as const,
   myTickets: () => [...eventKeys.all(), "myTickets"] as const,
+  reminders: () => [...eventKeys.all(), "reminders"] as const,
+  collection: (slug: string) => [...eventKeys.all(), "collection", slug] as const,
   myTicket: (id: number | string) => [...eventKeys.all(), "myTicket", id] as const,
 };
 
@@ -199,5 +201,23 @@ export function useMyTicketQuery(id: number | string | undefined) {
     queryFn: () => eventsApi.getMyTicket(id as number),
     staleTime: 60_000,
     enabled: Boolean(id),
+  });
+}
+
+// The events the viewer asked to be reminded about.
+export function useEventRemindersQuery() {
+  return useQuery({
+    queryKey: eventKeys.reminders(),
+    queryFn: eventsApi.getReminders,
+    staleTime: 60_000,
+  });
+}
+
+// Saves on one collection page.
+export function useCollectionQuery(slug: string) {
+  return useQuery({
+    queryKey: eventKeys.collection(slug),
+    queryFn: () => eventsApi.getCollection(slug),
+    staleTime: 60_000,
   });
 }
