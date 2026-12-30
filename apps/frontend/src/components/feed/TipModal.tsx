@@ -8,7 +8,7 @@ import { useAppDispatch } from "@/redux/hook";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
 import { errorMessage } from "@/lib/api-error";
 import { formatMinorNaira, formatNairaWhole } from "@/lib/formatNumber";
-import { primaryButtonClass } from "@/lib/ui-classes";
+import { primaryButtonClass, fieldClass, labelClass } from "@/lib/ui-classes";
 
 const PRESETS = [100, 500, 1000, 5000];
 const MIN_NAIRA = 100;
@@ -90,7 +90,7 @@ export function TipModal({
           ))}
         </div>
 
-        <label className="text-body-s flex flex-col gap-1 font-semibold">
+        <label className={`${labelClass} flex flex-col gap-1`}>
           Amount in naira
           <input
             type="number"
@@ -101,7 +101,7 @@ export function TipModal({
             onChange={(event) =>
               setAmount(event.target.value === "" ? "" : Number(event.target.value))
             }
-            className="bg-light_grey h-12 rounded-xl border-0 px-3 font-normal"
+            className={`${fieldClass} px-3`}
           />
         </label>
         {!valid && amount !== "" && (

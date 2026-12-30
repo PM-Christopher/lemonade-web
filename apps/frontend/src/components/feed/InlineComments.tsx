@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import moment from "moment";
@@ -126,7 +127,7 @@ export function InlineComments({
             placeholder="Write a comment..."
             aria-label="Write a comment"
             maxLength={1000}
-            className="focus:ring-light-green h-16 w-full resize-none rounded-md border border-gray-300 bg-white p-2 focus:ring-1"
+            className={`${textareaClass} h-16 resize-none`}
           />
           <div className="flex justify-end">
             <Button

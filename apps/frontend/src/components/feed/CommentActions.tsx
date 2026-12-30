@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import { Button } from "@lemonade/ui";
 import React, { useState } from "react";
 import { Heart } from "lucide-react";
@@ -87,7 +88,7 @@ export function CommentActions({
             placeholder="Write a reply..."
             aria-label="Write a reply"
             maxLength={1000}
-            className="focus:ring-light-green h-16 w-full resize-none rounded-md border border-gray-300 bg-white p-2 text-sm focus:ring-1"
+            className={`${textareaClass} h-16 resize-none`}
           />
           <div className="flex justify-end gap-2">
             <button

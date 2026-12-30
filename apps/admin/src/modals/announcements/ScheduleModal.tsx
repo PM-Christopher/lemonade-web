@@ -124,7 +124,7 @@ function ScheduleModal({ isOpen, toggle, initial, onSave }: ScheduleModalProps) 
                   aria-label="Hour"
                   value={hour}
                   onChange={(event) => setHour(event.target.value)}
-                  className={selectClass}
+                  className={`${selectClass} h-auto bg-transparent px-0`}
                 >
                   {HOURS.map((option) => (
                     <option key={option} value={option}>
@@ -137,7 +137,7 @@ function ScheduleModal({ isOpen, toggle, initial, onSave }: ScheduleModalProps) 
                   aria-label="Minute"
                   value={minute}
                   onChange={(event) => setMinute(event.target.value)}
-                  className={selectClass}
+                  className={`${selectClass} h-auto bg-transparent px-0`}
                 >
                   {MINUTES.map((option) => (
                     <option key={option} value={option}>

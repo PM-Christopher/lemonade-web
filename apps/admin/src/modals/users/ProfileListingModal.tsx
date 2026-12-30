@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 import { Button, Dialog, DialogContent, DialogHeader, DialogTitle } from "@lemonade/ui";
 import { useDispatch } from "react-redux";
@@ -65,7 +66,7 @@ function ProfileListingModal({
               value={reason}
               onChange={(event) => setReason(event.target.value)}
               maxLength={500}
-              className="bg-light-grey h-24 resize-none rounded-xl p-3"
+              className={`${textareaClass} h-24 resize-none`}
             />
           )}
           <div className="flex justify-end gap-3">

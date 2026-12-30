@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 import { Button, Dialog, DialogContentBare, DialogTitle } from "@lemonade/ui";
 import { useBroadcastMutation } from "@/features/connect/mutations";
@@ -50,7 +51,7 @@ export default function BroadcastModal({
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             maxLength={300}
-            className="bg-light_grey text-body-s h-28 resize-none rounded-xl border-0 p-4"
+            className={`${textareaClass} h-28 resize-none`}
           />
           <div className="flex justify-end gap-3">
             <Button type="button" variant="outline" onClick={onClose}>

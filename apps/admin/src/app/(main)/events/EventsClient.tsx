@@ -1,4 +1,5 @@
 "use client";
+import { selectClass } from "@/lib/ui-classes";
 import { PillTabs } from "@/components/global/PillTabs";
 import React, { useState } from "react";
 import AffiliateView from "@/views/events/AffiliateView";
@@ -118,7 +119,7 @@ const EventsClient = () => {
             menuOption === "member-promotions") && (
             <select
               aria-label="Filter by status"
-              className={"bg-light-grey h-10 rounded-xl px-3"}
+              className={`${selectClass} h-10 w-auto`}
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >

@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass } from "@/lib/ui-classes";
 import { Button } from "@lemonade/ui";
 import React, { useMemo, useState } from "react";
 import { MultiSelect } from "@/components/ui/multi-select";
@@ -62,7 +63,7 @@ export function CategoryPicker({
               add();
             }
           }}
-          className="bg-light_grey text-body-s h-10 min-w-0 flex-1 rounded-xl border-0 px-3"
+          className={`${fieldClass} min-w-0 flex-1 px-3`}
         />
         <Button
           variant="outline"

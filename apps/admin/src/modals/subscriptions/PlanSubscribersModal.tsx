@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { selectClass } from "@/lib/ui-classes";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { centerNumericColumns } from "@/utils/tableAlign";
 import { naira } from "@/views/transactions/transactionFormat";
@@ -71,7 +72,7 @@ function PlanSubscribersModal({ isOpen, toggle, planId, planTitle }: PlanSubscri
               </div>
               <select
                 aria-label="Filter by status"
-                className={"bg-light-grey h-10 rounded-xl px-3"}
+                className={`${selectClass} h-10 w-auto`}
                 value={status}
                 onChange={(e) => {
                   setStatus(e.target.value as SubscriptionStatus | "");

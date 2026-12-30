@@ -14,6 +14,8 @@ export const routes = {
   TRIBE_DETAIL: (id: string | number) => `/tribe/${id}` as const,
 
   EVENT: "/event",
+  EVENT_DISCOVER: "/event/discover",
+  EVENT_COLLECTION: (slug: string) => `/event/collections/${slug}` as const,
   EVENT_CREATE: "/event/create-event",
   EVENT_ADD_TICKET: "/event/add-ticket",
   EVENT_DETAIL: (id: string | number) => `/event/${id}` as const,

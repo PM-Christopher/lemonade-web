@@ -505,7 +505,7 @@ const CreateThreadModal: React.FC<CreateThreadInterface> = ({
                           <div key={index} className="flex items-center gap-2">
                             <input
                               type="text"
-                              className="text-body-l w-75 rounded-md border border-gray-300 px-3 py-2 font-sans shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                              className={`${fieldClass} w-full max-w-xs px-3`}
                               placeholder={`Option ${index + 1}`}
                               onChange={(e) => updatePollOption(index, e.target.value)}
                               value={option}

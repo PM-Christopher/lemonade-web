@@ -1,4 +1,5 @@
 "use client";
+import { selectClass } from "@/lib/ui-classes";
 import { StatusBadge } from "@lemonade/ui";
 import { PillTabs } from "@/components/global/PillTabs";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
@@ -185,7 +186,7 @@ function ForumClient() {
                               {!isDeleted && activeType === "forums" && (
                                 <select
                                   aria-label="Forum status"
-                                  className={"bg-light-grey h-9 rounded-lg px-2"}
+                                  className={`${selectClass} h-10 w-auto`}
                                   value={(row.status ?? "active").toLowerCase()}
                                   disabled={forumStatusMutation.isPending}
                                   onChange={(e) =>

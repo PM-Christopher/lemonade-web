@@ -1,4 +1,5 @@
 "use client";
+import { selectClass } from "@/lib/ui-classes";
 import { StatusBadge } from "@lemonade/ui";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import React, { useState } from "react";
@@ -125,7 +126,7 @@ function WalletManagementClient() {
             </div>
             <select
               aria-label="Filter by status"
-              className={"bg-light-grey h-10 rounded-xl px-3"}
+              className={`${selectClass} h-10 w-auto`}
               value={status}
               onChange={(e) => filtered(setStatus)(e.target.value)}
             >

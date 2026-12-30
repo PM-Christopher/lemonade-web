@@ -1,4 +1,5 @@
 import { images } from "@/lib/images";
+import { textareaClass } from "@/lib/ui-classes";
 import { FallbackImage } from "@/components/global/FallbackImage";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -171,7 +172,7 @@ const CommentsSection: React.FC<CommentsProps> = ({
                   aria-label="Edit comment"
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
-                  className="focus:ring-light-green h-20 w-full resize-none rounded-md border border-gray-300 p-2 text-sm focus:ring-1"
+                  className={`${textareaClass} h-20 resize-none`}
                 />
                 <div className="flex gap-2">
                   <button

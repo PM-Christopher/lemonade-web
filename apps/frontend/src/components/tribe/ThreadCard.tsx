@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import { Button } from "@lemonade/ui";
 import { images } from "@/lib/images";
 import { FallbackImage } from "@/components/global/FallbackImage";
@@ -419,7 +420,7 @@ const ThreadCard: React.FC<ThreadCardProps> = ({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Write a comment..."
-            className="focus:ring-light-green h-20 w-full resize-none rounded-md border border-gray-300 p-2 focus:ring-1"
+            className={`${textareaClass} h-20 resize-none`}
           />
           <div className="flex justify-end gap-2">
             <button

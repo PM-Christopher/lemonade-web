@@ -93,7 +93,7 @@ const AddMemberModal: React.FC<AddMemberIF> = ({ isOpen, toggle, id }) => {
               <Label htmlFor="username" className="text-text-grey text-label font-normal">
                 Username
               </Label>
-              <div className="border-step-color bg-light_grey flex h-12 items-center rounded-xl border-2 px-2">
+              <div className="bg-light_grey flex h-12 items-center rounded-xl px-3">
                 <input
                   id="username"
                   type="text"

@@ -1,4 +1,5 @@
 import { currencyAmount } from "@/views/transactions/transactionFormat";
+import { selectClass } from "@/lib/ui-classes";
 import { StatusBadge } from "@lemonade/ui";
 import React, { useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
@@ -73,7 +74,7 @@ function AllPaymentsViews() {
         />
         <select
           aria-label="Filter by status"
-          className={"bg-light-grey h-10 rounded-xl px-3"}
+          className={`${selectClass} h-10 w-auto`}
           value={status}
           onChange={(e) => onFilter(setStatus)(e.target.value as PaymentStatus | "")}
         >
@@ -86,7 +87,7 @@ function AllPaymentsViews() {
         </select>
         <select
           aria-label="Filter by type"
-          className={"bg-light-grey h-10 rounded-xl px-3"}
+          className={`${selectClass} h-10 w-auto`}
           value={type}
           onChange={(e) => onFilter(setType)(e.target.value as PaymentType | "")}
         >

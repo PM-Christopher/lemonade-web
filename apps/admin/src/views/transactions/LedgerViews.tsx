@@ -1,4 +1,5 @@
 import { currencyAmount } from "@/views/transactions/transactionFormat";
+import { selectClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 import { centerNumericColumns } from "@/utils/tableAlign";
@@ -39,7 +40,7 @@ function LedgerViews() {
       <div className={"flex gap-3 px-3 py-3"}>
         <select
           aria-label="Filter by account"
-          className={"bg-light-grey h-10 rounded-xl px-3"}
+          className={`${selectClass} h-10 w-auto`}
           value={accountType}
           onChange={(e) => {
             setAccountType(e.target.value as LedgerAccountType | "");

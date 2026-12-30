@@ -80,6 +80,14 @@ const EventsSectionView: React.FC<EventsInterface> = ({
   return (
     <div className="flex items-start justify-center gap-4">
       <section className="mt-2 flex min-w-0 flex-col items-center">
+        {isBrowsing && (
+          <Link
+            href={routes.EVENT_DISCOVER}
+            className="text-light-green text-body-s mt-2 self-end px-4 font-semibold"
+          >
+            Discover collections and categories
+          </Link>
+        )}
         {isBrowsing &&
           (eventsLoading ? (
             <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">

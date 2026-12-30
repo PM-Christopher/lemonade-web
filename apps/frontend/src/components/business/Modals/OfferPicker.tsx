@@ -1,4 +1,5 @@
 "use client";
+import { textareaClass } from "@/lib/ui-classes";
 import React, { useState } from "react";
 import { Button } from "@lemonade/ui";
 import { OfferPrice } from "@/components/business/OfferPrice";
@@ -85,7 +86,7 @@ export default function OfferPicker({
         value={note}
         onChange={(event) => setNote(event.target.value)}
         maxLength={200}
-        className="bg-light_grey text-body-s h-20 resize-none rounded-xl border-0 p-4"
+        className={`${textareaClass} h-20 resize-none`}
       />
 
       <p className="text-text-grey text-meta">
