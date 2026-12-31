@@ -6,7 +6,13 @@ import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { CheckIcon, MessageSquareTextIcon, RotateCcwIcon, SearchIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  MessageSquareTextIcon,
+  RotateCcwIcon,
+  SearchIcon,
+} from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { updateToastifyReducer } from "@/redux/toastifySlice";
@@ -43,6 +49,8 @@ function SupportInboxClient() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [repliesOpen, setRepliesOpen] = useState(false);
+  // On phones only one pane shows at a time.
+  const [chatOpen, setChatOpen] = useState(false);
   const { debouncedValue: search } = useDebounce(searchTerm, 300);
   const { data: me } = useCurrentAdminQuery();
   const myId = me ? String(me.id) : null;
@@ -94,8 +102,10 @@ function SupportInboxClient() {
 
   return (
     <>
-      <section className="flex h-[calc(100vh-9rem)] min-h-130 gap-4 p-5">
-        <div className="flex w-96 shrink-0 flex-col rounded-xl bg-white">
+      <section className="flex h-[calc(100vh-9rem)] min-h-130 gap-4 p-3 lg:p-5">
+        <div
+          className={`w-full min-w-0 flex-col rounded-xl bg-white lg:flex lg:w-96 lg:shrink-0 ${chatOpen ? "hidden" : "flex"}`}
+        >
           <div className="flex flex-col gap-3 border-b p-4">
             <div className="flex items-center justify-between">
               <p className="font-semiBold text-body-l">Support inbox</p>
@@ -136,7 +146,10 @@ function SupportInboxClient() {
               <li key={conversation.user.id}>
                 <button
                   type="button"
-                  onClick={() => setSelectedId(conversation.user.id)}
+                  onClick={() => {
+                    setSelectedId(conversation.user.id);
+                    setChatOpen(true);
+                  }}
                   className={`border-grey-20 flex w-full cursor-pointer flex-col gap-1 border-b p-4 text-left ${selected?.user.id === conversation.user.id ? "bg-light-tint" : "hover:bg-light-grey"}`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -182,10 +195,20 @@ function SupportInboxClient() {
           </ul>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col rounded-xl bg-white">
+        <div
+          className={`min-w-0 flex-1 flex-col rounded-xl bg-white lg:flex ${chatOpen ? "flex" : "hidden"}`}
+        >
           {selected ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
+                <button
+                  type="button"
+                  aria-label="Back to conversations"
+                  className="flex cursor-pointer items-center gap-1 text-sm lg:hidden"
+                  onClick={() => setChatOpen(false)}
+                >
+                  <ArrowLeftIcon className="h-4 w-4" /> Back
+                </button>
                 <div className="min-w-0">
                   <p className="text-body-l truncate font-semibold">{selected.user.name}</p>
                   <p className="text-text-grey text-body-s flex items-center gap-2">
