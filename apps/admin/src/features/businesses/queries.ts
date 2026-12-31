@@ -1,11 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { businessesApi, type BusinessFilters } from "./api";
 
 export const businessKeys = {
   all: () => ["business"] as const,
   lists: () => [...businessKeys.all(), "list"] as const,
   list: (filters: BusinessFilters) => [...businessKeys.lists(), filters] as const,
-  services: (filters: BusinessFilters) => [...businessKeys.all(), "services", filters] as const,
+  services: (filters: BusinessFilters, page = 1) =>
+    [...businessKeys.all(), "services", filters, page] as const,
   service: (id: string) => [...businessKeys.all(), "service", id] as const,
   details: () => [...businessKeys.all(), "detail"] as const,
   detail: (id: string) => [...businessKeys.details(), id] as const,
@@ -32,10 +33,15 @@ export function useBusinessDetailQuery(id: string | undefined, options?: { enabl
 }
 
 // Escrow totals are money, so they are never served stale.
-export function useServiceListQuery(filters: BusinessFilters, options?: { enabled?: boolean }) {
+export function useServiceListQuery(
+  filters: BusinessFilters,
+  options?: { enabled?: boolean; page?: number },
+) {
+  const page = options?.page ?? 1;
   return useQuery({
-    queryKey: businessKeys.services(filters),
-    queryFn: () => businessesApi.getServices(filters),
+    queryKey: businessKeys.services(filters, page),
+    queryFn: () => businessesApi.getServices(filters, page),
+    placeholderData: keepPreviousData,
     staleTime: 0,
     enabled: options?.enabled,
   });

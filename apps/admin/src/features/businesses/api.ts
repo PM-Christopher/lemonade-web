@@ -1,6 +1,7 @@
 // Endpoints for the businesses domain over the BFF transport (browserApi).
 import { browserApi } from "@/lib/browser-api";
 import { adminBusinessesRoutes, buildPath } from "@lemonade/api-types/generated";
+import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
 
 export interface BusinessOwner {
   id: string;
@@ -90,6 +91,7 @@ export interface ServiceListResponse {
   services_completed: number;
   services_in_dispute: number;
   services: ServiceJobRow[];
+  meta?: { current_page: number; last_page: number; per_page: number; total: number };
 }
 
 export interface ServicePerson {
@@ -133,8 +135,11 @@ export const businessesApi = {
   getBusinesses: (filters?: BusinessFilters) =>
     browserApi.get<BusinessListResponse>(adminBusinessesRoutes.LIST, { params: filters }),
 
-  getServices: (filters?: BusinessFilters) =>
-    browserApi.get<ServiceListResponse>(adminBusinessesRoutes.SERVICES_LIST, { params: filters }),
+  // One page at a time. The totals above the table still cover every job.
+  getServices: (filters?: BusinessFilters, page = 1) =>
+    browserApi.get<ServiceListResponse>(adminBusinessesRoutes.SERVICES_LIST, {
+      params: { ...filters, page, per_page: DEFAULT_PAGE_SIZE },
+    }),
 
   getService: (id: string) =>
     browserApi.get<ServiceDetailResponse>(buildPath(adminBusinessesRoutes.SERVICES_SHOW, { id })),

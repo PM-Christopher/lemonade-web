@@ -68,7 +68,7 @@ function BusinessesClient() {
   const count =
     tab === "businesses"
       ? (businessData?.businesses.length ?? 0)
-      : (serviceData?.services.length ?? 0);
+      : (serviceData?.meta?.total ?? serviceData?.services.length ?? 0);
   const commission = businessData?.commission_percentage ?? 0;
 
   const switchTab = (next: Tab) => {

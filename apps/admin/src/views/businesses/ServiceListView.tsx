@@ -1,10 +1,9 @@
 "use client";
 import { StatusBadge } from "@lemonade/ui";
 import { formatCount } from "@/lib/formatNumber";
-import { usePagination } from "@/hooks/usePagination";
 import PaginationComp from "@/components/global/Pagination";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
-import React from "react";
+import React, { useState } from "react";
 import { centerNumericColumns } from "@/utils/tableAlign";
 import dayjs from "dayjs";
 import { useSelector } from "react-redux";
@@ -43,10 +42,12 @@ function Card({ label, value }: { label: string; value: string | number }) {
 export function ServiceListView({ filters }: { filters: BusinessFilters }) {
   const { push } = useNavigation();
   const { isLoggedIn } = useSelector((state: RootState) => state.auth);
-  const { data, isLoading } = useServiceListQuery(filters, { enabled: isLoggedIn });
+  // Back to page 1 whenever the filters change.
+  const filterKey = JSON.stringify(filters);
+  const [paging, setPaging] = useState({ filterKey, page: 1 });
+  const page = paging.filterKey === filterKey ? paging.page : 1;
+  const { data, isLoading } = useServiceListQuery(filters, { enabled: isLoggedIn, page });
   const services = data?.services ?? [];
-
-  const pager = usePagination(services, JSON.stringify(filters));
 
   return (
     <div className="flex flex-col gap-3 p-3">
@@ -72,7 +73,7 @@ export function ServiceListView({ filters }: { filters: BusinessFilters }) {
           </thead>
           <tbody>
             {services.length > 0 ? (
-              pager.pageItems.map((service) => (
+              services.map((service) => (
                 <tr
                   key={service.id}
                   className="border-grey-20 h-18 cursor-pointer border-b"
@@ -107,9 +108,9 @@ export function ServiceListView({ filters }: { filters: BusinessFilters }) {
           </tbody>
         </table>
         <PaginationComp
-          currentPage={pager.page}
-          totalPages={pager.totalPages}
-          onPageChange={pager.setPage}
+          currentPage={data?.meta?.current_page ?? page}
+          totalPages={data?.meta?.last_page ?? 1}
+          onPageChange={(next) => setPaging({ filterKey, page: next })}
           perPage={DEFAULT_PAGE_SIZE}
         />
       </div>
