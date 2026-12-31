@@ -17,7 +17,7 @@ const initials = (name: string) =>
     .join("");
 
 export default function AllCollectionsClient() {
-  const { data, isLoading } = useEventsQuery();
+  const { data, isLoading } = useEventsQuery({ all: true });
   const [showAllHosts, setShowAllHosts] = useState(false);
   const collections = useMemo(() => buildCollections(data), [data]);
   const hosts = useMemo(() => hostsFrom(allEvents(data)), [data]);

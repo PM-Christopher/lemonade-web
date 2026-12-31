@@ -14,6 +14,7 @@ import type {
   MyTicketInterface,
   EventTicketInterface,
 } from "@/interfaces/EventInterface";
+import { EVENTS_PAGE_SIZE } from "./pageSize";
 
 // Transaction meta saved when paying to promote an event (backend PromoteEvent).
 export interface PromotionPaymentMeta {
@@ -27,10 +28,17 @@ export interface CollectionSaves {
   saves: number;
 }
 
+// Sent when a list is asked for by page.
+export interface PageMeta {
+  total: number;
+  has_more: boolean;
+}
+
 export interface EventsListResponse {
   this_week: EventInterface[];
   upcoming: EventInterface[];
   trending: EventInterface[];
+  meta?: PageMeta;
 }
 
 // The owner-only fields GetUserEvent adds on top of the base event shape
@@ -110,6 +118,7 @@ export type AffiliateDashboardResponse = [
     tickets_sold: number;
     promotions: EventInterface[];
     find_events: EventInterface[];
+    meta?: PageMeta;
   },
 ];
 
@@ -312,7 +321,10 @@ export interface MyTicketResponse {
 
 export const eventsApi = {
   // ATTENDEES_LIST — the public "discover events" list (this_week/upcoming/trending).
-  getEvents: () => browserApi.get<EventsListResponse>(userEventsRoutes.ATTENDEES_LIST),
+  getEvents: (page = 1) =>
+    browserApi.get<EventsListResponse>(userEventsRoutes.ATTENDEES_LIST, {
+      params: { page, per_page: EVENTS_PAGE_SIZE },
+    }),
 
   getEvent: (id: number | string) =>
     browserApi.get<EventDetailResponse>(buildPath(userEventsRoutes.SHOW, { id })),
@@ -370,8 +382,10 @@ export const eventsApi = {
       buildPath(userEventsRoutes.AFFILIATE_SHOW, { id }),
     ),
 
-  getAffiliateData: () =>
-    browserApi.get<AffiliateDashboardResponse>(userEventsRoutes.AFFILIATE_DATA),
+  getAffiliateData: (page = 1) =>
+    browserApi.get<AffiliateDashboardResponse>(userEventsRoutes.AFFILIATE_DATA, {
+      params: { page, per_page: EVENTS_PAGE_SIZE },
+    }),
 
   setAffiliateCode: (id: number | string, data: SetAffiliateCodeRequest) =>
     browserApi.patch<{ referral_code: string; affiliate_link: string }>(

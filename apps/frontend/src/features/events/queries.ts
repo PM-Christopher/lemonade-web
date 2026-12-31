@@ -1,6 +1,8 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import type { QuoteEventTicketsRequest } from "@lemonade/api-types/generated";
-import { eventsApi } from "./api";
+import { useLoadRemainingPages } from "./useLoadRemainingPages";
+import { eventsApi, type AffiliateDashboardResponse, type EventsListResponse } from "./api";
+import type { EventInterface } from "@/interfaces/EventInterface";
 
 export const eventKeys = {
   all: () => ["events"] as const,
@@ -28,14 +30,36 @@ export const eventKeys = {
   myTicket: (id: number | string) => [...eventKeys.all(), "myTicket", id] as const,
 };
 
-// Public browse (this_week/upcoming/trending) — discovery content, 5m.
-export function useEventsQuery(options?: { enabled?: boolean }) {
-  return useQuery({
+// Pages of one list come back as separate responses. This keeps each event once, in order.
+function uniqueById(events: EventInterface[]): EventInterface[] {
+  const seen = new Set<string>();
+  return events.filter((event) => {
+    const key = String(event.id);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+// Public browse (this_week/upcoming/trending) — discovery content, 5m. Loads a page at a time;
+// `all` keeps loading until the list is complete, for screens that group every event.
+export function useEventsQuery(options?: { enabled?: boolean; all?: boolean }) {
+  const query = useInfiniteQuery({
     queryKey: eventKeys.list(),
-    queryFn: eventsApi.getEvents,
+    queryFn: ({ pageParam }) => eventsApi.getEvents(pageParam),
+    initialPageParam: 1,
+    getNextPageParam: (last, pages) => (last.meta?.has_more ? pages.length + 1 : undefined),
+    // The week and trending strips come with the first page only.
+    select: (data): EventsListResponse => ({
+      this_week: data.pages[0]?.this_week ?? [],
+      trending: data.pages[0]?.trending ?? [],
+      upcoming: uniqueById(data.pages.flatMap((page) => page.upcoming)),
+    }),
     staleTime: 5 * 60_000,
     enabled: options?.enabled,
   });
+  useLoadRemainingPages(options?.all, query);
+  return query;
 }
 
 export function useEventQuery(id: number | string | undefined, options?: { enabled?: boolean }) {
@@ -96,9 +120,18 @@ export function useAffiliateEventDetailQuery(
 // The affiliate's own commission/tickets-sold totals — money-adjacent,
 // CLAUDE.md's 0 bucket, same bar as wallet.
 export function useAffiliateDataQuery(options?: { enabled?: boolean }) {
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: eventKeys.affiliateData(),
-    queryFn: eventsApi.getAffiliateData,
+    queryFn: ({ pageParam }) => eventsApi.getAffiliateData(pageParam),
+    initialPageParam: 1,
+    getNextPageParam: (last, pages) => (last[0]?.meta?.has_more ? pages.length + 1 : undefined),
+    // Totals and promotions come with the first page. Later pages add to find_events.
+    select: (data): AffiliateDashboardResponse => [
+      {
+        ...data.pages[0]![0],
+        find_events: uniqueById(data.pages.flatMap((page) => page[0].find_events)),
+      },
+    ],
     staleTime: 0,
     enabled: options?.enabled,
   });

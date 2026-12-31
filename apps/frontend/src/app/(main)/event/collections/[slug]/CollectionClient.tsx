@@ -16,7 +16,7 @@ import { collectionBySlug, priceLabel } from "@/lib/event-discovery";
 
 export default function CollectionClient({ slug }: { slug: string }) {
   const dispatch = useAppDispatch();
-  const { data, isLoading } = useEventsQuery();
+  const { data, isLoading } = useEventsQuery({ all: true });
   const collection = useMemo(() => collectionBySlug(data, slug), [data, slug]);
   const { data: saves } = useCollectionQuery(slug);
   const toggleSave = useToggleCollectionSaveMutation(slug);

@@ -38,7 +38,7 @@ const initials = (name: string) =>
     .join("");
 
 export default function DiscoverClient() {
-  const { data, isLoading } = useEventsQuery();
+  const { data, isLoading } = useEventsQuery({ all: true });
   const events = useMemo(() => allEvents(data), [data]);
   const collections = useMemo(() => buildCollections(data), [data]);
   const categories = useMemo(() => categoriesFrom(events), [events]);

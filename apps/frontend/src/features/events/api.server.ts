@@ -21,6 +21,7 @@ import type {
   EventsListResponse,
   PublicEventResponse,
 } from "./api";
+import { EVENTS_PAGE_SIZE } from "./pageSize";
 
 export const eventsServerApi = {
   getPublicEvent: (id: string) =>
@@ -29,7 +30,10 @@ export const eventsServerApi = {
   getEvent: (id: number | string) =>
     backendApi.get<EventDetailResponse>(buildPath(userEventsRoutes.SHOW, { id })),
 
-  getEvents: () => backendApi.get<EventsListResponse>(userEventsRoutes.ATTENDEES_LIST),
+  getEvents: (page = 1) =>
+    backendApi.get<EventsListResponse>(userEventsRoutes.ATTENDEES_LIST, {
+      params: { page, per_page: EVENTS_PAGE_SIZE },
+    }),
 
   getGuestList: (id: number | string) =>
     backendApi.get<GuestListResponse>(buildPath(userEventsRoutes.GUEST_LIST, { id })),

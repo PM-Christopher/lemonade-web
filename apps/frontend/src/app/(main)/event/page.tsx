@@ -18,9 +18,10 @@ export const metadata: Metadata = { title: "Events" };
 export default async function EventPage() {
   const queryClient = getQueryClient();
 
-  await queryClient.prefetchQuery({
+  await queryClient.prefetchInfiniteQuery({
     queryKey: eventKeys.list(),
-    queryFn: eventsServerApi.getEvents,
+    queryFn: ({ pageParam }) => eventsServerApi.getEvents(pageParam),
+    initialPageParam: 1,
   });
 
   return (

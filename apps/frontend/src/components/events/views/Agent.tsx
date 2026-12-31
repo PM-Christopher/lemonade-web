@@ -15,7 +15,13 @@ function AgentSectionView({}) {
   const [view, setView] = useState("promotions");
   const { data: affiliateEventsData, isLoading: affiliateLoading } = useAffiliateEventsQuery();
   const affiliate_events = affiliateEventsData?.events ?? [];
-  const { data: affiliate_data, isLoading: affiliateDataLoading } = useAffiliateDataQuery();
+  const {
+    data: affiliate_data,
+    isLoading: affiliateDataLoading,
+    hasNextPage: hasMoreFindEvents,
+    isFetchingNextPage: loadingMoreFindEvents,
+    fetchNextPage: loadMoreFindEvents,
+  } = useAffiliateDataQuery();
 
   const findEvents = affiliate_data?.[0]?.find_events ?? [];
 
@@ -39,7 +45,15 @@ function AgentSectionView({}) {
           />
         );
       case "find_event":
-        return <FindEventSubMenu initialEvents={findEvents} loading={affiliateDataLoading} />;
+        return (
+          <FindEventSubMenu
+            initialEvents={findEvents}
+            loading={affiliateDataLoading}
+            hasMore={hasMoreFindEvents}
+            loadingMore={loadingMoreFindEvents}
+            onLoadMore={() => void loadMoreFindEvents()}
+          />
+        );
       default:
         return (
           <PromotionsSubMenu

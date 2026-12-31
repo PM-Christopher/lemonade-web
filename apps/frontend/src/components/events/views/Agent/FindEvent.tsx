@@ -13,10 +13,20 @@ const PAGE_SIZE = 12;
 type FindEventProps = {
   initialEvents: EventInterface[];
   loading: boolean;
+  // More events are still on the server.
+  hasMore?: boolean;
+  loadingMore?: boolean;
+  onLoadMore?: () => void;
 };
 
 // Lists events open to affiliates; typing searches them on the server.
-function FindEventSubMenu({ initialEvents, loading: initialLoading }: FindEventProps) {
+function FindEventSubMenu({
+  initialEvents,
+  loading: initialLoading,
+  hasMore = false,
+  loadingMore = false,
+  onLoadMore,
+}: FindEventProps) {
   const [search, setSearch] = useState("");
   const { debouncedValue } = useDebounce(search.trim(), 350);
   const searchMutation = useSearchAffiliateEventsMutation();
@@ -30,6 +40,8 @@ function FindEventSubMenu({ initialEvents, loading: initialLoading }: FindEventP
 
   const isSearching = debouncedValue.length > 0;
   const events = isSearching ? (searchMutation.data?.events ?? []) : initialEvents;
+  // Search results are not paged. Only the browse list can have more on the server.
+  const moreOnServer = !isSearching && hasMore;
   const loading = isSearching ? searchMutation.isPending : initialLoading;
 
   return (
@@ -69,13 +81,17 @@ function FindEventSubMenu({ initialEvents, loading: initialLoading }: FindEventP
               </Link>
             </div>
           ))}
-          {events.length > visible && (
+          {(events.length > visible || moreOnServer) && (
             <button
               type="button"
-              onClick={() => setVisible((count) => count + PAGE_SIZE)}
-              className="text-light-green text-body-s col-span-full mt-2 cursor-pointer font-sans font-semibold"
+              disabled={loadingMore}
+              onClick={() => {
+                setVisible((count) => count + PAGE_SIZE);
+                if (moreOnServer && events.length < visible + PAGE_SIZE) onLoadMore?.();
+              }}
+              className="text-light-green text-body-s col-span-full mt-2 cursor-pointer font-sans font-semibold disabled:opacity-60"
             >
-              Show more
+              {loadingMore ? "Loading..." : "Show more"}
             </button>
           )}
         </div>

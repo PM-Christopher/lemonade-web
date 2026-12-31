@@ -10,9 +10,13 @@ import type {
   DashboardEventsResponse,
   DashboardBusinessesResponse,
 } from "./api";
+import { DASHBOARD_EVENTS_LIMIT } from "./pageSize";
 
 export const dashboardServerApi = {
   getTribes: () => backendApi.get<DashboardTribesResponse>(userDashboardRoutes.TRIBES),
-  getEvents: () => backendApi.get<DashboardEventsResponse>(userDashboardRoutes.EVENTS),
+  getEvents: () =>
+    backendApi.get<DashboardEventsResponse>(userDashboardRoutes.EVENTS, {
+      params: { page: 1, per_page: DASHBOARD_EVENTS_LIMIT },
+    }),
   getBusinesses: () => backendApi.get<DashboardBusinessesResponse>(userDashboardRoutes.BUSINESSES),
 };

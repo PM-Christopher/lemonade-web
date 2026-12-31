@@ -74,7 +74,13 @@ const EventsSectionView: React.FC<EventsInterface> = ({
   filteredLoading,
   onClearFilter,
 }) => {
-  const { data: eventsData, isLoading: eventsLoading } = useEventsQuery();
+  const {
+    data: eventsData,
+    isLoading: eventsLoading,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+  } = useEventsQuery();
   const events = eventsData ?? { trending: [], this_week: [], upcoming: [] };
   const isBrowsing = !searchTerm && !filtered;
 
@@ -157,7 +163,19 @@ const EventsSectionView: React.FC<EventsInterface> = ({
               )}
               <Section title="All events">
                 {events.upcoming.length > 0 ? (
-                  <EventList events={events.upcoming} />
+                  <>
+                    <EventList events={events.upcoming} />
+                    {hasNextPage && (
+                      <button
+                        type="button"
+                        onClick={() => void fetchNextPage()}
+                        disabled={isFetchingNextPage}
+                        className="text-light-green text-body-s mt-4 w-full cursor-pointer font-sans font-semibold disabled:opacity-60"
+                      >
+                        {isFetchingNextPage ? "Loading..." : "Show more events"}
+                      </button>
+                    )}
+                  </>
                 ) : (
                   <EmptyState title="No upcoming events" hint="Check back later for new events." />
                 )}

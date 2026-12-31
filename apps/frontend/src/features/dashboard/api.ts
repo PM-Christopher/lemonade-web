@@ -4,6 +4,7 @@ import { userDashboardRoutes } from "@lemonade/api-types/generated";
 import type { FeedThread, TribeInterface } from "@/interfaces/TribeInterface";
 import type { EventInterface } from "@/interfaces/EventInterface";
 import type { BusinessInterface } from "@/interfaces/BusinessInterface";
+import { DASHBOARD_EVENTS_LIMIT } from "./pageSize";
 
 export interface DashboardTribesResponse {
   tribes: TribeInterface[];
@@ -43,6 +44,9 @@ export const dashboardApi = {
   getFeaturedTribes: () =>
     browserApi.get<{ tribes: FeaturedTribe[] }>(userDashboardRoutes.FEATURED_TRIBES),
   getTribes: () => browserApi.get<DashboardTribesResponse>(userDashboardRoutes.TRIBES),
-  getEvents: () => browserApi.get<DashboardEventsResponse>(userDashboardRoutes.EVENTS),
+  getEvents: () =>
+    browserApi.get<DashboardEventsResponse>(userDashboardRoutes.EVENTS, {
+      params: { page: 1, per_page: DASHBOARD_EVENTS_LIMIT },
+    }),
   getBusinesses: () => browserApi.get<DashboardBusinessesResponse>(userDashboardRoutes.BUSINESSES),
 };
