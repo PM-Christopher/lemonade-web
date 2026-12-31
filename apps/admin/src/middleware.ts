@@ -108,6 +108,7 @@ const GATED_PATH_PERMISSIONS: ReadonlyArray<{ prefix: string; permission: string
   { prefix: "/team", permission: ADMIN_PERMISSIONS.teamView },
   { prefix: "/roles", permission: ADMIN_PERMISSIONS.rolesView },
   { prefix: "/audit-log", permission: ADMIN_PERMISSIONS.auditView },
+  { prefix: "/performance", permission: ADMIN_PERMISSIONS.performanceView },
   { prefix: "/identity-checks", permission: ADMIN_PERMISSIONS.identityView },
   { prefix: "/support", permission: ADMIN_PERMISSIONS.supportView },
 ];

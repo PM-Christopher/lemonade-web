@@ -30,4 +30,6 @@ export const ADMIN_PERMISSIONS = {
   pagesEdit: "pages.edit",
   faqsManage: "faqs.manage",
   categoriesManage: "categories.manage",
+  performanceView: "performance.view",
+  performanceRun: "performance.run",
 } as const;

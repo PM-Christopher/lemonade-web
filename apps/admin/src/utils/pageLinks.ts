@@ -7,6 +7,7 @@ import {
   Calendar,
   CircleAlert,
   CreditCard,
+  Gauge,
   Gavel,
   IdCard,
   KeyRound,
@@ -121,6 +122,12 @@ const links: PageLink[] = [
     icon: ScrollText,
     path: routes.AUDIT_LOG,
     permission: ADMIN_PERMISSIONS.auditView,
+  },
+  {
+    name: "API performance",
+    icon: Gauge,
+    path: routes.PERFORMANCE,
+    permission: ADMIN_PERMISSIONS.performanceView,
   },
 ];
 
