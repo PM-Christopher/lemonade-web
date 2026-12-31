@@ -81,10 +81,23 @@ const EventsSectionView: React.FC<EventsInterface> = ({
   return (
     <div className="flex items-start justify-center gap-4">
       <section className="mt-2 flex min-w-0 flex-col items-center">
+        {isBrowsing &&
+          (eventsLoading ? (
+            <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">
+              <TrendingEventsSkeleton />
+            </div>
+          ) : (
+            events.trending.length > 0 && (
+              <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">
+                <Carousel events={events.trending} showDots={true} showArrows={false} />
+              </div>
+            )
+          ))}
+
         {isBrowsing && (
           <Link
             href={routes.EVENT_DISCOVER}
-            className="bg-gradient-green laptop:w-252 laptop:flex-row laptop:items-center mx-4 mt-2 mb-4 flex w-[calc(100%-2rem)] flex-col justify-between gap-3 rounded-2xl p-5 text-white shadow-sm transition-opacity hover:opacity-95"
+            className="bg-gradient-green laptop:w-252 laptop:flex-row laptop:items-center laptop:top-24 sticky top-20 z-10 mx-4 mt-4 flex w-[calc(100%-2rem)] flex-col justify-between gap-3 rounded-2xl p-4 text-white shadow-md transition-opacity hover:opacity-95"
           >
             <span>
               <span className="text-body-l block font-sans font-semibold">
@@ -99,19 +112,6 @@ const EventsSectionView: React.FC<EventsInterface> = ({
             </span>
           </Link>
         )}
-        {isBrowsing &&
-          (eventsLoading ? (
-            <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">
-              <TrendingEventsSkeleton />
-            </div>
-          ) : (
-            events.trending.length > 0 && (
-              <div className="laptop:w-252 laptop:bg-light-green-50 flex w-full justify-center rounded-xl bg-none p-4">
-                <Carousel events={events.trending} showDots={true} showArrows={false} />
-              </div>
-            )
-          ))}
-
         <div className="laptop:w-252 mt-6 w-full rounded-xl p-4">
           {searchTerm ? (
             <Section title="Search results">
