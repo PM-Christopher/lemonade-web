@@ -1,7 +1,7 @@
 "use client";
-import { fieldClass, selectClass } from "@/lib/ui-classes";
+import { fieldClass } from "@/lib/ui-classes";
 import React from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { XIcon } from "lucide-react";
 import {
@@ -12,7 +12,13 @@ import {
   Input,
   Label,
   Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@lemonade/ui";
+import { categoryIconFor, categoryIconLabel } from "@/lib/category-icons";
 import { applyServerErrors } from "@/lib/form-errors";
 import type { Category, CategoryType } from "@/features/categories/api";
 import { useSaveCategoryMutation } from "@/features/categories/mutations";
@@ -29,7 +35,8 @@ interface CategoryDialogProps {
   onError: (message: string) => void;
 }
 
-const iconLabel = (key: string) => key.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+// Radix selects cannot hold an empty value, so "automatic" gets a name.
+const AUTO = "auto";
 
 // Adds or renames one category.
 export function CategoryDialog({
@@ -43,6 +50,7 @@ export function CategoryDialog({
   const save = useSaveCategoryMutation();
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors },
@@ -127,14 +135,34 @@ export function CategoryDialog({
                 <Label htmlFor="category-icon" className="text-text-grey text-body-s font-normal">
                   Icon
                 </Label>
-                <select id="category-icon" className={selectClass} {...register("icon")}>
-                  <option value="">Automatic (from the name)</option>
-                  {iconOptions.map((key) => (
-                    <option key={key} value={key}>
-                      {iconLabel(key)}
-                    </option>
-                  ))}
-                </select>
+                <Controller
+                  control={control}
+                  name="icon"
+                  render={({ field }) => (
+                    <Select
+                      value={field.value || AUTO}
+                      onValueChange={(value) => field.onChange(value === AUTO ? "" : value)}
+                    >
+                      <SelectTrigger id="category-icon" className="h-12 w-full rounded-xl">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-72">
+                        <SelectItem value={AUTO}>Automatic (from the name)</SelectItem>
+                        {iconOptions.map((key) => {
+                          const Icon = categoryIconFor(key);
+                          return (
+                            <SelectItem key={key} value={key}>
+                              <span className="flex items-center gap-2">
+                                {Icon && <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                                {categoryIconLabel(key)}
+                              </span>
+                            </SelectItem>
+                          );
+                        })}
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
                 <FieldError message={errors.icon?.message} />
               </div>
             )}
