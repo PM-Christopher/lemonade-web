@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   Briefcase,
+  Camera,
   Building2,
   Car,
   Church,
@@ -8,6 +9,7 @@ import {
   Hammer,
   Mic,
   Palette,
+  Sprout,
   TrendingUp,
   UtensilsCrossed,
 } from "lucide-react";
@@ -39,5 +41,15 @@ describe("categoryIcon", () => {
 
   it("falls back to a briefcase for names it does not know", () => {
     expect(categoryIcon("Zzz")).toBe(Briefcase);
+  });
+
+  it("uses the icon an admin chose over the name", () => {
+    expect(categoryIcon("Pet Care", "sprout")).toBe(Sprout);
+    expect(categoryIcon("Legal Services", "camera")).toBe(Camera);
+  });
+
+  it("falls back to the name when the chosen key is empty or unknown", () => {
+    expect(categoryIcon("Legal Services", null)).toBe(Gavel);
+    expect(categoryIcon("Legal Services", "nope")).toBe(Gavel);
   });
 });

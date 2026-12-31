@@ -11,6 +11,8 @@ export interface Category {
   name: string;
   slug: string;
   description: string | null;
+  // Icon key for business categories. Empty means the app picks one from the name.
+  icon?: string | null;
   // Member suggestions wait as pending until an admin approves them.
   status: "approved" | "pending";
 }
@@ -18,6 +20,8 @@ export interface Category {
 export interface CategoryListResponse {
   type: CategoryType;
   label: string;
+  // Icon keys offered for business categories.
+  icon_options?: string[];
   categories: Category[];
 }
 
@@ -26,6 +30,7 @@ export interface CategoryPayload {
   type: CategoryType;
   name: string;
   description?: string;
+  icon?: string | null;
 }
 
 export const categoriesApi = {

@@ -33,6 +33,8 @@ export interface BusinessCategory {
   name: string;
   slug: string;
   description: string;
+  // Icon key an admin picked, if any.
+  icon?: string | null;
   // Live businesses in this category.
   business_count?: number;
 }

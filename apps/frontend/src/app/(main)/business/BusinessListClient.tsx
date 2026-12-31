@@ -60,6 +60,7 @@ const BusinessListClient = () => {
   const categoryItems = (categoryData?.categories ?? []).map((item) => ({
     name: item.name,
     count: item.business_count,
+    icon: item.icon,
   }));
   const filterActive = Object.values(filters).some(Boolean);
   const searchParams = {

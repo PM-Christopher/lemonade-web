@@ -97,7 +97,7 @@ const EventsSectionView: React.FC<EventsInterface> = ({
         {isBrowsing && (
           <Link
             href={routes.EVENT_DISCOVER}
-            className="bg-gradient-green laptop:w-252 laptop:flex-row laptop:items-center laptop:top-24 sticky top-20 z-10 mx-4 mt-4 flex w-[calc(100%-2rem)] flex-col justify-between gap-3 rounded-2xl p-4 text-white shadow-md transition-opacity hover:opacity-95"
+            className="bg-gradient-green laptop:w-252 laptop:flex-row laptop:items-center mx-4 mt-4 flex w-[calc(100%-2rem)] flex-col justify-between gap-3 rounded-2xl p-5 text-white shadow-sm transition-opacity hover:opacity-95"
           >
             <span>
               <span className="text-body-l block font-sans font-semibold">

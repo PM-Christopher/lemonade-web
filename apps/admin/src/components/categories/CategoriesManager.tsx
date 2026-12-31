@@ -142,6 +142,7 @@ export function CategoriesManager({ type }: { type: CategoryType }) {
         <CategoryDialog
           key={editing?.id ?? "new"}
           type={type}
+          iconOptions={data?.icon_options}
           category={editing}
           onClose={() => setEditing(undefined)}
           onSaved={() => {

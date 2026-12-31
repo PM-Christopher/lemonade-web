@@ -67,7 +67,42 @@ const ICONS: [RegExp, LucideIcon][] = [
   [/baby|kid|child|toy/i, Baby],
 ];
 
-/** A picture for a category, picked from its name. Falls back to a briefcase. */
-export function categoryIcon(name: string): LucideIcon {
-  return ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? Briefcase;
+// Icon keys an admin can choose. Mirrors App\Models\Category::BUSINESS_ICONS.
+const CHOSEN: Record<string, LucideIcon> = {
+  briefcase: Briefcase,
+  building: Building2,
+  hammer: Hammer,
+  "trending-up": TrendingUp,
+  church: Church,
+  mic: Mic,
+  "book-open": BookOpen,
+  palette: Palette,
+  "hand-coins": HandCoins,
+  utensils: UtensilsCrossed,
+  car: Car,
+  stethoscope: Stethoscope,
+  gavel: Gavel,
+  house: House,
+  "hard-hat": HardHat,
+  "graduation-cap": GraduationCap,
+  laptop: Laptop,
+  sparkles: Sparkles,
+  scissors: Scissors,
+  "shopping-bag": ShoppingBag,
+  "party-popper": PartyPopper,
+  music: Music,
+  camera: Camera,
+  landmark: Landmark,
+  plane: Plane,
+  sprout: Sprout,
+  truck: Truck,
+  dumbbell: Dumbbell,
+  wrench: Wrench,
+  baby: Baby,
+};
+
+/** The icon an admin chose, else one picked from the name, else a briefcase. */
+export function categoryIcon(name: string, chosen?: string | null): LucideIcon {
+  const picked = chosen ? CHOSEN[chosen] : undefined;
+  return picked ?? ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? Briefcase;
 }

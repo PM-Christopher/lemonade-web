@@ -3,7 +3,7 @@ import React from "react";
 import { ChevronRight, LayoutGrid } from "lucide-react";
 import { categoryIcon } from "@/components/business/categoryIcon";
 
-export type CategoryItem = { name: string; count?: number };
+export type CategoryItem = { name: string; count?: number; icon?: string | null };
 
 type CategoryNavProps = {
   categories: CategoryItem[];
@@ -31,7 +31,7 @@ export default function CategoryNav({ categories, active, onSelect }: CategoryNa
       <ul className="scrollbar-hide laptop:max-h-[75vh] laptop:flex-col laptop:overflow-y-auto laptop:overflow-x-hidden flex gap-1 overflow-x-auto">
         {items.map((item) => {
           const selected = active === item.value;
-          const Icon = item.value === "" ? LayoutGrid : categoryIcon(item.name);
+          const Icon = item.value === "" ? LayoutGrid : categoryIcon(item.name, item.icon);
 
           return (
             <li key={item.value || "all"} className="laptop:w-full shrink-0">
