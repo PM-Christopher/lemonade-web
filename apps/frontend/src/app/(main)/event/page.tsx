@@ -22,6 +22,7 @@ export default async function EventPage() {
     queryKey: eventKeys.list(),
     queryFn: ({ pageParam }) => eventsServerApi.getEvents(pageParam),
     initialPageParam: 1,
+    getNextPageParam: (last, pages) => (last.meta?.has_more ? pages.length + 1 : undefined),
   });
 
   return (
