@@ -120,6 +120,15 @@ export interface BankAccountRequest {
   bank_code: string;
 }
 
+export interface BenchmarkRequest {
+  label: string;
+  context: string;
+  user_id?: string;
+  targets: {}[];
+  runs?: number;
+  explain?: boolean;
+}
+
 export interface BioRequest {
   bio: string;
 }
@@ -153,6 +162,7 @@ export interface CategoryRequest {
   type: string;
   name: string;
   description?: string;
+  icon?: string;
 }
 
 export interface ChangeAdminPasswordRequest {
@@ -525,6 +535,24 @@ export interface PaymentsToReviewRequest {
   search?: string;
   page?: number;
   per_page?: number;
+}
+
+export interface PerformanceFilterRequest {
+  from?: string;
+  to?: string;
+  endpoint?: string;
+  method?: string;
+  type?: string;
+  min_response_ms?: number;
+  max_response_ms?: number;
+  status?: number;
+  sort?: string;
+  direction?: string;
+  interval?: string;
+  min_ms?: number;
+  per_page?: number;
+  page?: number;
+  limit?: number;
 }
 
 export interface PlatformSettingsRequest {

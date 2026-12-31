@@ -132,6 +132,19 @@ export const adminPaymentsRoutes = Object.freeze({
   VERIFY: "/admin/payments/{id}/verify", // POST
 });
 
+export const adminPerformanceRoutes = Object.freeze({
+  ANALYZE: "/admin/performance/analyze", // POST
+  BENCHMARK: "/admin/performance/benchmarks/{id}", // GET
+  BENCHMARKS: "/admin/performance/benchmarks", // GET
+  ENDPOINTS: "/admin/performance/endpoints", // GET
+  RECOMMENDATIONS: "/admin/performance/recommendations", // GET
+  RUN_BENCHMARK: "/admin/performance/benchmark", // POST
+  SLOW_ENDPOINTS: "/admin/performance/slow-endpoints", // GET
+  SLOW_QUERIES: "/admin/performance/slow-queries", // GET
+  SUMMARY: "/admin/performance/summary", // GET
+  TRENDS: "/admin/performance/trends", // GET
+});
+
 export const adminPromotionsRoutes = Object.freeze({
   CREATE: "/admin/promotions", // POST
   DELETE: "/admin/promotions/{id}", // DELETE

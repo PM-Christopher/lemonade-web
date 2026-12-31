@@ -571,6 +571,11 @@
                 "nullable",
                 "string",
                 "max:255"
+            ],
+            "icon": [
+                "nullable",
+                "string",
+                "in"
             ]
         }
     },
@@ -611,6 +616,11 @@
                 "nullable",
                 "string",
                 "max:255"
+            ],
+            "icon": [
+                "nullable",
+                "string",
+                "in"
             ]
         }
     },
@@ -1095,6 +1105,649 @@
         "guard": "admin",
         "formRequest": null,
         "fields": null
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/admin/performance/analyze",
+        "name": "v1.admin.performance.analyze",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\PerformanceFilterRequest",
+        "fields": {
+            "from": [
+                "nullable",
+                "date"
+            ],
+            "to": [
+                "nullable",
+                "date",
+                "after_or_equal:from"
+            ],
+            "endpoint": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "method": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "type": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "max_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "status": [
+                "nullable",
+                "integer",
+                "between:100,599"
+            ],
+            "sort": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "direction": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "interval": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "limit": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/benchmarks/{id}",
+        "name": "v1.admin.performance.benchmark",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/benchmarks",
+        "name": "v1.admin.performance.benchmarks",
+        "guard": "admin",
+        "formRequest": null,
+        "fields": null
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/endpoints",
+        "name": "v1.admin.performance.endpoints",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\PerformanceFilterRequest",
+        "fields": {
+            "from": [
+                "nullable",
+                "date"
+            ],
+            "to": [
+                "nullable",
+                "date",
+                "after_or_equal:from"
+            ],
+            "endpoint": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "method": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "type": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "max_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "status": [
+                "nullable",
+                "integer",
+                "between:100,599"
+            ],
+            "sort": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "direction": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "interval": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "limit": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/recommendations",
+        "name": "v1.admin.performance.recommendations",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\PerformanceFilterRequest",
+        "fields": {
+            "from": [
+                "nullable",
+                "date"
+            ],
+            "to": [
+                "nullable",
+                "date",
+                "after_or_equal:from"
+            ],
+            "endpoint": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "method": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "type": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "max_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "status": [
+                "nullable",
+                "integer",
+                "between:100,599"
+            ],
+            "sort": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "direction": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "interval": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "limit": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "uri": "/v1/admin/performance/benchmark",
+        "name": "v1.admin.performance.run-benchmark",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\BenchmarkRequest",
+        "fields": {
+            "label": [
+                "required",
+                "string",
+                "max:120"
+            ],
+            "context": [
+                "required",
+                "string",
+                "in"
+            ],
+            "user_id": [
+                "nullable",
+                "string",
+                "max:36",
+                "required_if:context,user"
+            ],
+            "targets": [
+                "required",
+                "array",
+                "min:1",
+                "max:25"
+            ],
+            "targets.*": [
+                "required",
+                "string",
+                "max:500"
+            ],
+            "runs": [
+                "nullable",
+                "integer",
+                "min:1",
+                "max:25"
+            ],
+            "explain": [
+                "nullable",
+                "boolean"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/slow-endpoints",
+        "name": "v1.admin.performance.slow-endpoints",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\PerformanceFilterRequest",
+        "fields": {
+            "from": [
+                "nullable",
+                "date"
+            ],
+            "to": [
+                "nullable",
+                "date",
+                "after_or_equal:from"
+            ],
+            "endpoint": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "method": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "type": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "max_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "status": [
+                "nullable",
+                "integer",
+                "between:100,599"
+            ],
+            "sort": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "direction": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "interval": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "limit": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/slow-queries",
+        "name": "v1.admin.performance.slow-queries",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\PerformanceFilterRequest",
+        "fields": {
+            "from": [
+                "nullable",
+                "date"
+            ],
+            "to": [
+                "nullable",
+                "date",
+                "after_or_equal:from"
+            ],
+            "endpoint": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "method": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "type": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "max_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "status": [
+                "nullable",
+                "integer",
+                "between:100,599"
+            ],
+            "sort": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "direction": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "interval": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "limit": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/summary",
+        "name": "v1.admin.performance.summary",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\PerformanceFilterRequest",
+        "fields": {
+            "from": [
+                "nullable",
+                "date"
+            ],
+            "to": [
+                "nullable",
+                "date",
+                "after_or_equal:from"
+            ],
+            "endpoint": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "method": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "type": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "max_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "status": [
+                "nullable",
+                "integer",
+                "between:100,599"
+            ],
+            "sort": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "direction": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "interval": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "limit": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "uri": "/v1/admin/performance/trends",
+        "name": "v1.admin.performance.trends",
+        "guard": "admin",
+        "formRequest": "App\\Http\\Requests\\Performance\\PerformanceFilterRequest",
+        "fields": {
+            "from": [
+                "nullable",
+                "date"
+            ],
+            "to": [
+                "nullable",
+                "date",
+                "after_or_equal:from"
+            ],
+            "endpoint": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "method": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "type": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "max_response_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "status": [
+                "nullable",
+                "integer",
+                "between:100,599"
+            ],
+            "sort": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "direction": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "interval": [
+                "nullable",
+                "string",
+                "in"
+            ],
+            "min_ms": [
+                "nullable",
+                "numeric",
+                "min:0"
+            ],
+            "per_page": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ],
+            "page": [
+                "nullable",
+                "integer",
+                "min:1"
+            ],
+            "limit": [
+                "nullable",
+                "integer",
+                "between:1,100"
+            ]
+        }
     },
     {
         "method": "POST",
