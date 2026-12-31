@@ -50,6 +50,8 @@ export function getPageHeading(pathname: string, labels: Record<string, string> 
   if (path === routes.PROFILE) return { title: "Profile" };
   if (path === routes.SETTINGS) return { title: "Settings" };
   if (path === routes.SUPPORT_INBOX) return { title: "Support inbox" };
+  // Not in the menu. Admins open it by URL.
+  if (path === routes.PERFORMANCE) return { title: "API performance" };
 
   const link = pageLinks.find((item) => item.path === path);
   return { title: (link && labels[link.path]?.trim()) || link?.name || "Overview" };
